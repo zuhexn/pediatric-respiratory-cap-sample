@@ -178,7 +178,8 @@
   var CORE_IDS = {};
   Object.keys(CORE_NODES).forEach(function (k) { CORE_IDS[CORE_NODES[k]] = true; });
   var expandedAll = false;
-  var egoSet = null;   // 周边展开：{id:true}
+  var egoSet = null;   // 同类/全部展开：{id:true}
+  var egoLabel = null;
 
   function computeRadialTall() {
     var W = 800, H = 1100, cx = 380, cy = 550;
@@ -736,9 +737,10 @@
     }
     html += '</div>';
 
-    if (sheetMobile() && n.type !== "Reference") {
-      var egoN = Object.keys(egoIds(selectedId)).length;
-      html += '<button class="expand-near" id="expandNear">展开周边节点 <span>' + egoN + ' 个</span></button>';
+    if (sheetMobile() && !inspectorFromList && n.type !== "Reference") {
+      var sameN = Object.keys(sameTypeIds(selectedId)).length;
+      var btnLabel = n.type === "Disease" ? "展开全部节点" : "展开同类节点";
+      html += '<button class="expand-near" id="expandNear">' + btnLabel + ' <span>' + sameN + ' 个</span></button>';
     }
 
     html += '<div class="tabs">';
@@ -821,6 +823,7 @@
       b.addEventListener("click", function () {
         currentTab = b.getAttribute("data-tab");
         renderInspector();
+        inspector.scrollTop = 0;
       });
     });
     Array.prototype.forEach.call(inspector.querySelectorAll(".point-head"), function (h) {
@@ -834,12 +837,12 @@
         var rid = b.getAttribute("data-ref");
         if (nodeById[rid] && nodeById[rid].type === "Reference") {
           openReferenceModal(rid);
-        } else selectNode(rid);
+        } else selectNode(rid, { fromList: inspectorFromList });
       });
     });
     Array.prototype.forEach.call(inspector.querySelectorAll(".relation"), function (r) {
       r.addEventListener("click", function () {
-        selectNode(r.getAttribute("data-goto"));
+        selectNode(r.getAttribute("data-goto"), { fromList: inspectorFromList });
       });
     });
   }
@@ -862,6 +865,24 @@
   var sheetStack = [];   // 抽屉栈：后开的在上层，关闭时逐层退回
   function sheetMobile() { return window.innerWidth <= 800; }
 
+  /* 抽屉打开期间锁住背景页滚动：否则用户滑动遮罩时背景会跟着走，
+     关闭后系统恢复历史滚动位置，看起来像“页面自己跳回原位”。 */
+  var bodyLocked = false, bodyLockY = 0;
+  function lockBodyScroll() {
+    if (bodyLocked) return;
+    bodyLocked = true;
+    bodyLockY = window.scrollY || window.pageYOffset || 0;
+    document.body.style.top = (-bodyLockY) + "px";
+    document.body.classList.add("sheet-lock");
+  }
+  function unlockBodyScroll() {
+    if (!bodyLocked) return;
+    bodyLocked = false;
+    document.body.classList.remove("sheet-lock");
+    document.body.style.top = "";
+    window.scrollTo(0, bodyLockY);
+  }
+
   function stackZ() { return 60 + sheetStack.length * 4; }
   function pushSheet(kind) {
     sheetStack.push(kind);
@@ -869,43 +890,63 @@
     try {
       history.pushState({ kgSheet: kind }, "");
     } catch (e) { /* file:// 或隐私模式忽略 */ }
+    lockBodyScroll();
   }
   function closeTopSheet() {
     var kind = sheetStack.pop();
-    sheetKind = sheetStack.length ? sheetStack[sheetStack.length - 1] : null;
     if (kind === "inspector") hideInspectorSheet();
     else if (kind === "modal") hideModalSheet();
+    // 等收起动画结束后再核对栈：清掉不可见的残留层，并在真正清空时解锁背景。
+    setTimeout(pruneSheetStack, 320);
+  }
+  function pruneSheetStack() {
+    while (sheetStack.length) {
+      var top = sheetStack[sheetStack.length - 1];
+      var alive = top === "inspector" ? (inspectorSheet && inspectorSheet.isOpen())
+        : (modalSheet && modalSheet.isOpen());
+      if (alive) break;
+      sheetStack.pop();
+    }
+    sheetKind = sheetStack.length ? sheetStack[sheetStack.length - 1] : null;
+    if (!sheetStack.length) unlockBodyScroll();
   }
   function closeSheetFromUI() {
     if (history.state && history.state.kgSheet) { history.back(); return; }
     closeTopSheet();
   }
 
-  /* 通用底部抽屉：初始露出约半屏（90vh 高度、下移 36vh），
-     上拉展开到全屏，下拉超过半屏即关闭；点遮罩/系统返回也关闭。 */
+  /* 通用底部抽屉：初始露出约半屏（可视高 54vh），上拉展开到 90vh，
+     下拉超过半屏即关闭；点遮罩/系统返回也关闭。
+     可视高度直接写在 height 上（不用 translateY），否则滚动盒比屏幕露出的部分高，
+     内容底部会被推到屏幕外、滚到底也看不到。 */
   function makeSheet(el, mask, opts) {
     var st = { peek: 0, offset: 0, dragging: false, sy: 0, so: 0, st0: 0 };
     function vh() { return window.innerHeight; }
-    function apply(o) { st.offset = o; el.style.transform = "translateY(" + o + "px)"; }
+    function apply(o) {
+      st.offset = o;
+      var full = Math.round(vh() * 0.9);
+      el.style.height = Math.max(0, full - o) + "px";
+    }
     function open() {
       st.peek = Math.round(vh() * 0.36);
       el.classList.add("mobile-open");
       if (mask) mask.classList.add("show");
       el.style.transition = "none";
       apply(vh());
+      void el.offsetHeight;
       requestAnimationFrame(function () {
-        el.style.transition = "transform .3s cubic-bezier(.22,.61,.36,1)";
+        el.style.transition = "height .3s cubic-bezier(.22,.61,.36,1)";
         apply(st.peek);
       });
     }
     function close() {
       if (!el.classList.contains("mobile-open")) return;
-      el.style.transition = "transform .28s cubic-bezier(.22,.61,.36,1)";
+      el.style.transition = "height .28s cubic-bezier(.22,.61,.36,1)";
       apply(vh());
       if (mask) mask.classList.remove("show");
       setTimeout(function () {
         el.classList.remove("mobile-open");
-        el.style.transform = "";
+        el.style.height = "";
         el.style.transition = "";
         if (mask && mask.id === "modalMask") mask.classList.remove("open");
       }, 300);
@@ -1017,31 +1058,23 @@
     getInspectorSheet().open();
   }
 
-  function egoIds(id) {
+  function sameTypeIds(id) {
+    var n = nodeById[id];
     var set = {}; set[id] = true;
-    var ring1 = Object.keys(neighborIds(id)).filter(function (n) {
-      return nodeById[n] && nodeById[n].type !== "Reference";
-    });
-    ring1.forEach(function (n) { set[n] = true; });
-    var ring2 = [];
-    ring1.forEach(function (n) {
-      Object.keys(neighborIds(n)).forEach(function (m) {
-        if (!set[m] && nodeById[m] && nodeById[m].type !== "Reference") ring2.push(m);
-      });
-    });
-    ring2 = ring2.filter(function (v, i, a) { return a.indexOf(v) === i; });
-    var p0 = POS[id] || { x: 0, y: 0 };
-    ring2.sort(function (a, b) {
-      var pa = POS[a] || p0, pb = POS[b] || p0;
-      return (Math.abs(pa.x - p0.x) + Math.abs(pa.y - p0.y)) - (Math.abs(pb.x - p0.x) + Math.abs(pb.y - p0.y));
-    });
-    var cap = Math.max(8, 18 - ring1.length);
-    ring2.slice(0, cap).forEach(function (m) { set[m] = true; });
+    if (!n) return set;
+    if (n.type === "Disease") {
+      DATA.nodes.forEach(function (x) { if (x.type !== "Reference") set[x.id] = true; });
+      return set;
+    }
+    DATA.nodes.forEach(function (x) { if (x.type === n.type) set[x.id] = true; });
+    set["D_CAP"] = true;
     return set;
   }
 
   function expandNear(id) {
-    egoSet = egoIds(id);
+    var n = nodeById[id];
+    egoSet = sameTypeIds(id);
+    egoLabel = n && n.type === "Disease" ? "全部节点" : ((typeByKey[n.type] && typeByKey[n.type].label) || "同类");
     selectedId = id;
     activeFilter = "ALL";
     expandedAll = false;
@@ -1051,8 +1084,10 @@
     closeSheetFromUI();
   }
 
-  function selectNode(id) {
+  var inspectorFromList = false;   // 从移动端列表打开：详情里不出现「展开同类节点」
+  function selectNode(id, opts) {
     if (!nodeById[id]) return;
+    inspectorFromList = !!(opts && opts.fromList);
     // 文献节点不在图里选中：在弹层里查看（避免文献挤进主图）
     if (nodeById[id].type === "Reference" && activeFilter !== "REF") {
       openReferenceModal(id);
@@ -1068,6 +1103,7 @@
     currentTab = (nodeById[id].details && nodeById[id].details.length) ? "points" : "overview";
     updateGraphSelection();
     renderInspector();
+    inspector.scrollTop = 0;
     highlightSidebar();
     // 手机：从底部弹出详情抽屉（系统返回键可关闭）；平板窄屏沿用浮层
     if (sheetMobile()) openInspectorSheet();
@@ -1141,7 +1177,7 @@
   /* ---------- 手机底部：分类弹层 ---------- */
   function applyFilterKey(key) {
     activeFilter = key;
-    egoSet = null;
+    egoSet = null; egoLabel = null;
     ensureSelectionInFilter();
     renderFilters();
     updateGraphSelection();
@@ -1152,14 +1188,14 @@
   function updateCatLabel() {
     var el = document.getElementById("catCurrent");
     if (!el) return;
-    if (egoSet) { el.textContent = "周边"; return; }
+    if (egoSet) { el.textContent = egoLabel || "同类"; return; }
     if (activeFilter === "ALL") { el.textContent = expandedAll ? "全部节点" : "核心节点"; return; }
     var f = FILTERS.filter(function (x) { return x.key === activeFilter; })[0];
     el.textContent = f ? f.label : "核心节点";
   }
   function setExpandedAll(v) {
     expandedAll = !!v;
-    egoSet = null;
+    egoSet = null; egoLabel = null;
     if (activeFilter === "ALL") selectedId = "D_CAP";
     updateGraphSelection();
     applyFilterLayout();
@@ -1382,6 +1418,7 @@
         document.querySelectorAll(".ref-tab").forEach(function (x) { x.classList.remove("active"); });
         b.classList.add("active");
         renderRef(b.getAttribute("data-ref"));
+        modalBody.scrollTop = 0;
       });
     });
   }
@@ -1479,8 +1516,7 @@
     box.innerHTML = html;
     Array.prototype.forEach.call(box.querySelectorAll(".m-card"), function (c) {
       c.addEventListener("click", function () {
-        selectNode(c.getAttribute("data-id"));
-        window.scrollTo(0, 0);
+        selectNode(c.getAttribute("data-id"), { fromList: true });
       });
     });
   }

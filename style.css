@@ -657,12 +657,10 @@ button{font-family:inherit}
     height:90vh;max-height:90vh;z-index:60;
     border-left:0;border-radius:18px 18px 0 0;
     padding:24px 16px calc(14px + env(safe-area-inset-bottom));
-    transform:translateY(100%);
-    transition:transform .28s cubic-bezier(.22,.61,.36,1);
+    transition:height .28s cubic-bezier(.22,.61,.36,1);
     box-shadow:0 -14px 44px rgba(16,44,38,.22);
     overflow:auto;overscroll-behavior:contain;
   }
-  .inspector.mobile-open.show{transform:translateY(0)}
   .inspector.mobile-open::before{
     content:"";position:sticky;top:0;display:block;
     margin:-14px auto 8px;width:38px;height:4px;border-radius:2px;
@@ -685,11 +683,8 @@ button{font-family:inherit}
   .modal{
     width:100%;max-height:90vh;border-radius:18px 18px 0 0;
     padding:22px 16px calc(16px + env(safe-area-inset-bottom));
-    transform:translateY(100%);
-    transition:transform .28s cubic-bezier(.22,.61,.36,1);
+    transition:height .28s cubic-bezier(.22,.61,.36,1);
   }
-  .modal-mask.open .modal{transform:translateY(100%)}
-  .modal-mask.show .modal{transform:translateY(0)}
   .modal::before{
     content:"";position:sticky;top:0;display:block;
     margin:-12px auto 8px;width:38px;height:4px;border-radius:2px;background:#d5e2da;
@@ -709,6 +704,8 @@ button{font-family:inherit}
   opacity:0;pointer-events:none;transition:opacity .28s;
 }
 .sheet-mask.show{opacity:1;pointer-events:auto}
+/* 抽屉打开时锁定背景页，避免遮罩上的滑动带着列表一起滚 */
+body.sheet-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 @media (max-width:800px){
   .modal{height:90vh}
   .m-group{margin-top:14px}
@@ -784,7 +781,7 @@ button{font-family:inherit}
 /* 底部工具栏与分类弹层仅手机端出现 */
 @media (min-width:801px){ .mobile-bar,.cat-pop{display:none} }
 
-/* 节点详情里的「展开周边节点」主按钮（手机端） */
+/* 节点详情里的「展开同类节点」主按钮（手机端） */
 @media (max-width:1080px){
   .expand-near{
     display:flex;align-items:center;justify-content:center;gap:8px;
@@ -796,4 +793,21 @@ button{font-family:inherit}
   }
   .expand-near span{font-size:10px;font-weight:500;color:#b9dfd0}
   .expand-near:active{transform:translateY(1px)}
+}
+
+/* 手机端：指南库改为「横排文献标签 + 下方正文」，正文随弹层滚动 */
+@media (max-width:800px){
+  .modal{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .ref-wrap{display:block}
+  .ref-side{
+    flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;
+    gap:6px;padding:0 0 8px;
+  }
+  .ref-tab{
+    flex:0 0 auto;width:auto;max-width:190px;padding:7px 10px;
+    border:1px solid #e4ece7;border-radius:10px;
+  }
+  .ref-tab .rt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+  .ref-tab small{display:none}
+  .ref-main{border-top:0;padding-top:10px;min-height:0}
 }
