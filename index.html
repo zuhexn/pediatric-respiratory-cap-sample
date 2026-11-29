@@ -85,17 +85,10 @@
           <span class="active">关系图</span>
           <span id="viewPath">学习路径</span>
         </div>
-      </div>
-
-      <div class="mobile-view-switch" id="mobileViewSwitch" aria-label="移动端视图切换">
-        <button type="button" data-mview="graph" class="active">图谱</button>
-        <button type="button" data-mview="list">列表</button>
-      </div>
-
-      <div class="mobile-nav" aria-label="移动端功能入口">
-        <button type="button" data-nav="path">学习路径</button>
-        <button type="button" data-nav="refs">指南库</button>
-        <button type="button" data-nav="nursing">护理要点</button>
+        <div class="mobile-view-switch" id="mobileViewSwitch" aria-label="移动端视图切换">
+          <button type="button" data-mview="graph" class="active">图谱</button>
+          <button type="button" data-mview="list">列表</button>
+        </div>
       </div>
 
       <div class="filters" id="filters"></div>
@@ -159,6 +152,13 @@
     <span class="right">中华医学会儿科学分会 · 中华儿科杂志 · IDSA · PIDS</span>
   </footer>
 </div>
+
+<div class="mobile-bar" id="mobileBar">
+  <button type="button" data-nav="path" class="m-primary">学习路径</button>
+  <button type="button" data-nav="refs">指南库</button>
+  <button type="button" id="catToggle">分类 · <b id="catCurrent">全部</b> <span>▾</span></button>
+</div>
+<div class="cat-pop" id="catPop"></div>
 
 <div class="sheet-mask" id="sheetMask"></div>
 

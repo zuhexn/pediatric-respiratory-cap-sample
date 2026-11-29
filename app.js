@@ -129,12 +129,130 @@
     return pos;
   }
 
-  var POS = computeLayout();
+  // 手机竖版：纵向分组排布（3 列一行），整体高大于宽，贴合竖屏；
+  // 画布上下左右都可拖动查看。
+  function computeMobileLayout() {
+    var W = 460;
+    var colX = [85, 230, 375];
+    var y = 100;
+    var pos = {};
+    function place(node, x, yy) {
+      pos[node.id] = { x: x, y: yy, fixed: false, ax: x, ay: yy };
+    }
+    DATA.nodes.filter(function (n) { return n.type === "Disease"; }).forEach(function (n) {
+      place(n, W / 2, y);
+    });
+    y += 82;
+    ["Pathogen", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention"].forEach(function (type) {
+      var arr = DATA.nodes.filter(function (n) { return n.type === type; });
+      if (!arr.length) return;
+      for (var i = 0; i < arr.length; i += 3) {
+        var row = arr.slice(i, i + 3);
+        row.forEach(function (n, j) {
+          var x = row.length === 1 ? W / 2 : (row.length === 2 ? (j === 0 ? 140 : 320) : colX[j]);
+          place(n, x, y);
+        });
+        y += 74;
+      }
+      y += 8;
+    });
+    var refs = DATA.nodes.filter(function (n) { return n.type === "Reference"; });
+    for (var r = 0; r < refs.length; r += 2) {
+      refs.slice(r, r + 2).forEach(function (n, j) {
+        var x = refs.length === 1 ? W / 2 : (j === 0 ? 120 : 340);
+        place(n, x, y);
+      });
+      y += 60;
+    }
+    return pos;
+  }
+
+  // 手机首屏：只展开核心节点（每类一个代表），围绕中心分布
+  var CORE_NODES = {
+    Pathogen: "P_SP", SymptomSign: "S_FEVER", Exam: "E_CXR",
+    NursingAssessment: "NA_RESP", NursingMeasure: "NM_O2",
+    Treatment: "T_O2", Drug: "M_AMOX", Complication: "C_EFFUSION",
+    Prevention: "PR_VACCINE"
+  };
+  var CORE_IDS = {};
+  Object.keys(CORE_NODES).forEach(function (k) { CORE_IDS[CORE_NODES[k]] = true; });
+  var expandedAll = false;
+
+  function computeCoreLayout() {
+    var W = 480, H = 720, cx = 240, cy = 360;
+    var pos = {};
+    DATA.nodes.filter(function (n) { return n.type === "Disease"; }).forEach(function (n) {
+      pos[n.id] = { x: cx, y: cy, fixed: true, ax: cx, ay: cy };
+    });
+    var ANG = {
+      Pathogen: -132, SymptomSign: 178, Exam: 144, NursingAssessment: 108,
+      NursingMeasure: 72, Treatment: 8, Drug: -28, Complication: 40, Prevention: -72
+    };
+    Object.keys(ANG).forEach(function (type, idx) {
+      var id = CORE_NODES[type];
+      if (!id || !nodeById[id]) return;
+      var a = ANG[type] * Math.PI / 180;
+      var rx = 180 + (idx % 2 === 0 ? 0 : 18);
+      var ry = 245 + (idx % 2 === 0 ? 0 : 22);
+      pos[id] = { x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry, fixed: false,
+                  ax: cx + Math.cos(a) * rx, ay: cy + Math.sin(a) * ry };
+    });
+    // 轻微碰撞松弛
+    var ids = Object.keys(pos);
+    function half(id) {
+      var st = TYPE_STYLE[nodeById[id].type];
+      return { w: st.w / 2 + 10, h: st.h / 2 + 10 };
+    }
+    for (var it = 0; it < 300; it++) {
+      for (var i = 0; i < ids.length; i++) {
+        for (var j = i + 1; j < ids.length; j++) {
+          var a2 = pos[ids[i]], b2 = pos[ids[j]];
+          var ha = half(ids[i]), hb = half(ids[j]);
+          var dx = b2.x - a2.x, dy = b2.y - a2.y;
+          var ox = ha.w + hb.w - Math.abs(dx);
+          var oy = ha.h + hb.h - Math.abs(dy);
+          if (ox > 0 && oy > 0) {
+            if (ox < oy) {
+              var px = ox * Math.sign(dx || 1) * 0.5;
+              if (!a2.fixed) a2.x -= px;
+              if (!b2.fixed) b2.x += px;
+            } else {
+              var py = oy * Math.sign(dy || 1) * 0.5;
+              if (!a2.fixed) a2.y -= py;
+              if (!b2.fixed) b2.y += py;
+            }
+          }
+        }
+      }
+      ids.forEach(function (id) {
+        var p = pos[id];
+        if (p.fixed) return;
+        p.x += (p.ax - p.x) * 0.01;
+        p.y += (p.ay - p.y) * 0.01;
+        var h = half(id);
+        p.x = Math.max(h.w + 8, Math.min(W - h.w - 8, p.x));
+        p.y = Math.max(h.h + 8, Math.min(H - h.h - 8, p.y));
+      });
+    }
+    return pos;
+  }
+  var POS_CORE = computeCoreLayout();
+
+  var POS_WIDE = computeLayout();
+  var POS_MOBILE = computeMobileLayout();
+  var layoutMobile = window.innerWidth <= 800;
+  function pickLayout() {
+    if (!layoutMobile) return POS_WIDE;
+    if ((activeFilter === "ALL" || !activeFilter) && !expandedAll) return POS_CORE;
+    return POS_MOBILE;
+  }
+  var POS = pickLayout();
   var HOME = null;
-  (function snapshotHome() {
+  function snapshotHome() {
     HOME = {};
     Object.keys(POS).forEach(function (id) { HOME[id] = { x: POS[id].x, y: POS[id].y }; });
-  })();
+  }
+  snapshotHome();
 
   // 筛选只控制显隐，不改布局：被选中的类目留在原位置，图谱结构不变
   // （隐藏类目的节点与边都不画；可见节点之间的边照常显示）
@@ -223,7 +341,7 @@
 
     DATA.nodes.forEach(function (n) {
       var st = TYPE_STYLE[n.type];
-      var p = POS[n.id];
+      var p = POS[n.id] || POS_MOBILE[n.id] || POS_WIDE[n.id];
       var g = el("g", { "class": "node", transform: "translate(" + p.x + "," + p.y + ")", "data-id": n.id, "data-type": n.type });
       var halo = el("rect", { "class": "halo", x: -st.w / 2 - 5, y: -st.h / 2 - 5, width: st.w + 10, height: st.h + 10, rx: st.rx + 4 });
       var body = el("rect", { "class": "body", x: -st.w / 2, y: -st.h / 2, width: st.w, height: st.h, rx: st.rx, fill: st.fill, stroke: st.stroke });
@@ -276,9 +394,14 @@
     DATA.nodes.forEach(function (n) {
       // 筛选态：保留中心（疾病）节点 + 所选类目，其余隐藏；位置不动
       var isCenter = n.type === "Disease";
-      visible[n.id] = activeFilter === "ALL"
-        ? (n.type !== "Reference" || showRefs)
-        : (isCenter || typeInFilter(n.type, activeFilter));
+      if (activeFilter === "ALL" && layoutMobile && !expandedAll) {
+        // 手机首屏：只展开核心节点
+        visible[n.id] = isCenter || CORE_IDS[n.id];
+      } else {
+        visible[n.id] = activeFilter === "ALL"
+          ? (n.type !== "Reference" || showRefs)
+          : (isCenter || typeInFilter(n.type, activeFilter));
+      }
     });
     Array.prototype.forEach.call(gNodes.children, function (g) {
       var id = g.getAttribute("data-id");
@@ -326,6 +449,75 @@
   /* ---------- 平移与缩放 ---------- */
   var view = { x: VIEW.x, y: VIEW.y, w: VIEW.w, h: VIEW.h };
   var baseView = { x: VIEW.x, y: VIEW.y, w: VIEW.w, h: VIEW.h };
+
+  // 手机竖版镜头：宽度固定 460（节点字约 10px），高度按画布比例，
+  // 纵向内容较长，靠上下拖动浏览。
+  function setMobileView() {
+    var card = document.querySelector(".graph-card");
+    var rect = card ? card.getBoundingClientRect() : { width: 366, height: 500 };
+    var cw = rect.width || 366, ch = rect.height || 500;
+    var coreMode = activeFilter === "ALL" && !expandedAll;
+    var w = 460;
+    var h = w * (ch / cw);
+    if (coreMode) {
+      var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+      DATA.nodes.forEach(function (n) {
+        if (n.type !== "Disease" && !CORE_IDS[n.id]) return;
+        var p2 = POS[n.id]; if (!p2) return;
+        var st2 = TYPE_STYLE[n.type];
+        minX = Math.min(minX, p2.x - st2.w / 2); maxX = Math.max(maxX, p2.x + st2.w / 2);
+        minY = Math.min(minY, p2.y - st2.h / 2); maxY = Math.max(maxY, p2.y + st2.h / 2);
+      });
+      view = {
+        x: (minX + maxX) / 2 - w / 2,
+        y: (minY + maxY) / 2 - h / 2,
+        w: w, h: h
+      };
+    } else if (activeFilter === "ALL") {
+      view = { x: 0, y: 0, w: w, h: h };
+    } else {
+      var p = POS[selectedId] || POS["D_CAP"];
+      view = { x: 0, y: Math.max(0, p.y - h * 0.4), w: w, h: h };
+    }
+    applyView();
+  }
+
+  // 手机筛选后：镜头对准可见节点（疾病中心 + 所选类目）的整体
+  function focusMobileFilter() {
+    var vis = DATA.nodes.filter(function (n) {
+      return n.type === "Disease" || activeFilter === "ALL" || typeInFilter(n.type, activeFilter);
+    });
+    if (!vis.length) return;
+    var card = document.querySelector(".graph-card");
+    var cw = card ? card.getBoundingClientRect().width : 366;
+    var ch = card ? card.getBoundingClientRect().height : 500;
+    if (activeFilter === "ALL") { setMobileView(); return; }
+    var w = 460, h = w * (ch / cw);
+    var minX = 1e9, maxX = -1e9, minY = 1e9;
+    vis.forEach(function (n) {
+      var p = POS[n.id], st = TYPE_STYLE[n.type];
+      if (!p) return;
+      minX = Math.min(minX, p.x - st.w / 2);
+      maxX = Math.max(maxX, p.x + st.w / 2);
+      minY = Math.min(minY, p.y - st.h / 2);
+    });
+    view = { x: (minX + maxX) / 2 - w / 2, y: Math.max(-20, minY - 40), w: w, h: h };
+    applyView();
+  }
+
+  // 跨断点（旋转 / 窗口变化）时切换横版 / 竖版布局
+  var lastLayoutMobile = layoutMobile;
+  window.addEventListener("resize", function () {
+    var m = window.innerWidth <= 800;
+    if (m === lastLayoutMobile) return;
+    lastLayoutMobile = m;
+    layoutMobile = m;
+    POS = pickLayout();
+    snapshotHome();
+    applyFilterLayout();
+    if (m) setMobileView();
+    else { view = { x: baseView.x, y: baseView.y, w: baseView.w, h: baseView.h }; applyView(); }
+  });
 
   function applyView() {
     svg.setAttribute("viewBox", view.x + " " + view.y + " " + view.w + " " + view.h);
@@ -876,6 +1068,75 @@
         highlightSidebar();
       });
     });
+    updateCatLabel();
+    renderCatPop();
+  }
+
+  /* ---------- 手机底部：分类弹层 ---------- */
+  function applyFilterKey(key) {
+    activeFilter = key;
+    POS = pickLayout();
+    snapshotHome();
+    ensureSelectionInFilter();
+    renderFilters();
+    updateGraphSelection();
+    applyFilterLayout();
+    highlightSidebar();
+    if (window.innerWidth <= 800) focusMobileFilter();
+  }
+  function updateCatLabel() {
+    var el = document.getElementById("catCurrent");
+    if (!el) return;
+    var f = FILTERS.filter(function (x) { return x.key === activeFilter; })[0];
+    el.textContent = f ? f.label : "全部";
+  }
+  function setExpandedAll(v) {
+    expandedAll = !!v;
+    if (activeFilter === "ALL") selectedId = "D_CAP";
+    POS = pickLayout();
+    snapshotHome();
+    updateGraphSelection();
+    applyFilterLayout();
+    if (window.innerWidth <= 800) focusMobileFilter();
+    renderCatPop();
+  }
+  function renderCatPop() {
+    var pop = document.getElementById("catPop");
+    if (!pop) return;
+    var html = "";
+    FILTERS.forEach(function (f) {
+      var count = f.types
+        ? DATA.nodes.filter(function (n) { return f.types.indexOf(n.type) !== -1; }).length
+        : DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).length;
+      html += '<button data-filter="' + f.key + '" class="' + (activeFilter === f.key ? "active" : "") + '">' + f.label + '<span>' + count + '</span></button>';
+    });
+    html += '<button data-expand="1" style="grid-column:1 / -1;justify-content:center">' +
+      (expandedAll ? "收起为核心节点" : "展开全部节点") + '<span>' +
+      DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).length + '</span></button>';
+    pop.innerHTML = html;
+    Array.prototype.forEach.call(pop.querySelectorAll("button"), function (b) {
+      b.addEventListener("click", function () {
+        if (b.getAttribute("data-expand")) { setExpandedAll(!expandedAll); pop.classList.remove("open"); return; }
+        applyFilterKey(b.getAttribute("data-filter"));
+        pop.classList.remove("open");
+      });
+    });
+  }
+  function closeCatPop() {
+    var pop = document.getElementById("catPop");
+    if (pop) pop.classList.remove("open");
+  }
+  var catToggle = document.getElementById("catToggle");
+  if (catToggle) {
+    catToggle.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      var pop = document.getElementById("catPop");
+      renderCatPop();
+      pop.classList.toggle("open");
+    });
+    document.addEventListener("click", function (ev) {
+      if (!ev.target.closest("#catPop") && !ev.target.closest("#catToggle")) closeCatPop();
+    });
   }
 
   function renderSidebar() {
@@ -1177,14 +1438,8 @@
   applyFilterLayout();
   highlightSidebar();
   applyView();
-  // 移动端：初始镜头对准当前节点，放大到可读比例（仍可双指缩放看全局）
-  if (window.innerWidth <= 800) {
-    var mp = POS[selectedId] || POS["D_CAP"];
-    var mw = 820;
-    var mh = mw * baseView.h / baseView.w;
-    view = { x: mp.x - mw / 2, y: mp.y - mh / 2, w: mw, h: mh };
-    applyView();
-  }
+  // 手机：竖版图谱，镜头对准当前节点（可继续拖动/缩放）
+  if (window.innerWidth <= 800) setMobileView();
   if (deepPoint !== null) {
     var ph = inspector.querySelector(".point-head");
     if (ph) ph.click();
