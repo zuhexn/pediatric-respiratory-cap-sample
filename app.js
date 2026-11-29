@@ -1169,7 +1169,7 @@
     var html = "";
     html += '<button data-mode="core" class="' + (coreActive ? "active" : "") + '">核心节点<span>' + coreN + '</span></button>';
     html += '<button data-mode="all" class="' + (allActive ? "active" : "") + '">全部节点<span>' + allN + '</span></button>';
-    FILTERS.slice(1).forEach(function (f) {
+    FILTERS.slice(1).filter(function (f) { return f.key !== "DISEASE"; }).forEach(function (f) {
       var count = f.types
         ? DATA.nodes.filter(function (n) { return f.types.indexOf(n.type) !== -1; }).length
         : DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).length;
