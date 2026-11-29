@@ -167,7 +167,8 @@
     return pos;
   }
 
-  // 手机首屏：只展开核心节点（每类一个代表），围绕中心分布
+  // 手机：竖版放射布局（由桌面横向布局缩放映射而来，位置固定；
+  // 首屏只显示核心节点，分类/展开/周边只改变显隐，不移动节点）
   var CORE_NODES = {
     Pathogen: "P_SP", SymptomSign: "S_FEVER", Exam: "E_CXR",
     NursingAssessment: "NA_RESP", NursingMeasure: "NM_O2",
@@ -177,49 +178,38 @@
   var CORE_IDS = {};
   Object.keys(CORE_NODES).forEach(function (k) { CORE_IDS[CORE_NODES[k]] = true; });
   var expandedAll = false;
+  var egoSet = null;   // 周边展开：{id:true}
 
-  function computeCoreLayout() {
-    var W = 480, H = 720, cx = 240, cy = 360;
+  function computeRadialTall() {
+    var wide = computeLayout();
     var pos = {};
-    DATA.nodes.filter(function (n) { return n.type === "Disease"; }).forEach(function (n) {
-      pos[n.id] = { x: cx, y: cy, fixed: true, ax: cx, ay: cy };
+    Object.keys(wide).forEach(function (id) {
+      var x = 350 + (wide[id].x - 550) * 0.66;
+      var y = 500 + (wide[id].y - 390) * 1.30;
+      pos[id] = { x: x, y: y, fixed: false, ax: x, ay: y };
     });
-    var ANG = {
-      Pathogen: -132, SymptomSign: 178, Exam: 144, NursingAssessment: 108,
-      NursingMeasure: 72, Treatment: 8, Drug: -28, Complication: 40, Prevention: -72
-    };
-    Object.keys(ANG).forEach(function (type, idx) {
-      var id = CORE_NODES[type];
-      if (!id || !nodeById[id]) return;
-      var a = ANG[type] * Math.PI / 180;
-      var rx = 180 + (idx % 2 === 0 ? 0 : 18);
-      var ry = 245 + (idx % 2 === 0 ? 0 : 22);
-      pos[id] = { x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry, fixed: false,
-                  ax: cx + Math.cos(a) * rx, ay: cy + Math.sin(a) * ry };
-    });
-    // 轻微碰撞松弛
     var ids = Object.keys(pos);
     function half(id) {
       var st = TYPE_STYLE[nodeById[id].type];
-      return { w: st.w / 2 + 10, h: st.h / 2 + 10 };
+      return { w: st.w / 2 + 9, h: st.h / 2 + 9 };
     }
-    for (var it = 0; it < 300; it++) {
+    for (var iter = 0; iter < 500; iter++) {
       for (var i = 0; i < ids.length; i++) {
         for (var j = i + 1; j < ids.length; j++) {
-          var a2 = pos[ids[i]], b2 = pos[ids[j]];
+          var a = pos[ids[i]], b = pos[ids[j]];
           var ha = half(ids[i]), hb = half(ids[j]);
-          var dx = b2.x - a2.x, dy = b2.y - a2.y;
+          var dx = b.x - a.x, dy = b.y - a.y;
           var ox = ha.w + hb.w - Math.abs(dx);
           var oy = ha.h + hb.h - Math.abs(dy);
           if (ox > 0 && oy > 0) {
             if (ox < oy) {
               var px = ox * Math.sign(dx || 1) * 0.5;
-              if (!a2.fixed) a2.x -= px;
-              if (!b2.fixed) b2.x += px;
+              if (!a.fixed) a.x -= px;
+              if (!b.fixed) b.x += px;
             } else {
               var py = oy * Math.sign(dy || 1) * 0.5;
-              if (!a2.fixed) a2.y -= py;
-              if (!b2.fixed) b2.y += py;
+              if (!a.fixed) a.y -= py;
+              if (!b.fixed) b.y += py;
             }
           }
         }
@@ -227,26 +217,40 @@
       ids.forEach(function (id) {
         var p = pos[id];
         if (p.fixed) return;
-        p.x += (p.ax - p.x) * 0.01;
-        p.y += (p.ay - p.y) * 0.01;
+        p.x += (p.ax - p.x) * 0.006;
+        p.y += (p.ay - p.y) * 0.006;
         var h = half(id);
-        p.x = Math.max(h.w + 8, Math.min(W - h.w - 8, p.x));
-        p.y = Math.max(h.h + 8, Math.min(H - h.h - 8, p.y));
+        p.x = Math.max(h.w + 8, Math.min(700 - h.w - 8, p.x));
+        p.y = Math.max(h.h + 8, Math.min(1000 - h.h - 8, p.y));
       });
     }
     return pos;
   }
-  var POS_CORE = computeCoreLayout();
+
+  function fitNodes(ids, minW) {
+    var card = document.querySelector(".graph-card");
+    var cw = card ? card.getBoundingClientRect().width : 366;
+    var ch = card ? card.getBoundingClientRect().height : 500;
+    var aspect = ch / cw;
+    var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9, n = 0;
+    ids.forEach(function (id) {
+      var p = POS[id]; if (!p) return;
+      var st = TYPE_STYLE[nodeById[id].type];
+      minX = Math.min(minX, p.x - st.w / 2); maxX = Math.max(maxX, p.x + st.w / 2);
+      minY = Math.min(minY, p.y - st.h / 2); maxY = Math.max(maxY, p.y + st.h / 2);
+      n++;
+    });
+    if (!n) return;
+    var w = Math.max(minW || 420, (maxX - minX) + 70, ((maxY - minY) + 90) / aspect);
+    var h = w * aspect;
+    view = { x: (minX + maxX) / 2 - w / 2, y: (minY + maxY) / 2 - h / 2, w: w, h: h };
+    applyView();
+  }
 
   var POS_WIDE = computeLayout();
-  var POS_MOBILE = computeMobileLayout();
+  var POS_TALL = computeRadialTall();
   var layoutMobile = window.innerWidth <= 800;
-  function pickLayout() {
-    if (!layoutMobile) return POS_WIDE;
-    if ((activeFilter === "ALL" || !activeFilter) && !expandedAll) return POS_CORE;
-    return POS_MOBILE;
-  }
-  var POS = pickLayout();
+  var POS = layoutMobile ? POS_TALL : POS_WIDE;
   var HOME = null;
   function snapshotHome() {
     HOME = {};
@@ -341,7 +345,7 @@
 
     DATA.nodes.forEach(function (n) {
       var st = TYPE_STYLE[n.type];
-      var p = POS[n.id] || POS_MOBILE[n.id] || POS_WIDE[n.id];
+      var p = POS[n.id] || POS_TALL[n.id] || POS_WIDE[n.id];
       var g = el("g", { "class": "node", transform: "translate(" + p.x + "," + p.y + ")", "data-id": n.id, "data-type": n.type });
       var halo = el("rect", { "class": "halo", x: -st.w / 2 - 5, y: -st.h / 2 - 5, width: st.w + 10, height: st.h + 10, rx: st.rx + 4 });
       var body = el("rect", { "class": "body", x: -st.w / 2, y: -st.h / 2, width: st.w, height: st.h, rx: st.rx, fill: st.fill, stroke: st.stroke });
@@ -391,11 +395,13 @@
     // 文献节点只在「文献」视图里出现（其余场景通过出处链接打开指南库弹层）
     var showRefs = activeFilter === "REF";
     var visible = {};
+    var egoMode = !!egoSet && activeFilter === "ALL";
     DATA.nodes.forEach(function (n) {
       // 筛选态：保留中心（疾病）节点 + 所选类目，其余隐藏；位置不动
       var isCenter = n.type === "Disease";
-      if (activeFilter === "ALL" && layoutMobile && !expandedAll) {
-        // 手机首屏：只展开核心节点
+      if (egoMode) {
+        visible[n.id] = !!egoSet[n.id];
+      } else if (activeFilter === "ALL" && layoutMobile && !expandedAll) {
         visible[n.id] = isCenter || CORE_IDS[n.id];
       } else {
         visible[n.id] = activeFilter === "ALL"
@@ -408,7 +414,7 @@
       g.classList.toggle("selected", id === selectedId);
       g.classList.toggle("hidden", !visible[id]);
       // 全部态：非邻居变暗（保留可读性）；筛选态不压暗
-      g.classList.toggle("dim", activeFilter === "ALL" && id !== selectedId && !neigh[id]);
+      g.classList.toggle("dim", activeFilter === "ALL" && !egoSet && id !== selectedId && !neigh[id]);
       // 选中文献时，把引用它的节点描边标示
       g.classList.toggle("linklit", !!selectedIsRef && id !== selectedId && !!(edgesByNode[selectedId] || []).some(function (e) {
         return e.type === "SUPPORTED_BY" && (e.source === id || e.target === id);
@@ -423,7 +429,7 @@
       var hideByFilter = !visible[s] || !visible[t];
       p.classList.toggle("hidden", hideSupport || hideByFilter);
       p.classList.toggle("hot", related && !hideSupport && !hideByFilter && type !== "SUPPORTED_BY");
-      p.classList.toggle("dim", activeFilter === "ALL" && !related);
+      p.classList.toggle("dim", activeFilter === "ALL" && !egoSet && !related);
     });
     // 选中节点关系标签（疾病中枢选中时不显示，避免星芒标签堆叠）
     gLabels.innerHTML = "";
@@ -450,60 +456,22 @@
   var view = { x: VIEW.x, y: VIEW.y, w: VIEW.w, h: VIEW.h };
   var baseView = { x: VIEW.x, y: VIEW.y, w: VIEW.w, h: VIEW.h };
 
-  // 手机竖版镜头：宽度固定 460（节点字约 10px），高度按画布比例，
-  // 纵向内容较长，靠上下拖动浏览。
-  function setMobileView() {
-    var card = document.querySelector(".graph-card");
-    var rect = card ? card.getBoundingClientRect() : { width: 366, height: 500 };
-    var cw = rect.width || 366, ch = rect.height || 500;
-    var coreMode = activeFilter === "ALL" && !expandedAll;
-    var w = 460;
-    var h = w * (ch / cw);
-    if (coreMode) {
-      var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
-      DATA.nodes.forEach(function (n) {
-        if (n.type !== "Disease" && !CORE_IDS[n.id]) return;
-        var p2 = POS[n.id]; if (!p2) return;
-        var st2 = TYPE_STYLE[n.type];
-        minX = Math.min(minX, p2.x - st2.w / 2); maxX = Math.max(maxX, p2.x + st2.w / 2);
-        minY = Math.min(minY, p2.y - st2.h / 2); maxY = Math.max(maxY, p2.y + st2.h / 2);
-      });
-      view = {
-        x: (minX + maxX) / 2 - w / 2,
-        y: (minY + maxY) / 2 - h / 2,
-        w: w, h: h
-      };
-    } else if (activeFilter === "ALL") {
-      view = { x: 0, y: 0, w: w, h: h };
-    } else {
-      var p = POS[selectedId] || POS["D_CAP"];
-      view = { x: 0, y: Math.max(0, p.y - h * 0.4), w: w, h: h };
+  // 手机镜头：按当前要展示的节点集合取景（只平移缩放，不重排节点）
+  function mobileViewIds() {
+    if (egoSet) return Object.keys(egoSet);
+    if (activeFilter === "ALL") {
+      if (!expandedAll) return ["D_CAP"].concat(Object.keys(CORE_IDS));
+      return DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).map(function (n) { return n.id; });
     }
-    applyView();
+    return DATA.nodes.filter(function (n) {
+      return n.type === "Disease" || typeInFilter(n.type, activeFilter);
+    }).map(function (n) { return n.id; });
   }
-
-  // 手机筛选后：镜头对准可见节点（疾病中心 + 所选类目）的整体
-  function focusMobileFilter() {
-    var vis = DATA.nodes.filter(function (n) {
-      return n.type === "Disease" || activeFilter === "ALL" || typeInFilter(n.type, activeFilter);
-    });
-    if (!vis.length) return;
-    var card = document.querySelector(".graph-card");
-    var cw = card ? card.getBoundingClientRect().width : 366;
-    var ch = card ? card.getBoundingClientRect().height : 500;
-    if (activeFilter === "ALL") { setMobileView(); return; }
-    var w = 460, h = w * (ch / cw);
-    var minX = 1e9, maxX = -1e9, minY = 1e9;
-    vis.forEach(function (n) {
-      var p = POS[n.id], st = TYPE_STYLE[n.type];
-      if (!p) return;
-      minX = Math.min(minX, p.x - st.w / 2);
-      maxX = Math.max(maxX, p.x + st.w / 2);
-      minY = Math.min(minY, p.y - st.h / 2);
-    });
-    view = { x: (minX + maxX) / 2 - w / 2, y: Math.max(-20, minY - 40), w: w, h: h };
-    applyView();
+  function setMobileView() {
+    var coreMode = activeFilter === "ALL" && !expandedAll && !egoSet;
+    fitNodes(mobileViewIds(), coreMode ? 420 : 460);
   }
+  function focusMobileFilter() { setMobileView(); }
 
   // 跨断点（旋转 / 窗口变化）时切换横版 / 竖版布局
   var lastLayoutMobile = layoutMobile;
@@ -512,7 +480,7 @@
     if (m === lastLayoutMobile) return;
     lastLayoutMobile = m;
     layoutMobile = m;
-    POS = pickLayout();
+    POS = m ? POS_TALL : POS_WIDE;
     snapshotHome();
     applyFilterLayout();
     if (m) setMobileView();
@@ -738,6 +706,11 @@
     }
     html += '</div>';
 
+    if (sheetMobile() && n.type !== "Reference") {
+      var egoN = Object.keys(egoIds(selectedId)).length;
+      html += '<button class="expand-near" id="expandNear">展开周边节点 <span>' + egoN + ' 个</span></button>';
+    }
+
     html += '<div class="tabs">';
     html += '<button data-tab="overview" class="' + (currentTab === "overview" ? "active" : "") + '">概览</button>';
     html += '<button data-tab="points" class="' + (currentTab === "points" ? "active" : "") + '">要点</button>';
@@ -812,6 +785,8 @@
     // 事件
     var closeBtn = document.getElementById("inspectorClose");
     if (closeBtn) closeBtn.addEventListener("click", closeInspector);
+    var expandNearBtn = document.getElementById("expandNear");
+    if (expandNearBtn) expandNearBtn.addEventListener("click", function () { expandNear(selectedId); });
     Array.prototype.forEach.call(inspector.querySelectorAll(".tabs button"), function (b) {
       b.addEventListener("click", function () {
         currentTab = b.getAttribute("data-tab");
@@ -911,44 +886,63 @@
       if (st.offset < st.peek * 0.5) { apply(0); return; }
       apply(st.peek);
     }
-    function start(y, scrollTop) {
-      st.dragging = true; st.sy = y; st.so = st.offset; st.st0 = scrollTop;
-      el.style.transition = "none";
+    function start(y, scrollTop, target) {
+      st.pending = true;
+      st.dragging = false;
+      st.sy = y;
+      st.so = st.offset;
+      st.st0 = scrollTop;
+      st.header = !!(target && target.closest && target.closest(".inspector-top,.modal-head"));
+      st.block = !!(target && target.closest && target.closest("button,a,.tabs"));
     }
-    // 触摸：任意位置下拉（仅当内容已在顶部）；上拉从半屏展开
+    // 触摸：上滑/下滑只在「头部」或「内容已在顶部且下拉」时接管；
+    // 其余情况让内容正常滚动。移动超过 8px 才判定为拖动，避免误伤点击。
     el.addEventListener("touchstart", function (ev) {
       if (ev.touches.length !== 1) return;
-      if (ev.target.closest("button,a")) return;
-      start(ev.touches[0].clientY, el.scrollTop);
+      start(ev.touches[0].clientY, el.scrollTop, ev.target);
     }, { passive: true });
     el.addEventListener("touchmove", function (ev) {
-      if (!st.dragging) return;
+      if (!st.pending) return;
       var dy = ev.touches[0].clientY - st.sy;
-      if (st.offset > 0 || (st.st0 <= 0 && el.scrollTop <= 0 && dy > 0)) {
-        ev.preventDefault();
-        apply(Math.max(0, Math.min(vh(), st.so + dy)));
-      } else {
-        st.dragging = false;
+      if (!st.dragging) {
+        if (st.block) { st.pending = false; return; }
+        if (st.header || (st.st0 <= 0 && el.scrollTop <= 0 && dy > 0)) {
+          if (Math.abs(dy) < 8) return;
+          st.dragging = true;
+          el.style.transition = "none";
+        } else {
+          st.pending = false;   // 交给内容滚动
+          return;
+        }
       }
+      ev.preventDefault();
+      apply(Math.max(0, Math.min(vh(), st.so + dy)));
     }, { passive: false });
-    el.addEventListener("touchend", end);
-    el.addEventListener("touchcancel", end);
+    el.addEventListener("touchend", function () { if (st.dragging) end(); st.pending = false; });
+    el.addEventListener("touchcancel", function () { if (st.dragging) end(); st.pending = false; });
     // 鼠标（桌面调试）
     el.addEventListener("pointerdown", function (ev) {
-      if (ev.pointerType !== "mouse" || ev.target.closest("button,a")) return;
-      start(ev.clientY, el.scrollTop);
+      if (ev.pointerType !== "mouse") return;
+      start(ev.clientY, el.scrollTop, ev.target);
       try { el.setPointerCapture(ev.pointerId); } catch (e) {}
     });
     el.addEventListener("pointermove", function (ev) {
-      if (ev.pointerType !== "mouse" || !st.dragging) return;
+      if (ev.pointerType !== "mouse" || !st.pending) return;
       var dy = ev.clientY - st.sy;
-      if (st.offset > 0 || (st.st0 <= 0 && el.scrollTop <= 0 && dy > 0)) {
-        ev.preventDefault();
-        apply(Math.max(0, Math.min(vh(), st.so + dy)));
+      if (!st.dragging) {
+        if (st.block) { st.pending = false; return; }
+        if (st.header || (st.st0 <= 0 && el.scrollTop <= 0 && dy > 0)) {
+          if (Math.abs(dy) < 8) return;
+          st.dragging = true;
+          el.style.transition = "none";
+        } else { st.pending = false; return; }
       }
+      ev.preventDefault();
+      apply(Math.max(0, Math.min(vh(), st.so + dy)));
     });
     el.addEventListener("pointerup", function (ev) {
       if (ev.pointerType === "mouse" && st.dragging) end();
+      st.pending = false;
     });
     return { open: open, close: close, isOpen: function () { return el.classList.contains("mobile-open"); } };
   }
@@ -982,6 +976,40 @@
     if (modalSheet && modalSheet.isOpen()) hideModalSheet();
     getInspectorSheet().open();
     openSheetHistory("inspector");
+  }
+
+  function egoIds(id) {
+    var set = {}; set[id] = true;
+    var ring1 = Object.keys(neighborIds(id)).filter(function (n) {
+      return nodeById[n] && nodeById[n].type !== "Reference";
+    });
+    ring1.forEach(function (n) { set[n] = true; });
+    var ring2 = [];
+    ring1.forEach(function (n) {
+      Object.keys(neighborIds(n)).forEach(function (m) {
+        if (!set[m] && nodeById[m] && nodeById[m].type !== "Reference") ring2.push(m);
+      });
+    });
+    ring2 = ring2.filter(function (v, i, a) { return a.indexOf(v) === i; });
+    var p0 = POS[id] || { x: 0, y: 0 };
+    ring2.sort(function (a, b) {
+      var pa = POS[a] || p0, pb = POS[b] || p0;
+      return (Math.abs(pa.x - p0.x) + Math.abs(pa.y - p0.y)) - (Math.abs(pb.x - p0.x) + Math.abs(pb.y - p0.y));
+    });
+    var cap = Math.max(8, 18 - ring1.length);
+    ring2.slice(0, cap).forEach(function (m) { set[m] = true; });
+    return set;
+  }
+
+  function expandNear(id) {
+    egoSet = egoIds(id);
+    selectedId = id;
+    activeFilter = "ALL";
+    expandedAll = false;
+    updateGraphSelection();
+    setMobileView();
+    updateCatLabel();
+    closeSheetFromUI();
   }
 
   function selectNode(id) {
@@ -1075,8 +1103,7 @@
   /* ---------- 手机底部：分类弹层 ---------- */
   function applyFilterKey(key) {
     activeFilter = key;
-    POS = pickLayout();
-    snapshotHome();
+    egoSet = null;
     ensureSelectionInFilter();
     renderFilters();
     updateGraphSelection();
@@ -1087,37 +1114,48 @@
   function updateCatLabel() {
     var el = document.getElementById("catCurrent");
     if (!el) return;
+    if (egoSet) { el.textContent = "周边"; return; }
+    if (activeFilter === "ALL") { el.textContent = expandedAll ? "全部节点" : "核心节点"; return; }
     var f = FILTERS.filter(function (x) { return x.key === activeFilter; })[0];
-    el.textContent = f ? f.label : "全部";
+    el.textContent = f ? f.label : "核心节点";
   }
   function setExpandedAll(v) {
     expandedAll = !!v;
+    egoSet = null;
     if (activeFilter === "ALL") selectedId = "D_CAP";
-    POS = pickLayout();
-    snapshotHome();
     updateGraphSelection();
     applyFilterLayout();
     if (window.innerWidth <= 800) focusMobileFilter();
+    updateCatLabel();
     renderCatPop();
   }
   function renderCatPop() {
     var pop = document.getElementById("catPop");
     if (!pop) return;
+    var coreN = 1 + Object.keys(CORE_IDS).length;
+    var allN = DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).length;
+    var coreActive = activeFilter === "ALL" && !expandedAll && !egoSet;
+    var allActive = activeFilter === "ALL" && expandedAll && !egoSet;
     var html = "";
-    FILTERS.forEach(function (f) {
+    html += '<button data-mode="core" class="' + (coreActive ? "active" : "") + '">核心节点<span>' + coreN + '</span></button>';
+    html += '<button data-mode="all" class="' + (allActive ? "active" : "") + '">全部节点<span>' + allN + '</span></button>';
+    FILTERS.slice(1).forEach(function (f) {
       var count = f.types
         ? DATA.nodes.filter(function (n) { return f.types.indexOf(n.type) !== -1; }).length
         : DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).length;
-      html += '<button data-filter="' + f.key + '" class="' + (activeFilter === f.key ? "active" : "") + '">' + f.label + '<span>' + count + '</span></button>';
+      html += '<button data-filter="' + f.key + '" class="' + (activeFilter === f.key && !egoSet ? "active" : "") + '">' + f.label + '<span>' + count + '</span></button>';
     });
-    html += '<button data-expand="1" style="grid-column:1 / -1;justify-content:center">' +
-      (expandedAll ? "收起为核心节点" : "展开全部节点") + '<span>' +
-      DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).length + '</span></button>';
     pop.innerHTML = html;
     Array.prototype.forEach.call(pop.querySelectorAll("button"), function (b) {
       b.addEventListener("click", function () {
-        if (b.getAttribute("data-expand")) { setExpandedAll(!expandedAll); pop.classList.remove("open"); return; }
-        applyFilterKey(b.getAttribute("data-filter"));
+        var mode = b.getAttribute("data-mode");
+        if (mode === "core") {
+          activeFilter = "ALL"; egoSet = null; setExpandedAll(false);
+        } else if (mode === "all") {
+          activeFilter = "ALL"; egoSet = null; setExpandedAll(true);
+        } else {
+          applyFilterKey(b.getAttribute("data-filter"));
+        }
         pop.classList.remove("open");
       });
     });

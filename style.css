@@ -783,3 +783,17 @@ button{font-family:inherit}
 }
 /* 底部工具栏与分类弹层仅手机端出现 */
 @media (min-width:801px){ .mobile-bar,.cat-pop{display:none} }
+
+/* 节点详情里的「展开周边节点」主按钮（手机端） */
+@media (max-width:1080px){
+  .expand-near{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;height:40px;margin-top:10px;
+    border:0;border-radius:11px;
+    background:linear-gradient(145deg,#145c52,#0f4b43);
+    color:#f4fbf7;font-family:inherit;font-size:13px;font-weight:700;
+    box-shadow:0 8px 20px rgba(20,92,82,.22);
+  }
+  .expand-near span{font-size:10px;font-weight:500;color:#b9dfd0}
+  .expand-near:active{transform:translateY(1px)}
+}
