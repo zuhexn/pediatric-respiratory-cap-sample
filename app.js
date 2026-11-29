@@ -635,8 +635,10 @@
       b.addEventListener("click", function (ev) {
         ev.stopPropagation();
         var rid = b.getAttribute("data-ref");
-        if (nodeById[rid] && nodeById[rid].type === "Reference") openReferenceModal(rid);
-        else selectNode(rid);
+        if (nodeById[rid] && nodeById[rid].type === "Reference") {
+          if (sheetMobile()) hideInspectorSheet();
+          openReferenceModal(rid);
+        } else selectNode(rid);
       });
     });
     Array.prototype.forEach.call(inspector.querySelectorAll(".relation"), function (r) {
@@ -644,6 +646,9 @@
         selectNode(r.getAttribute("data-goto"));
       });
     });
+    if (sheetMobile()) {
+      attachSheetDrag(inspector, inspector.querySelector(".inspector-top"), closeSheetFromUI);
+    }
   }
 
   function renderEvidenceBlock(n) {
@@ -659,10 +664,79 @@
     return "rgba(" + r + "," + g + "," + b + "," + a + ")";
   }
 
+  /* ---------- 移动端底部抽屉（详情 / 学习路径 / 指南库） ---------- */
+  var sheetKind = null;
+  function sheetMobile() { return window.innerWidth <= 800; }
+
+  function openSheetHistory(kind) {
+    sheetKind = kind;
+    try {
+      if (history.state && history.state.kgSheet) history.replaceState({ kgSheet: kind }, "");
+      else history.pushState({ kgSheet: kind }, "");
+    } catch (e) { /* file:// 或隐私模式忽略 */ }
+  }
+  function closeSheetFromUI() {
+    if (history.state && history.state.kgSheet) { history.back(); return; }
+    hideSheets();
+    sheetKind = null;
+  }
+  function hideInspectorSheet() {
+    inspector.classList.remove("show");
+    setTimeout(function () {
+      if (!inspector.classList.contains("show")) inspector.classList.remove("mobile-open");
+    }, 300);
+  }
+  function hideModalSheet() {
+    modalMask.classList.remove("show");
+    setTimeout(function () {
+      if (!modalMask.classList.contains("show")) modalMask.classList.remove("open");
+    }, 300);
+  }
+  function hideSheets() { hideInspectorSheet(); hideModalSheet(); }
+  window.addEventListener("popstate", function () {
+    hideSheets();
+    sheetKind = null;
+  });
+
+  function openInspectorSheet() {
+    if (modalMask.classList.contains("open")) hideModalSheet();
+    inspector.classList.add("mobile-open");
+    requestAnimationFrame(function () { inspector.classList.add("show"); });
+    openSheetHistory("inspector");
+  }
+
+  // 下拉关闭：拖动抽屉头部（内容仍可滚动）
+  function attachSheetDrag(el, handle, onClose) {
+    if (!handle || handle.dataset.drag === "1") return;
+    handle.dataset.drag = "1";
+    var sy = 0, dy = 0, active = false;
+    handle.addEventListener("pointerdown", function (ev) {
+      if (ev.target.closest("button")) return;
+      active = true; sy = ev.clientY; dy = 0;
+      el.style.transition = "none";
+      try { handle.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+    handle.addEventListener("pointermove", function (ev) {
+      if (!active) return;
+      dy = Math.max(0, ev.clientY - sy);
+      el.style.transform = "translateY(" + dy + "px)";
+    });
+    function end() {
+      if (!active) return;
+      active = false;
+      el.style.transition = "";
+      el.style.transform = "";
+      if (dy > 110) onClose();
+    }
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+  }
+
   function selectNode(id) {
     if (!nodeById[id]) return;
     // 文献节点不在图里选中：在弹层里查看（避免文献挤进主图）
     if (nodeById[id].type === "Reference" && activeFilter !== "REF") {
+      if (sheetMobile()) hideInspectorSheet();
       openReferenceModal(id);
       return;
     }
@@ -677,8 +751,9 @@
     updateGraphSelection();
     renderInspector();
     highlightSidebar();
-    // 窄屏：点节点直接打开详情浮层（图谱与列表共用）
-    if (window.innerWidth <= 1080) inspector.classList.add("mobile-open");
+    // 手机：从底部弹出详情抽屉（系统返回键可关闭）；平板窄屏沿用浮层
+    if (sheetMobile()) openInspectorSheet();
+    else if (window.innerWidth <= 1080) inspector.classList.add("mobile-open");
   }
 
   // 切换筛选时，若当前选中节点被筛掉，自动选中该类的第一个节点
@@ -695,6 +770,7 @@
   }
 
   function closeInspector() {
+    if (sheetMobile()) { closeSheetFromUI(); return; }
     inspector.classList.remove("mobile-open");
     if (window.innerWidth <= 1080) return;
     selectNode("D_CAP");
@@ -916,11 +992,17 @@
   function showModal(html) {
     modalBody.innerHTML = html;
     modalMask.classList.add("open");
+    if (sheetMobile()) {
+      requestAnimationFrame(function () { modalMask.classList.add("show"); });
+      openSheetHistory("modal");
+      attachSheetDrag(modalBody, modalBody.querySelector(".modal-head"), closeSheetFromUI);
+    }
     var close = modalBody.querySelector('[data-close="1"]');
     if (close) close.addEventListener("click", closeModal);
   }
   function closeModal() {
-    modalMask.classList.remove("open");
+    if (sheetMobile()) { closeSheetFromUI(); return; }
+    modalMask.classList.remove("open", "show");
   }
   modalMask.addEventListener("click", function (ev) {
     if (ev.target === modalMask) closeModal();
