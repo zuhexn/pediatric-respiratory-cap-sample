@@ -813,6 +813,7 @@
     });
   }
 
+  if (window.innerWidth <= 800) searchInput.setAttribute("placeholder", "搜索节点");
   searchInput.addEventListener("input", function () { renderSearchDrop(searchInput.value); });
   searchInput.addEventListener("keydown", function (ev) {
     if (ev.key === "Enter") {
@@ -929,13 +930,14 @@
   });
 
   /* ---------- 顶栏按钮 ---------- */
-  document.querySelectorAll(".topnav button").forEach(function (b) {
+  document.querySelectorAll("button[data-nav]").forEach(function (b) {
     b.addEventListener("click", function () {
       var viewName = b.getAttribute("data-nav");
       // 弹层类入口不改变顶部选中态；只有图谱/护理会切换视图
       if (viewName === "graph" || viewName === "nursing") {
-        document.querySelectorAll(".topnav button").forEach(function (x) { x.classList.remove("active"); });
-        b.classList.add("active");
+        document.querySelectorAll("button[data-nav]").forEach(function (x) {
+          x.classList.toggle("active", x.getAttribute("data-nav") === viewName);
+        });
       }
       if (viewName === "path") openPathModal();
       else if (viewName === "refs") openReferenceModal();

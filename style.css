@@ -525,6 +525,7 @@ button{font-family:inherit}
 /* ── 移动端 ─────────────────────────────── */
 .mobile-list{display:none}
 .mobile-view-switch{display:none}
+.mobile-nav{display:none}
 .m-hint{display:none}
 .mobile-view-switch button{
   border:0;background:transparent;padding:7px 0;border-radius:6px;
@@ -549,13 +550,30 @@ button{font-family:inherit}
 }
 @media (max-width:800px){
   body{overflow-x:hidden}
-  .app{min-height:0;height:auto;grid-template-rows:64px auto 32px}
-  .workspace{display:block}
+  .app{min-height:0;height:auto;grid-template-rows:64px auto 32px;grid-template-columns:minmax(0,1fr)}
+  .workspace{display:block;width:100%;overflow:hidden}
   .sidebar{display:none}
-  .canvas{padding:16px 14px 20px;min-height:0}
+  .canvas{padding:16px 14px 20px;min-height:0;width:100%;min-width:0}
   .canvas-head{flex-direction:column;gap:10px}
   .canvas-head p{display:none}
-  .view-switch,.filters{display:none}
+  .view-switch{display:none}
+  /* 移动端功能入口 + 横向可滚动的筛选条 */
+  .mobile-nav{
+    display:flex;gap:6px;margin-top:8px;overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mobile-nav button{
+    flex:0 0 auto;padding:6px 12px;border-radius:999px;
+    border:1px solid #dfe9e3;background:#fff;color:#5d7468;
+    font-size:11px;font-family:inherit;cursor:pointer;
+  }
+  .mobile-nav button.active{background:var(--mint);border-color:#bcdccc;color:var(--teal);font-weight:650}
+  .filters{
+    display:flex;flex-wrap:nowrap;overflow-x:auto;margin-top:8px;padding-bottom:2px;
+    -webkit-overflow-scrolling:touch;
+  }
+  .filters .filter{flex:0 0 auto}
+  .filters .spacer,.filters .hint{display:none}
   .topnav,.user{display:none}
   .topbar{gap:10px;padding:0 12px}
   .brand{min-width:0}
@@ -571,7 +589,7 @@ button{font-family:inherit}
   }
   /* 图谱：占据首屏主体，双指缩放 / 单指拖动 / 点节点看详情 */
   body[data-mview="graph"] .graph-card{
-    display:flex;flex:0 0 auto;height:calc(100vh - 250px);min-height:400px;margin-top:10px;
+    display:flex;flex:0 0 auto;height:calc(100vh - 342px);min-height:340px;margin-top:8px;
   }
   body[data-mview="graph"] .mobile-list{display:none}
   /* 列表：原卡片流 */
