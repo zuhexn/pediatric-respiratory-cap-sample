@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>儿科呼吸循证图谱 · CAP 完整样例 · 临床工作台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.2v8.4"/>
+          <path d="M12 7.2c-2.4-.5-4.3-1.9-5.4-3.9"/>
+          <path d="M12 7.2c2.4-.5 4.3-1.9 5.4-3.9"/>
+          <path d="M8.1 8.5C6 9.8 4.8 11.9 4.8 14.2c0 2.8 1.8 4.8 4.2 4.8 1.7 0 3-1.2 3-3V11"/>
+          <path d="M15.9 8.5c2.1 1.3 3.3 3.4 3.3 5.7 0 2.8-1.8 4.8-4.2 4.8-1.7 0-3-1.2-3-3V11"/>
+        </svg>
+      </div>
+      <div>
+        <strong>儿科呼吸循证图谱</strong>
+        <span>Pediatric Respiratory Atlas</span>
+      </div>
+    </div>
+
+    <nav class="topnav" aria-label="主导航">
+      <button class="active" data-nav="graph">知识图谱</button>
+      <button data-nav="path">学习路径</button>
+      <button data-nav="refs">指南库</button>
+      <button data-nav="nursing">护理要点</button>
+    </nav>
+
+    <div class="top-actions">
+      <div class="search">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input id="searchInput" type="text" placeholder="搜索疾病、护理或指南" autocomplete="off">
+          <kbd>Ctrl K</kbd>
+        </div>
+        <div class="search-drop" id="searchDrop"></div>
+      </div>
+      <div class="user">
+        <span>教研端</span>
+        <div class="avatar">教</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <aside class="sidebar">
+      <div class="side-label">知识域</div>
+      <div id="sideItems"></div>
+
+      <div class="side-rule"></div>
+      <div class="side-label">使用提示</div>
+      <div class="tips">
+        <p>点节点看要点与逐字引文</p>
+        <p>筛选只保留中心与所选类目</p>
+        <p>滚轮缩放 · 拖拽移动</p>
+      </div>
+
+      <div class="source-card">
+        <div class="k">Evidence Base</div>
+        <strong>CAP 样例：指南原文 + 逐字引文<br>已建立证据链</strong>
+        <p>2 篇中文指南 · 5 篇 IDSA/PIDS 2026 · 1 篇退热共识</p>
+        <div class="source-bars">
+          <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="version">DATA v0.1 · CAP 样例 · 2026-11-28</div>
+    </aside>
+
+    <section class="canvas">
+      <div class="canvas-head">
+        <div>
+          <div class="eyebrow">当前视图 / <b>疾病 × 护理 × 指南</b></div>
+          <h1>社区获得性肺炎 · CAP</h1>
+          <p>一个疾病的完整切片：从症状识别到病原判断，从护理评估到治疗用药，每一条要点都能落到指南原文与逐字引文。</p>
+        </div>
+        <div class="view-switch" aria-label="视图切换">
+          <span class="active">关系图</span>
+          <span id="viewPath">学习路径</span>
+        </div>
+      </div>
+
+      <div class="filters" id="filters"></div>
+
+      <div class="graph-card">
+        <div class="graph-stage">
+          <div class="graph-tools">
+            <button id="zoomOut" title="缩小">−</button>
+            <span class="zoom" id="zoomLabel">100%</span>
+            <button id="zoomIn" title="放大">+</button>
+            <button id="zoomReset" title="重置">⤢</button>
+          </div>
+
+          <svg id="graphSvg" viewBox="0 0 1100 780" role="img" aria-label="CAP 疾病、护理与指南关系图">
+            <defs>
+              <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#2b5b4c" flood-opacity=".08"/>
+              </filter>
+            </defs>
+            <g id="gEdges"></g>
+            <g id="gNodes"></g>
+            <g id="gLabels"></g>
+          </svg>
+
+          <div class="graph-legend" aria-hidden="true">
+            <span><i style="background:#145c52;border:1.5px solid #145c52"></i>疾病</span>
+            <span><i style="background:#f2eef7;border:1.5px solid #b9a3d0"></i>病原</span>
+            <span><i style="background:#fdf1e8;border:1.5px solid #e0b98e"></i>症状</span>
+            <span><i style="background:#edf4f8;border:1.5px solid #a9c4d5"></i>检查</span>
+            <span><i style="background:#e8f4ee;border:1.5px solid #86baa7"></i>护理</span>
+            <span><i style="background:#fbf4e4;border:1.5px solid #d3b478"></i>治疗药物</span>
+            <span><b></b>当前节点关系</span>
+          </div>
+        </div>
+
+        <div class="graph-foot">
+          <span><strong id="statNodes">0</strong> 个知识节点</span>
+          <span class="sep"></span>
+          <span><strong id="statEdges">0</strong> 条内容关系</span>
+          <span class="sep"></span>
+          <span><strong id="statRefs">0</strong> 个文献来源</span>
+          <span class="sep"></span>
+          <span><strong id="statSupport">0</strong> 条依据边</span>
+          <div class="right">
+            <span>数据口径</span><b>节点 = 知识实体 + 文献</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="mobile-list" id="mobileList"></div>
+    </section>
+
+    <aside class="inspector" id="inspector"></aside>
+  </main>
+
+  <footer class="statusbar">
+    <span class="live"></span>
+    <span>CAP 完整样例 · v0.1</span>
+    <span class="mid">引文已回原页核对 · 医学内容待逐条审核</span>
+    <span class="right">中华医学会儿科学分会 · 中华儿科杂志 · IDSA · PIDS</span>
+  </footer>
+</div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" id="modalBody"></div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
