@@ -397,7 +397,8 @@
       });
       g.addEventListener("click", function (ev) {
         ev.stopPropagation();
-        if (dragging && dragging.moved >= 5) return;
+        // 拖拽后浏览器可能仍补发 click：吞掉这一次，避免拖完节点误开详情
+        if (suppressNodeClick) { suppressNodeClick = false; ev.preventDefault(); return; }
         selectNode(n.id);
       });
       gNodes.appendChild(g);
@@ -636,8 +637,13 @@
     delete pointers[ev.pointerId];
     if (Object.keys(pointers).length < 2) pinch = null;
     if (dragging) {
-      if (dragging.moved < 5) selectNode(dragging.id);
+      var moved = dragging.moved, id = dragging.id;
       dragging = null;
+      if (moved < 5) selectNode(id);
+      else {
+        suppressNodeClick = true;   // 拖完节点后吞掉浏览器补发的那次 click
+        setTimeout(function () { suppressNodeClick = false; }, 400);
+      }
       return;
     }
     panning = null;
@@ -647,6 +653,7 @@
   svg.addEventListener("pointercancel", endPointer);
 
   var dragging = null;
+  var suppressNodeClick = false;
   function startNodeDrag(ev, g) {
     var id = g.getAttribute("data-id");
     dragging = { id: id, g: g, cx: ev.clientX, cy: ev.clientY, nx: POS[id].x, ny: POS[id].y, moved: 0 };
@@ -863,6 +870,7 @@
   /* ---------- 移动端底部抽屉（详情 / 学习路径 / 指南库） ---------- */
   var sheetKind = null;
   var sheetStack = [];   // 抽屉栈：后开的在上层，关闭时逐层退回
+  var sheetOpenedAt = 0; // 本次打开时间，用来吞掉触摸后浏览器补发的幽灵 click
   function sheetMobile() { return window.innerWidth <= 800; }
 
   /* 抽屉打开期间锁住背景页滚动：否则用户滑动遮罩时背景会跟着走，
@@ -929,6 +937,7 @@
     }
     function open() {
       st.peek = Math.round(vh() * 0.36);
+      sheetOpenedAt = Date.now();
       el.classList.add("mobile-open");
       if (mask) mask.classList.add("show");
       el.style.transition = "none";
@@ -1041,6 +1050,18 @@
       else closeTopSheet();
     });
   }
+  // 触摸点开节点：pointerup 先开了抽屉，浏览器随后又会补一个 click，
+  // 这时手指下方已经是遮罩/抽屉本身，会把刚打开的抽屉立刻关掉或误点内容。
+  // 开抽屉后的极短时间内吞掉落在遮罩和抽屉上的 click。
+  document.addEventListener("click", function (ev) {
+    if (Date.now() - sheetOpenedAt > 450) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest(".sheet-mask,.modal-mask,.modal,.inspector.mobile-open")) {
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+  }, true);
 
   function hideInspectorSheet() { if (inspectorSheet) inspectorSheet.close(); }
   function hideModalSheet() { if (modalSheet) modalSheet.close(); }
