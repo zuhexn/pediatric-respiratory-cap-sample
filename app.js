@@ -923,7 +923,8 @@
       st.so = st.offset;
       st.st0 = scrollTop;
       st.header = !!(target && target.closest && target.closest(".inspector-top,.modal-head"));
-      st.block = !!(target && target.closest && target.closest("button,a,.tabs"));
+      st.block = !!(target && target.closest && target.closest(
+        "button,a,.tabs,.path-node,.point-head,.q-src,.relation,.ref-item,.ref-tab,[data-goto],[data-close]"));
     }
     // 触摸：上滑/下滑只在「头部」或「内容已在顶部且下拉」时接管；
     // 其余情况让内容正常滚动。移动超过 8px 才判定为拖动，避免误伤点击。
@@ -937,7 +938,7 @@
       if (!st.dragging) {
         if (st.block) { st.pending = false; return; }
         if (st.header || (st.st0 <= 0 && el.scrollTop <= 0 && dy > 0)) {
-          if (Math.abs(dy) < 8) return;
+          if (Math.abs(dy) < 10) return;
           st.dragging = true;
           el.style.transition = "none";
         } else {
@@ -954,7 +955,6 @@
     el.addEventListener("pointerdown", function (ev) {
       if (ev.pointerType !== "mouse") return;
       start(ev.clientY, el.scrollTop, ev.target);
-      try { el.setPointerCapture(ev.pointerId); } catch (e) {}
     });
     el.addEventListener("pointermove", function (ev) {
       if (ev.pointerType !== "mouse" || !st.pending) return;
@@ -962,9 +962,10 @@
       if (!st.dragging) {
         if (st.block) { st.pending = false; return; }
         if (st.header || (st.st0 <= 0 && el.scrollTop <= 0 && dy > 0)) {
-          if (Math.abs(dy) < 8) return;
+          if (Math.abs(dy) < 10) return;
           st.dragging = true;
           el.style.transition = "none";
+          try { el.setPointerCapture(ev.pointerId); } catch (e) {}
         } else { st.pending = false; return; }
       }
       ev.preventDefault();
