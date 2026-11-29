@@ -701,3 +701,27 @@ button{font-family:inherit}
   }
   .modal-head .icon-btn::after{content:"关闭";font-size:12px;font-weight:600}
 }
+
+/* 底部抽屉：遮罩（点外部收回）与列表分组 */
+.sheet-mask{
+  position:fixed;inset:0;z-index:55;
+  background:rgba(16,44,38,.28);
+  opacity:0;pointer-events:none;transition:opacity .28s;
+}
+.sheet-mask.show{opacity:1;pointer-events:auto}
+@media (max-width:800px){
+  .modal{height:90vh}
+  .m-group{margin-top:14px}
+  .m-group:first-child{margin-top:4px}
+  .m-group-head{
+    display:flex;align-items:center;gap:6px;
+    margin:0 2px 7px;font-size:11px;font-weight:650;color:#5d7468;
+  }
+  .m-group-head i{width:7px;height:7px;border-radius:50%;flex:none}
+  .m-group-head span{margin-left:auto;font-weight:400;font-size:9.5px;color:#9aa9a2}
+  .m-group .m-card{margin-bottom:8px}
+}
+@media (max-width:800px){
+  .filters,.mobile-nav{scrollbar-width:none;-ms-overflow-style:none}
+  .filters::-webkit-scrollbar,.mobile-nav::-webkit-scrollbar{display:none;height:0}
+}

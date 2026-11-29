@@ -646,9 +646,6 @@
         selectNode(r.getAttribute("data-goto"));
       });
     });
-    if (sheetMobile()) {
-      attachSheetDrag(inspector, inspector.querySelector(".inspector-top"), closeSheetFromUI);
-    }
   }
 
   function renderEvidenceBlock(n) {
@@ -680,18 +677,109 @@
     hideSheets();
     sheetKind = null;
   }
-  function hideInspectorSheet() {
-    inspector.classList.remove("show");
-    setTimeout(function () {
-      if (!inspector.classList.contains("show")) inspector.classList.remove("mobile-open");
-    }, 300);
+
+  /* 通用底部抽屉：初始露出约半屏（90vh 高度、下移 36vh），
+     上拉展开到全屏，下拉超过半屏即关闭；点遮罩/系统返回也关闭。 */
+  function makeSheet(el, mask, opts) {
+    var st = { peek: 0, offset: 0, dragging: false, sy: 0, so: 0, st0: 0 };
+    function vh() { return window.innerHeight; }
+    function apply(o) { st.offset = o; el.style.transform = "translateY(" + o + "px)"; }
+    function open() {
+      st.peek = Math.round(vh() * 0.36);
+      el.classList.add("mobile-open");
+      if (mask) mask.classList.add("show");
+      el.style.transition = "none";
+      apply(vh());
+      requestAnimationFrame(function () {
+        el.style.transition = "transform .3s cubic-bezier(.22,.61,.36,1)";
+        apply(st.peek);
+      });
+    }
+    function close() {
+      if (!el.classList.contains("mobile-open")) return;
+      el.style.transition = "transform .28s cubic-bezier(.22,.61,.36,1)";
+      apply(vh());
+      if (mask) mask.classList.remove("show");
+      setTimeout(function () {
+        el.classList.remove("mobile-open");
+        el.style.transform = "";
+        el.style.transition = "";
+        if (mask && mask.id === "modalMask") mask.classList.remove("open");
+      }, 300);
+    }
+    function end() {
+      if (!st.dragging) return;
+      st.dragging = false;
+      el.style.transition = "transform .25s cubic-bezier(.22,.61,.36,1)";
+      if (st.offset > vh() * 0.5) {
+        if (opts && opts.onRequestClose) opts.onRequestClose();
+        else close();
+        return;
+      }
+      if (st.offset < st.peek * 0.5) { apply(0); return; }
+      apply(st.peek);
+    }
+    function start(y, scrollTop) {
+      st.dragging = true; st.sy = y; st.so = st.offset; st.st0 = scrollTop;
+      el.style.transition = "none";
+    }
+    // 触摸：任意位置下拉（仅当内容已在顶部）；上拉从半屏展开
+    el.addEventListener("touchstart", function (ev) {
+      if (ev.touches.length !== 1) return;
+      if (ev.target.closest("button,a")) return;
+      start(ev.touches[0].clientY, el.scrollTop);
+    }, { passive: true });
+    el.addEventListener("touchmove", function (ev) {
+      if (!st.dragging) return;
+      var dy = ev.touches[0].clientY - st.sy;
+      if (st.offset > 0 || (st.st0 <= 0 && el.scrollTop <= 0 && dy > 0)) {
+        ev.preventDefault();
+        apply(Math.max(0, Math.min(vh(), st.so + dy)));
+      } else {
+        st.dragging = false;
+      }
+    }, { passive: false });
+    el.addEventListener("touchend", end);
+    el.addEventListener("touchcancel", end);
+    // 鼠标（桌面调试）
+    el.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType !== "mouse" || ev.target.closest("button,a")) return;
+      start(ev.clientY, el.scrollTop);
+      try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+    el.addEventListener("pointermove", function (ev) {
+      if (ev.pointerType !== "mouse" || !st.dragging) return;
+      var dy = ev.clientY - st.sy;
+      if (st.offset > 0 || (st.st0 <= 0 && el.scrollTop <= 0 && dy > 0)) {
+        ev.preventDefault();
+        apply(Math.max(0, Math.min(vh(), st.so + dy)));
+      }
+    });
+    el.addEventListener("pointerup", function (ev) {
+      if (ev.pointerType === "mouse" && st.dragging) end();
+    });
+    return { open: open, close: close, isOpen: function () { return el.classList.contains("mobile-open"); } };
   }
-  function hideModalSheet() {
-    modalMask.classList.remove("show");
-    setTimeout(function () {
-      if (!modalMask.classList.contains("show")) modalMask.classList.remove("open");
-    }, 300);
+
+  var inspectorSheet = null, modalSheet = null;
+  function getInspectorSheet() {
+    if (!inspectorSheet) inspectorSheet = makeSheet(inspector, document.getElementById("sheetMask"), { onRequestClose: closeSheetFromUI });
+    return inspectorSheet;
   }
+  function getModalSheet() {
+    if (!modalSheet) modalSheet = makeSheet(modalBody, modalMask, { onRequestClose: closeSheetFromUI });
+    return modalSheet;
+  }
+  var sheetMaskEl = document.getElementById("sheetMask");
+  if (sheetMaskEl) {
+    sheetMaskEl.addEventListener("click", function () {
+      if (history.state && history.state.kgSheet) history.back();
+      else hideSheets();
+    });
+  }
+
+  function hideInspectorSheet() { if (inspectorSheet) inspectorSheet.close(); }
+  function hideModalSheet() { if (modalSheet) modalSheet.close(); }
   function hideSheets() { hideInspectorSheet(); hideModalSheet(); }
   window.addEventListener("popstate", function () {
     hideSheets();
@@ -699,37 +787,9 @@
   });
 
   function openInspectorSheet() {
-    if (modalMask.classList.contains("open")) hideModalSheet();
-    inspector.classList.add("mobile-open");
-    requestAnimationFrame(function () { inspector.classList.add("show"); });
+    if (modalSheet && modalSheet.isOpen()) hideModalSheet();
+    getInspectorSheet().open();
     openSheetHistory("inspector");
-  }
-
-  // 下拉关闭：拖动抽屉头部（内容仍可滚动）
-  function attachSheetDrag(el, handle, onClose) {
-    if (!handle || handle.dataset.drag === "1") return;
-    handle.dataset.drag = "1";
-    var sy = 0, dy = 0, active = false;
-    handle.addEventListener("pointerdown", function (ev) {
-      if (ev.target.closest("button")) return;
-      active = true; sy = ev.clientY; dy = 0;
-      el.style.transition = "none";
-      try { handle.setPointerCapture(ev.pointerId); } catch (e) {}
-    });
-    handle.addEventListener("pointermove", function (ev) {
-      if (!active) return;
-      dy = Math.max(0, ev.clientY - sy);
-      el.style.transform = "translateY(" + dy + "px)";
-    });
-    function end() {
-      if (!active) return;
-      active = false;
-      el.style.transition = "";
-      el.style.transform = "";
-      if (dy > 110) onClose();
-    }
-    handle.addEventListener("pointerup", end);
-    handle.addEventListener("pointercancel", end);
   }
 
   function selectNode(id) {
@@ -930,7 +990,7 @@
     showModal(html);
     Array.prototype.forEach.call(modalBody.querySelectorAll(".path-node"), function (b) {
       b.addEventListener("click", function () {
-        closeModal();
+        if (sheetMobile()) hideModalSheet(); else closeModal();
         selectNode(b.getAttribute("data-id"));
       });
     });
@@ -974,7 +1034,7 @@
       main.innerHTML = h;
       Array.prototype.forEach.call(main.querySelectorAll("[data-goto]"), function (b) {
         b.addEventListener("click", function () {
-          closeModal();
+          if (sheetMobile()) hideModalSheet(); else closeModal();
           selectNode(b.getAttribute("data-goto"));
         });
       });
@@ -993,9 +1053,9 @@
     modalBody.innerHTML = html;
     modalMask.classList.add("open");
     if (sheetMobile()) {
-      requestAnimationFrame(function () { modalMask.classList.add("show"); });
+      if (inspectorSheet && inspectorSheet.isOpen()) hideInspectorSheet();
+      getModalSheet().open();
       openSheetHistory("modal");
-      attachSheetDrag(modalBody, modalBody.querySelector(".modal-head"), closeSheetFromUI);
     }
     var close = modalBody.querySelector('[data-close="1"]');
     if (close) close.addEventListener("click", closeModal);
@@ -1066,19 +1126,23 @@
   function renderMobile() {
     var box = document.getElementById("mobileList");
     var order = ["Disease", "Pathogen", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention", "Reference"];
-    var list = DATA.nodes.slice().sort(function (a, b) { return order.indexOf(a.type) - order.indexOf(b.type); });
+    var groups = {};
+    DATA.nodes.forEach(function (n) { (groups[n.type] = groups[n.type] || []).push(n); });
     var html = "";
-    list.forEach(function (n) {
-      var t = typeByKey[n.type] || { label: n.type };
-      html += '<div class="m-card" data-id="' + n.id + '"><div class="m-type">' + esc(t.label) + '</div><div class="m-name">' + esc(n.name) + '</div><div class="m-sum">' + esc(n.summary) + '</div></div>';
+    order.forEach(function (type) {
+      var arr = groups[type];
+      if (!arr || !arr.length) return;
+      var t = typeByKey[type] || { label: type, color: "#888" };
+      html += '<div class="m-group"><div class="m-group-head"><i style="background:' + t.color + '"></i>' + esc(t.label) + '<span>' + arr.length + '</span></div>';
+      arr.forEach(function (n) {
+        html += '<div class="m-card" data-id="' + n.id + '"><div class="m-name">' + esc(n.name) + '</div><div class="m-sum">' + esc(n.summary) + '</div></div>';
+      });
+      html += '</div>';
     });
     box.innerHTML = html;
     Array.prototype.forEach.call(box.querySelectorAll(".m-card"), function (c) {
       c.addEventListener("click", function () {
-        selectedId = c.getAttribute("data-id");
-        currentTab = (nodeById[selectedId].details || []).length ? "points" : "overview";
-        renderInspector();
-        inspector.classList.add("mobile-open");
+        selectNode(c.getAttribute("data-id"));
         window.scrollTo(0, 0);
       });
     });
