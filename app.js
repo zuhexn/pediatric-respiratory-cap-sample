@@ -362,7 +362,36 @@
   });
 
   var panning = null;
+  var pointers = {};
+  var pinch = null;
+
+  function pinchMid() {
+    var ids = Object.keys(pointers);
+    if (ids.length < 2) return null;
+    var a = pointers[ids[0]], b = pointers[ids[1]];
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
+  }
+
   svg.addEventListener("pointerdown", function (ev) {
+    pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    if (Object.keys(pointers).length >= 2) {
+      var md = pinchMid();
+      if (md) {
+        var r = svg.getBoundingClientRect();
+        pinch = {
+          d: Math.max(1, md.d),
+          view: { x: view.x, y: view.y, w: view.w, h: view.h },
+          pt: {
+            x: view.x + (md.x - r.left) / r.width * view.w,
+            y: view.y + (md.y - r.top) / r.height * view.h
+          }
+        };
+        dragging = null;
+        panning = null;
+        svg.classList.remove("dragging");
+      }
+      return;
+    }
     var nodeG = ev.target.closest && ev.target.closest(".node");
     if (nodeG) {
       startNodeDrag(ev, nodeG);
@@ -372,7 +401,27 @@
     svg.classList.add("dragging");
     svg.setPointerCapture(ev.pointerId);
   });
+
   svg.addEventListener("pointermove", function (ev) {
+    if (pointers[ev.pointerId]) {
+      pointers[ev.pointerId].x = ev.clientX;
+      pointers[ev.pointerId].y = ev.clientY;
+    }
+    // 双指捏合：缩放 + 平移（锚住起始中点下的内容）
+    if (pinch && Object.keys(pointers).length >= 2) {
+      var md2 = pinchMid();
+      if (md2) {
+        var scale = md2.d / pinch.d;
+        var nw = Math.max(320, Math.min(baseView.w * 2.2, pinch.view.w / scale));
+        var nh = nw * baseView.h / baseView.w;
+        var rr = svg.getBoundingClientRect();
+        var fx = (md2.x - rr.left) / rr.width;
+        var fy = (md2.y - rr.top) / rr.height;
+        view = { x: pinch.pt.x - fx * nw, y: pinch.pt.y - fy * nh, w: nw, h: nh };
+        applyView();
+      }
+      return;
+    }
     if (dragging) {
       var rect = svg.getBoundingClientRect();
       var dx = (ev.clientX - dragging.cx) / rect.width * view.w;
@@ -391,7 +440,10 @@
     view.y = panning.vy - (ev.clientY - panning.y) / r2.height * view.h;
     applyView();
   });
-  svg.addEventListener("pointerup", function (ev) {
+
+  function endPointer(ev) {
+    delete pointers[ev.pointerId];
+    if (Object.keys(pointers).length < 2) pinch = null;
     if (dragging) {
       if (dragging.moved < 5) selectNode(dragging.id);
       dragging = null;
@@ -399,7 +451,9 @@
     }
     panning = null;
     svg.classList.remove("dragging");
-  });
+  }
+  svg.addEventListener("pointerup", endPointer);
+  svg.addEventListener("pointercancel", endPointer);
 
   var dragging = null;
   function startNodeDrag(ev, g) {
@@ -623,6 +677,8 @@
     updateGraphSelection();
     renderInspector();
     highlightSidebar();
+    // 窄屏：点节点直接打开详情浮层（图谱与列表共用）
+    if (window.innerWidth <= 1080) inspector.classList.add("mobile-open");
   }
 
   // 切换筛选时，若当前选中节点被筛掉，自动选中该类的第一个节点
@@ -896,6 +952,21 @@
 
   document.getElementById("viewPath").addEventListener("click", openPathModal);
 
+  /* ---------- 移动端：图谱 / 列表 切换 ---------- */
+  var mviewWrap = document.getElementById("mobileViewSwitch");
+  if (mviewWrap) {
+    mviewWrap.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("button[data-mview]");
+      if (!btn) return;
+      var mv = btn.getAttribute("data-mview");
+      document.body.setAttribute("data-mview", mv);
+      Array.prototype.forEach.call(mviewWrap.querySelectorAll("button"), function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      if (mv === "graph") applyView();
+    });
+  }
+
   /* ---------- 统计与移动端 ---------- */
   function renderStats() {
     var content = DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).length;
@@ -958,6 +1029,14 @@
   applyFilterLayout();
   highlightSidebar();
   applyView();
+  // 移动端：初始镜头对准当前节点，放大到可读比例（仍可双指缩放看全局）
+  if (window.innerWidth <= 800) {
+    var mp = POS[selectedId] || POS["D_CAP"];
+    var mw = 820;
+    var mh = mw * baseView.h / baseView.w;
+    view = { x: mp.x - mw / 2, y: mp.y - mh / 2, w: mw, h: mh };
+    applyView();
+  }
   if (deepPoint !== null) {
     var ph = inspector.querySelector(".point-head");
     if (ph) ph.click();

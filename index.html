@@ -6,7 +6,7 @@
 <title>儿科呼吸循证图谱 · CAP 完整样例 · 临床工作台</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-mview="graph">
 <div class="app">
 
   <header class="topbar">
@@ -87,6 +87,11 @@
         </div>
       </div>
 
+      <div class="mobile-view-switch" id="mobileViewSwitch" aria-label="移动端视图切换">
+        <button type="button" data-mview="graph" class="active">图谱</button>
+        <button type="button" data-mview="list">列表</button>
+      </div>
+
       <div class="filters" id="filters"></div>
 
       <div class="graph-card">
@@ -128,6 +133,7 @@
           <span><strong id="statRefs">0</strong> 个文献来源</span>
           <span class="sep"></span>
           <span><strong id="statSupport">0</strong> 条依据边</span>
+          <span class="m-hint">双指缩放 · 拖动查看</span>
           <div class="right">
             <span>数据口径</span><b>节点 = 知识实体 + 文献</b>
           </div>

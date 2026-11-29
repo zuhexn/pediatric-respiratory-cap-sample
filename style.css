@@ -233,7 +233,7 @@ button{font-family:inherit}
     linear-gradient(90deg,rgba(252,253,251,.8),transparent 12%,transparent 88%,rgba(252,253,251,.8));
   pointer-events:none;z-index:1;
 }
-.graph-stage svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;cursor:grab}
+.graph-stage svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .graph-stage svg.dragging{cursor:grabbing}
 .graph-tools{
   position:absolute;right:14px;top:13px;z-index:4;
@@ -524,6 +524,13 @@ button{font-family:inherit}
 
 /* ── 移动端 ─────────────────────────────── */
 .mobile-list{display:none}
+.mobile-view-switch{display:none}
+.m-hint{display:none}
+.mobile-view-switch button{
+  border:0;background:transparent;padding:7px 0;border-radius:6px;
+  font-size:12px;color:#809189;font-family:inherit;cursor:pointer;
+}
+.mobile-view-switch button.active{background:#eef5f0;color:var(--teal);font-weight:650}
 @media (max-width:1360px){
   .graph-legend{display:none}
 }
@@ -547,8 +554,8 @@ button{font-family:inherit}
   .sidebar{display:none}
   .canvas{padding:16px 14px 20px;min-height:0}
   .canvas-head{flex-direction:column;gap:10px}
+  .canvas-head p{display:none}
   .view-switch,.filters{display:none}
-  .graph-card{display:none}
   .topnav,.user{display:none}
   .topbar{gap:10px;padding:0 12px}
   .brand{min-width:0}
@@ -557,7 +564,28 @@ button{font-family:inherit}
   .search-box{width:132px}
   .search-box kbd{display:none}
   .search-box input{font-size:10.5px}
-  .mobile-list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .mobile-view-switch{
+    display:grid;grid-template-columns:1fr 1fr;gap:2px;
+    padding:3px;border:1px solid var(--line);border-radius:10px;
+    background:#fff;margin-top:12px;
+  }
+  /* 图谱：占据首屏主体，双指缩放 / 单指拖动 / 点节点看详情 */
+  body[data-mview="graph"] .graph-card{
+    display:flex;flex:0 0 auto;height:calc(100vh - 250px);min-height:400px;margin-top:10px;
+  }
+  body[data-mview="graph"] .mobile-list{display:none}
+  /* 列表：原卡片流 */
+  body[data-mview="list"] .graph-card{display:none}
+  body[data-mview="list"] .mobile-list{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .graph-foot{gap:8px;padding:0 10px;font-size:8.5px;white-space:nowrap;overflow:hidden}
+  .graph-foot .right{display:none}
+  .m-hint{display:inline;margin-left:auto;color:#7fa294}
+  .statusbar{font-size:7.8px;gap:8px;overflow:hidden;white-space:nowrap}
+  .statusbar .mid,.statusbar .right{display:none}
+  /* 手机上适度放大节点字（双指可继续放大） */
+  .node text{font-size:11px !important}
+  .node text.sub{font-size:8px !important}
+  .edge-label{font-size:8.5px}
   .m-card{
     border:1px solid var(--line);border-radius:11px;background:#fff;
     padding:11px 13px;cursor:pointer;
