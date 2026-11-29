@@ -181,19 +181,49 @@
   var egoSet = null;   // 周边展开：{id:true}
 
   function computeRadialTall() {
-    var wide = computeLayout();
+    var W = 800, H = 1100, cx = 380, cy = 550;
     var pos = {};
-    Object.keys(wide).forEach(function (id) {
-      var x = 350 + (wide[id].x - 550) * 0.66;
-      var y = 500 + (wide[id].y - 390) * 1.30;
-      pos[id] = { x: x, y: y, fixed: false, ax: x, ay: y };
+    function put(n, x, y) { pos[n.id] = { x: x, y: y, fixed: false, ax: x, ay: y }; }
+    DATA.nodes.filter(function (n) { return n.type === "Disease"; }).forEach(function (n) {
+      pos[n.id] = { x: cx, y: cy, fixed: true, ax: cx, ay: cy };
     });
+    // 核心环：每类一个代表，均匀分布在中心四周
+    var core = Object.keys(CORE_NODES).map(function (k) { return CORE_NODES[k]; }).filter(function (id) { return nodeById[id]; });
+    core.forEach(function (id, i) {
+      var ang = (-90 + i * (360 / core.length)) * Math.PI / 180;
+      var rx = 150 + (i % 2 === 0 ? 0 : 14);
+      var ry = 200 + (i % 2 === 0 ? 0 : 18);
+      put(nodeById[id], cx + Math.cos(ang) * rx, cy + Math.sin(ang) * ry);
+    });
+    // 其余节点：两圈外环，按类型顺序铺开
+    var order = ["Pathogen", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention"];
+    var rest = [];
+    order.forEach(function (t) {
+      DATA.nodes.filter(function (n) {
+        return n.type === t && !CORE_IDS[n.id];
+      }).forEach(function (n) { rest.push(n); });
+    });
+    var ring2 = rest.slice(0, 11), ring3 = rest.slice(11);
+    ring2.forEach(function (n, i) {
+      var ang = (-90 + 16 + i * (360 / ring2.length)) * Math.PI / 180;
+      put(n, cx + Math.cos(ang) * 270, cy + Math.sin(ang) * 355);
+    });
+    ring3.forEach(function (n, i) {
+      var ang = (-90 + 8 + i * (360 / Math.max(1, ring3.length))) * Math.PI / 180;
+      put(n, cx + Math.cos(ang) * 352, cy + Math.sin(ang) * 455);
+    });
+    // 文献：底部两列（只在「文献」筛选时可见）
+    var refs = DATA.nodes.filter(function (n) { return n.type === "Reference"; });
+    refs.forEach(function (n, i) {
+      put(n, i % 2 === 0 ? 190 : 570, 1150 + Math.floor(i / 2) * 66);
+    });
+    // 碰撞松弛
     var ids = Object.keys(pos);
     function half(id) {
       var st = TYPE_STYLE[nodeById[id].type];
       return { w: st.w / 2 + 9, h: st.h / 2 + 9 };
     }
-    for (var iter = 0; iter < 500; iter++) {
+    for (var iter = 0; iter < 600; iter++) {
       for (var i = 0; i < ids.length; i++) {
         for (var j = i + 1; j < ids.length; j++) {
           var a = pos[ids[i]], b = pos[ids[j]];
@@ -217,11 +247,11 @@
       ids.forEach(function (id) {
         var p = pos[id];
         if (p.fixed) return;
-        p.x += (p.ax - p.x) * 0.006;
-        p.y += (p.ay - p.y) * 0.006;
+        p.x += (p.ax - p.x) * 0.008;
+        p.y += (p.ay - p.y) * 0.008;
         var h = half(id);
-        p.x = Math.max(h.w + 8, Math.min(700 - h.w - 8, p.x));
-        p.y = Math.max(h.h + 8, Math.min(1000 - h.h - 8, p.y));
+        p.x = Math.max(h.w + 6, Math.min(W - h.w - 6, p.x));
+        p.y = Math.max(h.h + 6, Math.min(H - h.h - 6, p.y));
       });
     }
     return pos;
