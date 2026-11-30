@@ -694,7 +694,8 @@ window.KG_DATA = {
         "CC_NM_ENV",
         "CC_NM_ADHERENCE",
         "CC_PR_FOLLOWUP",
-        "REF-CC2008"
+        "REF-CC2008",
+        "REF-GINA2026"
       ]
     },
     {
@@ -4469,6 +4470,20 @@ window.KG_DATA = {
           "quote": "支气管扩张剂诊断性治疗可使咳嗽症状明显缓解",
           "src": "REF-CC2008",
           "page": 2
+        },
+        {
+          "k": "GINA 定义",
+          "v": "咳嗽变异性哮喘以持续咳嗽为唯一症状；咳嗽为主型哮喘则以咳嗽为最突出症状。",
+          "quote": "In cough variant asthma, a persistent cough is the only reported symptom, or, in cough predominant asthma, the most prominent symptom.",
+          "src": "REF-GINA2026",
+          "page": 37
+        },
+        {
+          "k": "治疗原则",
+          "v": "咳嗽变异性哮喘按哮喘的常规推荐治疗。",
+          "quote": "Treatment of cough variant asthma follows usual recommendations for asthma.",
+          "src": "REF-GINA2026",
+          "page": 38
         }
       ]
     },
@@ -7327,6 +7342,12 @@ window.KG_DATA = {
     {
       "source": "CC_C_CVA",
       "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_C_CVA",
+      "target": "REF-GINA2026",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
