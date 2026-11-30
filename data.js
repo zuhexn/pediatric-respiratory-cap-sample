@@ -294,6 +294,8 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "URI_NA_SYMPTOM",
+            "URI_NA_COURSE",
+            "URI_NM_GENERAL",
             "URI_NM_FEVER",
             "URI_NM_HYGIENE",
             "URI_NM_NUTRITION"
@@ -326,6 +328,8 @@ window.KG_DATA = {
         "URI_E_LAB",
         "URI_C_COMPLICATIONS",
         "URI_NA_SYMPTOM",
+        "URI_NA_COURSE",
+        "URI_NM_GENERAL",
         "URI_NM_FEVER",
         "URI_NM_HYGIENE",
         "URI_T_SYMPTOM",
@@ -377,7 +381,9 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "BRON_NA_RESP",
-            "BRON_NM_NEB"
+            "BRON_NA_COURSE",
+            "BRON_NM_NEB",
+            "BRON_NM_SELFCARE"
           ]
         },
         {
@@ -403,7 +409,9 @@ window.KG_DATA = {
         "BRON_S_SPUTUM",
         "BRON_S_WHEEZE",
         "BRON_NA_RESP",
+        "BRON_NA_COURSE",
         "BRON_NM_NEB",
+        "BRON_NM_SELFCARE",
         "BRON_T_NEB",
         "BRON_M_AMBROXOL",
         "BRON_PR_HYGIENE",
@@ -649,6 +657,7 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "CC_NA_HISTORY",
+            "CC_NA_REASSESS",
             "CC_NM_ENV",
             "CC_NM_ADHERENCE"
           ]
@@ -678,6 +687,7 @@ window.KG_DATA = {
         "CC_E_CXR",
         "CC_E_PFT",
         "CC_NA_HISTORY",
+        "CC_NA_REASSESS",
         "CC_T_CAUSE",
         "CC_NM_ENV",
         "CC_NM_ADHERENCE",
@@ -725,6 +735,7 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "BO_NA_RESP",
+            "BO_NA_NUTRITION",
             "BO_NM_O2",
             "BO_NM_CHESTPT",
             "BO_NM_NUTRITION"
@@ -755,6 +766,7 @@ window.KG_DATA = {
         "BO_E_HRCT",
         "BO_E_PFT",
         "BO_NA_RESP",
+        "BO_NA_NUTRITION",
         "BO_NM_O2",
         "BO_NM_CHESTPT",
         "BO_T_STEROID",
@@ -808,7 +820,10 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "SDB_NA_SLEEP",
-            "SDB_NM_CPAP"
+            "SDB_NA_HOME",
+            "SDB_NM_CPAP",
+            "SDB_NM_TRAINING",
+            "SDB_NM_SHARED"
           ]
         },
         {
@@ -840,7 +855,10 @@ window.KG_DATA = {
         "SDB_E_OXIMETRY",
         "SDB_E_PSG",
         "SDB_NA_SLEEP",
+        "SDB_NA_HOME",
         "SDB_NM_CPAP",
+        "SDB_NM_TRAINING",
+        "SDB_NM_SHARED",
         "SDB_T_ADENOTONSILLECTOMY",
         "SDB_T_CPAP",
         "SDB_PR_MONITOR",
@@ -2654,6 +2672,50 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "URI_NA_COURSE",
+      "type": "NursingAssessment",
+      "name": "病情演变与鉴别观察",
+      "summary": "普通感冒症状可与多种传染病前驱期相似，护理观察要结合流行病学史、接触史与体征，动态判断病情演变。",
+      "details": [
+        {
+          "k": "鉴别观察",
+          "v": "多种传染病的前驱期症状与普通感冒相似，应结合流行病学史、接触史、症状体征与实验室资料综合分析。",
+          "quote": "必须注意小儿多种传染病的前驱期症状与普通感冒症状相似",
+          "src": "REF-URI2013",
+          "page": 2
+        },
+        {
+          "k": "动态评估",
+          "v": "诊断普通感冒时须排除其他疾病，并密切观察病情演变加以鉴别。",
+          "quote": "并密切观察病情演变加以鉴别",
+          "src": "REF-URI2013",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "URI_NM_GENERAL",
+      "type": "NursingMeasure",
+      "name": "一般护理与补液边界",
+      "summary": "适当卧床休息、多饮水、清淡饮食，保持鼻咽口腔卫生；能口服者首选口服，避免盲目静脉补液。",
+      "details": [
+        {
+          "k": "休息与卫生",
+          "v": "适当卧床休息，多饮水、清淡饮食，保持鼻、咽及口腔卫生。",
+          "quote": "适当卧床休息，多饮水、清淡饮食，保持鼻、咽及口腔卫生",
+          "src": "REF-URI2013",
+          "page": 2
+        },
+        {
+          "k": "补液途径",
+          "v": "药物治疗首选口服途径，避免盲目静脉补液。",
+          "quote": "药物治疗首选口服途径，避免盲目静脉补液",
+          "src": "REF-URI2013",
+          "page": 2
+        }
+      ]
+    },
+    {
       "id": "URI_NM_FEVER",
       "type": "NursingMeasure",
       "name": "发热护理",
@@ -2982,6 +3044,28 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "BRON_NA_COURSE",
+      "type": "NursingAssessment",
+      "name": "咳嗽病程与就医信号",
+      "summary": "急性咳嗽通常持续 3–4 周；护理评估要交代自然病程，并识别症状迅速加重、迁延不愈或全身状况恶化等就医信号。",
+      "details": [
+        {
+          "k": "自然病程",
+          "v": "急性咳嗽通常持续 3–4 周。",
+          "quote": "the usual course of acute cough (lasts up to 3 or 4 weeks)",
+          "src": "REF-NICE-NG120",
+          "page": 6
+        },
+        {
+          "k": "就医信号",
+          "v": "症状迅速或明显加重、3–4 周不改善或出现全身状况恶化时，应就医评估。",
+          "quote": "when to seek medical help, for example if symptoms worsen rapidly or significantly, do not improve after 3 to 4 weeks, or the person becomes systemically very unwell",
+          "src": "REF-NICE-NG120",
+          "page": 6
+        }
+      ]
+    },
+    {
       "id": "BRON_NM_NEB",
       "type": "NursingMeasure",
       "name": "雾化吸入护理",
@@ -3000,6 +3084,35 @@ window.KG_DATA = {
           "quote": "药池的液量要充足，一般用量为3 ~ 4 ml，可在5 ~ 10 min 内输出全部药液",
           "src": "REF-NEB-STEROID2014",
           "page": 2
+        }
+      ]
+    },
+    {
+      "id": "BRON_NM_SELFCARE",
+      "type": "NursingMeasure",
+      "name": "家庭自我照护指导",
+      "summary": "向家长说明急性咳嗽的自然病程与就医信号；可尝试蜂蜜等证据有限的自我照护措施，1 岁以上才可食用蜂蜜。",
+      "details": [
+        {
+          "k": "可尝试的自我照护",
+          "v": "部分人可尝试有有限证据支持的自我照护措施缓解咳嗽。",
+          "quote": "some people may wish to try the following self-care treatments, which have limited evidence of some benefit for the relief of cough symptoms",
+          "src": "REF-NICE-NG120",
+          "page": 9
+        },
+        {
+          "k": "蜂蜜年龄边界",
+          "v": "蜂蜜仅适用于 1 岁以上儿童。",
+          "quote": "honey (in people aged over 1 year)",
+          "src": "REF-NICE-NG120",
+          "page": 9
+        },
+        {
+          "k": "不推荐药物",
+          "v": "抗组胺药、减充血剂和含可待因的镇咳药对咳嗽症状无帮助。",
+          "quote": "antihistamines, decongestants and codeine-containing cough medicines do not help cough symptoms",
+          "src": "REF-NICE-NG120",
+          "page": 9
         }
       ]
     },
@@ -4228,6 +4341,21 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "CC_NA_REASSESS",
+      "type": "NursingAssessment",
+      "name": "疗效与再评估",
+      "summary": "治疗后症状未缓解时，护理随访要推动重新评估病因，而不是反复加用镇咳药。",
+      "details": [
+        {
+          "k": "疗效复评",
+          "v": "治疗后咳嗽症状没有缓解，应重新评估。",
+          "quote": "如果治疗后咳嗽症状没有缓解，应重新评估",
+          "src": "REF-CC2008",
+          "page": 4
+        }
+      ]
+    },
+    {
       "id": "CC_T_CAUSE",
       "type": "Treatment",
       "name": "病因导向治疗",
@@ -4504,6 +4632,22 @@ window.KG_DATA = {
           "quote": "呼吸增快，呼吸动度大，有鼻扇、三凹征。肺部喘鸣音和湿啰音是最常见体征。",
           "src": "REF-BO2012",
           "page": 1,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_NA_NUTRITION",
+      "type": "NursingAssessment",
+      "name": "营养与生长监测",
+      "summary": "BO 能量消耗增加，护理评估要关注热卡摄入、体重与生长发育，保证免疫功能、减少反复感染。",
+      "details": [
+        {
+          "k": "营养风险",
+          "v": "BO 患儿能量消耗增加，需要足够热卡和能量支持，以保证正常生长发育及免疫功能。",
+          "quote": "BO患儿的能量消耗增加，需要给予足够热卡和能量支持，以保证机体正常的生长发育及免疫功能",
+          "src": "REF-BO2012",
+          "page": 3,
           "verified": "page"
         }
       ]
@@ -4902,6 +5046,21 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "SDB_NA_HOME",
+      "type": "NursingAssessment",
+      "name": "家庭睡眠监测条件评估",
+      "summary": "选择家庭 CRSS/脉氧前，要评估患儿与照护者是否具备在家完成监测的条件与配合能力。",
+      "details": [
+        {
+          "k": "适用条件",
+          "v": "无合并症儿童可考虑家庭 CRSS，但需患儿和/或照护者适合在家完成睡眠监测。",
+          "quote": "Home CRSS can be considered for diagnosing SDB in children without comorbidities where the patients and/or carers are deemed appropriate for implementing a home sleep study.",
+          "src": "REF-BTS-SDB2023",
+          "page": 9
+        }
+      ]
+    },
+    {
       "id": "SDB_NM_CPAP",
       "type": "NursingMeasure",
       "name": "CPAP/BiPAP 监测",
@@ -4920,6 +5079,36 @@ window.KG_DATA = {
           "quote": "If children are receiving CPAP or BiPAP therapy, regular monitoring should be provided with a minimum of pulse oximetry and CO2 monitoring.",
           "src": "REF-BTS-SDB2023",
           "page": 22
+        }
+      ]
+    },
+    {
+      "id": "SDB_NM_TRAINING",
+      "type": "NursingMeasure",
+      "name": "家庭监测培训与支持",
+      "summary": "选择家庭监测的家庭应接受培训，用图文、视频或远程指导提高数据质量。",
+      "details": [
+        {
+          "k": "培训支持",
+          "v": "选择家庭监测的家长应接受培训，以优化家庭睡眠监测的数据采集。",
+          "quote": "Parents who choose home monitoring should be supported with training in order to optimise data acquisition of sleep studies in the home environment.",
+          "src": "REF-BTS-SDB2023",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "id": "SDB_NM_SHARED",
+      "type": "NursingMeasure",
+      "name": "检查与治疗选择沟通",
+      "summary": "选择睡眠检查或治疗方式时，应向患儿与照护者说明各自的风险与获益，共同决策。",
+      "details": [
+        {
+          "k": "共同决策",
+          "v": "决定睡眠检查方式时，应告知患儿和/或照护者每种检查的相对风险与获益。",
+          "quote": "When deciding on which type of sleep study to perform, the relative risks and benefits of each should be discussed with the patient and/or carer.",
+          "src": "REF-BTS-SDB2023",
+          "page": 10
         }
       ]
     },
@@ -5464,6 +5653,12 @@ window.KG_DATA = {
     },
     {
       "source": "D_URI",
+      "target": "URI_NA_COURSE",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_URI",
       "target": "URI_NM_FEVER",
       "type": "NURSED_BY",
       "label": "护理"
@@ -5477,6 +5672,12 @@ window.KG_DATA = {
     {
       "source": "D_URI",
       "target": "URI_NM_NUTRITION",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_URI",
+      "target": "URI_NM_GENERAL",
       "type": "NURSED_BY",
       "label": "护理"
     },
@@ -5536,7 +5737,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_BRON",
+      "target": "BRON_NA_COURSE",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BRON",
       "target": "BRON_NM_NEB",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_NM_SELFCARE",
       "type": "NURSED_BY",
       "label": "护理"
     },
@@ -5854,6 +6067,12 @@ window.KG_DATA = {
     },
     {
       "source": "D_CC",
+      "target": "CC_NA_REASSESS",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_CC",
       "target": "CC_NM_ENV",
       "type": "NURSED_BY",
       "label": "护理"
@@ -5915,6 +6134,12 @@ window.KG_DATA = {
     {
       "source": "D_BO",
       "target": "BO_NA_RESP",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_NA_NUTRITION",
       "type": "ASSESSED_BY",
       "label": "评估"
     },
@@ -6016,7 +6241,25 @@ window.KG_DATA = {
     },
     {
       "source": "D_SDB",
+      "target": "SDB_NA_HOME",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_SDB",
       "target": "SDB_NM_CPAP",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_NM_TRAINING",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_NM_SHARED",
       "type": "NURSED_BY",
       "label": "护理"
     },
@@ -6118,6 +6361,18 @@ window.KG_DATA = {
     },
     {
       "source": "URI_NA_SYMPTOM",
+      "target": "REF-URI2013",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_NA_COURSE",
+      "target": "REF-URI2013",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_NM_GENERAL",
       "target": "REF-URI2013",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -6255,6 +6510,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "BRON_NA_COURSE",
+      "target": "REF-NICE-NG120",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "BRON_NM_NEB",
       "target": "REF-NEB2012",
       "type": "SUPPORTED_BY",
@@ -6263,6 +6524,12 @@ window.KG_DATA = {
     {
       "source": "BRON_NM_NEB",
       "target": "REF-NEB-STEROID2014",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_NM_SELFCARE",
+      "target": "REF-NICE-NG120",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -6717,6 +6984,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "CC_NA_REASSESS",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "CC_T_CAUSE",
       "target": "REF-CC2008",
       "type": "SUPPORTED_BY",
@@ -6784,6 +7057,12 @@ window.KG_DATA = {
     },
     {
       "source": "BO_NA_RESP",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_NA_NUTRITION",
       "target": "REF-BO2012",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -6891,7 +7170,25 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "SDB_NA_HOME",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "SDB_NM_CPAP",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_NM_TRAINING",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_NM_SHARED",
       "target": "REF-BTS-SDB2023",
       "type": "SUPPORTED_BY",
       "label": "依据"
