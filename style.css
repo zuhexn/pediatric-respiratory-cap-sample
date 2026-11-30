@@ -811,3 +811,29 @@ body.sheet-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   .ref-tab small{display:none}
   .ref-main{border-top:0;padding-top:10px;min-height:0}
 }
+
+/* ── 疾病谱：左栏列表 / 手机切换 / 选择弹层 ─────────────── */
+#diseaseItems{display:flex;flex-direction:column;gap:2px;max-height:280px;overflow:auto;padding-right:2px}
+.disease-item{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;border:0;border-radius:8px;background:transparent;color:#4f675c;font-size:11px;font-family:inherit;text-align:left;cursor:pointer}
+.disease-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.disease-item b{font-size:9px;color:#9aa9a2;font-weight:500;flex:none}
+.disease-item:hover{background:#f4f8f5}
+.disease-item.active{background:var(--mint);color:var(--teal);font-weight:700}
+.disease-item.active b{color:var(--teal)}
+.disease-pick{display:none}
+.disease-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.disease-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px;border:1px solid #e4ece7;border-radius:12px;background:#fbfcfa;font-family:inherit;text-align:left;cursor:pointer}
+.disease-card strong{font-size:13px;color:#24473d;line-height:1.35}
+.disease-card span{font-size:10px;color:#6d8077;line-height:1.45}
+.disease-card small{font-size:9px;color:#9aa9a2}
+.disease-card:hover{border-color:#9cc7b7;background:#f4f9f6}
+.disease-card.active{background:var(--mint);border-color:#bcdccc}
+@media (max-width:800px){
+  .disease-pick{display:inline-flex;align-items:center;gap:4px;margin:0 0 4px;padding:4px 8px;border:1px solid #dfe9e3;border-radius:8px;background:#fff;color:#4f675c;font-family:inherit;font-size:10px;max-width:100%}
+  .disease-pick b{color:var(--teal);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+  .disease-pick span{color:#9aa9a2}
+  .disease-grid{grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+  .disease-card{padding:10px;border-radius:10px}
+  .disease-card strong{font-size:12px}
+  .disease-card span{font-size:9.5px}
+}

@@ -1,566 +1,5705 @@
-/* 儿科呼吸知识图谱 · CAP 完整样例数据
- * 说明：每条 details 的 quote 均为回原页核对后的逐字引文；
- *       英文引文来自 IDSA/PIDS 2026 各篇原文（文本层直接提取）。
- * 文献节点命名保持来源原名；节点内容为中文。
+/* 儿科呼吸知识图谱 · 全病种数据
+ * 生成：build_data.py（工作区临时脚本）
  */
 window.KG_DATA = {
-  meta: {
-    topicKey: "cap-sample",
-    topicName: "儿童社区获得性肺炎（CAP）",
-    subtitle: "疾病 × 护理 × 指南 · 完整样例",
-    generatedAt: "2026-11-28",
-    version: "v0.1 样例"
+  "meta": {
+    "topicKey": "pediatric-respiratory-atlas",
+    "topicName": "儿科呼吸循证图谱",
+    "subtitle": "疾病 × 护理 × 指南",
+    "generatedAt": "2026-11-30",
+    "version": "v0.2 全病种"
   },
-
-  nodeTypes: [
-    { key: "Disease",           label: "疾病",     color: "#d66a55", desc: "疾病节点" },
-    { key: "Pathogen",          label: "病原",     color: "#9b7bb8", desc: "常见病原" },
-    { key: "SymptomSign",       label: "症状体征", color: "#c98a4b", desc: "症状与体征" },
-    { key: "Exam",              label: "检查",     color: "#517f9f", desc: "检查与评估手段" },
-    { key: "NursingAssessment", label: "护理评估", color: "#247a6b", desc: "护理评估维度" },
-    { key: "NursingMeasure",    label: "护理措施", color: "#2f8f7a", desc: "护理措施" },
-    { key: "Treatment",         label: "治疗",     color: "#b98a2e", desc: "治疗与操作" },
-    { key: "Drug",              label: "药物",     color: "#a8741d", desc: "药物" },
-    { key: "Complication",      label: "并发症",   color: "#b25442", desc: "并发症" },
-    { key: "Prevention",        label: "预防宣教", color: "#5c8b57", desc: "预防与健康教育" },
-    { key: "Reference",         label: "文献",     color: "#54758a", desc: "指南与文献" }
+  "nodeTypes": [
+    {
+      "key": "Disease",
+      "label": "疾病",
+      "color": "#d66a55",
+      "desc": "疾病节点"
+    },
+    {
+      "key": "Pathogen",
+      "label": "病原",
+      "color": "#9b7bb8",
+      "desc": "常见病原"
+    },
+    {
+      "key": "SymptomSign",
+      "label": "症状体征",
+      "color": "#c98a4b",
+      "desc": "症状与体征"
+    },
+    {
+      "key": "Exam",
+      "label": "检查",
+      "color": "#517f9f",
+      "desc": "检查与评估手段"
+    },
+    {
+      "key": "NursingAssessment",
+      "label": "护理评估",
+      "color": "#247a6b",
+      "desc": "护理评估维度"
+    },
+    {
+      "key": "NursingMeasure",
+      "label": "护理措施",
+      "color": "#2f8f7a",
+      "desc": "护理措施"
+    },
+    {
+      "key": "Treatment",
+      "label": "治疗",
+      "color": "#b98a2e",
+      "desc": "治疗与操作"
+    },
+    {
+      "key": "Drug",
+      "label": "药物",
+      "color": "#a8741d",
+      "desc": "药物"
+    },
+    {
+      "key": "Complication",
+      "label": "并发症",
+      "color": "#b25442",
+      "desc": "并发症"
+    },
+    {
+      "key": "Prevention",
+      "label": "预防宣教",
+      "color": "#5c8b57",
+      "desc": "预防与健康教育"
+    },
+    {
+      "key": "Reference",
+      "label": "文献",
+      "color": "#54758a",
+      "desc": "指南与文献"
+    },
+    {
+      "key": "Cause",
+      "label": "病因",
+      "color": "#9b7bb8",
+      "desc": "病因与诱因"
+    }
   ],
-
-  relationTypes: [
-    { key: "CAUSED_BY",    label: "常见病原", desc: "疾病 → 病原" },
-    { key: "PRESENTS",     label: "表现为",   desc: "疾病 → 症状体征" },
-    { key: "DIAGNOSED_BY", label: "诊断依据", desc: "疾病 → 检查" },
-    { key: "TREATED_BY",   label: "治疗",     desc: "疾病 → 治疗" },
-    { key: "USES",         label: "使用",     desc: "治疗 → 药物" },
-    { key: "ASSESSED_BY",  label: "评估",     desc: "疾病 → 护理评估" },
-    { key: "NURSED_BY",    label: "护理",     desc: "疾病 → 护理措施" },
-    { key: "COMPLICATES",  label: "并发症",   desc: "疾病 → 并发症" },
-    { key: "PREVENTED_BY", label: "预防",     desc: "疾病 → 预防宣教" },
-    { key: "SUPPORTED_BY", label: "依据",     desc: "任意 → 文献" }
+  "relationTypes": [
+    {
+      "key": "CAUSED_BY",
+      "label": "常见病原",
+      "desc": "疾病 → 病原"
+    },
+    {
+      "key": "PRESENTS",
+      "label": "表现为",
+      "desc": "疾病 → 症状体征"
+    },
+    {
+      "key": "DIAGNOSED_BY",
+      "label": "诊断依据",
+      "desc": "疾病 → 检查"
+    },
+    {
+      "key": "TREATED_BY",
+      "label": "治疗",
+      "desc": "疾病 → 治疗"
+    },
+    {
+      "key": "USES",
+      "label": "使用",
+      "desc": "治疗 → 药物"
+    },
+    {
+      "key": "ASSESSED_BY",
+      "label": "评估",
+      "desc": "疾病 → 护理评估"
+    },
+    {
+      "key": "NURSED_BY",
+      "label": "护理",
+      "desc": "疾病 → 护理措施"
+    },
+    {
+      "key": "COMPLICATES",
+      "label": "并发症",
+      "desc": "疾病 → 并发症"
+    },
+    {
+      "key": "PREVENTED_BY",
+      "label": "预防",
+      "desc": "疾病 → 预防宣教"
+    },
+    {
+      "key": "SUPPORTED_BY",
+      "label": "依据",
+      "desc": "任意 → 文献"
+    }
   ],
-
-  nodes: [
-    /* ───────── 文献节点 ───────── */
+  "diseases": [
     {
-      id: "REF-CAP2007A", type: "Reference",
-      name: "儿童社区获得性肺炎管理指南（试行）（上）",
-      aliases: ["CAP 2007 上", "CAP2007 上篇"],
-      summary: "中华医学会儿科学分会呼吸学组与《中华儿科杂志》编辑委员会 2006 年 10 月制定，2007 年发表于《中华儿科杂志》第 45 卷第 2 期。涵盖定义、证据水平、病原学、临床特征、放射学与实验室检查、严重度评估。",
-      attrs: [{ k: "发布", v: "中华儿科杂志 2007;45(2)" }, { k: "性质", v: "历史指南（非现行）" }],
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }]
-    },
-    {
-      id: "REF-CAP2007B", type: "Reference",
-      name: "儿童社区获得性肺炎管理指南（试行）（下）",
-      aliases: ["CAP 2007 下", "CAP2007 下篇"],
-      summary: "同上指南的下篇（2007 年第 45 卷第 3 期），内容包括小结与循证水平、治疗（一般治疗与抗病原微生物治疗）、疫苗预防及实验室检查附件。",
-      attrs: [{ k: "发布", v: "中华儿科杂志 2007;45(3)" }, { k: "性质", v: "历史指南（非现行）" }],
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }]
-    },
-    {
-      id: "REF-IDSA-US", type: "Reference",
-      name: "IDSA/PIDS 2026：胸腔超声评估肺炎旁积液与脓胸",
-      aliases: ["IDSA chest ultrasound"],
-      summary: "PIDS/IDSA 儿童肺炎旁积液与脓胸指南中的一篇，给出胸腔超声用于评估积液大小与复杂性的推荐。",
-      attrs: [{ k: "发布", v: "IDSA/PIDS 2026" }, { k: "证据", v: "条件推荐 · 极低确定性" }],
-      evidence: [{ type: "指南", title: "IDSA/PIDS 2026: Chest Ultrasound in Children With Parapneumonic Effusion", journal: "IDSA/PIDS", year: 2026 }]
-    },
-    {
-      id: "REF-IDSA-DRAIN", type: "Reference",
-      name: "IDSA/PIDS 2026：胸腔积液引流与观察",
-      aliases: ["IDSA drainage vs observation"],
-      summary: "PIDS/IDSA 儿童肺炎旁积液与脓胸指南中的一篇，比较小量无并发症积液的观察策略与胸腔引流。",
-      attrs: [{ k: "发布", v: "IDSA/PIDS 2026" }, { k: "证据", v: "条件推荐 · 极低确定性" }],
-      evidence: [{ type: "指南", title: "IDSA/PIDS 2026: Pleural Fluid Drainage Versus Observation", journal: "IDSA/PIDS", year: 2026 }]
-    },
-    {
-      id: "REF-IDSA-FIBRIN", type: "Reference",
-      name: "IDSA/PIDS 2026：tPA 单药与 tPA+DNase 纤溶",
-      aliases: ["IDSA tPA DNase"],
-      summary: "PIDS/IDSA 儿童肺炎旁积液与脓胸指南中的一篇，比较胸腔内 tPA 单药与 tPA 联合 DNase 的纤溶方案。",
-      attrs: [{ k: "发布", v: "IDSA/PIDS 2026" }, { k: "证据", v: "条件推荐 · 低确定性" }],
-      evidence: [{ type: "指南", title: "IDSA/PIDS 2026: tPA and DNase or tPA Alone for Fibrinolysis", journal: "IDSA/PIDS", year: 2026 }]
-    },
-    {
-      id: "REF-IDSA-TUBE", type: "Reference",
-      name: "IDSA/PIDS 2026：胸管口径选择",
-      aliases: ["IDSA chest tube size"],
-      summary: "PIDS/IDSA 儿童肺炎旁积液与脓胸指南中的一篇，比较小口径与大口径胸管。",
-      attrs: [{ k: "发布", v: "IDSA/PIDS 2026" }, { k: "证据", v: "条件推荐 · 极低确定性" }],
-      evidence: [{ type: "指南", title: "IDSA/PIDS 2026: The Choice of Chest Tube Size", journal: "IDSA/PIDS", year: 2026 }]
-    },
-    {
-      id: "REF-IDSA-DEBRID", type: "Reference",
-      name: "IDSA/PIDS 2026：引流与外科清创",
-      aliases: ["IDSA drainage vs debridement"],
-      summary: "PIDS/IDSA 儿童肺炎旁积液与脓胸指南中的一篇，比较胸管引流联合纤溶与外科清创。",
-      attrs: [{ k: "发布", v: "IDSA/PIDS 2026" }, { k: "证据", v: "条件推荐 · 极低确定性" }],
-      evidence: [{ type: "指南", title: "IDSA/PIDS 2026: Pleural Fluid Drainage Compared to Surgical Debridement", journal: "IDSA/PIDS", year: 2026 }]
-    },
-    {
-      id: "REF-ANTIPY", type: "Reference",
-      name: "儿童呼吸安全用药专家共识：感冒和退热用药",
-      aliases: ["退热用药共识 2009"],
-      summary: "发表于《中国实用儿科杂志》2009 年第 24 卷第 6 期，覆盖儿童感冒与退热用药，包括对乙酰氨基酚、布洛芬的剂量与阿司匹林禁忌。",
-      attrs: [{ k: "发布", v: "中国实用儿科杂志 2009;24(6)" }, { k: "性质", v: "专家共识" }],
-      evidence: [{ type: "共识", title: "儿童呼吸安全用药专家共识：感冒和退热用药", journal: "中国实用儿科杂志", year: 2009 }]
-    },
-
-    /* ───────── 疾病 ───────── */
-    {
-      id: "D_CAP", type: "Disease",
-      name: "社区获得性肺炎",
-      aliases: ["CAP", "Community-acquired pneumonia"],
-      summary: "原本健康的儿童在医院外获得的感染性肺炎，是肺实质和（或）肺间质部位的急性感染；常有发热、咳嗽、呼吸增快、呼吸困难、胸壁吸气性凹陷、肺部湿性啰音和管状呼吸音，并有胸部 X 线异常。",
-      attrs: [{ k: "简称", v: "CAP" }, { k: "人群", v: "儿童（按年龄分层评估）" }],
-      evidence: [
-        { type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 },
-        { type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }
+      "id": "D_CAP",
+      "name": "社区获得性肺炎",
+      "en": "Community-acquired pneumonia",
+      "tagline": "疾病 × 护理 × 指南",
+      "summary": "从症状识别到病原判断，从护理评估到治疗用药，每一条要点都能落到指南原文与逐字引文。",
+      "core": {
+        "Pathogen": "P_SP",
+        "SymptomSign": "S_FEVER",
+        "Exam": "E_CXR",
+        "NursingAssessment": "NA_RESP",
+        "NursingMeasure": "NM_O2",
+        "Treatment": "T_O2",
+        "Drug": "M_AMOX",
+        "Complication": "C_EFFUSION",
+        "Prevention": "PR_VACCINE"
+      },
+      "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "从一个主诉出发，先分清哪些表现提示肺炎、哪些提示重症。",
+          "nodes": [
+            "S_FEVER",
+            "S_COUGH",
+            "S_TACHYPNEA",
+            "S_RETRACTION",
+            "S_CRACKLES",
+            "S_RESTLESS"
+          ]
+        },
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再按年龄想到可能的病原。",
+          "nodes": [
+            "D_CAP",
+            "P_SP",
+            "P_MP",
+            "P_CT"
+          ]
+        },
+        {
+          "stage": "③ 护理评估",
+          "note": "呼吸与氧合、体温、家庭照护能力三条线同时评估。",
+          "nodes": [
+            "NA_RESP",
+            "NA_TEMP",
+            "NA_FAMILY",
+            "E_SPO2"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "氧疗、抗菌治疗、退热镇痛，以及对应的药物与护理要点。",
+          "nodes": [
+            "T_O2",
+            "T_ABX",
+            "T_ANTIPY",
+            "M_AMOX",
+            "M_AZITHRO",
+            "M_PARA",
+            "M_IBU",
+            "NM_O2",
+            "NM_FEVER",
+            "NM_FLUID"
+          ]
+        },
+        {
+          "stage": "⑤ 病例复盘与出院宣教",
+          "note": "回到并发症、随访与预防，完成一次病例闭环。",
+          "nodes": [
+            "C_EFFUSION",
+            "C_ATELECTASIS",
+            "PR_VACCINE",
+            "NM_CHESTPT"
+          ]
+        }
       ],
-      details: [
-        { k: "定义", v: "原本健康的儿童在医院外获得的感染性肺炎。", quote: "社区获得性肺炎(community acquired pneumonia，CAP)是指原本健康的儿童在医院外获得的感染性肺炎", src: "REF-CAP2007A" },
-        { k: "范围边界", v: "不涉及吸入性、过敏性、尿毒症性等非感染性肺炎。", quote: "本指南不涉及吸入性、过敏性、尿毒症性等非感染性肺炎", src: "REF-CAP2007A" },
-        { k: "典型临床画像", v: "常有发热、咳嗽、呼吸增快、呼吸困难、胸壁吸气性凹陷、肺部湿性啰音和管状呼吸音，并有胸部 X 线异常。", quote: "CAP是肺实质和(或)肺间质部位的急性感染，引起机体不同程度缺氧和感染中毒症状，通常有发热、咳嗽、呼吸增快、呼吸困难、胸壁吸气性凹陷、肺部湿性啰音和管状呼吸音等呼吸道征象，并有胸部X线的异常改变", src: "REF-CAP2007A" },
-        { k: "门诊与转诊", v: "轻度 CAP 可在门诊/家中治疗，但须定期访视；治疗 48h 无效或病情恶化必须及时转诊。", quote: "轻度CAP可以在门诊/家中治疗，由社区/乡镇医疗中心管理，但须定期访视，治疗48h无效或出现病情恶化征象者必须及时转诊治疗", src: "REF-CAP2007B" },
-        { k: "住院指征", v: "关键指征是低氧血症。", quote: "收住院的关键指征是低氧血症", src: "REF-CAP2007A" }
+      "members": [
+        "D_CAP",
+        "P_SP",
+        "P_MP",
+        "P_CT",
+        "S_FEVER",
+        "S_COUGH",
+        "S_TACHYPNEA",
+        "S_RETRACTION",
+        "S_CRACKLES",
+        "S_RESTLESS",
+        "E_LAB",
+        "E_PATH",
+        "E_CXR",
+        "E_SPO2",
+        "NA_RESP",
+        "NA_TEMP",
+        "NA_FAMILY",
+        "NM_O2",
+        "NM_FEVER",
+        "NM_FLUID",
+        "NM_CHESTPT",
+        "T_O2",
+        "T_ABX",
+        "T_ANTIPY",
+        "M_AMOX",
+        "M_AZITHRO",
+        "M_PARA",
+        "M_IBU",
+        "C_EFFUSION",
+        "C_ATELECTASIS",
+        "PR_VACCINE",
+        "REF-ANTIPY",
+        "REF-CAP2007A",
+        "REF-CAP2007B",
+        "REF-IDSA-DEBRID",
+        "REF-IDSA-DRAIN",
+        "REF-IDSA-FIBRIN",
+        "REF-IDSA-TUBE",
+        "REF-IDSA-US"
+      ]
+    },
+    {
+      "id": "D_URI",
+      "name": "急性上呼吸道感染",
+      "en": "Acute upper respiratory infection",
+      "tagline": "症状观察 × 退热 × 交叉感染预防",
+      "summary": "从鼻塞流涕、发热、咳嗽出发，区分病毒性上感与需要就医的信号，落实退热、补液与手卫生。",
+      "core": {
+        "Pathogen": "URI_P_VIRUS",
+        "SymptomSign": "URI_S_FEVER",
+        "NursingAssessment": "URI_NA_SYMPTOM",
+        "NursingMeasure": "URI_NM_FEVER",
+        "Treatment": "URI_T_SYMPTOM",
+        "Drug": "URI_M_PARA",
+        "Prevention": "URI_PR_HYGIENE"
+      },
+      "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "URI_S_FEVER",
+            "URI_S_NASAL",
+            "URI_S_COUGH"
+          ]
+        },
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "nodes": [
+            "D_URI",
+            "URI_P_VIRUS"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "URI_NA_SYMPTOM",
+            "URI_NM_FEVER",
+            "URI_NM_HYGIENE"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "URI_T_SYMPTOM",
+            "URI_M_PARA",
+            "URI_M_IBU"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "URI_PR_HYGIENE"
+          ]
+        }
       ],
-      resources: [
-        { type: "video", title: "CAP 诊疗与护理路径", note: "客户提供后挂载 · 转码 H.264/AAC" },
-        { type: "ppt", title: "CAP 课堂讲义", note: "客户提供后挂载 · 预留资源位" }
+      "members": [
+        "D_URI",
+        "URI_P_VIRUS",
+        "URI_S_FEVER",
+        "URI_S_NASAL",
+        "URI_S_COUGH",
+        "URI_NA_SYMPTOM",
+        "URI_NM_FEVER",
+        "URI_NM_HYGIENE",
+        "URI_T_SYMPTOM",
+        "URI_M_PARA",
+        "URI_M_IBU",
+        "URI_PR_HYGIENE",
+        "REF-ANTIPY",
+        "REF-RRTI2008"
       ]
     },
-
-    /* ───────── 病原 ───────── */
     {
-      id: "P_SP", type: "Pathogen",
-      name: "肺炎链球菌",
-      aliases: ["Streptococcus pneumoniae", "SP", "肺炎球菌"],
-      summary: "儿童 CAP 最重要的细菌病原之一；4 个月至 5 岁尤其重症者须优先考虑，经验治疗首选大剂量阿莫西林或阿莫西林/克拉维酸。",
-      evidence: [
-        { type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 },
-        { type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }
+      "id": "D_BRON",
+      "name": "急性支气管炎",
+      "en": "Acute bronchitis",
+      "tagline": "咳嗽咳痰 × 雾化排痰 × 镇咳边界",
+      "summary": "以咳嗽、咳痰为主线，先评估痰液性状再选择祛痰/雾化，避免不恰当镇咳。",
+      "core": {
+        "Pathogen": "BRON_P_MICROBE",
+        "SymptomSign": "BRON_S_COUGH",
+        "NursingAssessment": "BRON_NA_RESP",
+        "NursingMeasure": "BRON_NM_NEB",
+        "Treatment": "BRON_T_NEB",
+        "Drug": "BRON_M_AMBROXOL",
+        "Prevention": "BRON_PR_HYGIENE"
+      },
+      "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "BRON_S_COUGH",
+            "BRON_S_SPUTUM",
+            "BRON_S_WHEEZE"
+          ]
+        },
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "nodes": [
+            "D_BRON",
+            "BRON_P_MICROBE"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "BRON_NA_RESP",
+            "BRON_NM_NEB"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "BRON_T_NEB",
+            "BRON_M_AMBROXOL"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "BRON_PR_HYGIENE"
+          ]
+        }
       ],
-      details: [
-        { k: "经验治疗优先考虑", v: "4 个月~5 岁尤其重症者，须考虑肺炎链球菌 CAP，首选大剂量阿莫西林或阿莫西林/克拉维酸。", quote: "4个月~5岁尤其重症者，必须考虑肺炎链球菌CAP，应该首选大剂量阿莫西林或阿莫西林/克拉维酸", src: "REF-CAP2007B" },
-        { k: "临床提示", v: "病初不一定有咳嗽；起病多有发热，可有畏寒、呼吸增快，甚者呼吸困难、胸壁吸气性凹陷和严重中毒症状。", quote: "病初不一定有咳嗽，一旦有细胞溶解、组织碎屑排入气道，则可出现咳嗽。起病多有发热、可有畏寒、呼吸增快，甚者呼吸困难、胸壁吸气性凹陷和严重中毒症状等", src: "REF-CAP2007A" }
+      "members": [
+        "D_BRON",
+        "BRON_P_MICROBE",
+        "BRON_S_COUGH",
+        "BRON_S_SPUTUM",
+        "BRON_S_WHEEZE",
+        "BRON_NA_RESP",
+        "BRON_NM_NEB",
+        "BRON_T_NEB",
+        "BRON_M_AMBROXOL",
+        "BRON_PR_HYGIENE",
+        "REF-ANTIPY",
+        "REF-NEB2012",
+        "REF-RRTI2008"
       ]
     },
     {
-      id: "P_MP", type: "Pathogen",
-      name: "肺炎支原体",
-      aliases: ["Mycoplasma pneumoniae", "MP"],
-      summary: "学龄期 CAP 的重要非典型病原，5 岁以上儿童比例较高；大环内酯类为首选，约 30% 可出现喘鸣，需与哮喘鉴别。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "年龄提示", v: "5 岁以上者肺炎支原体肺炎比率较高，可首选大环内酯类。", quote: "5岁以上者肺炎支原体(MP)肺炎、肺炎衣原体(CP)肺炎比率较高，故均可首选大环内酯类", src: "REF-CAP2007B" },
-        { k: "喘鸣提示", v: "约 30% 支原体肺炎可出现喘鸣，多见于年长儿，无影像证据时需与哮喘鉴别。", quote: "约30%支原体肺炎可出现喘鸣症状，且多见于年长儿，因此无胸部影像(包括胸CT片)证据支持的支原体肺炎可能与哮喘病相混淆", src: "REF-CAP2007A" }
-      ]
-    },
-    {
-      id: "P_CT", type: "Pathogen",
-      name: "沙眼衣原体",
-      aliases: ["Chlamydia trachomatis", "CT"],
-      summary: "3 个月以下婴儿 CAP 需考虑的病原之一。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "年龄提示", v: "3 个月以下小儿有沙眼衣原体肺炎可能。", quote: "3个月以下小儿有沙眼衣原体(CT)肺炎可能", src: "REF-CAP2007B" }
-      ]
-    },
-
-    /* ───────── 症状体征 ───────── */
-    {
-      id: "S_FEVER", type: "SymptomSign",
-      name: "发热",
-      aliases: ["发烧", "fever"],
-      summary: "发热是儿童 CAP 的重要症状；高热伴胸壁吸气性凹陷和呼吸增快提示病情严重。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "重要症状", v: "发热是小儿 CAP 的重要症状。", quote: "发热是小儿CAP的重要症状", src: "REF-CAP2007A" },
-        { k: "严重度提示", v: "高热（腋温≥38.5℃）伴胸壁吸气性凹陷和呼吸增快，应视为病情严重。", quote: "高热(腋温≥38.5℃)伴胸壁吸气性凹陷和呼吸增快(除外因哭吵、发热等所致者)应视为病情严重", src: "REF-CAP2007A" }
-      ]
-    },
-    {
-      id: "S_COUGH", type: "SymptomSign",
-      name: "咳嗽",
-      aliases: ["cough"],
-      summary: "CAP 常见症状之一，可与发热、喘憋、呼吸增快、呼吸困难等同时出现。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "症状组合", v: "CAP 患儿可有发热、咳嗽、喘憋、呼吸增快、呼吸困难、胸壁吸气性凹陷等。", quote: "CAP患儿可有发热、咳嗽、喘憋、呼吸增快、呼吸困难、胸壁吸气性凹陷、屏气、胸痛、头痛或腹痛等症状", src: "REF-CAP2007A" }
-      ]
-    },
-    {
-      id: "S_TACHYPNEA", type: "SymptomSign",
-      name: "呼吸增快",
-      aliases: ["tachypnoea", "呼吸急促"],
-      summary: "CAP 最重要的临床征象之一：对放射学已诊断肺炎的患儿敏感性最高；不同年龄有明确的呼吸频率界值。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "年龄判定标准", v: "WHO 标准：<2 个月 RR>60 次/min；2~12 个月 RR>50 次/min；>12 个月 RR>40 次/min。", quote: "WHO对<5岁的儿童呼吸增快(tachypnoea)的判定标准：<2个月RR>60次/min；2~12个月RR>50次/min；>12个月RR>40次/min", src: "REF-CAP2007A" },
-        { k: "诊断价值", v: "在所有临床征象中，呼吸增快对放射学已诊断肺炎的患儿敏感性最高（74%），特异性 67%。", quote: "在所有临床征象中，呼吸增快对放射学已诊断肺炎的患儿有最高的敏感性(74%)与特异性(67%)", src: "REF-CAP2007A" }
-      ]
-    },
-    {
-      id: "S_RETRACTION", type: "SymptomSign",
-      name: "胸壁吸气性凹陷",
-      aliases: ["三凹征", "retractions"],
-      summary: "重症 CAP 的重要体征；与高热、呼吸增快并存时提示病情严重。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "严重度提示", v: "高热伴胸壁吸气性凹陷和呼吸增快应视为病情严重。", quote: "高热(腋温≥38.5℃)伴胸壁吸气性凹陷和呼吸增快(除外因哭吵、发热等所致者)应视为病情严重", src: "REF-CAP2007A" }
-      ]
-    },
-    {
-      id: "S_CRACKLES", type: "SymptomSign",
-      name: "肺部湿啰音",
-      aliases: ["湿啰音", "crackles", "管状呼吸音"],
-      summary: "3 岁以上儿童肺炎的重要听诊体征，与管状呼吸音并存时敏感性与特异性较高。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "听诊价值", v: "3 岁以上小儿，肺部湿啰音和管状呼吸音敏感性 75%、特异性 57%。", quote: "对于3岁以上的小儿，呼吸增快及胸部吸气性凹陷提示肺炎并不敏感，而肺部湿啰音和管状呼吸音却有较高敏感性(75%)和特异性(57%)", src: "REF-CAP2007A" }
-      ]
-    },
-    {
-      id: "S_RESTLESS", type: "SymptomSign",
-      name: "烦躁不安",
-      aliases: ["烦躁", "restlessness"],
-      summary: "患儿缺氧的重要症状；护理上应避免不必要操作以减少氧耗。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "缺氧信号", v: "烦躁不安提示缺氧，应避免不必要操作以减少氧耗。", quote: "烦躁不安是患儿缺氧的重要症状。应避免不必要操作以减少氧耗", src: "REF-CAP2007B" }
-      ]
-    },
-
-    /* ───────── 检查 ───────── */
-    {
-      id: "E_LAB", type: "Exam",
-      name: "血常规与 CRP",
-      aliases: ["血常规", "C反应蛋白", "CRP"],
-      summary: "CAP 常用实验室检查；但区分细菌与非细菌病原的敏感性和特异性均低，需结合临床判断。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "常规项目", v: "可常规检测白细胞计数、中性粒细胞计数和相对百分数以及 CRP。", quote: "CAP患儿可常规检测外周血白细胞计数、中性粒细胞计数和相对百分数以及C反应蛋白(CRP)，也可检测红细胞沉降率(ESR)、前降钙素(PCT)等", src: "REF-CAP2007A" },
-        { k: "判读边界", v: "这些指标区分细菌与非细菌病原的敏感性和特异性均低。", quote: "但使用这些指标明确区分细菌与非细菌病原的敏感性和特异性均低", src: "REF-CAP2007A" }
-      ]
-    },
-    {
-      id: "E_PATH", type: "Exam",
-      name: "病原学检测",
-      aliases: ["病原检测", "培养", "PCR"],
-      summary: "包括病原培养分离、免疫学特异性抗原和抗体检测、PCR 三类方法。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "三类方法", v: "病原培养分离、免疫学特异性抗原和抗体检测、PCR 检测。", quote: "儿童CAP病原特异性诊断方法大致分为3种：(1)病原培养分离；(2)免疫学特异性抗原和抗体检测；(3)应用聚合酶链反应(PCR)技术对病原特异性基因片段进行检测", src: "REF-CAP2007B" }
-      ]
-    },
-    {
-      id: "E_CXR", type: "Exam",
-      name: "胸部X线",
-      aliases: ["胸片", "chest X-ray"],
-      summary: "CAP 诊断与随访的重要影像学依据；轻度无合并症的急性下呼吸道感染不必常规拍片。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "拍片指征", v: "轻度无合并症的急性下呼吸道感染患儿不必常规拍摄胸片。", quote: "对轻度无合并症的急性下呼吸道感染患儿不必常规拍摄胸片", src: "REF-CAP2007A" },
-        { k: "肺不张随访", v: "所有肺叶不张的 CAP 患儿应接受胸 X 线检查的全程随访和观察。", quote: "所有肺叶不张的CAP患儿应接受胸X线检查的全程随访和观察", src: "REF-CAP2007A" }
-      ]
-    },
-    {
-      id: "E_SPO2", type: "Exam",
-      name: "脉搏血氧饱和度",
-      aliases: ["血氧", "SpO2", "SaO2"],
-      summary: "无创监测动脉氧合的手段；国外学者推荐对每一位住院 CAP 患儿均必须检测。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "住院必测", v: "国外学者推荐对每一位住院 CAP 患儿均必须检测脉搏血氧饱和度。", quote: "脉搏血氧饱和度的测定提供了非侵入性检测动脉氧合的手段，因此国外学者推荐对每一位住院CAP患儿均必须检测脉搏血氧饱和度", src: "REF-CAP2007A" }
-      ]
-    },
-
-    /* ───────── 护理评估 ───────── */
-    {
-      id: "NA_RESP", type: "NursingAssessment",
-      name: "呼吸与氧合评估",
-      aliases: ["呼吸评估", "氧合评估"],
-      summary: "护理呼吸评估聚焦呼吸频率、血氧饱和度与呼吸困难体征，是发现低氧血症的第一道关口。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "呼吸频率", v: "按年龄判定呼吸增快：<2 个月 >60 次/min，2~12 个月 >50 次/min，>12 个月 >40 次/min。", quote: "WHO对<5岁的儿童呼吸增快(tachypnoea)的判定标准：<2个月RR>60次/min；2~12个月RR>50次/min；>12个月RR>40次/min", src: "REF-CAP2007A" },
-        { k: "血氧监测", v: "住院患儿应检测脉搏血氧饱和度。", quote: "国外学者推荐对每一位住院CAP患儿均必须检测脉搏血氧饱和度", src: "REF-CAP2007A" }
-      ]
-    },
-    {
-      id: "NA_TEMP", type: "NursingAssessment",
-      name: "体温评估",
-      aliases: ["体温", "发热评估"],
-      summary: "体温评估关注发热程度与热程；腋温≥38.5℃伴呼吸增快或吸气性凹陷提示病情严重。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "高热界值", v: "腋温≥38.5℃伴胸壁吸气性凹陷和呼吸增快应视为病情严重。", quote: "高热(腋温≥38.5℃)伴胸壁吸气性凹陷和呼吸增快(除外因哭吵、发热等所致者)应视为病情严重", src: "REF-CAP2007A" }
-      ]
-    },
-    {
-      id: "NA_FAMILY", type: "NursingAssessment",
-      name: "家庭照护能力评估",
-      aliases: ["家庭评估", "照护能力"],
-      summary: "家庭治疗的前提是家长具备 CAP 护理与病情观察知识，护理评估应包含家庭照护能力。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "家庭治疗条件", v: "家长须有 CAP 护理、病情观察的知识。", quote: "家庭治疗的基本条件是家长须有CAP护理、病情观察的知识", src: "REF-CAP2007B" }
-      ]
-    },
-
-    /* ───────── 护理措施 ───────── */
-    {
-      id: "NM_O2", type: "NursingMeasure",
-      name: "氧疗护理",
-      aliases: ["吸氧护理", "氧疗"],
-      summary: "氧疗护理的核心是维持 SaO2 在 0.92 以上，并在氧疗期间每 4 小时监测生命体征与血氧。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "监测频次", v: "氧疗患儿应每 4 小时监测体温、脉率、RR 和 SaO2。", quote: "氧疗患儿应每4小时监测体温、脉率、RR和SaO2", src: "REF-CAP2007B" },
-        { k: "目标血氧", v: "使 SaO2 维持在 0.92 以上。", quote: "使SaO2维持在0.92以上", src: "REF-CAP2007B" }
-      ]
-    },
-    {
-      id: "NM_FEVER", type: "NursingMeasure",
-      name: "发热护理",
-      aliases: ["退热护理", "降温"],
-      summary: "发热护理以舒适为目标，首选对乙酰氨基酚或布洛芬，不推荐儿童使用阿司匹林退热。",
-      evidence: [{ type: "共识", title: "儿童呼吸安全用药专家共识：感冒和退热用药", journal: "中国实用儿科杂志", year: 2009 }],
-      details: [
-        { k: "首选药物", v: "最适于儿童使用的解热镇痛药为对乙酰氨基酚和布洛芬。", quote: "目前认为最适于儿童使用的解热镇痛药为对乙酰氨基酚和布洛芬", src: "REF-ANTIPY" },
-        { k: "阿司匹林禁忌", v: "急性呼吸道感染引起发热的儿童不应使用阿司匹林。", quote: "世界卫生组织主张，急性呼吸道感染引起发热的儿童不应使用阿司匹林", src: "REF-ANTIPY" },
-        { k: "交替给药", v: "避免同时服用多种解热镇痛药，可采用交替给药方式退热。", quote: "应避免同时服用多种解热镇痛药，可采用交替给药的方式退热，增加退热疗效", src: "REF-ANTIPY" }
-      ]
-    },
-    {
-      id: "NM_FLUID", type: "NursingMeasure",
-      name: "补液护理",
-      aliases: ["静脉补液", "液体管理"],
-      summary: "必须静脉补液时，总液量按基础代谢正常需要量的 80% 计算，并监测血清电解质。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "液量计算", v: "总液量按基础代谢正常需要量的 80% 计算，监测血清电解质。", quote: "如必须静脉补液，总液量按基础代谢正常需要量的80%计算，应监测血清电解质", src: "REF-CAP2007B" }
-      ]
-    },
-    {
-      id: "NM_CHESTPT", type: "NursingMeasure",
-      name: "胸部物理治疗",
-      aliases: ["拍背排痰", "胸部理疗"],
-      summary: "指南明确：胸部物理治疗无确切益处，不必常规采用——这是容易被护理常规误用的一条证据。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "不常规采用", v: "胸部物理治疗无确切益处，不必常规采用。", quote: "胸部物理治疗无确切益处，不必常规采用", src: "REF-CAP2007B" }
-      ]
-    },
-
-    /* ───────── 治疗 ───────── */
-    {
-      id: "T_O2", type: "Treatment",
-      name: "氧疗",
-      aliases: ["吸氧", "oxygen therapy"],
-      summary: "SaO2≤0.92 或 PaO2≤60 mmHg 时给予鼻导管/面罩/头罩吸氧，目标 SaO2 维持在 0.92 以上。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "启动指征", v: "呼吸空气条件下 SaO2≤0.92 或 PaO2≤60 mmHg 应予吸氧。", quote: "呼吸空气条件下，SaO2≤0.92或PaO2≤60mmHg(1mmHg=0.133kPa)患儿，应予鼻导管/面罩/头罩吸氧", src: "REF-CAP2007B" }
-      ]
-    },
-    {
-      id: "T_ABX", type: "Treatment",
-      name: "抗菌治疗",
-      aliases: ["抗生素治疗", "抗感染"],
-      summary: "CAP 初始治疗为经验性抗菌治疗；口服抗生素安全有效，重症或口服困难时才考虑胃肠道外给药。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "口服优先", v: "CAP 患儿口服抗生素是安全有效的；仅重症或呕吐等口服难以吸收时考虑胃肠道外抗生素。", quote: "CAP患儿口服抗生素是安全有效的。仅在重症肺炎或因呕吐等致口服难以吸收时才考虑胃肠道外抗生素疗法", src: "REF-CAP2007B" },
-        { k: "疗程", v: "初始治疗 48h 后评估；疗程一般用至热退且平稳、全身症状明显改善、呼吸道症状部分改善后 3~5d。", quote: "初始治疗48h后应作病情和疗效评估，CAP抗生素疗程一般用至热退且平稳、全身症状明显改善、呼吸道症状部分改善后3~5d", src: "REF-CAP2007B" }
-      ]
-    },
-    {
-      id: "T_ANTIPY", type: "Treatment",
-      name: "退热镇痛",
-      aliases: ["退热", "解热镇痛"],
-      summary: "用于保持患儿舒适、有利咳嗽；儿童首选对乙酰氨基酚或布洛芬。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "使用目的", v: "可以使用退热镇痛药，保持患儿舒适、有利咳嗽。", quote: "可以使用退热镇痛药，保持患儿舒适、有利咳嗽", src: "REF-CAP2007B" },
-        { k: "选药", v: "最适于儿童使用的解热镇痛药为对乙酰氨基酚和布洛芬。", quote: "目前认为最适于儿童使用的解热镇痛药为对乙酰氨基酚和布洛芬", src: "REF-ANTIPY" }
-      ]
-    },
-
-    /* ───────── 药物 ───────── */
-    {
-      id: "M_AMOX", type: "Drug",
-      name: "阿莫西林",
-      aliases: ["amoxicillin", "阿莫西林/克拉维酸"],
-      summary: "肺炎链球菌 CAP 的首选药物；4 个月~5 岁尤其重症者应使用大剂量。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "首选地位", v: "4 个月~5 岁尤其重症者首选大剂量阿莫西林或阿莫西林/克拉维酸。", quote: "4个月~5岁尤其重症者，必须考虑肺炎链球菌CAP，应该首选大剂量阿莫西林或阿莫西林/克拉维酸", src: "REF-CAP2007B" }
-      ]
-    },
-    {
-      id: "M_AZITHRO", type: "Drug",
-      name: "阿奇霉素",
-      aliases: ["azithromycin", "大环内酯类"],
-      summary: "大环内酯类之一，用于肺炎支原体/衣原体肺炎；在青霉素类方案中作为替代选择。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "替代选择", v: "克拉霉素、阿奇霉素作为替代选择。", quote: "克拉霉素、阿奇霉素作为替代选择", src: "REF-CAP2007B" },
-        { k: "支原体首选", v: "5 岁以上 CAP 可首选大环内酯类。", quote: "5岁以上者肺炎支原体(MP)肺炎、肺炎衣原体(CP)肺炎比率较高，故均可首选大环内酯类", src: "REF-CAP2007B" }
-      ]
-    },
-    {
-      id: "M_PARA", type: "Drug",
-      name: "对乙酰氨基酚",
-      aliases: ["扑热息痛", "paracetamol", "acetaminophen"],
-      summary: "儿童常用退热药；常规口服剂量 10~15 mg/kg，每 4~6 小时 1 次，疗程不超过 5 天。",
-      evidence: [{ type: "共识", title: "儿童呼吸安全用药专家共识：感冒和退热用药", journal: "中国实用儿科杂志", year: 2009 }],
-      details: [
-        { k: "剂量", v: "口服每次 10~15 mg/kg，或每日 1.5 g/m²，每 4~6 h 1 次；3~12 岁每 24 h 不超过 5 次，疗程不超过 5 d。", quote: "儿童常规剂量：口服给药，每次10～15 mg/kg，或每日1.5 g/m²，每4～6 h 1次。3～12岁小儿每24 h不超过5次，疗程不超过5 d", src: "REF-ANTIPY" }
-      ]
-    },
-    {
-      id: "M_IBU", type: "Drug",
-      name: "布洛芬",
-      aliases: ["ibuprofen"],
-      summary: "儿童常用退热药；推荐剂量 5~10 mg/kg，每 6~8 小时 1 次。",
-      evidence: [{ type: "共识", title: "儿童呼吸安全用药专家共识：感冒和退热用药", journal: "中国实用儿科杂志", year: 2009 }],
-      details: [
-        { k: "剂量", v: "5~10 mg/kg，每 6~8 h 1 次；美国允许 6 个月以上儿童使用。", quote: "布洛芬的推荐剂量为5～10 mg/kg，6～8 h 1次。美国允许6个月以上儿童使用", src: "REF-ANTIPY" }
-      ]
-    },
-
-    /* ───────── 并发症 ───────── */
-    {
-      id: "C_EFFUSION", type: "Complication",
-      name: "肺炎旁积液与脓胸",
-      aliases: ["胸腔积液", "脓胸", "parapneumonic effusion", "empyema"],
-      summary: "CAP 的重要并发症。影像学提示中大量积液时首选胸腔超声评估；小量无并发症可先观察，大量或复杂性积液应早期引流。",
-      evidence: [
-        { type: "指南", title: "IDSA/PIDS 2026: Chest Ultrasound in Children With Parapneumonic Effusion", journal: "IDSA/PIDS", year: 2026 },
-        { type: "指南", title: "IDSA/PIDS 2026: Pleural Fluid Drainage Versus Observation", journal: "IDSA/PIDS", year: 2026 }
+      "id": "D_BCH",
+      "name": "毛细支气管炎",
+      "en": "Bronchiolitis",
+      "tagline": "病毒性 × 自限性 × 家庭安全信息",
+      "summary": "识别呼吸费力、喂养困难与呼吸暂停，落实支持治疗、家庭安全信息与烟雾回避。",
+      "core": {
+        "Pathogen": "BCH_P_RSV",
+        "SymptomSign": "BCH_S_WHEEZE",
+        "NursingAssessment": "BCH_NA_RESP",
+        "NursingMeasure": "BCH_NM_SAFETY",
+        "Treatment": "BCH_T_SUPPORTIVE",
+        "Complication": "BCH_C_RESP_FAILURE",
+        "Prevention": "BCH_PR_SMOKE"
+      },
+      "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "BCH_S_WHEEZE",
+            "BCH_S_COUGH",
+            "BCH_S_FEEDING",
+            "BCH_S_APNEA",
+            "BCH_S_CYANOSIS"
+          ]
+        },
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "nodes": [
+            "D_BCH",
+            "BCH_P_RSV"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "BCH_NA_RESP",
+            "BCH_NA_FEEDING",
+            "BCH_NM_FEEDING",
+            "BCH_NM_SAFETY"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "BCH_T_SUPPORTIVE",
+            "BCH_T_HTS"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "BCH_C_RESP_FAILURE",
+            "BCH_PR_SMOKE"
+          ]
+        }
       ],
-      details: [
-        { k: "超声评估", v: "影像学提示中大量肺炎旁积液时，建议胸腔超声而非 CT/MRI 评估大小与复杂性。", quote: "In children with radiographic evidence of a moderate to large parapneumonic effusion, the panel suggests obtaining a chest ultrasound over CT or MRI to characterize the size and complexity of the effusion", src: "REF-IDSA-US" },
-        { k: "小量观察", v: "小量无并发症的肺炎旁积液建议观察而非引流；大量/复杂性积液或血流动力学不稳定应早期引流。", quote: "In children with small, uncomplicated parapneumonic effusions, the IDSA panel suggests observation over pleural drainage", src: "REF-IDSA-DRAIN" },
-        { k: "纤溶选择", v: "肺炎相关脓胸建议单用 tPA 而非 tPA+DNase。", quote: "the panel suggests administering tPA alone over tPA and DNase", src: "REF-IDSA-FIBRIN" },
-        { k: "胸管口径", v: "需要引流时建议小口径（12Fr）胸管而非大口径（14Fr）。", quote: "the panel members suggest the use of small-bore (12Fr) chest tubes over large-bore (14FR) tubes", src: "REF-IDSA-TUBE" },
-        { k: "一线治疗", v: "多数病例建议胸管引流+胸腔内纤溶作为一线，而非外科清创。", quote: "the panel suggests using chest tube drainage and intrapleural fibrinolytics rather than surgical debridement as first-line therapy in most cases", src: "REF-IDSA-DEBRID" }
+      "members": [
+        "D_BCH",
+        "BCH_P_RSV",
+        "BCH_S_WHEEZE",
+        "BCH_S_COUGH",
+        "BCH_S_FEEDING",
+        "BCH_S_APNEA",
+        "BCH_S_CYANOSIS",
+        "BCH_NA_RESP",
+        "BCH_NA_FEEDING",
+        "BCH_NM_FEEDING",
+        "BCH_NM_SAFETY",
+        "BCH_T_SUPPORTIVE",
+        "BCH_T_HTS",
+        "BCH_PR_SMOKE",
+        "BCH_C_RESP_FAILURE",
+        "REF-GINA2026",
+        "REF-NEB2012",
+        "REF-NICE-QS122"
       ]
     },
     {
-      id: "C_ATELECTASIS", type: "Complication",
-      name: "肺不张",
-      aliases: ["atelectasis", "肺叶不张"],
-      summary: "CAP 随访中的影像学问题；肺叶不张患儿需胸 X 线全程随访观察。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（上）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "随访要求", v: "所有肺叶不张的 CAP 患儿应接受胸 X 线检查的全程随访和观察。", quote: "所有肺叶不张的CAP患儿应接受胸X线检查的全程随访和观察", src: "REF-CAP2007A" }
+      "id": "D_ASTHMA",
+      "name": "支气管哮喘",
+      "en": "Asthma",
+      "tagline": "长期控制 × 急性发作 × 患者教育",
+      "summary": "从喘息、咳嗽、气促识别哮喘，抓住肺功能、吸入技术、行动计划与 ICS 四条主线。",
+      "core": {
+        "Cause": "ASTH_C_TRIGGER",
+        "SymptomSign": "ASTH_S_WHEEZE",
+        "Exam": "ASTH_E_SPIRO",
+        "NursingAssessment": "ASTH_NA_INHALER",
+        "NursingMeasure": "ASTH_NM_INHALER",
+        "Treatment": "ASTH_T_ICS",
+        "Drug": "ASTH_M_SALBUTAMOL",
+        "Complication": "ASTH_C_EXACERBATION"
+      },
+      "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "ASTH_S_WHEEZE",
+            "ASTH_S_COUGH",
+            "ASTH_S_DYSPNEA"
+          ]
+        },
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "nodes": [
+            "D_ASTHMA",
+            "ASTH_C_TRIGGER",
+            "ASTH_E_SPIRO",
+            "ASTH_E_PEF",
+            "ASTH_E_ALLERGY"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "ASTH_NA_CONTROL",
+            "ASTH_NA_INHALER",
+            "ASTH_NM_INHALER",
+            "ASTH_NM_ACTION",
+            "ASTH_NM_TRIGGER"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "ASTH_T_ICS",
+            "ASTH_T_SABA",
+            "ASTH_T_OCS",
+            "ASTH_T_O2",
+            "ASTH_M_BUDESONIDE",
+            "ASTH_M_SALBUTAMOL",
+            "ASTH_M_MONTELUKAST"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "ASTH_C_EXACERBATION",
+            "ASTH_PR_FOLLOWUP"
+          ]
+        }
+      ],
+      "members": [
+        "D_ASTHMA",
+        "ASTH_C_TRIGGER",
+        "ASTH_S_WHEEZE",
+        "ASTH_S_COUGH",
+        "ASTH_S_DYSPNEA",
+        "ASTH_E_SPIRO",
+        "ASTH_E_PEF",
+        "ASTH_E_ALLERGY",
+        "ASTH_NA_CONTROL",
+        "ASTH_NA_INHALER",
+        "ASTH_NM_INHALER",
+        "ASTH_NM_ACTION",
+        "ASTH_NM_TRIGGER",
+        "ASTH_T_ICS",
+        "ASTH_T_SABA",
+        "ASTH_T_OCS",
+        "ASTH_T_O2",
+        "ASTH_M_BUDESONIDE",
+        "ASTH_M_SALBUTAMOL",
+        "ASTH_T_LTRA",
+        "ASTH_M_MONTELUKAST",
+        "ASTH_C_EXACERBATION",
+        "ASTH_PR_FOLLOWUP",
+        "REF-ASTHMA-INTL-NOTES2012",
+        "REF-ASTHMA-INTL2012",
+        "REF-ASTHMA-SEVERE2004",
+        "REF-ASTHMA2004",
+        "REF-GINA2026",
+        "REF-NEB-STEROID2014",
+        "REF-NEB2012",
+        "REF-PFT2014"
       ]
     },
-
-    /* ───────── 预防宣教 ───────── */
     {
-      id: "PR_VACCINE", type: "Prevention",
-      name: "疫苗接种",
-      aliases: ["肺炎链球菌疫苗", "流感疫苗", "预防接种"],
-      summary: "现有百日咳、流感、肺炎链球菌、b 型流感嗜血杆菌疫苗；预防接种对减少 CAP 患病率效果肯定。",
-      evidence: [{ type: "指南", title: "儿童社区获得性肺炎管理指南（试行）（下）", journal: "中华儿科杂志", year: 2007 }],
-      details: [
-        { k: "疫苗种类", v: "已有百日咳疫苗、流感病毒疫苗、肺炎链球菌疫苗、b 型流感嗜血杆菌疫苗等；预防接种对减少 CAP 患病率效果肯定。", quote: "已有百日咳疫苗、流感病毒疫苗、肺炎链球菌疫苗、b型流感嗜血杆菌疫苗等，疫苗的预防接种对减少CAP患病率效果肯定", src: "REF-CAP2007B" }
+      "id": "D_CC",
+      "name": "慢性咳嗽",
+      "en": "Chronic cough",
+      "tagline": "4 周分界 × 病因导向 × 再评估",
+      "summary": "以 4 周为界，按年龄与伴随症状寻找上气道咳嗽综合征、咳嗽变异性哮喘、感染后咳嗽和胃食管反流。",
+      "core": {
+        "Cause": "CC_C_CVA",
+        "SymptomSign": "CC_S_COUGH",
+        "Exam": "CC_E_CXR",
+        "NursingAssessment": "CC_NA_HISTORY",
+        "NursingMeasure": "CC_NM_ENV",
+        "Treatment": "CC_T_CAUSE",
+        "Prevention": "CC_PR_FOLLOWUP"
+      },
+      "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "CC_S_COUGH"
+          ]
+        },
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "nodes": [
+            "D_CC",
+            "CC_C_UACS",
+            "CC_C_CVA",
+            "CC_E_CXR",
+            "CC_E_PFT"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "CC_NA_HISTORY",
+            "CC_NM_ENV"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "CC_T_CAUSE"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "CC_PR_FOLLOWUP"
+          ]
+        }
+      ],
+      "members": [
+        "D_CC",
+        "CC_C_UACS",
+        "CC_C_CVA",
+        "CC_C_PIC",
+        "CC_C_GERC",
+        "CC_S_COUGH",
+        "CC_E_CXR",
+        "CC_E_PFT",
+        "CC_NA_HISTORY",
+        "CC_T_CAUSE",
+        "CC_NM_ENV",
+        "CC_PR_FOLLOWUP",
+        "REF-CC2008"
+      ]
+    },
+    {
+      "id": "D_BO",
+      "name": "闭塞性细支气管炎（BO）",
+      "en": "Bronchiolitis obliterans",
+      "tagline": "感染后损伤 × 慢性气流受限 × 长期随访",
+      "summary": "感染后持续咳嗽、喘息、运动不耐受，抓住 HRCT 马赛克灌注、不可逆阻塞与氧疗/理疗/随访。",
+      "core": {
+        "Pathogen": "BO_P_ADENOVIRUS",
+        "SymptomSign": "BO_S_COUGH",
+        "Exam": "BO_E_HRCT",
+        "NursingAssessment": "BO_NA_RESP",
+        "NursingMeasure": "BO_NM_O2",
+        "Treatment": "BO_T_STEROID",
+        "Prevention": "BO_PR_FOLLOWUP"
+      },
+      "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "BO_S_COUGH",
+            "BO_S_WHEEZE",
+            "BO_S_EXERCISE"
+          ]
+        },
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "nodes": [
+            "D_BO",
+            "BO_P_ADENOVIRUS",
+            "BO_E_HRCT",
+            "BO_E_PFT"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "BO_NA_RESP",
+            "BO_NM_O2",
+            "BO_NM_CHESTPT"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "BO_T_STEROID",
+            "BO_T_MACROLIDE"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "BO_PR_FOLLOWUP"
+          ]
+        }
+      ],
+      "members": [
+        "D_BO",
+        "BO_P_ADENOVIRUS",
+        "BO_S_COUGH",
+        "BO_S_WHEEZE",
+        "BO_S_EXERCISE",
+        "BO_E_HRCT",
+        "BO_E_PFT",
+        "BO_NA_RESP",
+        "BO_NM_O2",
+        "BO_NM_CHESTPT",
+        "BO_T_STEROID",
+        "BO_T_MACROLIDE",
+        "BO_PR_FOLLOWUP",
+        "REF-BO2012"
+      ]
+    },
+    {
+      "id": "D_SDB",
+      "name": "儿童睡眠呼吸障碍（SDB）",
+      "en": "Sleep-disordered breathing",
+      "tagline": "打鼾 × 脉氧/PSG × 长期监测",
+      "summary": "从打鼾、呼吸暂停、日间嗜睡与行为问题识别 SDB，掌握问卷、脉氧、PSG 与 CPAP/手术路径。",
+      "core": {
+        "Cause": "SDB_C_UPPER_AIRWAY",
+        "SymptomSign": "SDB_S_SNORING",
+        "Exam": "SDB_E_OXIMETRY",
+        "NursingAssessment": "SDB_NA_SLEEP",
+        "NursingMeasure": "SDB_NM_CPAP",
+        "Treatment": "SDB_T_ADENOTONSILLECTOMY",
+        "Complication": "SDB_C_COGNITIVE",
+        "Prevention": "SDB_PR_MONITOR"
+      },
+      "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "SDB_S_SNORING",
+            "SDB_S_APNEA",
+            "SDB_S_DAYTIME",
+            "SDB_S_BEHAVIOR",
+            "SDB_S_GROWTH"
+          ]
+        },
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "nodes": [
+            "D_SDB",
+            "SDB_C_UPPER_AIRWAY",
+            "SDB_E_QUESTIONNAIRE",
+            "SDB_E_OXIMETRY",
+            "SDB_E_PSG"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "SDB_NA_SLEEP",
+            "SDB_NM_CPAP"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "SDB_T_ADENOTONSILLECTOMY",
+            "SDB_T_CPAP"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "SDB_C_COGNITIVE",
+            "SDB_PR_MONITOR"
+          ]
+        }
+      ],
+      "members": [
+        "D_SDB",
+        "SDB_C_UPPER_AIRWAY",
+        "SDB_S_SNORING",
+        "SDB_S_APNEA",
+        "SDB_S_DAYTIME",
+        "SDB_S_BEHAVIOR",
+        "SDB_S_GROWTH",
+        "SDB_E_QUESTIONNAIRE",
+        "SDB_E_OXIMETRY",
+        "SDB_E_PSG",
+        "SDB_NA_SLEEP",
+        "SDB_NM_CPAP",
+        "SDB_T_ADENOTONSILLECTOMY",
+        "SDB_T_CPAP",
+        "SDB_PR_MONITOR",
+        "SDB_C_COGNITIVE",
+        "REF-BTS-SDB2023"
       ]
     }
   ],
-
-  edges: [
-    /* 疾病 → 病原 */
-    { source: "D_CAP", target: "P_SP", type: "CAUSED_BY", label: "常见病原" },
-    { source: "D_CAP", target: "P_MP", type: "CAUSED_BY", label: "常见病原" },
-    { source: "D_CAP", target: "P_CT", type: "CAUSED_BY", label: "常见病原" },
-    /* 疾病 → 症状 */
-    { source: "D_CAP", target: "S_FEVER", type: "PRESENTS", label: "表现为" },
-    { source: "D_CAP", target: "S_COUGH", type: "PRESENTS", label: "表现为" },
-    { source: "D_CAP", target: "S_TACHYPNEA", type: "PRESENTS", label: "表现为" },
-    { source: "D_CAP", target: "S_RETRACTION", type: "PRESENTS", label: "表现为" },
-    { source: "D_CAP", target: "S_CRACKLES", type: "PRESENTS", label: "表现为" },
-    { source: "D_CAP", target: "S_RESTLESS", type: "PRESENTS", label: "表现为" },
-    /* 疾病 → 检查 */
-    { source: "D_CAP", target: "E_LAB", type: "DIAGNOSED_BY", label: "诊断依据" },
-    { source: "D_CAP", target: "E_PATH", type: "DIAGNOSED_BY", label: "诊断依据" },
-    { source: "D_CAP", target: "E_CXR", type: "DIAGNOSED_BY", label: "诊断依据" },
-    { source: "D_CAP", target: "E_SPO2", type: "DIAGNOSED_BY", label: "诊断依据" },
-    /* 疾病 → 治疗 */
-    { source: "D_CAP", target: "T_O2", type: "TREATED_BY", label: "治疗" },
-    { source: "D_CAP", target: "T_ABX", type: "TREATED_BY", label: "治疗" },
-    { source: "D_CAP", target: "T_ANTIPY", type: "TREATED_BY", label: "治疗" },
-    /* 治疗 → 药物 */
-    { source: "T_ABX", target: "M_AMOX", type: "USES", label: "使用" },
-    { source: "T_ABX", target: "M_AZITHRO", type: "USES", label: "使用" },
-    { source: "T_ANTIPY", target: "M_PARA", type: "USES", label: "使用" },
-    { source: "T_ANTIPY", target: "M_IBU", type: "USES", label: "使用" },
-    /* 疾病 → 护理评估 */
-    { source: "D_CAP", target: "NA_RESP", type: "ASSESSED_BY", label: "评估" },
-    { source: "D_CAP", target: "NA_TEMP", type: "ASSESSED_BY", label: "评估" },
-    { source: "D_CAP", target: "NA_FAMILY", type: "ASSESSED_BY", label: "评估" },
-    /* 疾病 → 护理措施 */
-    { source: "D_CAP", target: "NM_O2", type: "NURSED_BY", label: "护理" },
-    { source: "D_CAP", target: "NM_FEVER", type: "NURSED_BY", label: "护理" },
-    { source: "D_CAP", target: "NM_FLUID", type: "NURSED_BY", label: "护理" },
-    { source: "D_CAP", target: "NM_CHESTPT", type: "NURSED_BY", label: "护理" },
-    /* 疾病 → 并发症 */
-    { source: "D_CAP", target: "C_EFFUSION", type: "COMPLICATES", label: "并发症" },
-    { source: "D_CAP", target: "C_ATELECTASIS", type: "COMPLICATES", label: "并发症" },
-    /* 疾病 → 预防 */
-    { source: "D_CAP", target: "PR_VACCINE", type: "PREVENTED_BY", label: "预防" },
-
-    /* 依据边（每条 evidence 都要能点到文献） */
-    { source: "D_CAP", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "D_CAP", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "P_SP", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "P_SP", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "P_MP", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "P_MP", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "P_CT", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "S_FEVER", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "S_COUGH", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "S_TACHYPNEA", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "S_RETRACTION", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "S_CRACKLES", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "S_RESTLESS", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "E_LAB", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "E_PATH", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "E_CXR", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "E_SPO2", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "NA_RESP", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "NA_TEMP", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "NA_FAMILY", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "NM_O2", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "NM_FEVER", target: "REF-ANTIPY", type: "SUPPORTED_BY", label: "依据" },
-    { source: "NM_FLUID", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "NM_CHESTPT", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "T_O2", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "T_ABX", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "T_ANTIPY", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "T_ANTIPY", target: "REF-ANTIPY", type: "SUPPORTED_BY", label: "依据" },
-    { source: "M_AMOX", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "M_AZITHRO", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" },
-    { source: "M_PARA", target: "REF-ANTIPY", type: "SUPPORTED_BY", label: "依据" },
-    { source: "M_IBU", target: "REF-ANTIPY", type: "SUPPORTED_BY", label: "依据" },
-    { source: "C_EFFUSION", target: "REF-IDSA-US", type: "SUPPORTED_BY", label: "依据" },
-    { source: "C_EFFUSION", target: "REF-IDSA-DRAIN", type: "SUPPORTED_BY", label: "依据" },
-    { source: "C_EFFUSION", target: "REF-IDSA-FIBRIN", type: "SUPPORTED_BY", label: "依据" },
-    { source: "C_EFFUSION", target: "REF-IDSA-TUBE", type: "SUPPORTED_BY", label: "依据" },
-    { source: "C_EFFUSION", target: "REF-IDSA-DEBRID", type: "SUPPORTED_BY", label: "依据" },
-    { source: "C_ATELECTASIS", target: "REF-CAP2007A", type: "SUPPORTED_BY", label: "依据" },
-    { source: "PR_VACCINE", target: "REF-CAP2007B", type: "SUPPORTED_BY", label: "依据" }
+  "nodes": [
+    {
+      "id": "D_CAP",
+      "type": "Disease",
+      "name": "社区获得性肺炎",
+      "aliases": [
+        "CAP",
+        "Community-acquired pneumonia"
+      ],
+      "summary": "原本健康的儿童在医院外获得的感染性肺炎，是肺实质和（或）肺间质部位的急性感染；常有发热、咳嗽、呼吸增快、呼吸困难、胸壁吸气性凹陷、肺部湿性啰音和管状呼吸音，并有胸部 X 线异常。",
+      "attrs": [
+        {
+          "k": "简称",
+          "v": "CAP"
+        },
+        {
+          "k": "人群",
+          "v": "儿童（按年龄分层评估）"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        },
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "定义",
+          "v": "原本健康的儿童在医院外获得的感染性肺炎。",
+          "quote": "社区获得性肺炎(community acquired pneumonia，CAP)是指原本健康的儿童在医院外获得的感染性肺炎",
+          "src": "REF-CAP2007A"
+        },
+        {
+          "k": "范围边界",
+          "v": "不涉及吸入性、过敏性、尿毒症性等非感染性肺炎。",
+          "quote": "本指南不涉及吸入性、过敏性、尿毒症性等非感染性肺炎",
+          "src": "REF-CAP2007A"
+        },
+        {
+          "k": "典型临床画像",
+          "v": "常有发热、咳嗽、呼吸增快、呼吸困难、胸壁吸气性凹陷、肺部湿性啰音和管状呼吸音，并有胸部 X 线异常。",
+          "quote": "CAP是肺实质和(或)肺间质部位的急性感染，引起机体不同程度缺氧和感染中毒症状，通常有发热、咳嗽、呼吸增快、呼吸困难、胸壁吸气性凹陷、肺部湿性啰音和管状呼吸音等呼吸道征象，并有胸部X线的异常改变",
+          "src": "REF-CAP2007A"
+        },
+        {
+          "k": "门诊与转诊",
+          "v": "轻度 CAP 可在门诊/家中治疗，但须定期访视；治疗 48h 无效或病情恶化必须及时转诊。",
+          "quote": "轻度CAP可以在门诊/家中治疗，由社区/乡镇医疗中心管理，但须定期访视，治疗48h无效或出现病情恶化征象者必须及时转诊治疗",
+          "src": "REF-CAP2007B"
+        },
+        {
+          "k": "住院指征",
+          "v": "关键指征是低氧血症。",
+          "quote": "收住院的关键指征是低氧血症",
+          "src": "REF-CAP2007A"
+        }
+      ],
+      "resources": [
+        {
+          "type": "video",
+          "title": "CAP 诊疗与护理路径",
+          "note": "客户提供后挂载 · 转码 H.264/AAC"
+        },
+        {
+          "type": "ppt",
+          "title": "CAP 课堂讲义",
+          "note": "客户提供后挂载 · 预留资源位"
+        }
+      ]
+    },
+    {
+      "id": "P_SP",
+      "type": "Pathogen",
+      "name": "肺炎链球菌",
+      "aliases": [
+        "Streptococcus pneumoniae",
+        "SP",
+        "肺炎球菌"
+      ],
+      "summary": "儿童 CAP 最重要的细菌病原之一；4 个月至 5 岁尤其重症者须优先考虑，经验治疗首选大剂量阿莫西林或阿莫西林/克拉维酸。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        },
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "经验治疗优先考虑",
+          "v": "4 个月~5 岁尤其重症者，须考虑肺炎链球菌 CAP，首选大剂量阿莫西林或阿莫西林/克拉维酸。",
+          "quote": "4个月~5岁尤其重症者，必须考虑肺炎链球菌CAP，应该首选大剂量阿莫西林或阿莫西林/克拉维酸",
+          "src": "REF-CAP2007B"
+        },
+        {
+          "k": "临床提示",
+          "v": "病初不一定有咳嗽；起病多有发热，可有畏寒、呼吸增快，甚者呼吸困难、胸壁吸气性凹陷和严重中毒症状。",
+          "quote": "病初不一定有咳嗽，一旦有细胞溶解、组织碎屑排入气道，则可出现咳嗽。起病多有发热、可有畏寒、呼吸增快，甚者呼吸困难、胸壁吸气性凹陷和严重中毒症状等",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "P_MP",
+      "type": "Pathogen",
+      "name": "肺炎支原体",
+      "aliases": [
+        "Mycoplasma pneumoniae",
+        "MP"
+      ],
+      "summary": "学龄期 CAP 的重要非典型病原，5 岁以上儿童比例较高；大环内酯类为首选，约 30% 可出现喘鸣，需与哮喘鉴别。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "年龄提示",
+          "v": "5 岁以上者肺炎支原体肺炎比率较高，可首选大环内酯类。",
+          "quote": "5岁以上者肺炎支原体(MP)肺炎、肺炎衣原体(CP)肺炎比率较高，故均可首选大环内酯类",
+          "src": "REF-CAP2007B"
+        },
+        {
+          "k": "喘鸣提示",
+          "v": "约 30% 支原体肺炎可出现喘鸣，多见于年长儿，无影像证据时需与哮喘鉴别。",
+          "quote": "约30%支原体肺炎可出现喘鸣症状，且多见于年长儿，因此无胸部影像(包括胸CT片)证据支持的支原体肺炎可能与哮喘病相混淆",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "P_CT",
+      "type": "Pathogen",
+      "name": "沙眼衣原体",
+      "aliases": [
+        "Chlamydia trachomatis",
+        "CT"
+      ],
+      "summary": "3 个月以下婴儿 CAP 需考虑的病原之一。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "年龄提示",
+          "v": "3 个月以下小儿有沙眼衣原体肺炎可能。",
+          "quote": "3个月以下小儿有沙眼衣原体(CT)肺炎可能",
+          "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "S_FEVER",
+      "type": "SymptomSign",
+      "name": "发热",
+      "aliases": [
+        "发烧",
+        "fever"
+      ],
+      "summary": "发热是儿童 CAP 的重要症状；高热伴胸壁吸气性凹陷和呼吸增快提示病情严重。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "重要症状",
+          "v": "发热是小儿 CAP 的重要症状。",
+          "quote": "发热是小儿CAP的重要症状",
+          "src": "REF-CAP2007A"
+        },
+        {
+          "k": "严重度提示",
+          "v": "高热（腋温≥38.5℃）伴胸壁吸气性凹陷和呼吸增快，应视为病情严重。",
+          "quote": "高热(腋温≥38.5℃)伴胸壁吸气性凹陷和呼吸增快(除外因哭吵、发热等所致者)应视为病情严重",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "S_COUGH",
+      "type": "SymptomSign",
+      "name": "咳嗽",
+      "aliases": [
+        "cough"
+      ],
+      "summary": "CAP 常见症状之一，可与发热、喘憋、呼吸增快、呼吸困难等同时出现。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "症状组合",
+          "v": "CAP 患儿可有发热、咳嗽、喘憋、呼吸增快、呼吸困难、胸壁吸气性凹陷等。",
+          "quote": "CAP患儿可有发热、咳嗽、喘憋、呼吸增快、呼吸困难、胸壁吸气性凹陷、屏气、胸痛、头痛或腹痛等症状",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "S_TACHYPNEA",
+      "type": "SymptomSign",
+      "name": "呼吸增快",
+      "aliases": [
+        "tachypnoea",
+        "呼吸急促"
+      ],
+      "summary": "CAP 最重要的临床征象之一：对放射学已诊断肺炎的患儿敏感性最高；不同年龄有明确的呼吸频率界值。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "年龄判定标准",
+          "v": "WHO 标准：<2 个月 RR>60 次/min；2~12 个月 RR>50 次/min；>12 个月 RR>40 次/min。",
+          "quote": "WHO对<5岁的儿童呼吸增快(tachypnoea)的判定标准：<2个月RR>60次/min；2~12个月RR>50次/min；>12个月RR>40次/min",
+          "src": "REF-CAP2007A"
+        },
+        {
+          "k": "诊断价值",
+          "v": "在所有临床征象中，呼吸增快对放射学已诊断肺炎的患儿敏感性最高（74%），特异性 67%。",
+          "quote": "在所有临床征象中，呼吸增快对放射学已诊断肺炎的患儿有最高的敏感性(74%)与特异性(67%)",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "S_RETRACTION",
+      "type": "SymptomSign",
+      "name": "胸壁吸气性凹陷",
+      "aliases": [
+        "三凹征",
+        "retractions"
+      ],
+      "summary": "重症 CAP 的重要体征；与高热、呼吸增快并存时提示病情严重。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "严重度提示",
+          "v": "高热伴胸壁吸气性凹陷和呼吸增快应视为病情严重。",
+          "quote": "高热(腋温≥38.5℃)伴胸壁吸气性凹陷和呼吸增快(除外因哭吵、发热等所致者)应视为病情严重",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "S_CRACKLES",
+      "type": "SymptomSign",
+      "name": "肺部湿啰音",
+      "aliases": [
+        "湿啰音",
+        "crackles",
+        "管状呼吸音"
+      ],
+      "summary": "3 岁以上儿童肺炎的重要听诊体征，与管状呼吸音并存时敏感性与特异性较高。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "听诊价值",
+          "v": "3 岁以上小儿，肺部湿啰音和管状呼吸音敏感性 75%、特异性 57%。",
+          "quote": "对于3岁以上的小儿，呼吸增快及胸部吸气性凹陷提示肺炎并不敏感，而肺部湿啰音和管状呼吸音却有较高敏感性(75%)和特异性(57%)",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "S_RESTLESS",
+      "type": "SymptomSign",
+      "name": "烦躁不安",
+      "aliases": [
+        "烦躁",
+        "restlessness"
+      ],
+      "summary": "患儿缺氧的重要症状；护理上应避免不必要操作以减少氧耗。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "缺氧信号",
+          "v": "烦躁不安提示缺氧，应避免不必要操作以减少氧耗。",
+          "quote": "烦躁不安是患儿缺氧的重要症状。应避免不必要操作以减少氧耗",
+          "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "E_LAB",
+      "type": "Exam",
+      "name": "血常规与 CRP",
+      "aliases": [
+        "血常规",
+        "C反应蛋白",
+        "CRP"
+      ],
+      "summary": "CAP 常用实验室检查；但区分细菌与非细菌病原的敏感性和特异性均低，需结合临床判断。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "常规项目",
+          "v": "可常规检测白细胞计数、中性粒细胞计数和相对百分数以及 CRP。",
+          "quote": "CAP患儿可常规检测外周血白细胞计数、中性粒细胞计数和相对百分数以及C反应蛋白(CRP)，也可检测红细胞沉降率(ESR)、前降钙素(PCT)等",
+          "src": "REF-CAP2007A"
+        },
+        {
+          "k": "判读边界",
+          "v": "这些指标区分细菌与非细菌病原的敏感性和特异性均低。",
+          "quote": "但使用这些指标明确区分细菌与非细菌病原的敏感性和特异性均低",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "E_PATH",
+      "type": "Exam",
+      "name": "病原学检测",
+      "aliases": [
+        "病原检测",
+        "培养",
+        "PCR"
+      ],
+      "summary": "包括病原培养分离、免疫学特异性抗原和抗体检测、PCR 三类方法。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "三类方法",
+          "v": "病原培养分离、免疫学特异性抗原和抗体检测、PCR 检测。",
+          "quote": "儿童CAP病原特异性诊断方法大致分为3种：(1)病原培养分离；(2)免疫学特异性抗原和抗体检测；(3)应用聚合酶链反应(PCR)技术对病原特异性基因片段进行检测",
+          "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "E_CXR",
+      "type": "Exam",
+      "name": "胸部X线",
+      "aliases": [
+        "胸片",
+        "chest X-ray"
+      ],
+      "summary": "CAP 诊断与随访的重要影像学依据；轻度无合并症的急性下呼吸道感染不必常规拍片。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "拍片指征",
+          "v": "轻度无合并症的急性下呼吸道感染患儿不必常规拍摄胸片。",
+          "quote": "对轻度无合并症的急性下呼吸道感染患儿不必常规拍摄胸片",
+          "src": "REF-CAP2007A"
+        },
+        {
+          "k": "肺不张随访",
+          "v": "所有肺叶不张的 CAP 患儿应接受胸 X 线检查的全程随访和观察。",
+          "quote": "所有肺叶不张的CAP患儿应接受胸X线检查的全程随访和观察",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "E_SPO2",
+      "type": "Exam",
+      "name": "脉搏血氧饱和度",
+      "aliases": [
+        "血氧",
+        "SpO2",
+        "SaO2"
+      ],
+      "summary": "无创监测动脉氧合的手段；国外学者推荐对每一位住院 CAP 患儿均必须检测。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "住院必测",
+          "v": "国外学者推荐对每一位住院 CAP 患儿均必须检测脉搏血氧饱和度。",
+          "quote": "脉搏血氧饱和度的测定提供了非侵入性检测动脉氧合的手段，因此国外学者推荐对每一位住院CAP患儿均必须检测脉搏血氧饱和度",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "NA_RESP",
+      "type": "NursingAssessment",
+      "name": "呼吸与氧合评估",
+      "aliases": [
+        "呼吸评估",
+        "氧合评估"
+      ],
+      "summary": "护理呼吸评估聚焦呼吸频率、血氧饱和度与呼吸困难体征，是发现低氧血症的第一道关口。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "呼吸频率",
+          "v": "按年龄判定呼吸增快：<2 个月 >60 次/min，2~12 个月 >50 次/min，>12 个月 >40 次/min。",
+          "quote": "WHO对<5岁的儿童呼吸增快(tachypnoea)的判定标准：<2个月RR>60次/min；2~12个月RR>50次/min；>12个月RR>40次/min",
+          "src": "REF-CAP2007A"
+        },
+        {
+          "k": "血氧监测",
+          "v": "住院患儿应检测脉搏血氧饱和度。",
+          "quote": "国外学者推荐对每一位住院CAP患儿均必须检测脉搏血氧饱和度",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "NA_TEMP",
+      "type": "NursingAssessment",
+      "name": "体温评估",
+      "aliases": [
+        "体温",
+        "发热评估"
+      ],
+      "summary": "体温评估关注发热程度与热程；腋温≥38.5℃伴呼吸增快或吸气性凹陷提示病情严重。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "高热界值",
+          "v": "腋温≥38.5℃伴胸壁吸气性凹陷和呼吸增快应视为病情严重。",
+          "quote": "高热(腋温≥38.5℃)伴胸壁吸气性凹陷和呼吸增快(除外因哭吵、发热等所致者)应视为病情严重",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "NA_FAMILY",
+      "type": "NursingAssessment",
+      "name": "家庭照护能力评估",
+      "aliases": [
+        "家庭评估",
+        "照护能力"
+      ],
+      "summary": "家庭治疗的前提是家长具备 CAP 护理与病情观察知识，护理评估应包含家庭照护能力。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "家庭治疗条件",
+          "v": "家长须有 CAP 护理、病情观察的知识。",
+          "quote": "家庭治疗的基本条件是家长须有CAP护理、病情观察的知识",
+          "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "NM_O2",
+      "type": "NursingMeasure",
+      "name": "氧疗护理",
+      "aliases": [
+        "吸氧护理",
+        "氧疗"
+      ],
+      "summary": "氧疗护理的核心是维持 SaO2 在 0.92 以上，并在氧疗期间每 4 小时监测生命体征与血氧。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "监测频次",
+          "v": "氧疗患儿应每 4 小时监测体温、脉率、RR 和 SaO2。",
+          "quote": "氧疗患儿应每4小时监测体温、脉率、RR和SaO2",
+          "src": "REF-CAP2007B"
+        },
+        {
+          "k": "目标血氧",
+          "v": "使 SaO2 维持在 0.92 以上。",
+          "quote": "使SaO2维持在0.92以上",
+          "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "NM_FEVER",
+      "type": "NursingMeasure",
+      "name": "发热护理",
+      "aliases": [
+        "退热护理",
+        "降温"
+      ],
+      "summary": "发热护理以舒适为目标，首选对乙酰氨基酚或布洛芬，不推荐儿童使用阿司匹林退热。",
+      "evidence": [
+        {
+          "type": "共识",
+          "title": "儿童呼吸安全用药专家共识：感冒和退热用药",
+          "journal": "中国实用儿科杂志",
+          "year": 2009
+        }
+      ],
+      "details": [
+        {
+          "k": "首选药物",
+          "v": "最适于儿童使用的解热镇痛药为对乙酰氨基酚和布洛芬。",
+          "quote": "目前认为最适于儿童使用的解热镇痛药为对乙酰氨基酚和布洛芬",
+          "src": "REF-ANTIPY"
+        },
+        {
+          "k": "阿司匹林禁忌",
+          "v": "急性呼吸道感染引起发热的儿童不应使用阿司匹林。",
+          "quote": "世界卫生组织主张，急性呼吸道感染引起发热的儿童不应使用阿司匹林",
+          "src": "REF-ANTIPY"
+        },
+        {
+          "k": "交替给药",
+          "v": "避免同时服用多种解热镇痛药，可采用交替给药方式退热。",
+          "quote": "应避免同时服用多种解热镇痛药，可采用交替给药的方式退热，增加退热疗效",
+          "src": "REF-ANTIPY"
+        }
+      ]
+    },
+    {
+      "id": "NM_FLUID",
+      "type": "NursingMeasure",
+      "name": "补液护理",
+      "aliases": [
+        "静脉补液",
+        "液体管理"
+      ],
+      "summary": "必须静脉补液时，总液量按基础代谢正常需要量的 80% 计算，并监测血清电解质。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "液量计算",
+          "v": "总液量按基础代谢正常需要量的 80% 计算，监测血清电解质。",
+          "quote": "如必须静脉补液，总液量按基础代谢正常需要量的80%计算，应监测血清电解质",
+          "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "NM_CHESTPT",
+      "type": "NursingMeasure",
+      "name": "胸部物理治疗",
+      "aliases": [
+        "拍背排痰",
+        "胸部理疗"
+      ],
+      "summary": "指南明确：胸部物理治疗无确切益处，不必常规采用——这是容易被护理常规误用的一条证据。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "不常规采用",
+          "v": "胸部物理治疗无确切益处，不必常规采用。",
+          "quote": "胸部物理治疗无确切益处，不必常规采用",
+          "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "T_O2",
+      "type": "Treatment",
+      "name": "氧疗",
+      "aliases": [
+        "吸氧",
+        "oxygen therapy"
+      ],
+      "summary": "SaO2≤0.92 或 PaO2≤60 mmHg 时给予鼻导管/面罩/头罩吸氧，目标 SaO2 维持在 0.92 以上。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "启动指征",
+          "v": "呼吸空气条件下 SaO2≤0.92 或 PaO2≤60 mmHg 应予吸氧。",
+          "quote": "呼吸空气条件下，SaO2≤0.92或PaO2≤60mmHg(1mmHg=0.133kPa)患儿，应予鼻导管/面罩/头罩吸氧",
+          "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "T_ABX",
+      "type": "Treatment",
+      "name": "抗菌治疗",
+      "aliases": [
+        "抗生素治疗",
+        "抗感染"
+      ],
+      "summary": "CAP 初始治疗为经验性抗菌治疗；口服抗生素安全有效，重症或口服困难时才考虑胃肠道外给药。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "口服优先",
+          "v": "CAP 患儿口服抗生素是安全有效的；仅重症或呕吐等口服难以吸收时考虑胃肠道外抗生素。",
+          "quote": "CAP患儿口服抗生素是安全有效的。仅在重症肺炎或因呕吐等致口服难以吸收时才考虑胃肠道外抗生素疗法",
+          "src": "REF-CAP2007B"
+        },
+        {
+          "k": "疗程",
+          "v": "初始治疗 48h 后评估；疗程一般用至热退且平稳、全身症状明显改善、呼吸道症状部分改善后 3~5d。",
+          "quote": "初始治疗48h后应作病情和疗效评估，CAP抗生素疗程一般用至热退且平稳、全身症状明显改善、呼吸道症状部分改善后3~5d",
+          "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "T_ANTIPY",
+      "type": "Treatment",
+      "name": "退热镇痛",
+      "aliases": [
+        "退热",
+        "解热镇痛"
+      ],
+      "summary": "用于保持患儿舒适、有利咳嗽；儿童首选对乙酰氨基酚或布洛芬。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "使用目的",
+          "v": "可以使用退热镇痛药，保持患儿舒适、有利咳嗽。",
+          "quote": "可以使用退热镇痛药，保持患儿舒适、有利咳嗽",
+          "src": "REF-CAP2007B"
+        },
+        {
+          "k": "选药",
+          "v": "最适于儿童使用的解热镇痛药为对乙酰氨基酚和布洛芬。",
+          "quote": "目前认为最适于儿童使用的解热镇痛药为对乙酰氨基酚和布洛芬",
+          "src": "REF-ANTIPY"
+        }
+      ]
+    },
+    {
+      "id": "M_AMOX",
+      "type": "Drug",
+      "name": "阿莫西林",
+      "aliases": [
+        "amoxicillin",
+        "阿莫西林/克拉维酸"
+      ],
+      "summary": "肺炎链球菌 CAP 的首选药物；4 个月~5 岁尤其重症者应使用大剂量。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "首选地位",
+          "v": "4 个月~5 岁尤其重症者首选大剂量阿莫西林或阿莫西林/克拉维酸。",
+          "quote": "4个月~5岁尤其重症者，必须考虑肺炎链球菌CAP，应该首选大剂量阿莫西林或阿莫西林/克拉维酸",
+          "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "M_AZITHRO",
+      "type": "Drug",
+      "name": "阿奇霉素",
+      "aliases": [
+        "azithromycin",
+        "大环内酯类"
+      ],
+      "summary": "大环内酯类之一，用于肺炎支原体/衣原体肺炎；在青霉素类方案中作为替代选择。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "替代选择",
+          "v": "克拉霉素、阿奇霉素作为替代选择。",
+          "quote": "克拉霉素、阿奇霉素作为替代选择",
+          "src": "REF-CAP2007B"
+        },
+        {
+          "k": "支原体首选",
+          "v": "5 岁以上 CAP 可首选大环内酯类。",
+          "quote": "5岁以上者肺炎支原体(MP)肺炎、肺炎衣原体(CP)肺炎比率较高，故均可首选大环内酯类",
+          "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "M_PARA",
+      "type": "Drug",
+      "name": "对乙酰氨基酚",
+      "aliases": [
+        "扑热息痛",
+        "paracetamol",
+        "acetaminophen"
+      ],
+      "summary": "儿童常用退热药；常规口服剂量 10~15 mg/kg，每 4~6 小时 1 次，疗程不超过 5 天。",
+      "evidence": [
+        {
+          "type": "共识",
+          "title": "儿童呼吸安全用药专家共识：感冒和退热用药",
+          "journal": "中国实用儿科杂志",
+          "year": 2009
+        }
+      ],
+      "details": [
+        {
+          "k": "剂量",
+          "v": "口服每次 10~15 mg/kg，或每日 1.5 g/m²，每 4~6 h 1 次；3~12 岁每 24 h 不超过 5 次，疗程不超过 5 d。",
+          "quote": "儿童常规剂量：口服给药，每次10～15 mg/kg，或每日1.5 g/m²，每4～6 h 1次。3～12岁小儿每24 h不超过5次，疗程不超过5 d",
+          "src": "REF-ANTIPY"
+        }
+      ]
+    },
+    {
+      "id": "M_IBU",
+      "type": "Drug",
+      "name": "布洛芬",
+      "aliases": [
+        "ibuprofen"
+      ],
+      "summary": "儿童常用退热药；推荐剂量 5~10 mg/kg，每 6~8 小时 1 次。",
+      "evidence": [
+        {
+          "type": "共识",
+          "title": "儿童呼吸安全用药专家共识：感冒和退热用药",
+          "journal": "中国实用儿科杂志",
+          "year": 2009
+        }
+      ],
+      "details": [
+        {
+          "k": "剂量",
+          "v": "5~10 mg/kg，每 6~8 h 1 次；美国允许 6 个月以上儿童使用。",
+          "quote": "布洛芬的推荐剂量为5～10 mg/kg，6～8 h 1次。美国允许6个月以上儿童使用",
+          "src": "REF-ANTIPY"
+        }
+      ]
+    },
+    {
+      "id": "C_EFFUSION",
+      "type": "Complication",
+      "name": "肺炎旁积液与脓胸",
+      "aliases": [
+        "胸腔积液",
+        "脓胸",
+        "parapneumonic effusion",
+        "empyema"
+      ],
+      "summary": "CAP 的重要并发症。影像学提示中大量积液时首选胸腔超声评估；小量无并发症可先观察，大量或复杂性积液应早期引流。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "IDSA/PIDS 2026: Chest Ultrasound in Children With Parapneumonic Effusion",
+          "journal": "IDSA/PIDS",
+          "year": 2026
+        },
+        {
+          "type": "指南",
+          "title": "IDSA/PIDS 2026: Pleural Fluid Drainage Versus Observation",
+          "journal": "IDSA/PIDS",
+          "year": 2026
+        }
+      ],
+      "details": [
+        {
+          "k": "超声评估",
+          "v": "影像学提示中大量肺炎旁积液时，建议胸腔超声而非 CT/MRI 评估大小与复杂性。",
+          "quote": "In children with radiographic evidence of a moderate to large parapneumonic effusion, the panel suggests obtaining a chest ultrasound over CT or MRI to characterize the size and complexity of the effusion",
+          "src": "REF-IDSA-US"
+        },
+        {
+          "k": "小量观察",
+          "v": "小量无并发症的肺炎旁积液建议观察而非引流；大量/复杂性积液或血流动力学不稳定应早期引流。",
+          "quote": "In children with small, uncomplicated parapneumonic effusions, the IDSA panel suggests observation over pleural drainage",
+          "src": "REF-IDSA-DRAIN"
+        },
+        {
+          "k": "纤溶选择",
+          "v": "肺炎相关脓胸建议单用 tPA 而非 tPA+DNase。",
+          "quote": "the panel suggests administering tPA alone over tPA and DNase",
+          "src": "REF-IDSA-FIBRIN"
+        },
+        {
+          "k": "胸管口径",
+          "v": "需要引流时建议小口径（12Fr）胸管而非大口径（14Fr）。",
+          "quote": "the panel members suggest the use of small-bore (12Fr) chest tubes over large-bore (14FR) tubes",
+          "src": "REF-IDSA-TUBE"
+        },
+        {
+          "k": "一线治疗",
+          "v": "多数病例建议胸管引流+胸腔内纤溶作为一线，而非外科清创。",
+          "quote": "the panel suggests using chest tube drainage and intrapleural fibrinolytics rather than surgical debridement as first-line therapy in most cases",
+          "src": "REF-IDSA-DEBRID"
+        }
+      ]
+    },
+    {
+      "id": "C_ATELECTASIS",
+      "type": "Complication",
+      "name": "肺不张",
+      "aliases": [
+        "atelectasis",
+        "肺叶不张"
+      ],
+      "summary": "CAP 随访中的影像学问题；肺叶不张患儿需胸 X 线全程随访观察。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "随访要求",
+          "v": "所有肺叶不张的 CAP 患儿应接受胸 X 线检查的全程随访和观察。",
+          "quote": "所有肺叶不张的CAP患儿应接受胸X线检查的全程随访和观察",
+          "src": "REF-CAP2007A"
+        }
+      ]
+    },
+    {
+      "id": "PR_VACCINE",
+      "type": "Prevention",
+      "name": "疫苗接种",
+      "aliases": [
+        "肺炎链球菌疫苗",
+        "流感疫苗",
+        "预防接种"
+      ],
+      "summary": "现有百日咳、流感、肺炎链球菌、b 型流感嗜血杆菌疫苗；预防接种对减少 CAP 患病率效果肯定。",
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ],
+      "details": [
+        {
+          "k": "疫苗种类",
+          "v": "已有百日咳疫苗、流感病毒疫苗、肺炎链球菌疫苗、b 型流感嗜血杆菌疫苗等；预防接种对减少 CAP 患病率效果肯定。",
+          "quote": "已有百日咳疫苗、流感病毒疫苗、肺炎链球菌疫苗、b型流感嗜血杆菌疫苗等，疫苗的预防接种对减少CAP患病率效果肯定",
+          "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "REF-CAP2007A",
+      "type": "Reference",
+      "name": "儿童社区获得性肺炎管理指南（试行）（上）",
+      "aliases": [
+        "CAP 2007 上",
+        "CAP2007 上篇"
+      ],
+      "summary": "中华医学会儿科学分会呼吸学组与《中华儿科杂志》编辑委员会 2006 年 10 月制定，2007 年发表于《中华儿科杂志》第 45 卷第 2 期。涵盖定义、证据水平、病原学、临床特征、放射学与实验室检查、严重度评估。",
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中华儿科杂志 2007;45(2)"
+        },
+        {
+          "k": "性质",
+          "v": "历史指南（非现行）"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（上）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ]
+    },
+    {
+      "id": "REF-CAP2007B",
+      "type": "Reference",
+      "name": "儿童社区获得性肺炎管理指南（试行）（下）",
+      "aliases": [
+        "CAP 2007 下",
+        "CAP2007 下篇"
+      ],
+      "summary": "同上指南的下篇（2007 年第 45 卷第 3 期），内容包括小结与循证水平、治疗（一般治疗与抗病原微生物治疗）、疫苗预防及实验室检查附件。",
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中华儿科杂志 2007;45(3)"
+        },
+        {
+          "k": "性质",
+          "v": "历史指南（非现行）"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
+          "journal": "中华儿科杂志",
+          "year": 2007
+        }
+      ]
+    },
+    {
+      "id": "REF-IDSA-US",
+      "type": "Reference",
+      "name": "IDSA/PIDS 2026：胸腔超声评估肺炎旁积液与脓胸",
+      "aliases": [
+        "IDSA chest ultrasound"
+      ],
+      "summary": "PIDS/IDSA 儿童肺炎旁积液与脓胸指南中的一篇，给出胸腔超声用于评估积液大小与复杂性的推荐。",
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "IDSA/PIDS 2026"
+        },
+        {
+          "k": "证据",
+          "v": "条件推荐 · 极低确定性"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "IDSA/PIDS 2026: Chest Ultrasound in Children With Parapneumonic Effusion",
+          "journal": "IDSA/PIDS",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "id": "REF-IDSA-DRAIN",
+      "type": "Reference",
+      "name": "IDSA/PIDS 2026：胸腔积液引流与观察",
+      "aliases": [
+        "IDSA drainage vs observation"
+      ],
+      "summary": "PIDS/IDSA 儿童肺炎旁积液与脓胸指南中的一篇，比较小量无并发症积液的观察策略与胸腔引流。",
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "IDSA/PIDS 2026"
+        },
+        {
+          "k": "证据",
+          "v": "条件推荐 · 极低确定性"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "IDSA/PIDS 2026: Pleural Fluid Drainage Versus Observation",
+          "journal": "IDSA/PIDS",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "id": "REF-IDSA-FIBRIN",
+      "type": "Reference",
+      "name": "IDSA/PIDS 2026：tPA 单药与 tPA+DNase 纤溶",
+      "aliases": [
+        "IDSA tPA DNase"
+      ],
+      "summary": "PIDS/IDSA 儿童肺炎旁积液与脓胸指南中的一篇，比较胸腔内 tPA 单药与 tPA 联合 DNase 的纤溶方案。",
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "IDSA/PIDS 2026"
+        },
+        {
+          "k": "证据",
+          "v": "条件推荐 · 低确定性"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "IDSA/PIDS 2026: tPA and DNase or tPA Alone for Fibrinolysis",
+          "journal": "IDSA/PIDS",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "id": "REF-IDSA-TUBE",
+      "type": "Reference",
+      "name": "IDSA/PIDS 2026：胸管口径选择",
+      "aliases": [
+        "IDSA chest tube size"
+      ],
+      "summary": "PIDS/IDSA 儿童肺炎旁积液与脓胸指南中的一篇，比较小口径与大口径胸管。",
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "IDSA/PIDS 2026"
+        },
+        {
+          "k": "证据",
+          "v": "条件推荐 · 极低确定性"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "IDSA/PIDS 2026: The Choice of Chest Tube Size",
+          "journal": "IDSA/PIDS",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "id": "REF-IDSA-DEBRID",
+      "type": "Reference",
+      "name": "IDSA/PIDS 2026：引流与外科清创",
+      "aliases": [
+        "IDSA drainage vs debridement"
+      ],
+      "summary": "PIDS/IDSA 儿童肺炎旁积液与脓胸指南中的一篇，比较胸管引流联合纤溶与外科清创。",
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "IDSA/PIDS 2026"
+        },
+        {
+          "k": "证据",
+          "v": "条件推荐 · 极低确定性"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "IDSA/PIDS 2026: Pleural Fluid Drainage Compared to Surgical Debridement",
+          "journal": "IDSA/PIDS",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "id": "REF-ANTIPY",
+      "type": "Reference",
+      "name": "儿童呼吸安全用药专家共识：感冒和退热用药",
+      "aliases": [
+        "退热用药共识 2009"
+      ],
+      "summary": "发表于《中国实用儿科杂志》2009 年第 24 卷第 6 期，覆盖儿童感冒与退热用药，包括对乙酰氨基酚、布洛芬的剂量与阿司匹林禁忌。",
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中国实用儿科杂志 2009;24(6)"
+        },
+        {
+          "k": "性质",
+          "v": "专家共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "共识",
+          "title": "儿童呼吸安全用药专家共识：感冒和退热用药",
+          "journal": "中国实用儿科杂志",
+          "year": 2009
+        }
+      ]
+    },
+    {
+      "id": "REF-GINA2026",
+      "type": "Reference",
+      "name": "全球哮喘防治创议（GINA）2026",
+      "summary": "Global Initiative for Asthma 2026 年更新版，覆盖成人、青少年与 6–11 岁儿童哮喘的定义、诊断、分级治疗、急性发作与长期管理。",
+      "aliases": [
+        "GINA 2026",
+        "GINA2026"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "Global Initiative for Asthma · 2026"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "全球哮喘防治创议（GINA）2026",
+          "journal": "Global Initiative for Asthma",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "id": "REF-BTS-SDB2023",
+      "type": "Reference",
+      "name": "BTS 儿童睡眠呼吸障碍指南 2023",
+      "summary": "British Thoracic Society 2023 年儿童睡眠呼吸障碍诊断与监测指南，涵盖问卷、脉氧、CRSS、PSG、家庭监测与术前评估。",
+      "aliases": [
+        "BTS SDB 2023",
+        "BTS 2023"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "Thorax · 2023"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "BTS 儿童睡眠呼吸障碍指南 2023",
+          "journal": "Thorax",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "id": "REF-NICE-QS122",
+      "type": "Reference",
+      "name": "NICE QS122 儿童毛细支气管炎质量标准 2016",
+      "summary": "NICE 毛细支气管炎质量标准，含抗生素使用、自限性说明、家庭安全信息与重症识别要点。",
+      "aliases": [
+        "NICE QS122",
+        "NICE 2016"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "NICE · 2016"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "质量标准",
+          "title": "NICE QS122 儿童毛细支气管炎质量标准 2016",
+          "journal": "NICE",
+          "year": 2016
+        }
+      ]
+    },
+    {
+      "id": "REF-ASTHMA2004",
+      "type": "Reference",
+      "name": "儿童支气管哮喘防治常规（试行）2004",
+      "summary": "中华医学会儿科学分会呼吸学组 2003 年修订、2004 年发表的儿童哮喘防治常规，含定义、诊断、分期与治疗。",
+      "aliases": [
+        "哮喘常规 2004",
+        "儿童哮喘 2004"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中华儿科杂志 · 2004"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童支气管哮喘防治常规（试行）2004",
+          "journal": "中华儿科杂志",
+          "year": 2004
+        }
+      ]
+    },
+    {
+      "id": "REF-ASTHMA-SEVERE2004",
+      "type": "Reference",
+      "name": "哮喘危重状态的诊断和治疗 2004",
+      "summary": "儿童哮喘危重状态的识别与处理文献，含危重评估、氧疗、支气管舒张剂与全身激素使用。",
+      "aliases": [
+        "哮喘危重 2004"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中华儿科杂志 · 2004"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "哮喘危重状态的诊断和治疗 2004",
+          "journal": "中华儿科杂志",
+          "year": 2004
+        }
+      ]
+    },
+    {
+      "id": "REF-ASTHMA-INTL2012",
+      "type": "Reference",
+      "name": "儿童哮喘国际共识 2012",
+      "summary": "iCAALL 2012 年儿童哮喘国际共识中译本，强调疾病控制、患者教育、诱因回避、定期评估与药物治疗。",
+      "aliases": [
+        "儿童哮喘国际共识"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中华儿科杂志 · 2012"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童哮喘国际共识 2012",
+          "journal": "中华儿科杂志",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "id": "REF-ASTHMA-INTL-NOTES2012",
+      "type": "Reference",
+      "name": "解读 2012 年儿童哮喘国际共识",
+      "summary": "对 2012 年儿童哮喘国际共识的解读，补充诊断、评估与长期管理要点。",
+      "aliases": [
+        "国际共识解读 2012"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中华儿科杂志 · 2012"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "解读 2012 年儿童哮喘国际共识",
+          "journal": "中华儿科杂志",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "id": "REF-CC2008",
+      "type": "Reference",
+      "name": "儿童慢性咳嗽诊断与治疗指南（试行）2008",
+      "summary": "中华医学会儿科学分会呼吸学组 2008 年发表的儿童慢性咳嗽诊治指南，含定义、年龄相关病因、诊断程序与治疗原则。",
+      "aliases": [
+        "慢性咳嗽 2008",
+        "慢性咳嗽指南"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中华儿科杂志 · 2008"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童慢性咳嗽诊断与治疗指南（试行）2008",
+          "journal": "中华儿科杂志",
+          "year": 2008
+        }
+      ]
+    },
+    {
+      "id": "REF-RRTI2008",
+      "type": "Reference",
+      "name": "反复呼吸道感染的临床概念和处理原则 2008",
+      "summary": "中华医学会儿科学分会呼吸学组 2008 年发表的反复呼吸道感染概念与处理原则，含上/下呼吸道感染分类、判断条件与处理。",
+      "aliases": [
+        "反复呼吸道感染 2008",
+        "反复感染 2008"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中华儿科杂志 · 2008"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "反复呼吸道感染的临床概念和处理原则 2008",
+          "journal": "中华儿科杂志",
+          "year": 2008
+        }
+      ]
+    },
+    {
+      "id": "REF-BO2012",
+      "type": "Reference",
+      "name": "儿童闭塞性细支气管炎的诊断与治疗建议 2012",
+      "summary": "中华医学会儿科学分会呼吸学组 2012 年发表的儿童闭塞性细支气管炎诊断与治疗建议，含病因、临床诊断、影像、肺功能与治疗。",
+      "aliases": [
+        "BO 2012",
+        "闭塞性细支气管炎 2012"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中华儿科杂志 · 2012"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童闭塞性细支气管炎的诊断与治疗建议 2012",
+          "journal": "中华儿科杂志",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "id": "REF-PFT2014",
+      "type": "Reference",
+      "name": "儿童肺功能检测及评估专家共识 2014",
+      "summary": "儿童肺功能检测及评估专家共识，含肺通气功能、支气管舒张试验与临床判读。",
+      "aliases": [
+        "肺功能 2014",
+        "儿童肺功能共识"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "临床儿科杂志 · 2014"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "共识",
+          "title": "儿童肺功能检测及评估专家共识 2014",
+          "journal": "临床儿科杂志",
+          "year": 2014
+        }
+      ]
+    },
+    {
+      "id": "REF-NEB2012",
+      "type": "Reference",
+      "name": "儿童常见呼吸道疾病雾化吸入治疗专家共识 2012",
+      "summary": "儿童常见呼吸道疾病雾化吸入治疗专家共识，含雾化装置、常用药物、哮喘/毛细支气管炎/急性支气管炎等方案与护理要点。",
+      "aliases": [
+        "雾化共识 2012",
+        "儿童雾化 2012"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中国实用儿科杂志 · 2012"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "共识",
+          "title": "儿童常见呼吸道疾病雾化吸入治疗专家共识 2012",
+          "journal": "中国实用儿科杂志",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "id": "REF-NEB-STEROID2014",
+      "type": "Reference",
+      "name": "糖皮质激素雾化吸入疗法在儿科应用的专家共识（2014 修订）",
+      "summary": "糖皮质激素雾化吸入疗法在儿科应用的专家共识（2014 年修订版），含适应证、药物选择、剂量与注意事项。",
+      "aliases": [
+        "激素雾化 2014",
+        "雾化激素 2014"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "临床儿科杂志 · 2014"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "共识",
+          "title": "糖皮质激素雾化吸入疗法在儿科应用的专家共识（2014 修订）",
+          "journal": "临床儿科杂志",
+          "year": 2014
+        }
+      ]
+    },
+    {
+      "id": "D_URI",
+      "type": "Disease",
+      "name": "急性上呼吸道感染",
+      "summary": "鼻、咽、喉的急性感染，儿童最常见，多为病毒性、自限性；护理重点在症状观察、退热、补液与交叉感染预防。",
+      "aliases": [
+        "上感",
+        "普通感冒",
+        "acute URI"
+      ],
+      "details": [
+        {
+          "k": "常见病原",
+          "v": "以病毒为主，不应常规使用抗菌药物。",
+          "quote": "由于大部分上呼吸道感染系病毒感染，故不应滥用抗菌药物",
+          "src": "REF-RRTI2008",
+          "page": 1
+        },
+        {
+          "k": "照护重点",
+          "v": "护理恰当、营养与卫生习惯、预防交叉感染是反复上呼吸道感染处理原则的一部分。",
+          "quote": "养成良好的卫生习惯、预防交叉感染",
+          "src": "REF-RRTI2008",
+          "page": 1
+        }
+      ],
+      "resources": [
+        {
+          "type": "ppt",
+          "title": "急性上呼吸道感染教学课件",
+          "note": "待客户提供"
+        }
+      ]
+    },
+    {
+      "id": "URI_P_VIRUS",
+      "type": "Pathogen",
+      "name": "呼吸道病毒",
+      "summary": "鼻病毒、呼吸道合胞病毒、流感/副流感病毒、腺病毒等是急性上呼吸道感染的常见病原。",
+      "details": [
+        {
+          "k": "病原构成",
+          "v": "大部分上呼吸道感染由病毒引起。",
+          "quote": "由于大部分上呼吸道感染系病毒感染，故不应滥用抗菌药物",
+          "src": "REF-RRTI2008",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "URI_S_FEVER",
+      "type": "SymptomSign",
+      "name": "发热",
+      "summary": "上呼吸道感染常伴发热；退热以患儿舒适为目标，首选对乙酰氨基酚或布洛芬。",
+      "details": [
+        {
+          "k": "退热选择",
+          "v": "儿童最适退热药为对乙酰氨基酚和布洛芬。",
+          "quote": "目前认为最适于儿童使用的解热镇痛药为对乙酰氨基酚和布洛芬",
+          "src": "REF-ANTIPY",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "URI_S_NASAL",
+      "type": "SymptomSign",
+      "name": "鼻塞流涕",
+      "summary": "普通感冒常见鼻塞、流涕、打喷嚏；可用含伪麻黄碱制剂缓解，婴儿慎用局部减充血剂。",
+      "details": [
+        {
+          "k": "对症处理",
+          "v": "普通感冒鼻塞、流涕可用含伪麻黄碱制剂缓解，婴儿慎用局部减充血剂。",
+          "quote": "普通感冒或存在鼻塞、流涕时，可用含伪麻黄碱制剂缓解鼻塞和保持呼吸道通畅。婴儿应慎用局部减充血剂。",
+          "src": "REF-ANTIPY",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "URI_S_COUGH",
+      "type": "SymptomSign",
+      "name": "咳嗽",
+      "summary": "上呼吸道感染可引起急性咳嗽；儿童应少用镇咳药，多痰或肺淤血时禁用。",
+      "details": [
+        {
+          "k": "用药边界",
+          "v": "儿童一般少用镇咳药；多痰或肺淤血患儿禁用。",
+          "quote": "儿童一般应少用镇咳药，多痰或肺淤血患儿应禁用",
+          "src": "REF-ANTIPY",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "URI_NA_SYMPTOM",
+      "type": "NursingAssessment",
+      "name": "症状与用药评估",
+      "summary": "评估发热程度、精神状态、补水与既往用药，避免多种退热药叠加或掩盖病情。",
+      "details": [
+        {
+          "k": "评估要点",
+          "v": "解热镇痛药属对症治疗，诊断不明时慎用；应避免多种退热药叠加。",
+          "quote": "解热镇痛药属对症治疗，有时可因用药掩盖了症状而影响诊断，故对诊断不明的小儿应慎重使用",
+          "src": "REF-ANTIPY",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "URI_NM_FEVER",
+      "type": "NursingMeasure",
+      "name": "发热护理",
+      "summary": "按体重给药、避免多种退热药叠加，观察精神反应与补水情况。",
+      "details": [
+        {
+          "k": "给药原则",
+          "v": "避免同时服用多种解热镇痛药，可按年龄体重计算药量。",
+          "quote": "应避免同时服用多种解热镇痛药，可采用交替给药的方式退热，增加退热疗效",
+          "src": "REF-ANTIPY",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "URI_NM_HYGIENE",
+      "type": "NursingMeasure",
+      "name": "手卫生与呼吸道隔离",
+      "summary": "养成卫生习惯、注意手卫生与咳嗽礼仪，减少家庭和托幼机构交叉感染。",
+      "details": [
+        {
+          "k": "预防交叉感染",
+          "v": "养成良好的卫生习惯可预防交叉感染。",
+          "quote": "养成良好的卫生习惯、预防交叉感染",
+          "src": "REF-RRTI2008",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "URI_T_SYMPTOM",
+      "type": "Treatment",
+      "name": "对症治疗",
+      "summary": "以退热、缓解鼻塞流涕、补液和休息为主；不常规使用抗菌药物。",
+      "details": [
+        {
+          "k": "治疗定位",
+          "v": "解热镇痛药属对症治疗，诊断不明时应慎用。",
+          "quote": "解热镇痛药属对症治疗，有时可因用药掩盖了症状而影响诊断，故对诊断不明的小儿应慎重使用",
+          "src": "REF-ANTIPY",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "URI_M_PARA",
+      "type": "Drug",
+      "name": "对乙酰氨基酚",
+      "summary": "儿童常用退热药；常规口服 10–15 mg/kg，每 4–6 小时 1 次，疗程不超过 5 天。",
+      "details": [
+        {
+          "k": "常规剂量",
+          "v": "口服每次 10–15 mg/kg，每 4–6 小时 1 次；3–12 岁每 24 小时不超过 5 次，疗程不超过 5 天。",
+          "quote": "儿童常规剂量：口服给药，每次10～15 mg/kg，或每日1.5 g/m2，每4～6 h 1次。3～12 岁小儿每24 h 不超过5 次，疗程不超过5 d。",
+          "src": "REF-ANTIPY",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "URI_M_IBU",
+      "type": "Drug",
+      "name": "布洛芬",
+      "summary": "儿童常用退热药；推荐 5–10 mg/kg，每 6–8 小时 1 次，6 个月以上可用。",
+      "details": [
+        {
+          "k": "常规剂量",
+          "v": "推荐剂量 5–10 mg/kg，每 6–8 小时 1 次；美国允许 6 个月以上儿童使用。",
+          "quote": "布洛芬的推荐剂量为5～10 mg/ kg ，6～8 h 1 次。美国允许6 个月以上儿童使用",
+          "src": "REF-ANTIPY",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "URI_PR_HYGIENE",
+      "type": "Prevention",
+      "name": "卫生习惯与交叉感染预防",
+      "summary": "手卫生、咳嗽礼仪、通风与避免接触呼吸道感染者。",
+      "details": [
+        {
+          "k": "预防要点",
+          "v": "养成良好的卫生习惯、预防交叉感染。",
+          "quote": "养成良好的卫生习惯、预防交叉感染",
+          "src": "REF-RRTI2008",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "D_BRON",
+      "type": "Disease",
+      "name": "急性支气管炎",
+      "summary": "支气管黏膜的急性炎症，多在呼吸道感染后出现咳嗽、咳痰，部分伴喘息；以对症与祛痰为主。",
+      "details": [
+        {
+          "k": "常见诱因",
+          "v": "多由反复上呼吸道感染治疗不当、病情向下蔓延所致，多与致病微生物有关。",
+          "quote": "多由于反复上呼吸道感染治疗不当，使病情向下蔓延所致。大多也是致病微生物引起",
+          "src": "REF-RRTI2008",
+          "page": 2
+        },
+        {
+          "k": "临床线索",
+          "v": "伴喘息或咳痰的急性支气管炎是雾化治疗讨论的常见情形。",
+          "quote": "伴喘息的急性支气管炎/肺炎",
+          "src": "REF-NEB2012",
+          "page": 3
+        }
+      ],
+      "resources": [
+        {
+          "type": "ppt",
+          "title": "急性支气管炎教学课件",
+          "note": "待客户提供"
+        }
+      ]
+    },
+    {
+      "id": "BRON_P_MICROBE",
+      "type": "Pathogen",
+      "name": "呼吸道病原微生物",
+      "summary": "病毒、细菌、支原体等均可参与，需结合临床与病原学判断。",
+      "details": [
+        {
+          "k": "病原特点",
+          "v": "反复气管支气管炎大多由致病微生物引起。",
+          "quote": "大多也是致病微生物引起",
+          "src": "REF-RRTI2008",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "BRON_S_COUGH",
+      "type": "SymptomSign",
+      "name": "咳嗽",
+      "summary": "主要表现，可为干咳或伴痰；儿童镇咳药应少用。",
+      "details": [
+        {
+          "k": "镇咳边界",
+          "v": "儿童一般少用镇咳药，多痰时禁用。",
+          "quote": "儿童一般应少用镇咳药，多痰或肺淤血患儿应禁用",
+          "src": "REF-ANTIPY",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "BRON_S_SPUTUM",
+      "type": "SymptomSign",
+      "name": "咳痰",
+      "summary": "痰液黏稠不易咳出时，祛痰药与雾化吸入有助于排痰。",
+      "details": [
+        {
+          "k": "排痰处理",
+          "v": "雾化吸入袪痰药物有利于痰液排出。",
+          "quote": "雾化吸入袪痰药物有利于痰液排出",
+          "src": "REF-NEB2012",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "BRON_S_WHEEZE",
+      "type": "SymptomSign",
+      "name": "喘息",
+      "summary": "部分急性支气管炎患儿伴喘息，雾化方案需与哮喘/毛细支气管炎鉴别。",
+      "details": [
+        {
+          "k": "伴喘息",
+          "v": "伴喘息的急性支气管炎/肺炎是雾化治疗讨论的情形之一。",
+          "quote": "伴喘息的急性支气管炎/肺炎",
+          "src": "REF-NEB2012",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "BRON_NA_RESP",
+      "type": "NursingAssessment",
+      "name": "咳嗽与痰液评估",
+      "summary": "先区分咳嗽性质与痰的性状，再选择祛痰药，避免盲目镇咳。",
+      "details": [
+        {
+          "k": "评估先行",
+          "v": "宜先查明咳嗽、咳痰原因，区别咳嗽性质和痰的性状，有针对性地选择祛痰药。",
+          "quote": "宜先查明咳嗽、咳痰的原因，区别咳嗽性质和痰的性状，有针对性地选择祛痰药",
+          "src": "REF-ANTIPY",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "BRON_NM_NEB",
+      "type": "NursingMeasure",
+      "name": "雾化吸入护理",
+      "summary": "雾化前评估、体位与装置选择，雾化后拍背排痰并观察反应。",
+      "details": [
+        {
+          "k": "雾化目的",
+          "v": "雾化吸入袪痰药物有利于痰液排出。",
+          "quote": "雾化吸入袪痰药物有利于痰液排出",
+          "src": "REF-NEB2012",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "BRON_T_NEB",
+      "type": "Treatment",
+      "name": "雾化吸入治疗",
+      "summary": "用于稀释痰液、辅助排痰；药物与剂量按共识选择。",
+      "details": [
+        {
+          "k": "适应证",
+          "v": "雾化吸入袪痰药物有利于痰液排出。",
+          "quote": "雾化吸入袪痰药物有利于痰液排出",
+          "src": "REF-NEB2012",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "BRON_M_AMBROXOL",
+      "type": "Drug",
+      "name": "氨溴索",
+      "summary": "黏液调节剂，可稀释痰液、促进纤毛运动；有口服与雾化等剂型，按年龄体重给药。",
+      "details": [
+        {
+          "k": "作用",
+          "v": "氨溴索可稀释痰液并促进排痰。",
+          "quote": "可使痰中的黏多糖纤维断裂从而稀释痰液，并通过抑制糖蛋白合成而降低痰黏度",
+          "src": "REF-ANTIPY",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "BRON_PR_HYGIENE",
+      "type": "Prevention",
+      "name": "呼吸道感染预防",
+      "summary": "减少反复上呼吸道感染、及时处理鼻咽部病灶，避免病情向下蔓延。",
+      "details": [
+        {
+          "k": "预防链条",
+          "v": "反复上呼吸道感染治疗不当可使病情向下蔓延。",
+          "quote": "多由于反复上呼吸道感染治疗不当，使病情向下蔓延所致",
+          "src": "REF-RRTI2008",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "D_BCH",
+      "type": "Disease",
+      "name": "毛细支气管炎",
+      "summary": "婴幼儿常见的病毒性下呼吸道感染，以喘息、咳嗽和呼吸费力为主；多为自限性，治疗以支持与家庭安全信息为核心。",
+      "aliases": [
+        "毛细支气管炎",
+        "bronchiolitis",
+        "RSV 下呼吸道感染"
+      ],
+      "details": [
+        {
+          "k": "病原与抗生素边界",
+          "v": "毛细支气管炎由病毒感染引起，不应使用抗生素治疗。",
+          "quote": "Bronchiolitis is caused by a viral infection so antibiotics should not be used as treatment.",
+          "src": "REF-NICE-QS122",
+          "page": 4
+        },
+        {
+          "k": "自然病程",
+          "v": "多数患儿 5 天内呼吸与喂养好转，咳嗽可能持续约 3 周或更久。",
+          "quote": "In most children, bronchiolitis is mild and their breathing and feeding will get better within 5 days, though their cough may take longer to go (usually around 3 weeks, but sometimes it can be longer).",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        }
+      ],
+      "resources": [
+        {
+          "type": "ppt",
+          "title": "毛细支气管炎教学课件",
+          "note": "待客户提供"
+        }
+      ]
+    },
+    {
+      "id": "BCH_P_RSV",
+      "type": "Pathogen",
+      "name": "呼吸道合胞病毒",
+      "summary": "毛细支气管炎最常见病原，80% 以上由 RSV 引起。",
+      "details": [
+        {
+          "k": "病原占比",
+          "v": "毛细支气管炎 80% 以上由呼吸道合胞病毒感染所致。",
+          "quote": "毛细支气管炎80%以上由呼吸道合胞病毒感染所致",
+          "src": "REF-NEB2012",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "BCH_S_WHEEZE",
+      "type": "SymptomSign",
+      "name": "喘息",
+      "summary": "婴幼儿首次喘息发作常为毛细支气管炎，而非哮喘。",
+      "details": [
+        {
+          "k": "与哮喘鉴别",
+          "v": "12 月龄前首次喘息通常由毛细支气管炎引起，不是哮喘。",
+          "quote": "A first episode of wheezing before age 12 months is usually due to bronchiolitis, not asthma.",
+          "src": "REF-GINA2026",
+          "page": 199
+        }
+      ]
+    },
+    {
+      "id": "BCH_S_COUGH",
+      "type": "SymptomSign",
+      "name": "咳嗽",
+      "summary": "咳嗽可能持续约 3 周或更久，是家长最常问的残留症状。",
+      "details": [
+        {
+          "k": "咳嗽病程",
+          "v": "咳嗽通常约 3 周，有时更久。",
+          "quote": "though their cough may take longer to go (usually around 3 weeks, but sometimes it can be longer)",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "BCH_S_FEEDING",
+      "type": "SymptomSign",
+      "name": "喂养困难与脱水",
+      "summary": "吃奶量降到正常的一半到四分之三，或 12 小时无湿尿布，提示可能脱水。",
+      "details": [
+        {
+          "k": "脱水信号",
+          "v": "吃奶明显减少或 12 小时无湿尿布提示脱水。",
+          "quote": "not taking in enough feeds (half to three quarters of normal, or no wet nappy for 12 hours) – these are signs they might be dehydrated",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "BCH_S_APNEA",
+      "type": "SymptomSign",
+      "name": "呼吸暂停",
+      "summary": "呼吸暂停超过 10 秒是需要立即就医的危险信号。",
+      "details": [
+        {
+          "k": "危险信号",
+          "v": "呼吸暂停超过 10 秒需立即就医。",
+          "quote": "pauses in their breathing for more than 10 seconds (apnoea)",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "BCH_S_CYANOSIS",
+      "type": "SymptomSign",
+      "name": "发绀",
+      "summary": "口唇内侧或舌下发蓝提示缺氧，需立即就医。",
+      "details": [
+        {
+          "k": "缺氧信号",
+          "v": "口唇内侧或舌下发蓝是缺氧信号。",
+          "quote": "skin inside the lips or under the tongue turning blue (cyanosis)",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "BCH_NA_RESP",
+      "type": "NursingAssessment",
+      "name": "呼吸费力评估",
+      "summary": "观察呼吸做功：呻吟、鼻翼扇动、肋间凹陷、用腹部呼吸。",
+      "details": [
+        {
+          "k": "呼吸做功",
+          "v": "呼吸变费力可表现为呻吟、鼻翼扇动、肋间凹陷或腹式呼吸。",
+          "quote": "breathing becoming harder work – this may mean they are making an 'effort noise' every time they breathe out (often called grunting), flaring their nostrils, their chest might 'suck in' between the ribs, or they may use their stomach to breathe",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "BCH_NA_FEEDING",
+      "type": "NursingAssessment",
+      "name": "喂养与脱水评估",
+      "summary": "记录吃奶量、尿布次数与精神状态，识别脱水与疲劳。",
+      "details": [
+        {
+          "k": "评估要点",
+          "v": "吃奶量、湿尿布与精神反应是家庭观察重点。",
+          "quote": "not taking in enough feeds (half to three quarters of normal, or no wet nappy for 12 hours) – these are signs they might be dehydrated",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "BCH_NM_FEEDING",
+      "type": "NursingMeasure",
+      "name": "喂养支持",
+      "summary": "少量多次喂养，保持鼻腔通畅；喂养困难加重时及时就医。",
+      "details": [
+        {
+          "k": "喂养预期",
+          "v": "多数患儿 5 天内呼吸与喂养好转，可据此安抚家长并安排复诊。",
+          "quote": "In most children, bronchiolitis is mild and their breathing and feeding will get better within 5 days",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "BCH_NM_SAFETY",
+      "type": "NursingMeasure",
+      "name": "家庭安全信息",
+      "summary": "向家长说明自然病程、危险信号与何时立即就医。",
+      "details": [
+        {
+          "k": "安全信息",
+          "v": "家长需知道预期病程与需要立即求助的信号。",
+          "quote": "Parents and carers of children with bronchiolitis are given key safety information about what to expect and when to be concerned if caring for the child at home.",
+          "src": "REF-NICE-QS122",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "id": "BCH_T_SUPPORTIVE",
+      "type": "Treatment",
+      "name": "支持治疗",
+      "summary": "无特效药；以喂养、补液、鼻腔清理和退热等支持治疗为主。",
+      "details": [
+        {
+          "k": "治疗原则",
+          "v": "多数无需药物，因疾病通常自限；感冒样症状可用对乙酰氨基酚或布洛芬缓解。",
+          "quote": "In most cases, medication is not needed to manage bronchiolitis because it is usually self-limiting",
+          "src": "REF-NICE-QS122",
+          "page": 6
+        },
+        {
+          "k": "对症药物",
+          "v": "没有治愈毛细支气管炎的药物，普通感冒药可缓解症状。",
+          "quote": "There are no medicines that can cure bronchiolitis, but the normal medicines you would give for a cold (like paracetamol or ibuprofen) can help make the symptoms better.",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "BCH_T_HTS",
+      "type": "Treatment",
+      "name": "3% 高渗盐水雾化",
+      "summary": "可缩短住院时间、降低症状评分；轻症每日 3–4 次，重症按方案连续雾化后改为每日 3–4 次。",
+      "details": [
+        {
+          "k": "证据与方案",
+          "v": "3% 高渗盐水可缩短住院时间并降低症状评分严重度。",
+          "quote": "3%高渗盐水能有效缩短急性毛细支气管炎患儿住院时间，有效降低毛细支气管炎患儿临床症状评分的严重度。",
+          "src": "REF-NEB2012",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "BCH_PR_SMOKE",
+      "type": "Prevention",
+      "name": "避免烟草烟雾",
+      "summary": "家庭内不吸烟，减少烟雾暴露对气道的刺激。",
+      "details": [
+        {
+          "k": "烟雾暴露",
+          "v": "吸烟会加重毛细支气管炎症状，家中应禁烟。",
+          "quote": "Smoking can make their bronchiolitis symptoms worse, so do not smoke in your house.",
+          "src": "REF-NICE-QS122",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "id": "BCH_C_RESP_FAILURE",
+      "type": "Complication",
+      "name": "呼吸衰竭与呼吸暂停",
+      "summary": "呼吸暂停、发绀、极度疲惫提示病情危重，需紧急处理。",
+      "details": [
+        {
+          "k": "危重信号",
+          "v": "呼吸暂停超过 10 秒是需要立即就医的危险信号。",
+          "quote": "pauses in their breathing for more than 10 seconds (apnoea)",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "id": "D_ASTHMA",
+      "type": "Disease",
+      "name": "支气管哮喘",
+      "summary": "以慢性气道炎症、气道高反应性和可变气流受限为特征的儿童常见慢性呼吸道疾病；管理核心是长期控制、急性发作识别与患者教育。",
+      "aliases": [
+        "哮喘",
+        "asthma"
+      ],
+      "details": [
+        {
+          "k": "定义（中文常规）",
+          "v": "哮喘是多种细胞和细胞组分参与的气道慢性炎症性疾患。",
+          "quote": "支气管哮喘是由多种细胞(如嗜酸性粒细胞、肥大细胞、T淋巴细胞、中性粒细胞及气道上皮细胞等)和细胞组分共同参与的气道慢性炎症性疾患。",
+          "src": "REF-ASTHMA2004",
+          "page": 1
+        },
+        {
+          "k": "定义（GINA）",
+          "v": "哮喘是一种异质性疾病，通常以慢性气道炎症为特征。",
+          "quote": "Asthma is a heterogeneous disease, usually characterized by chronic airway inflammation.",
+          "src": "REF-GINA2026",
+          "page": 26
+        }
+      ],
+      "resources": [
+        {
+          "type": "ppt",
+          "title": "支气管哮喘教学课件",
+          "note": "待客户提供"
+        }
+      ]
+    },
+    {
+      "id": "ASTH_C_TRIGGER",
+      "type": "Cause",
+      "name": "诱因与过敏原",
+      "summary": "变应原、冷空气、理化刺激、病毒性呼吸道感染和运动均可诱发哮喘症状。",
+      "details": [
+        {
+          "k": "常见诱因",
+          "v": "哮喘发作多与变应原、冷空气、理化刺激、病毒性上下呼吸道感染和运动有关。",
+          "quote": "多与接触变应原、冷空气、物理或化学性刺激、病毒性上、下呼吸道感染、运动等有关",
+          "src": "REF-ASTHMA2004",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_S_WHEEZE",
+      "type": "SymptomSign",
+      "name": "喘息",
+      "summary": "反复发作的喘息，常在夜间和（或）清晨发作或加剧。",
+      "details": [
+        {
+          "k": "典型表现",
+          "v": "反复发作的喘息、气促、胸闷、咳嗽，夜间或清晨加重。",
+          "quote": "出现反复发作的喘息、气促、胸闷、咳嗽等症状,常在夜间和(或)清晨发作或加剧",
+          "src": "REF-ASTHMA2004",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_S_COUGH",
+      "type": "SymptomSign",
+      "name": "咳嗽",
+      "summary": "可为典型哮喘表现，也可为咳嗽变异性哮喘的唯一表现。",
+      "details": [
+        {
+          "k": "咳嗽变异型",
+          "v": "持续咳嗽超过 1 个月，常在夜间或清晨发作，运动、冷空气或特殊气味后加重。",
+          "quote": "持续咳嗽>1月,常在夜间和(或)清晨发作,运动、遇冷空气或嗅到特殊气味后加重,痰少",
+          "src": "REF-ASTHMA2004",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_S_DYSPNEA",
+      "type": "SymptomSign",
+      "name": "气促",
+      "summary": "发作时气促，可伴呼气相延长和哮鸣音。",
+      "details": [
+        {
+          "k": "发作特征",
+          "v": "哮喘发作时出现气促，双肺可闻及呼气相为主的哮鸣音。",
+          "quote": "发作时双肺可闻及散在或弥漫性以呼气相为主的哮鸣音,呼气相延长",
+          "src": "REF-ASTHMA2004",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_E_SPIRO",
+      "type": "Exam",
+      "name": "肺功能",
+      "summary": "所有哮喘患者（除学龄前或危及生命发作外）均强烈建议做肺功能检查。",
+      "details": [
+        {
+          "k": "诊断价值",
+          "v": "肺功能（无 spirometry 时用峰流）强烈推荐用于所有患者，并在出院前复查。",
+          "quote": "Lung function measurement using spirometry (peak flow if spirometry is not available) is strongly recommended for all patients (except preschool children, or life-threatening presentations), and again before discharge.",
+          "src": "REF-GINA2026",
+          "page": 22
+        },
+        {
+          "k": "评估作用",
+          "v": "肺功能检测能确定并量化呼吸系统功能的缺陷和异常。",
+          "quote": "肺功能检测是临床胸、肺疾病及呼吸生理评估的重要内容，能够确定并量化呼吸系统功能的缺陷和异常",
+          "src": "REF-PFT2014",
+          "page": 1
+        }
+      ],
+      "aliases": [
+        "spirometry",
+        "肺功能检查"
+      ]
+    },
+    {
+      "id": "ASTH_E_PEF",
+      "type": "Exam",
+      "name": "峰流速与支气管舒张试验",
+      "summary": "5 岁以上可测 PEF/FEV1，支气管舒张后上升 ≥15% 支持诊断。",
+      "details": [
+        {
+          "k": "舒张试验",
+          "v": "治疗前后测 PEF 或 FEV1，上升 ≥15% 为阳性。",
+          "quote": "5岁以上患儿若有条件可在治疗前后测呼气峰流速(PEF)或第1秒用力呼气容积(FEV1),治疗后上升≥15%者为阳性。",
+          "src": "REF-ASTHMA2004",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_E_ALLERGY",
+      "type": "Exam",
+      "name": "过敏原检测",
+      "summary": "过敏原检测阳性可作为咳嗽变异性哮喘的辅助诊断依据。",
+      "details": [
+        {
+          "k": "辅助诊断",
+          "v": "个人或家族过敏史、过敏原检测阳性可辅助诊断咳嗽变异性哮喘。",
+          "quote": "有个人或家族过敏史、家族哮喘病史,过敏原(变应原)检测阳性可作辅助诊断",
+          "src": "REF-ASTHMA2004",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_NA_CONTROL",
+      "type": "NursingAssessment",
+      "name": "分期与控制评估",
+      "summary": "按临床表现和肺功能分为急性发作期、慢性持续期和临床缓解期，据此调整护理与用药。",
+      "details": [
+        {
+          "k": "分期",
+          "v": "哮喘全过程分为急性发作期、慢性持续期和临床缓解期。",
+          "quote": "根据患儿临床表现和肺功能,将哮喘全过程划分为急性发作期(exacerbation)、慢性持续期(persistent)及临床缓解期(remission)。",
+          "src": "REF-ASTHMA2004",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_NA_INHALER",
+      "type": "NursingAssessment",
+      "name": "吸入技术与依从性评估",
+      "summary": "每次随访检查吸入技术、依从性和诱因暴露。",
+      "details": [
+        {
+          "k": "评估频率",
+          "v": "应频繁检查吸入技术与依从性，并及时纠正。",
+          "quote": "Check inhaler technique and adherence frequently; correct as needed.",
+          "src": "REF-GINA2026",
+          "page": 62
+        }
+      ]
+    },
+    {
+      "id": "ASTH_NM_INHALER",
+      "type": "NursingMeasure",
+      "name": "吸入技术训练",
+      "summary": "吸入技术决定药物是否真正到达气道，需反复示教与回示。",
+      "details": [
+        {
+          "k": "训练要点",
+          "v": "提供吸入技术训练至关重要，因为技术常不正确。",
+          "quote": "Provide inhaler skills training: this is essential for medications to be effective, but technique is often incorrect.",
+          "src": "REF-GINA2026",
+          "page": 75
+        }
+      ]
+    },
+    {
+      "id": "ASTH_NM_ACTION",
+      "type": "NursingMeasure",
+      "name": "书面哮喘行动计划",
+      "summary": "让患儿/家长知道症状加重时如何识别、加药和求助。",
+      "details": [
+        {
+          "k": "行动计划",
+          "v": "提供书面哮喘行动计划，帮助患者/照护者识别并应对症状加重。",
+          "quote": "Provide a written asthma action plan (Box 9-2, p.174) so the patient/caregiver knows how to recognize and respond if symptoms worsen.",
+          "src": "REF-GINA2026",
+          "page": 37
+        },
+        {
+          "k": "行动计划形式",
+          "v": "普遍推荐使用书面的个体化管理计划（哮喘行动计划）。",
+          "quote": "普遍推荐使用一个书面的个体化的管理计划，叫做“哮喘行动计划”。",
+          "src": "REF-ASTHMA-INTL-NOTES2012",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "ASTH_NM_TRIGGER",
+      "type": "NursingMeasure",
+      "name": "诱因回避与教育",
+      "summary": "识别并回避变应原，减少症状触发。",
+      "details": [
+        {
+          "k": "回避诱因",
+          "v": "确定并回避变应原十分重要。",
+          "quote": "确定并回避变应原也是十分重要的。",
+          "src": "REF-ASTHMA-INTL2012",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_T_ICS",
+      "type": "Treatment",
+      "name": "吸入糖皮质激素",
+      "summary": "含 ICS 的药物是所有哮喘严重度患者的治疗基石。",
+      "details": [
+        {
+          "k": "治疗基石",
+          "v": "含 ICS 的药物是所有哮喘患者（不论严重度）的治疗基石。",
+          "quote": "Patients in many regions lack access to inhaled corticosteroid (ICS)-containing medications, which are the cornerstone of care for all patients with asthma, regardless of its severity.",
+          "src": "REF-GINA2026",
+          "page": 16
+        }
+      ],
+      "aliases": [
+        "ICS",
+        "吸入激素"
+      ]
+    },
+    {
+      "id": "ASTH_T_SABA",
+      "type": "Treatment",
+      "name": "速效 β2 受体激动剂",
+      "summary": "哮喘/喘息急性发作的首选药物，常用沙丁胺醇、特布他林。",
+      "details": [
+        {
+          "k": "首选地位",
+          "v": "速效 β2 受体激动剂是哮喘/喘息急性发作的首选药物。",
+          "quote": "是哮喘/喘息急性发作的首选药物，也可用于预防运动性哮喘",
+          "src": "REF-NEB2012",
+          "page": 1
+        }
+      ],
+      "aliases": [
+        "SABA",
+        "沙丁胺醇类"
+      ]
+    },
+    {
+      "id": "ASTH_T_OCS",
+      "type": "Treatment",
+      "name": "全身糖皮质激素",
+      "summary": "儿童危重哮喘的一线药物，应尽早使用；好转后改口服并逐渐减量。",
+      "details": [
+        {
+          "k": "一线地位",
+          "v": "全身糖皮质激素是儿童危重哮喘治疗的一线药物，应尽早使用。",
+          "quote": "全身应用糖皮质激素作为儿童危重哮喘治疗的一线药物,应尽早使用。",
+          "src": "REF-ASTHMA-SEVERE2004",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "ASTH_T_O2",
+      "type": "Treatment",
+      "name": "氧疗",
+      "summary": "危重哮喘均有低氧血症，需湿化高浓度氧，维持 SpO2 ≥0.95。",
+      "details": [
+        {
+          "k": "氧疗目标",
+          "v": "所有危重哮喘患儿均存在低氧血症，需湿化高浓度氧，维持氧饱和度 ≥0.95。",
+          "quote": "所有危重哮喘患儿均存在低氧血症,需用密闭面罩或双鼻导管提供高浓度湿化氧气,以维持氧饱和度≥0.95",
+          "src": "REF-ASTHMA-SEVERE2004",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "ASTH_M_BUDESONIDE",
+      "type": "Drug",
+      "name": "布地奈德",
+      "summary": "雾化吸入糖皮质激素，可用于儿童哮喘控制与急性发作辅助治疗。",
+      "details": [
+        {
+          "k": "雾化 ICS",
+          "v": "布地奈德混悬液是可用于儿童雾化吸入的 ICS。",
+          "quote": "目前国内已有布地奈德混悬液和丙酸倍氯米松混悬液可以用于儿童雾化吸入。",
+          "src": "REF-NEB-STEROID2014",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "ASTH_M_SALBUTAMOL",
+      "type": "Drug",
+      "name": "沙丁胺醇",
+      "summary": "速效 β2 受体激动剂，5 分钟内起效，维持 4–6 小时，是急性发作首选。",
+      "details": [
+        {
+          "k": "起效与地位",
+          "v": "沙丁胺醇 5 分钟内起效，维持 4–6 小时，是哮喘/喘息急性发作首选。",
+          "quote": "沙丁胺醇松弛气道平滑肌作用强，通常在5 min内起效，疗效可维持4 ~ 6 h，是哮喘/喘息急性发作的首选药物",
+          "src": "REF-NEB2012",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_T_LTRA",
+      "type": "Treatment",
+      "name": "白三烯受体拮抗剂",
+      "summary": "用于过敏原/运动诱发哮喘；与 ICS 联合可减少激素用量。",
+      "details": [
+        {
+          "k": "联合治疗",
+          "v": "与 ICS 联合治疗中重度持续哮喘可减少糖皮质激素剂量。",
+          "quote": "与吸入型糖皮质激素联合应用治疗中、重度持续哮喘患儿,可以减少糖皮质激素的剂量",
+          "src": "REF-ASTHMA-SEVERE2004",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_M_MONTELUKAST",
+      "type": "Drug",
+      "name": "孟鲁司特",
+      "summary": "白三烯受体拮抗剂，可用于过敏原/运动诱发哮喘，与 ICS 联合可减少激素用量。",
+      "details": [
+        {
+          "k": "适用人群",
+          "v": "孟鲁司特可用于过敏原、运动或阿司匹林诱发的哮喘，与 ICS 联合可减少激素剂量。",
+          "quote": "主要用于过敏原诱发的哮喘、运动诱发的哮喘以及阿司匹林诱发的哮喘。与吸入型糖皮质激素联合应用治疗中、重度持续哮喘患儿,可以减少糖皮质激素的剂量",
+          "src": "REF-ASTHMA-SEVERE2004",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_C_EXACERBATION",
+      "type": "Complication",
+      "name": "哮喘危重状态",
+      "summary": "常规缓解药后仍有严重或进行性呼吸困难，称哮喘危重状态，可危及生命。",
+      "details": [
+        {
+          "k": "定义",
+          "v": "合理应用常规缓解药后仍有严重或进行性呼吸困难，称为哮喘危重状态。",
+          "quote": "哮喘发作在合理应用常规缓解药物治疗后,仍有严重或进行性呼吸困难者,称为哮喘危重状态(哮喘持续状态,statusasthmaticus)。",
+          "src": "REF-ASTHMA-SEVERE2004",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_PR_FOLLOWUP",
+      "type": "Prevention",
+      "name": "定期评估与随访",
+      "summary": "定期评估、监测并调整治疗，是哮喘长期管理的一部分。",
+      "details": [
+        {
+          "k": "长期管理",
+          "v": "应常规进行评估和监测，再评价和调整治疗。",
+          "quote": "应该常规进行评估和监测来再评价和调整治疗。",
+          "src": "REF-ASTHMA-INTL2012",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "D_CC",
+      "type": "Disease",
+      "name": "慢性咳嗽",
+      "summary": "咳嗽症状持续超过 4 周；需按年龄与伴随症状寻找病因，常见包括上气道咳嗽综合征、咳嗽变异性哮喘、感染后咳嗽和胃食管反流。",
+      "aliases": [
+        "慢性咳嗽",
+        "chronic cough"
+      ],
+      "details": [
+        {
+          "k": "定义",
+          "v": "咳嗽症状持续超过 4 周称为慢性咳嗽。",
+          "quote": "咳嗽症状持续>4周称为慢性咳嗽。",
+          "src": "REF-CC2008",
+          "page": 1,
+          "verified": "page"
+        },
+        {
+          "k": "诊断路径",
+          "v": "先做系统评估、病史询问和体格检查，再按年龄考虑常见病因。",
+          "quote": "需要仔细的系统评估、详尽的病史询问和体格检查",
+          "src": "REF-CC2008",
+          "page": 1,
+          "verified": "page"
+        }
+      ],
+      "resources": [
+        {
+          "type": "ppt",
+          "title": "慢性咳嗽教学课件",
+          "note": "待客户提供"
+        }
+      ]
+    },
+    {
+      "id": "CC_C_UACS",
+      "type": "Cause",
+      "name": "上气道咳嗽综合征",
+      "summary": "鼻炎、鼻窦炎、慢性咽炎、扁桃体炎、鼻息肉、腺样体肥大等上气道疾病可引起慢性咳嗽。",
+      "details": [
+        {
+          "k": "病因范围",
+          "v": "多种上气道疾病可引起慢性咳嗽。",
+          "quote": "各种鼻炎(过敏性及非过敏性)、鼻窦炎、慢性咽炎、慢性扁桃体炎、鼻息肉、腺样体肥大等上气道疾病可引起慢性咳嗽",
+          "src": "REF-CC2008",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "CC_C_CVA",
+      "type": "Cause",
+      "name": "咳嗽变异性哮喘",
+      "summary": "以持续咳嗽为主要表现，夜间/清晨或运动、冷空气后加重，支气管舒张剂诊断性治疗可缓解。",
+      "details": [
+        {
+          "k": "诊断线索",
+          "v": "持续咳嗽超过 4 周，夜间或清晨发作，运动、冷空气后加重。",
+          "quote": "持续咳嗽>4周，常在夜间和(或)清晨发作，运动、遇冷空气后咳嗽加重",
+          "src": "REF-CC2008",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "CC_C_PIC",
+      "type": "Cause",
+      "name": "感染后咳嗽",
+      "summary": "急性呼吸道感染后咳嗽持续超过 4 周，胸片和肺功能多正常，常自限。",
+      "details": [
+        {
+          "k": "诊断线索",
+          "v": "急性呼吸道感染后咳嗽持续超过 4 周可考虑感染后咳嗽。",
+          "quote": "急性呼吸道感染，咳嗽症状持续超过4周可考虑感染后咳嗽。",
+          "src": "REF-CC2008",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "CC_C_GERC",
+      "type": "Cause",
+      "name": "胃食管反流性咳嗽",
+      "summary": "阵发性咳嗽、夜间多发，可伴喂养困难、上腹不适或胸骨后烧灼感。",
+      "details": [
+        {
+          "k": "临床线索",
+          "v": "阵发性咳嗽、有时剧咳，多发生于夜间。",
+          "quote": "阵发性咳嗽，有时剧咳，多发生于夜间",
+          "src": "REF-CC2008",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "CC_S_COUGH",
+      "type": "SymptomSign",
+      "name": "慢性咳嗽",
+      "summary": "儿童呼吸系统最常见的症状之一，也是慢性咳嗽就诊的主诉。",
+      "details": [
+        {
+          "k": "症状地位",
+          "v": "咳嗽是儿童呼吸系统疾病最常见的症状之一。",
+          "quote": "咳嗽是儿童呼吸系统疾病最常见的症状之一",
+          "src": "REF-CC2008",
+          "page": 1,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "CC_E_CXR",
+      "type": "Exam",
+      "name": "胸部 X 线",
+      "summary": "慢性咳嗽患儿需做胸 X 线片，排除结构性/感染性病变。",
+      "details": [
+        {
+          "k": "检查指征",
+          "v": "慢性咳嗽患儿需要作胸 X 线片检查。",
+          "quote": "对这类患儿需要作胸X线片检查",
+          "src": "REF-CC2008",
+          "page": 1,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "CC_E_PFT",
+      "type": "Exam",
+      "name": "肺通气功能",
+      "summary": "年龄适宜的慢性咳嗽患儿应做肺通气功能检查。",
+      "details": [
+        {
+          "k": "检查指征",
+          "v": "年龄适宜者应作肺通气功能检查。",
+          "quote": "年龄适宜者应作肺通气功能检查",
+          "src": "REF-CC2008",
+          "page": 1,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "CC_NA_HISTORY",
+      "type": "NursingAssessment",
+      "name": "病史与体格检查",
+      "summary": "系统评估咳嗽性质、时间、诱因、伴随症状和既往治疗反应。",
+      "details": [
+        {
+          "k": "评估内容",
+          "v": "需要系统评估、详尽病史和体格检查。",
+          "quote": "需要仔细的系统评估、详尽的病史询问和体格检查",
+          "src": "REF-CC2008",
+          "page": 1,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "CC_T_CAUSE",
+      "type": "Treatment",
+      "name": "病因导向治疗",
+      "summary": "上气道咳嗽综合征可用抗组胺药、白三烯受体拮抗剂、鼻用糖皮质激素等针对性治疗。",
+      "details": [
+        {
+          "k": "针对性治疗",
+          "v": "抗组胺药、白三烯受体拮抗剂、鼻用糖皮质激素等对 UACS 有效。",
+          "quote": "针对性治疗如抗组胺药和白三烯受体拮抗剂，鼻用糖皮质激素等有效",
+          "src": "REF-CC2008",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "CC_NM_ENV",
+      "type": "NursingMeasure",
+      "name": "环境与诱因管理",
+      "summary": "避免接触过敏原、受凉和烟雾环境，减少咳嗽诱发与加重因素。",
+      "details": [
+        {
+          "k": "环境管理",
+          "v": "注意去除或避免诱发、加重咳嗽的因素，避免过敏原、受凉和烟雾环境。",
+          "quote": "避免接触过敏原、受凉、烟雾的环境",
+          "src": "REF-CC2008",
+          "page": 4,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "CC_PR_FOLLOWUP",
+      "type": "Prevention",
+      "name": "复诊与再评估",
+      "summary": "咳嗽超过 8 周仍未缓解，应重新考虑其他诊断。",
+      "details": [
+        {
+          "k": "再评估",
+          "v": "咳嗽时间超过 8 周，应考虑其他诊断。",
+          "quote": "如果咳嗽时间超过8周，应考虑其他诊断。",
+          "src": "REF-CC2008",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "D_BO",
+      "type": "Disease",
+      "name": "闭塞性细支气管炎",
+      "summary": "细支气管炎性损伤后的慢性气流受限综合征，感染后 BO 最常见；表现为持续咳嗽、喘息、呼吸困难与运动不耐受。",
+      "aliases": [
+        "BO",
+        "闭塞性细支气管炎",
+        "bronchiolitis obliterans"
+      ],
+      "details": [
+        {
+          "k": "定义",
+          "v": "BO 是细支气管炎性损伤所致的慢性气流受限综合征。",
+          "quote": "闭塞性细支气管炎（bronchiolitis obliterans，BO）是一种细支气管炎性损伤所致的慢性气流受限综合征。",
+          "src": "REF-BO2012",
+          "page": 1,
+          "verified": "page"
+        },
+        {
+          "k": "临床画像",
+          "v": "多数表现为持续咳嗽、喘息、呼吸急促、呼吸困难，运动耐受力差。",
+          "quote": "多数表现为持续的咳嗽、喘息、呼吸急促、呼吸困难，运动耐受力差。",
+          "src": "REF-BO2012",
+          "page": 1,
+          "verified": "page"
+        }
+      ],
+      "resources": [
+        {
+          "type": "ppt",
+          "title": "闭塞性细支气管炎教学课件",
+          "note": "待客户提供"
+        }
+      ]
+    },
+    {
+      "id": "BO_P_ADENOVIRUS",
+      "type": "Pathogen",
+      "name": "腺病毒等感染",
+      "summary": "感染是儿童 BO 首位发病因素，感染后 BO 最常见病原为腺病毒；麻疹、肺炎支原体等也较多见。",
+      "details": [
+        {
+          "k": "首位病因",
+          "v": "感染是儿童 BO 首位发病因素，PBO 最常见病原是腺病毒。",
+          "quote": "感染是儿童BO的首位发病因素。PBO最常见的病原是腺病毒。",
+          "src": "REF-BO2012",
+          "page": 1,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_S_COUGH",
+      "type": "SymptomSign",
+      "name": "持续咳嗽",
+      "summary": "持续或反复咳嗽、喘息，病程常达 6 周以上。",
+      "details": [
+        {
+          "k": "病程",
+          "v": "持续或反复喘息或咳嗽，持续存在达 6 周以上。",
+          "quote": "持续或反复喘息或咳嗽、呼吸急促、呼吸困难，运动不耐受。双肺可闻及广泛哮鸣音、湿啰音，并持续存在，达6周以上，对支气管舒张反应差。",
+          "src": "REF-BO2012",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_S_WHEEZE",
+      "type": "SymptomSign",
+      "name": "喘息与湿啰音",
+      "summary": "双肺广泛哮鸣音和湿啰音是最常见体征。",
+      "details": [
+        {
+          "k": "听诊",
+          "v": "双肺可闻及广泛哮鸣音、湿啰音。",
+          "quote": "双肺可闻及广泛哮鸣音、湿啰音，并持续存在",
+          "src": "REF-BO2012",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_S_EXERCISE",
+      "type": "SymptomSign",
+      "name": "运动不耐受",
+      "summary": "运动耐受力差是 BO 的常见表现，反映慢性气流受限。",
+      "details": [
+        {
+          "k": "活动受限",
+          "v": "运动耐受力差。",
+          "quote": "运动耐受力差",
+          "src": "REF-BO2012",
+          "page": 1,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_E_HRCT",
+      "type": "Exam",
+      "name": "胸部 HRCT",
+      "summary": "HRCT 可见马赛克灌注征、支气管扩张、支气管壁增厚，是 BO 的主要影像征象。",
+      "details": [
+        {
+          "k": "影像征象",
+          "v": "HRCT 显示马赛克灌注征、支气管扩张、支气管壁增厚。",
+          "quote": "胸部HRCT显示马赛克灌注征、支气管扩张、支气管壁增厚",
+          "src": "REF-BO2012",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_E_PFT",
+      "type": "Exam",
+      "name": "肺功能",
+      "summary": "BO 肺功能特异性地表现为不可逆的阻塞性通气功能障碍。",
+      "details": [
+        {
+          "k": "通气功能",
+          "v": "肺功能表现为不可逆的阻塞性通气功能障碍。",
+          "quote": "BO患儿的肺功能特异性地表现为不可逆的阻塞性通气功能障碍",
+          "src": "REF-BO2012",
+          "page": 1,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_NA_RESP",
+      "type": "NursingAssessment",
+      "name": "呼吸形态评估",
+      "summary": "观察呼吸频率、呼吸动度、鼻扇、三凹征与肺部啰音。",
+      "details": [
+        {
+          "k": "体征评估",
+          "v": "呼吸增快、呼吸动度大、鼻扇、三凹征，肺部喘鸣音和湿啰音最常见。",
+          "quote": "呼吸增快，呼吸动度大，有鼻扇、三凹征。肺部喘鸣音和湿啰音是最常见体征。",
+          "src": "REF-BO2012",
+          "page": 1,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_NM_O2",
+      "type": "NursingMeasure",
+      "name": "氧疗护理",
+      "summary": "持续低氧血症患儿应氧疗，目标 SpO2 94% 以上；家庭可用氧气泵。",
+      "details": [
+        {
+          "k": "氧疗目标",
+          "v": "对持续低氧血症患儿应提供氧疗，使血氧饱和度达到 94% 以上。",
+          "quote": "对持续存在低氧血症的患儿应提供氧疗，使血氧饱和度达到94%以上。",
+          "src": "REF-BO2012",
+          "page": 3,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_NM_CHESTPT",
+      "type": "NursingMeasure",
+      "name": "肺部理疗",
+      "summary": "肺部理疗可改善分泌物潴留、减少痰量、辅助肺不张复张和呼吸肌康复。",
+      "details": [
+        {
+          "k": "理疗作用",
+          "v": "肺部理疗可改善呼吸道分泌物潴留，减少痰量，辅助肺不张复张和呼吸肌康复。",
+          "quote": "肺部理疗可有效改善呼吸道分泌物潴留，使痰量减少，痰性质好转及辅助肺不张复张、帮助呼吸肌康复等。",
+          "src": "REF-BO2012",
+          "page": 3,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_T_STEROID",
+      "type": "Treatment",
+      "name": "糖皮质激素",
+      "summary": "可抑制炎症反应和纤维化形成；轻症可吸入，病情较重可全身应用并定期评估。",
+      "details": [
+        {
+          "k": "抗炎治疗",
+          "v": "糖皮质激素能抑制炎症反应和纤维化形成，减少气道高反应性。",
+          "quote": "糖皮质激素能抑制炎症反应和纤维化形成，并能减少继发于病毒感染和过敏原触发的气道高反应性和支气管狭窄",
+          "src": "REF-BO2012",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_T_MACROLIDE",
+      "type": "Treatment",
+      "name": "大环内酯类",
+      "summary": "阿奇霉素、红霉素具有抗炎特性，可改善部分 BO 患儿肺功能，需监测肝肾功能。",
+      "details": [
+        {
+          "k": "抗炎特性",
+          "v": "阿奇霉素、红霉素有抗炎特性，可使移植后 BO 患者肺功能改善。",
+          "quote": "阿奇霉素、红霉素有抗炎特性，作用机制不完全清楚",
+          "src": "REF-BO2012",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_PR_FOLLOWUP",
+      "type": "Prevention",
+      "name": "定期随访与复查",
+      "summary": "建议每 3–6 个月评估一次，复查肺 HRCT 与肺功能，按病情调整治疗。",
+      "details": [
+        {
+          "k": "随访节奏",
+          "v": "建议定期随访，择期复查肺 HRCT、肺功能，每 3–6 个月评估一次。",
+          "quote": "建议对BO患儿定期随访观察,择期复查肺HRCT、肺功能,每3~6个月进行1次评估",
+          "src": "REF-BO2012",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "D_SDB",
+      "type": "Disease",
+      "name": "儿童睡眠呼吸障碍",
+      "summary": "睡眠中呼吸异常的一组疾病，无合并症儿童多与打鼾和上气道阻塞有关（OSA）；可影响睡眠、学习、行为与生长。",
+      "aliases": [
+        "SDB",
+        "OSA",
+        "睡眠呼吸障碍",
+        "阻塞性睡眠呼吸暂停"
+      ],
+      "details": [
+        {
+          "k": "定义",
+          "v": "无合并症儿童的 SDB 与打鼾和上气道阻塞有关，通常称为 OSA。",
+          "quote": "sleep-disordered breathing (SDB) in children without comorbidities is related to snoring and upper airway obstruction and commonly referred to as obstructive sleep apnoea (OSA).",
+          "src": "REF-BTS-SDB2023",
+          "page": 8
+        },
+        {
+          "k": "影响范围",
+          "v": "SDB 影响 2%–11% 儿童，可导致睡眠破坏、教育与认知损害、行为问题。",
+          "quote": "This guideline will focus on SDB, which affects between 2% and 11% of children, and causes a range of problems for children, including sleep disruption, educational and cognitive impairment, behavioural problems",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
+        }
+      ],
+      "resources": [
+        {
+          "type": "ppt",
+          "title": "儿童睡眠呼吸障碍教学课件",
+          "note": "待客户提供"
+        }
+      ]
+    },
+    {
+      "id": "SDB_C_UPPER_AIRWAY",
+      "type": "Cause",
+      "name": "上气道阻塞",
+      "summary": "无合并症儿童的 SDB 主要与打鼾和上气道阻塞有关。",
+      "details": [
+        {
+          "k": "病因框架",
+          "v": "打鼾和上气道阻塞是无合并症儿童 SDB 的核心。",
+          "quote": "Breathing abnormalities related to snoring and upper airway obstruction that are found in otherwise typically developing children",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "id": "SDB_S_SNORING",
+      "type": "SymptomSign",
+      "name": "打鼾",
+      "summary": "打鼾是 SDB 最常见的家庭观察线索。",
+      "details": [
+        {
+          "k": "核心症状",
+          "v": "SDB 与打鼾和上气道阻塞有关。",
+          "quote": "sleep-disordered breathing (SDB) in children without comorbidities is related to snoring and upper airway obstruction",
+          "src": "REF-BTS-SDB2023",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "SDB_S_APNEA",
+      "type": "SymptomSign",
+      "name": "呼吸暂停与呼吸用力",
+      "summary": "睡眠视频/音频可见打鼾、阻塞性呼吸、呼吸用力增加和呼吸暂停。",
+      "details": [
+        {
+          "k": "监测线索",
+          "v": "打鼾、阻塞性呼吸、呼吸用力增加、呼吸暂停与微觉醒是评分线索。",
+          "quote": "the presence of snoring, obstructed breathing, increased effort of breathing, presence of apnoea and associated arousals",
+          "src": "REF-BTS-SDB2023",
+          "page": 15
+        }
+      ]
+    },
+    {
+      "id": "SDB_S_DAYTIME",
+      "type": "SymptomSign",
+      "name": "日间嗜睡",
+      "summary": "部分患儿表现为日间过度嗜睡；若 SDB 已排除或有效治疗仍嗜睡，需考虑其他诊断。",
+      "details": [
+        {
+          "k": "日间症状",
+          "v": "SDB 排除或有效治疗后仍存在日间过度嗜睡，需考虑其他诊断。",
+          "quote": "If SDB is excluded, or effectively treated, and excessive daytime sleepiness (EDS) persists, other diagnoses including narcolepsy",
+          "src": "REF-BTS-SDB2023",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "id": "SDB_S_BEHAVIOR",
+      "type": "SymptomSign",
+      "name": "行为与学习问题",
+      "summary": "SDB 可导致教育/认知损害和行为问题。",
+      "details": [
+        {
+          "k": "认知行为",
+          "v": "SDB 可导致教育与认知损害、行为问题。",
+          "quote": "educational and cognitive impairment, behavioural problems",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "id": "SDB_S_GROWTH",
+      "type": "SymptomSign",
+      "name": "生长落后",
+      "summary": "有基础疾病的 SDB 患儿可表现为生长落后。",
+      "details": [
+        {
+          "k": "生长影响",
+          "v": "SDB 患儿可伴有生长落后。",
+          "quote": "they may have poor growth",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "id": "SDB_E_QUESTIONNAIRE",
+      "type": "Exam",
+      "name": "睡眠问卷",
+      "summary": "SRBD-PSQ ≥0.33 或 OSA-18 ≥0.60 可用于 2 岁以上无合并症儿童中重度 SDB 的诊断。",
+      "details": [
+        {
+          "k": "问卷阈值",
+          "v": "SRBD-PSQ ≥0.33 或 OSA-18 ≥0.60 可用于 2 岁以上无合并症儿童中重度 SDB。",
+          "quote": "can be considered for diagnosing moderate-to-severe SDB in children of at least 2 years of age with no comorbidities",
+          "src": "REF-BTS-SDB2023",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "SDB_E_OXIMETRY",
+      "type": "Exam",
+      "name": "脉氧监测",
+      "summary": "疑似 SDB 可首选脉氧；ODI4 >4/小时或 ODI3 >7/小时支持诊断，但正常不能排除轻中度 SDB。",
+      "details": [
+        {
+          "k": "首选与阈值",
+          "v": "脉氧可作为首选诊断试验；ODI4 >4/小时或 ODI3 >7/小时支持 SDB。",
+          "quote": "Pulse oximetry can be considered as a first-line diagnostic test for SDB in children, but a normal study does not exclude the presence of mild to moderate SDB. Pulse oximetry ODI4 >4/hour or ODI3 >7/hour is supportive of a diagnosis of SDB.",
+          "src": "REF-BTS-SDB2023",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "id": "SDB_E_PSG",
+      "type": "Exam",
+      "name": "多导睡眠监测",
+      "summary": "PSG 提供睡眠结构与微觉醒信息，是诊断 SDB 的重要方法。",
+      "details": [
+        {
+          "k": "PSG 价值",
+          "v": "PSG 提供睡眠结构、呼吸事件相关及非相关微觉醒信息。",
+          "quote": "PSG provides information on sleep architecture, as well as arousals related and unrelated to respiratory events.",
+          "src": "REF-BTS-SDB2023",
+          "page": 32
+        }
+      ],
+      "aliases": [
+        "PSG",
+        "多导睡眠图"
+      ]
+    },
+    {
+      "id": "SDB_NA_SLEEP",
+      "type": "NursingAssessment",
+      "name": "睡眠史与问卷评估",
+      "summary": "问卷结合结构化临床评估可识别中重度 SDB，但 2 岁以下或疑轻度 SDB 不宜仅凭问卷。",
+      "details": [
+        {
+          "k": "评估方式",
+          "v": "睡眠问卷联合结构化临床评估可用于诊断 SDB。",
+          "quote": "Sleep questionnaires combined with a ‘protocol-driven’ clinical assessment can be considered for diagnosing SDB in children",
+          "src": "REF-BTS-SDB2023",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "id": "SDB_NM_CPAP",
+      "type": "NursingMeasure",
+      "name": "CPAP/BiPAP 监测",
+      "summary": "使用 CPAP/BiPAP 的患儿需定期监测，至少包括脉氧和 CO2。",
+      "details": [
+        {
+          "k": "监测要求",
+          "v": "CPAP/BiPAP 治疗期间应定期监测，至少包括脉氧和 CO2。",
+          "quote": "If children are receiving continuous positive airway pressure (CPAP) therapy or bilevel positive airway pressure (BiPAP) therapy, regular monitoring should be provided with a minimum of pulse oximetry and CO2 monitoring.",
+          "src": "REF-BTS-SDB2023",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "id": "SDB_T_ADENOTONSILLECTOMY",
+      "type": "Treatment",
+      "name": "腺样体/扁桃体切除术",
+      "summary": "对典型发育儿童 OSA 有效；轻度 OSA 不一定需要手术。",
+      "details": [
+        {
+          "k": "手术地位",
+          "v": "腺样体/扁桃体切除术对 OSA 有效，尤其是无合并症的典型发育儿童。",
+          "quote": "Adenotonsillectomy is an effective treatment for OSA, especially in typically developing children (ie, those without comorbidities).",
+          "src": "REF-BTS-SDB2023",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "id": "SDB_T_CPAP",
+      "type": "Treatment",
+      "name": "CPAP/BiPAP 正压通气",
+      "summary": "用于需要正压通气的患儿，治疗期间需定期监测脉氧与 CO2。",
+      "details": [
+        {
+          "k": "正压通气",
+          "v": "CPAP/BiPAP 治疗期间应定期监测脉氧和 CO2。",
+          "quote": "If children are receiving continuous positive airway pressure (CPAP) therapy or bilevel positive airway pressure (BiPAP) therapy, regular monitoring should be provided with a minimum of pulse oximetry and CO2 monitoring.",
+          "src": "REF-BTS-SDB2023",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "id": "SDB_PR_MONITOR",
+      "type": "Prevention",
+      "name": "长期随访与监测",
+      "summary": "按治疗方式定期随访；CPAP/BiPAP 治疗期间至少监测脉氧与 CO2。",
+      "details": [
+        {
+          "k": "监测要求",
+          "v": "CPAP/BiPAP 治疗期间应定期监测，至少包括脉氧和 CO2。",
+          "quote": "If children are receiving continuous positive airway pressure (CPAP) therapy or bilevel positive airway pressure (BiPAP) therapy, regular monitoring should be provided with a minimum of pulse oximetry and CO2 monitoring.",
+          "src": "REF-BTS-SDB2023",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "id": "SDB_C_COGNITIVE",
+      "type": "Complication",
+      "name": "认知与行为损害",
+      "summary": "SDB 可导致教育/认知损害和行为问题，影响学习与生活质量。",
+      "details": [
+        {
+          "k": "长期影响",
+          "v": "SDB 可导致教育与认知损害、行为问题。",
+          "quote": "educational and cognitive impairment, behavioural problems",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
+        }
+      ]
+    }
   ],
-
-  /* 学习路径：只引用图内节点，不复制正文 */
-  paths: [
-    { stage: "① 识别症状", note: "从一个主诉出发，先分清哪些表现提示肺炎、哪些提示重症。", nodes: ["S_FEVER", "S_COUGH", "S_TACHYPNEA", "S_RETRACTION", "S_CRACKLES", "S_RESTLESS"] },
-    { stage: "② 理解疾病", note: "把症状收拢到疾病，再按年龄想到可能的病原。", nodes: ["D_CAP", "P_SP", "P_MP", "P_CT"] },
-    { stage: "③ 护理评估", note: "呼吸与氧合、体温、家庭照护能力三条线同时评估。", nodes: ["NA_RESP", "NA_TEMP", "NA_FAMILY", "E_SPO2"] },
-    { stage: "④ 治疗与用药", note: "氧疗、抗菌治疗、退热镇痛，以及对应的药物与护理要点。", nodes: ["T_O2", "T_ABX", "T_ANTIPY", "M_AMOX", "M_AZITHRO", "M_PARA", "M_IBU", "NM_O2", "NM_FEVER", "NM_FLUID"] },
-    { stage: "⑤ 病例复盘与出院宣教", note: "回到并发症、随访与预防，完成一次病例闭环。", nodes: ["C_EFFUSION", "C_ATELECTASIS", "PR_VACCINE", "NM_CHESTPT"] }
+  "edges": [
+    {
+      "source": "D_CAP",
+      "target": "P_SP",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_CAP",
+      "target": "P_MP",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_CAP",
+      "target": "P_CT",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_CAP",
+      "target": "S_FEVER",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_CAP",
+      "target": "S_COUGH",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_CAP",
+      "target": "S_TACHYPNEA",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_CAP",
+      "target": "S_RETRACTION",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_CAP",
+      "target": "S_CRACKLES",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_CAP",
+      "target": "S_RESTLESS",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_CAP",
+      "target": "E_LAB",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_CAP",
+      "target": "E_PATH",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_CAP",
+      "target": "E_CXR",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_CAP",
+      "target": "E_SPO2",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_CAP",
+      "target": "T_O2",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_CAP",
+      "target": "T_ABX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_CAP",
+      "target": "T_ANTIPY",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "T_ABX",
+      "target": "M_AMOX",
+      "type": "USES",
+      "label": "使用"
+    },
+    {
+      "source": "T_ABX",
+      "target": "M_AZITHRO",
+      "type": "USES",
+      "label": "使用"
+    },
+    {
+      "source": "T_ANTIPY",
+      "target": "M_PARA",
+      "type": "USES",
+      "label": "使用"
+    },
+    {
+      "source": "T_ANTIPY",
+      "target": "M_IBU",
+      "type": "USES",
+      "label": "使用"
+    },
+    {
+      "source": "D_CAP",
+      "target": "NA_RESP",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_CAP",
+      "target": "NA_TEMP",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_CAP",
+      "target": "NA_FAMILY",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_CAP",
+      "target": "NM_O2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_CAP",
+      "target": "NM_FEVER",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_CAP",
+      "target": "NM_FLUID",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_CAP",
+      "target": "NM_CHESTPT",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_CAP",
+      "target": "C_EFFUSION",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_CAP",
+      "target": "C_ATELECTASIS",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_CAP",
+      "target": "PR_VACCINE",
+      "type": "PREVENTED_BY",
+      "label": "预防"
+    },
+    {
+      "source": "D_CAP",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "D_CAP",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_SP",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_SP",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_MP",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_MP",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_CT",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "S_FEVER",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "S_COUGH",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "S_TACHYPNEA",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "S_RETRACTION",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "S_CRACKLES",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "S_RESTLESS",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "E_LAB",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "E_PATH",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "E_CXR",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "E_SPO2",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NA_RESP",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NA_TEMP",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NA_FAMILY",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NM_O2",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NM_FEVER",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NM_FLUID",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NM_CHESTPT",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "T_O2",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "T_ABX",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "T_ANTIPY",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "T_ANTIPY",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "M_AMOX",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "M_AZITHRO",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "M_PARA",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "M_IBU",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "C_EFFUSION",
+      "target": "REF-IDSA-US",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "C_EFFUSION",
+      "target": "REF-IDSA-DRAIN",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "C_EFFUSION",
+      "target": "REF-IDSA-FIBRIN",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "C_EFFUSION",
+      "target": "REF-IDSA-TUBE",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "C_EFFUSION",
+      "target": "REF-IDSA-DEBRID",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "C_ATELECTASIS",
+      "target": "REF-CAP2007A",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PR_VACCINE",
+      "target": "REF-CAP2007B",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "D_URI",
+      "target": "URI_P_VIRUS",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_URI",
+      "target": "URI_S_FEVER",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_URI",
+      "target": "URI_S_NASAL",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_URI",
+      "target": "URI_S_COUGH",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_URI",
+      "target": "URI_NA_SYMPTOM",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_URI",
+      "target": "URI_NM_FEVER",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_URI",
+      "target": "URI_NM_HYGIENE",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_URI",
+      "target": "URI_T_SYMPTOM",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_URI",
+      "target": "URI_PR_HYGIENE",
+      "type": "PREVENTED_BY",
+      "label": "预防"
+    },
+    {
+      "source": "URI_T_SYMPTOM",
+      "target": "URI_M_PARA",
+      "type": "USES",
+      "label": "使用"
+    },
+    {
+      "source": "URI_T_SYMPTOM",
+      "target": "URI_M_IBU",
+      "type": "USES",
+      "label": "使用"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_P_MICROBE",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_S_COUGH",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_S_SPUTUM",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_S_WHEEZE",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_NA_RESP",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_NM_NEB",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_T_NEB",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_PR_HYGIENE",
+      "type": "PREVENTED_BY",
+      "label": "预防"
+    },
+    {
+      "source": "BRON_T_NEB",
+      "target": "BRON_M_AMBROXOL",
+      "type": "USES",
+      "label": "使用"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_P_RSV",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_S_WHEEZE",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_S_COUGH",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_S_FEEDING",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_S_APNEA",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_S_CYANOSIS",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_NA_RESP",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_NA_FEEDING",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_NM_FEEDING",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_NM_SAFETY",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_T_SUPPORTIVE",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_T_HTS",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_PR_SMOKE",
+      "type": "PREVENTED_BY",
+      "label": "预防"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_C_RESP_FAILURE",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_C_TRIGGER",
+      "type": "CAUSED_BY",
+      "label": "病因"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_S_WHEEZE",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_S_COUGH",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_S_DYSPNEA",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_E_SPIRO",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_E_PEF",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_E_ALLERGY",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_NA_CONTROL",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_NA_INHALER",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_NM_INHALER",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_NM_ACTION",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_NM_TRIGGER",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_T_ICS",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_T_SABA",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_T_OCS",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_T_O2",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_T_LTRA",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_C_EXACERBATION",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_PR_FOLLOWUP",
+      "type": "PREVENTED_BY",
+      "label": "预防"
+    },
+    {
+      "source": "ASTH_T_ICS",
+      "target": "ASTH_M_BUDESONIDE",
+      "type": "USES",
+      "label": "使用"
+    },
+    {
+      "source": "ASTH_T_SABA",
+      "target": "ASTH_M_SALBUTAMOL",
+      "type": "USES",
+      "label": "使用"
+    },
+    {
+      "source": "ASTH_T_LTRA",
+      "target": "ASTH_M_MONTELUKAST",
+      "type": "USES",
+      "label": "使用"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_C_UACS",
+      "type": "CAUSED_BY",
+      "label": "病因"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_C_CVA",
+      "type": "CAUSED_BY",
+      "label": "病因"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_C_PIC",
+      "type": "CAUSED_BY",
+      "label": "病因"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_C_GERC",
+      "type": "CAUSED_BY",
+      "label": "病因"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_S_COUGH",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_E_CXR",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_E_PFT",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_NA_HISTORY",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_NM_ENV",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_T_CAUSE",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_PR_FOLLOWUP",
+      "type": "PREVENTED_BY",
+      "label": "预防"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_P_ADENOVIRUS",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_S_COUGH",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_S_WHEEZE",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_S_EXERCISE",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_E_HRCT",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_E_PFT",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_NA_RESP",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_NM_O2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_NM_CHESTPT",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_T_STEROID",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_T_MACROLIDE",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_PR_FOLLOWUP",
+      "type": "PREVENTED_BY",
+      "label": "预防"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_C_UPPER_AIRWAY",
+      "type": "CAUSED_BY",
+      "label": "病因"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_S_SNORING",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_S_APNEA",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_S_DAYTIME",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_S_BEHAVIOR",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_S_GROWTH",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_E_QUESTIONNAIRE",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_E_OXIMETRY",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_E_PSG",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_NA_SLEEP",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_NM_CPAP",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_T_ADENOTONSILLECTOMY",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_T_CPAP",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_C_COGNITIVE",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_PR_MONITOR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
+    },
+    {
+      "source": "D_URI",
+      "target": "REF-RRTI2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_P_VIRUS",
+      "target": "REF-RRTI2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_S_FEVER",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_S_NASAL",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_S_COUGH",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_NA_SYMPTOM",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_NM_FEVER",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_NM_HYGIENE",
+      "target": "REF-RRTI2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_T_SYMPTOM",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_M_PARA",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_M_IBU",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_PR_HYGIENE",
+      "target": "REF-RRTI2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "D_BRON",
+      "target": "REF-RRTI2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "D_BRON",
+      "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_P_MICROBE",
+      "target": "REF-RRTI2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_S_COUGH",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_S_SPUTUM",
+      "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_S_WHEEZE",
+      "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_NA_RESP",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_NM_NEB",
+      "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_T_NEB",
+      "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_M_AMBROXOL",
+      "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_PR_HYGIENE",
+      "target": "REF-RRTI2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "D_BCH",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_P_RSV",
+      "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_S_WHEEZE",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_S_COUGH",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_S_FEEDING",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_S_APNEA",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_S_CYANOSIS",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_NA_RESP",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_NA_FEEDING",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_NM_FEEDING",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_NM_SAFETY",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_T_SUPPORTIVE",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_T_HTS",
+      "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_PR_SMOKE",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_C_RESP_FAILURE",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_C_TRIGGER",
+      "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_S_WHEEZE",
+      "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_S_COUGH",
+      "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_S_DYSPNEA",
+      "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_E_SPIRO",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_E_SPIRO",
+      "target": "REF-PFT2014",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_E_PEF",
+      "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_E_ALLERGY",
+      "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NA_CONTROL",
+      "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NA_INHALER",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NM_INHALER",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NM_ACTION",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NM_ACTION",
+      "target": "REF-ASTHMA-INTL-NOTES2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NM_TRIGGER",
+      "target": "REF-ASTHMA-INTL2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_T_ICS",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_T_SABA",
+      "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_T_OCS",
+      "target": "REF-ASTHMA-SEVERE2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_T_O2",
+      "target": "REF-ASTHMA-SEVERE2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_M_BUDESONIDE",
+      "target": "REF-NEB-STEROID2014",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_M_SALBUTAMOL",
+      "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_T_LTRA",
+      "target": "REF-ASTHMA-SEVERE2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_M_MONTELUKAST",
+      "target": "REF-ASTHMA-SEVERE2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_C_EXACERBATION",
+      "target": "REF-ASTHMA-SEVERE2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_PR_FOLLOWUP",
+      "target": "REF-ASTHMA-INTL2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "D_CC",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_C_UACS",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_C_CVA",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_C_PIC",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_C_GERC",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_S_COUGH",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_E_CXR",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_E_PFT",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_NA_HISTORY",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_T_CAUSE",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_NM_ENV",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_PR_FOLLOWUP",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "D_BO",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_P_ADENOVIRUS",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_S_COUGH",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_S_WHEEZE",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_S_EXERCISE",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_E_HRCT",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_E_PFT",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_NA_RESP",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_NM_O2",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_NM_CHESTPT",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_T_STEROID",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_T_MACROLIDE",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_PR_FOLLOWUP",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "D_SDB",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_C_UPPER_AIRWAY",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_S_SNORING",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_S_APNEA",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_S_DAYTIME",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_S_BEHAVIOR",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_S_GROWTH",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_E_QUESTIONNAIRE",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_E_OXIMETRY",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_E_PSG",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_NA_SLEEP",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_NM_CPAP",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_T_ADENOTONSILLECTOMY",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_T_CPAP",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_PR_MONITOR",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_C_COGNITIVE",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    }
   ]
 };

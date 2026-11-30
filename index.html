@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>儿科呼吸循证图谱 · CAP 完整样例 · 临床工作台</title>
-<link rel="stylesheet" href="style.css?v=20261129-3">
+<title>儿科呼吸循证图谱 · 8 病种教学版</title>
+<link rel="stylesheet" href="style.css?v=20261130-2">
 </head>
 <body data-mview="graph">
 <div class="app">
@@ -52,6 +52,9 @@
   <main class="workspace">
 
     <aside class="sidebar">
+      <div class="side-label">疾病谱</div>
+      <div id="diseaseItems"></div>
+      <div class="side-rule"></div>
       <div class="side-label">知识域</div>
       <div id="sideItems"></div>
 
@@ -65,21 +68,22 @@
 
       <div class="source-card">
         <div class="k">Evidence Base</div>
-        <strong>CAP 样例：指南原文 + 逐字引文<br>已建立证据链</strong>
-        <p>2 篇中文指南 · 5 篇 IDSA/PIDS 2026 · 1 篇退热共识</p>
+        <strong>8 个疾病 · 护理双主线<br>指南原文 + 逐字引文</strong>
+        <p>21 篇指南 / 共识 · 132 个知识节点</p>
         <div class="source-bars">
           <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
         </div>
       </div>
-      <div class="version">DATA v0.1 · CAP 样例 · 2026-11-28</div>
+      <div class="version">DATA v0.2 · 8 病种 · 2026-11-30</div>
     </aside>
 
     <section class="canvas">
       <div class="canvas-head">
         <div>
           <div class="eyebrow">当前视图 / <b>疾病 × 护理 × 指南</b></div>
-          <h1>社区获得性肺炎 · CAP</h1>
-          <p>一个疾病的完整切片：从症状识别到病原判断，从护理评估到治疗用药，每一条要点都能落到指南原文与逐字引文。</p>
+          <button class="disease-pick" id="diseaseSwitch" type="button">疾病谱 · <b id="diseasePickName">社区获得性肺炎</b> <span>▾</span></button>
+          <h1 id="diseaseTitle">社区获得性肺炎 · Community-acquired pneumonia</h1>
+          <p id="diseaseIntro">从症状识别到病原判断，从护理评估到治疗用药，每一条要点都能落到指南原文与逐字引文。</p>
         </div>
         <div class="view-switch" aria-label="视图切换">
           <span class="active">关系图</span>
@@ -102,7 +106,7 @@
             <button id="zoomReset" title="重置">⤢</button>
           </div>
 
-          <svg id="graphSvg" viewBox="0 0 1100 780" role="img" aria-label="CAP 疾病、护理与指南关系图">
+          <svg id="graphSvg" viewBox="0 0 1100 780" role="img" aria-label="疾病、护理与指南关系图">
             <defs>
               <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
                 <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#2b5b4c" flood-opacity=".08"/>
@@ -115,7 +119,7 @@
 
           <div class="graph-legend" aria-hidden="true">
             <span><i style="background:#145c52;border:1.5px solid #145c52"></i>疾病</span>
-            <span><i style="background:#f2eef7;border:1.5px solid #b9a3d0"></i>病原</span>
+            <span><i style="background:#f2eef7;border:1.5px solid #b9a3d0"></i>病原/病因</span>
             <span><i style="background:#fdf1e8;border:1.5px solid #e0b98e"></i>症状</span>
             <span><i style="background:#edf4f8;border:1.5px solid #a9c4d5"></i>检查</span>
             <span><i style="background:#e8f4ee;border:1.5px solid #86baa7"></i>护理</span>
@@ -147,9 +151,9 @@
 
   <footer class="statusbar">
     <span class="live"></span>
-    <span>CAP 完整样例 · v0.1</span>
+    <span>儿科呼吸知识图谱 · v0.2</span>
     <span class="mid">引文已回原页核对 · 医学内容待逐条审核</span>
-    <span class="right">中华医学会儿科学分会 · 中华儿科杂志 · IDSA · PIDS</span>
+    <span class="right">中华医学会儿科学分会 · GINA · BTS · NICE · IDSA/PIDS</span>
   </footer>
 </div>
 
@@ -166,7 +170,7 @@
   <div class="modal" id="modalBody"></div>
 </div>
 
-<script src="data.js"></script>
-<script src="app.js?v=20261129-3"></script>
+<script src="data.js?v=20261130-2"></script>
+<script src="app.js?v=20261130-2"></script>
 </body>
 </html>

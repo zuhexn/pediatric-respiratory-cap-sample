@@ -1,28 +1,36 @@
-/* 儿科呼吸循证图谱 · CAP 完整样例 · 交互逻辑 */
+/* 儿科呼吸循证图谱 · 全病种 · 交互逻辑 */
 (function () {
   "use strict";
 
-  var DATA = window.KG_DATA;
+  var RAW = window.KG_DATA;
+  var DATA = null;
+  var currentDiseaseId = null;
+  var rawById = {};
+  RAW.nodes.forEach(function (n) { rawById[n.id] = n; });
   var NS = "http://www.w3.org/2000/svg";
 
-  /* ---------- 索引 ---------- */
+  /* ---------- 索引（随疾病切换重建） ---------- */
   var nodeById = {};
   var typeByKey = {};
   var relByKey = {};
-  DATA.nodeTypes.forEach(function (t) { typeByKey[t.key] = t; });
-  DATA.relationTypes.forEach(function (r) { relByKey[r.key] = r; });
-  DATA.nodes.forEach(function (n) { nodeById[n.id] = n; });
-
   var edgesByNode = {};
-  DATA.nodes.forEach(function (n) { edgesByNode[n.id] = []; });
-  DATA.edges.forEach(function (e) {
-    if (edgesByNode[e.source]) edgesByNode[e.source].push(e);
-    if (edgesByNode[e.target]) edgesByNode[e.target].push(e);
-  });
+  RAW.nodeTypes.forEach(function (t) { typeByKey[t.key] = t; });
+  RAW.relationTypes.forEach(function (r) { relByKey[r.key] = r; });
+
+  function rebuildIndices() {
+    nodeById = {};
+    edgesByNode = {};
+    DATA.nodes.forEach(function (n) { nodeById[n.id] = n; edgesByNode[n.id] = []; });
+    DATA.edges.forEach(function (e) {
+      if (edgesByNode[e.source]) edgesByNode[e.source].push(e);
+      if (edgesByNode[e.target]) edgesByNode[e.target].push(e);
+    });
+  }
 
   var TYPE_STYLE = {
     Disease:           { fill: "#145c52", stroke: "#145c52", text: "#f4fbf7", sub: "#b9dfd0", rx: 16, w: 174, h: 62 },
     Pathogen:          { fill: "#f2eef7", stroke: "#b9a3d0", text: "#6d5286", sub: "#9a86b3", rx: 13, w: 124, h: 40 },
+    Cause:             { fill: "#f2eef7", stroke: "#b9a3d0", text: "#6d5286", sub: "#9a86b3", rx: 13, w: 124, h: 40 },
     SymptomSign:       { fill: "#fdf1e8", stroke: "#e0b98e", text: "#8a5a2b", sub: "#b08a60", rx: 13, w: 128, h: 40 },
     Exam:              { fill: "#edf4f8", stroke: "#a9c4d5", text: "#54758a", sub: "#8aa5b8", rx: 12, w: 124, h: 40 },
     NursingAssessment: { fill: "#e8f4ee", stroke: "#a8ccbc", text: "#2e6859", sub: "#79a291", rx: 18, w: 128, h: 40 },
@@ -40,6 +48,7 @@
 
   var CLUSTER = {
     Pathogen:          { angle: -138, radius: 230, arc: 1.05 },
+    Cause:             { angle: -150, radius: 250, arc: 0.9 },
     SymptomSign:       { angle: 178,  radius: 300, arc: 1.55 },
     Exam:              { angle: 142,  radius: 330, arc: 1.05 },
     NursingAssessment: { angle: 106,  radius: 300, arc: 0.78 },
@@ -99,6 +108,8 @@
     for (var iter = 0; iter < 600; iter++) {
       for (var i = 0; i < ids.length; i++) {
         for (var j = i + 1; j < ids.length; j++) {
+          // 文献节点默认隐藏，不参与内容节点的碰撞松弛，避免挤乱主图
+          if (nodeById[ids[i]].type === "Reference" || nodeById[ids[j]].type === "Reference") continue;
           var a = pos[ids[i]], b = pos[ids[j]];
           var ha = half(ids[i]), hb = half(ids[j]);
           var dx = b.x - a.x, dy = b.y - a.y;
@@ -143,7 +154,7 @@
       place(n, W / 2, y);
     });
     y += 82;
-    ["Pathogen", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention"].forEach(function (type) {
+    ["Pathogen", "Cause", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention"].forEach(function (type) {
       var arr = DATA.nodes.filter(function (n) { return n.type === type; });
       if (!arr.length) return;
       for (var i = 0; i < arr.length; i += 3) {
@@ -168,15 +179,14 @@
   }
 
   // 手机：竖版放射布局（由桌面横向布局缩放映射而来，位置固定；
-  // 首屏只显示核心节点，分类/展开/周边只改变显隐，不移动节点）
-  var CORE_NODES = {
-    Pathogen: "P_SP", SymptomSign: "S_FEVER", Exam: "E_CXR",
-    NursingAssessment: "NA_RESP", NursingMeasure: "NM_O2",
-    Treatment: "T_O2", Drug: "M_AMOX", Complication: "C_EFFUSION",
-    Prevention: "PR_VACCINE"
-  };
+  // 首屏只显示核心节点，分类/展开/同类只改变显隐，不移动节点）
+  var CORE_NODES = {};
   var CORE_IDS = {};
-  Object.keys(CORE_NODES).forEach(function (k) { CORE_IDS[CORE_NODES[k]] = true; });
+  function setCore(core) {
+    CORE_NODES = core || {};
+    CORE_IDS = {};
+    Object.keys(CORE_NODES).forEach(function (k) { CORE_IDS[CORE_NODES[k]] = true; });
+  }
   var expandedAll = false;
   var egoSet = null;   // 同类/全部展开：{id:true}
   var egoLabel = null;
@@ -197,7 +207,7 @@
       put(nodeById[id], cx + Math.cos(ang) * rx, cy + Math.sin(ang) * ry);
     });
     // 其余节点：两圈外环，按类型顺序铺开
-    var order = ["Pathogen", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention"];
+    var order = ["Pathogen", "Cause", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention"];
     var rest = [];
     order.forEach(function (t) {
       DATA.nodes.filter(function (n) {
@@ -227,6 +237,8 @@
     for (var iter = 0; iter < 600; iter++) {
       for (var i = 0; i < ids.length; i++) {
         for (var j = i + 1; j < ids.length; j++) {
+          // 文献节点默认隐藏，不参与内容节点的碰撞松弛，避免挤乱主图
+          if (nodeById[ids[i]].type === "Reference" || nodeById[ids[j]].type === "Reference") continue;
           var a = pos[ids[i]], b = pos[ids[j]];
           var ha = half(ids[i]), hb = half(ids[j]);
           var dx = b.x - a.x, dy = b.y - a.y;
@@ -278,16 +290,22 @@
     applyView();
   }
 
-  var POS_WIDE = computeLayout();
-  var POS_TALL = computeRadialTall();
+  var POS_WIDE = null;
+  var POS_TALL = null;
   var layoutMobile = window.innerWidth <= 800;
-  var POS = layoutMobile ? POS_TALL : POS_WIDE;
+  var POS = null;
   var HOME = null;
   function snapshotHome() {
     HOME = {};
     Object.keys(POS).forEach(function (id) { HOME[id] = { x: POS[id].x, y: POS[id].y }; });
   }
-  snapshotHome();
+  function rebuildLayout() {
+    POS_WIDE = computeLayout();
+    POS_TALL = computeRadialTall();
+    layoutMobile = window.innerWidth <= 800;
+    POS = layoutMobile ? POS_TALL : POS_WIDE;
+    snapshotHome();
+  }
 
   // 筛选只控制显隐，不改布局：被选中的类目留在原位置，图谱结构不变
   // （隐藏类目的节点与边都不画；可见节点之间的边照常显示）
@@ -409,7 +427,7 @@
   }
 
   /* ---------- 选中与高亮 ---------- */
-  var selectedId = "D_CAP";
+  var selectedId = null;
   var activeFilter = "ALL";
 
   function neighborIds(id) {
@@ -492,7 +510,7 @@
   function mobileViewIds() {
     if (egoSet) return Object.keys(egoSet);
     if (activeFilter === "ALL") {
-      if (!expandedAll) return ["D_CAP"].concat(Object.keys(CORE_IDS));
+      if (!expandedAll) return [currentDiseaseId].concat(Object.keys(CORE_IDS));
       return DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).map(function (n) { return n.id; });
     }
     return DATA.nodes.filter(function (n) {
@@ -517,11 +535,17 @@
     applyFilterLayout();
     if (m) setMobileView();
     else { view = { x: baseView.x, y: baseView.y, w: baseView.w, h: baseView.h }; applyView(); }
+    var cur = diseaseById(currentDiseaseId);
+    if (cur) updateHeader(cur);
   });
 
   function applyView() {
     svg.setAttribute("viewBox", view.x + " " + view.y + " " + view.w + " " + view.h);
     document.getElementById("zoomLabel").textContent = Math.round(baseView.w / view.w * 100) + "%";
+  }
+  function resetView() {
+    view = { x: baseView.x, y: baseView.y, w: baseView.w, h: baseView.h };
+    applyView();
   }
 
   function zoomAt(factor, cx, cy) {
@@ -639,8 +663,11 @@
     if (dragging) {
       var moved = dragging.moved, id = dragging.id;
       dragging = null;
-      if (moved < 5) selectNode(id);
-      else {
+      if (moved < 5) {
+        pointerOpenedSheet = true;
+        selectNode(id);
+        pointerOpenedSheet = false;
+      } else {
         suppressNodeClick = true;   // 拖完节点后吞掉浏览器补发的那次 click
         setTimeout(function () { suppressNodeClick = false; }, 400);
       }
@@ -701,7 +728,7 @@
     var t = typeByKey[n.type] || { label: n.type, color: "#888" };
     var rels = relationsOf(selectedId);
     var careCount = countByType(selectedId, ["NURSED_BY", "ASSESSED_BY"]);
-    var evidenceCount = (n.evidence || []).length;
+    var evidenceCount = evidenceSourceCount(n);
     var resourceCount = (n.resources || []).length;
     var details = n.details || [];
     var isRef = n.type === "Reference";
@@ -854,9 +881,22 @@
     });
   }
 
+  function evidenceSourceCount(n) {
+    var srcs = {};
+    (n.details || []).forEach(function (d) { if (d.src) srcs[d.src] = true; });
+    var detailCount = Object.keys(srcs).length;
+    return detailCount || (n.evidence || []).length;
+  }
+  function primaryEvidence(n) {
+    var srcId = null;
+    (n.details || []).some(function (d) { if (d.src) { srcId = d.src; return true; } return false; });
+    var ref = srcId && nodeById[srcId];
+    if (ref && ref.evidence && ref.evidence.length) return ref.evidence[0];
+    return (n.evidence && n.evidence.length) ? n.evidence[0] : null;
+  }
   function renderEvidenceBlock(n) {
-    if (!n.evidence || !n.evidence.length) return "";
-    var e = n.evidence[0];
+    var e = primaryEvidence(n);
+    if (!e) return "";
     return '<div class="evidence"><div class="k">Primary Evidence</div><strong>' + esc(e.title) + '</strong><span>' + esc(e.journal || "") + (e.year ? " · " + e.year : "") + (e.type ? " · " + esc(e.type) : "") + '</span></div>';
   }
 
@@ -871,6 +911,7 @@
   var sheetKind = null;
   var sheetStack = [];   // 抽屉栈：后开的在上层，关闭时逐层退回
   var sheetOpenedAt = 0; // 本次打开时间，用来吞掉触摸后浏览器补发的幽灵 click
+  var pointerOpenedSheet = false; // 本次抽屉是否由触摸 pointerup 打开（才需要防幽灵 click）
   function sheetMobile() { return window.innerWidth <= 800; }
 
   /* 抽屉打开期间锁住背景页滚动：否则用户滑动遮罩时背景会跟着走，
@@ -937,7 +978,7 @@
     }
     function open() {
       st.peek = Math.round(vh() * 0.36);
-      sheetOpenedAt = Date.now();
+      sheetOpenedAt = pointerOpenedSheet ? Date.now() : 0;
       el.classList.add("mobile-open");
       if (mask) mask.classList.add("show");
       el.style.transition = "none";
@@ -1088,7 +1129,7 @@
       return set;
     }
     DATA.nodes.forEach(function (x) { if (x.type === n.type) set[x.id] = true; });
-    set["D_CAP"] = true;
+    set[currentDiseaseId] = true;
     return set;
   }
 
@@ -1148,14 +1189,14 @@
     if (sheetMobile()) { closeSheetFromUI(); return; }
     inspector.classList.remove("mobile-open");
     if (window.innerWidth <= 1080) return;
-    selectNode("D_CAP");
+    selectNode(currentDiseaseId);
   }
 
   /* ---------- 侧栏 / 筛选 ---------- */
   var FILTERS = [
     { key: "ALL", label: "全部", types: null },
     { key: "DISEASE", label: "疾病", types: ["Disease"] },
-    { key: "PATHOGEN", label: "病原", types: ["Pathogen"] },
+    { key: "PATHOGEN", label: "病原/病因", types: ["Pathogen", "Cause"] },
     { key: "SYMPTOM", label: "症状体征", types: ["SymptomSign"] },
     { key: "EXAM", label: "检查", types: ["Exam"] },
     { key: "NURSING", label: "护理", types: ["NursingAssessment", "NursingMeasure"] },
@@ -1217,7 +1258,7 @@
   function setExpandedAll(v) {
     expandedAll = !!v;
     egoSet = null; egoLabel = null;
-    if (activeFilter === "ALL") selectedId = "D_CAP";
+    if (activeFilter === "ALL") selectedId = currentDiseaseId;
     updateGraphSelection();
     applyFilterLayout();
     if (window.innerWidth <= 800) focusMobileFilter();
@@ -1275,7 +1316,6 @@
   function renderSidebar() {
     var box = document.getElementById("sideItems");
     var groups = [
-      { key: "DISEASE", label: "疾病谱", dot: "#d66a55", types: ["Disease"] },
       { key: "NURSING", label: "护理（评估+措施）", dot: "#247a6b", types: ["NursingAssessment", "NursingMeasure"] },
       { key: "TREAT", label: "治疗与药物", dot: "#c69636", types: ["Treatment", "Drug"] },
       { key: "SYMPTOM", label: "症状体征", dot: "#c98a4b", types: ["SymptomSign"] },
@@ -1306,6 +1346,125 @@
     });
   }
 
+  /* ---------- 疾病切换 ---------- */
+  function diseaseById(id) {
+    for (var i = 0; i < RAW.diseases.length; i++) if (RAW.diseases[i].id === id) return RAW.diseases[i];
+    return null;
+  }
+  function diseaseOfNode(id) {
+    for (var i = 0; i < RAW.diseases.length; i++) {
+      if (RAW.diseases[i].members.indexOf(id) !== -1) return RAW.diseases[i];
+    }
+    return null;
+  }
+  function contentCount(d) {
+    return d.members.filter(function (m) {
+      return rawById[m] && rawById[m].type !== "Reference";
+    }).length;
+  }
+  function coreFor(d) {
+    var core = {};
+    var src = d.core || {};
+    Object.keys(src).forEach(function (k) {
+      if (nodeById[src[k]]) core[k] = src[k];
+    });
+    ["Pathogen", "Cause", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure",
+     "Treatment", "Drug", "Complication", "Prevention"].forEach(function (t) {
+      if (core[t]) return;
+      for (var i = 0; i < DATA.nodes.length; i++) {
+        if (DATA.nodes[i].type === t) { core[t] = DATA.nodes[i].id; break; }
+      }
+    });
+    return core;
+  }
+  function updateHeader(d) {
+    var title = document.getElementById("diseaseTitle");
+    var mobile = window.innerWidth <= 800;
+    if (title) title.textContent = d.name + (!mobile && d.en ? " · " + d.en : "");
+    var intro = document.getElementById("diseaseIntro");
+    if (intro) intro.textContent = d.summary || "";
+    var pick = document.getElementById("diseasePickName");
+    if (pick) pick.textContent = d.name;
+    document.title = "儿科呼吸循证图谱 · " + d.name;
+  }
+  function loadDisease(id) {
+    var d = diseaseById(id) || diseaseById("D_CAP");
+    if (!d) return;
+    currentDiseaseId = d.id;
+    var members = {};
+    d.members.forEach(function (m) { members[m] = true; });
+    DATA = {
+      meta: Object.assign({}, RAW.meta, { topicKey: d.id, topicName: d.name, subtitle: d.tagline }),
+      nodeTypes: RAW.nodeTypes,
+      relationTypes: RAW.relationTypes,
+      nodes: RAW.nodes.filter(function (n) { return members[n.id]; }),
+      edges: RAW.edges.filter(function (e) { return members[e.source] && members[e.target]; }),
+      paths: d.path || []
+    };
+    rebuildIndices();
+    selectedId = d.id;
+    activeFilter = "ALL";
+    expandedAll = false;
+    egoSet = null;
+    egoLabel = null;
+    currentTab = "overview";
+    setCore(coreFor(d));
+    rebuildLayout();
+    updateHeader(d);
+    document.querySelectorAll("button[data-nav]").forEach(function (x) {
+      x.classList.toggle("active", x.getAttribute("data-nav") === "graph");
+    });
+    renderGraph();
+    renderFilters();
+    renderSidebar();
+    renderDiseaseList();
+    renderStats();
+    renderMobile();
+    ensureSelectionInFilter();
+    updateGraphSelection();
+    renderInspector();
+    applyFilterLayout();
+    highlightSidebar();
+    if (layoutMobile) setMobileView();
+    else resetView();
+  }
+  function switchDisease(id) {
+    if (!id || id === currentDiseaseId) return;
+    loadDisease(id);
+  }
+  function renderDiseaseList() {
+    var box = document.getElementById("diseaseItems");
+    if (!box) return;
+    var html = "";
+    RAW.diseases.forEach(function (d) {
+      html += '<button class="disease-item' + (d.id === currentDiseaseId ? " active" : "") +
+        '" data-disease="' + d.id + '"><span>' + esc(d.name) + '</span><b>' + contentCount(d) + '</b></button>';
+    });
+    box.innerHTML = html;
+    Array.prototype.forEach.call(box.querySelectorAll(".disease-item"), function (b) {
+      b.addEventListener("click", function () { switchDisease(b.getAttribute("data-disease")); });
+    });
+  }
+  function openDiseasePicker() {
+    var html = '<div class="modal-head"><div><h3>疾病谱</h3><p>选择一个疾病，查看它的知识图谱、护理要点与学习路径。</p></div><button class="icon-btn" data-close="1">×</button></div>';
+    html += '<div class="disease-grid">';
+    RAW.diseases.forEach(function (d) {
+      html += '<button class="disease-card' + (d.id === currentDiseaseId ? " active" : "") +
+        '" data-disease="' + d.id + '"><strong>' + esc(d.name) + '</strong><span>' + esc(d.tagline || "") +
+        '</span><small>' + contentCount(d) + ' 个知识节点</small></button>';
+    });
+    html += '</div>';
+    showModal(html);
+    Array.prototype.forEach.call(modalBody.querySelectorAll("[data-disease]"), function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-disease");
+        if (sheetMobile()) closeSheetFromUI();
+        else closeModal();
+        switchDisease(id);
+      });
+    });
+  }
+
   /* ---------- 搜索 ---------- */
   var searchInput = document.getElementById("searchInput");
   var searchDrop = document.getElementById("searchDrop");
@@ -1313,7 +1472,8 @@
   function searchNodes(q) {
     q = q.trim().toLowerCase();
     if (!q) return [];
-    return DATA.nodes.filter(function (n) {
+    return RAW.nodes.filter(function (n) {
+      if (n.type === "Reference") return false;
       var hay = (n.name + " " + (n.aliases || []).join(" ")).toLowerCase();
       return hay.indexOf(q) !== -1;
     }).slice(0, 9);
@@ -1330,12 +1490,16 @@
     var html = "";
     list.forEach(function (n) {
       var t = typeByKey[n.type] || { color: "#888", label: n.type };
-      html += '<div class="search-item" data-id="' + n.id + '"><i style="background:' + t.color + '"></i>' + esc(n.name) + '<small>' + esc(t.label) + '</small></div>';
+      var d = diseaseOfNode(n.id);
+      var sub = (d ? d.name + " · " : "") + t.label;
+      html += '<div class="search-item" data-id="' + n.id + '" data-disease="' + (d ? d.id : "") + '"><i style="background:' + t.color + '"></i>' + esc(n.name) + '<small>' + esc(sub) + '</small></div>';
     });
     searchDrop.innerHTML = html;
     searchDrop.classList.add("open");
     Array.prototype.forEach.call(searchDrop.querySelectorAll(".search-item"), function (it) {
       it.addEventListener("click", function () {
+        var did = it.getAttribute("data-disease");
+        if (did && did !== currentDiseaseId) loadDisease(did);
         selectNode(it.getAttribute("data-id"));
         searchDrop.classList.remove("open");
         searchInput.value = "";
@@ -1348,7 +1512,13 @@
   searchInput.addEventListener("keydown", function (ev) {
     if (ev.key === "Enter") {
       var list = searchNodes(searchInput.value);
-      if (list.length) { selectNode(list[0].id); searchDrop.classList.remove("open"); searchInput.value = ""; }
+      if (list.length) {
+        var d0 = diseaseOfNode(list[0].id);
+        if (d0 && d0.id !== currentDiseaseId) loadDisease(d0.id);
+        selectNode(list[0].id);
+        searchDrop.classList.remove("open");
+        searchInput.value = "";
+      }
     } else if (ev.key === "Escape") {
       searchDrop.classList.remove("open");
     }
@@ -1490,6 +1660,8 @@
   });
 
   document.getElementById("viewPath").addEventListener("click", openPathModal);
+  var diseaseSwitchBtn = document.getElementById("diseaseSwitch");
+  if (diseaseSwitchBtn) diseaseSwitchBtn.addEventListener("click", openDiseasePicker);
 
   /* ---------- 移动端：图谱 / 列表 切换 ---------- */
   var mviewWrap = document.getElementById("mobileViewSwitch");
@@ -1520,7 +1692,7 @@
 
   function renderMobile() {
     var box = document.getElementById("mobileList");
-    var order = ["Disease", "Pathogen", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention", "Reference"];
+    var order = ["Disease", "Pathogen", "Cause", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention", "Reference"];
     var groups = {};
     DATA.nodes.forEach(function (n) { (groups[n.type] = groups[n.type] || []).push(n); });
     var html = "";
@@ -1543,42 +1715,51 @@
   }
 
   /* ---------- 初始化 ---------- */
-  // 深链：?node=<id>&filter=<KEY>&point=0
+  // 深链：?disease=<id>&node=<id>&filter=<KEY>&point=0
   var deepPoint = null;
+  var params = null;
   try {
-    var params = new URLSearchParams(window.location.search);
+    params = new URLSearchParams(window.location.search);
     var qNode = params.get("node");
     var qFilter = params.get("filter");
+    var qDisease = params.get("disease");
     deepPoint = params.get("point");
-    if (qNode && nodeById[qNode]) selectedId = qNode;
-    if (qFilter && FILTERS.some(function (f) { return f.key === qFilter; })) activeFilter = qFilter;
-    // 深链同时给节点与筛选且不匹配时，以节点为准
-    if (qNode && nodeById[qNode] && activeFilter !== "ALL" &&
-        !typeInFilter(nodeById[qNode].type, activeFilter)) {
-      activeFilter = "ALL";
+    var initial = null;
+    if (qDisease && diseaseById(qDisease)) initial = qDisease;
+    if (!initial && qNode) {
+      for (var di = 0; di < RAW.diseases.length; di++) {
+        if (RAW.diseases[di].members.indexOf(qNode) !== -1) { initial = RAW.diseases[di].id; break; }
+      }
     }
-    currentTab = (nodeById[selectedId].details || []).length ? "points" : "overview";
-  } catch (e) { /* 忽略 */ }
-
-  renderGraph();
-  renderFilters();
-  renderSidebar();
-  renderStats();
-  renderMobile();
-  ensureSelectionInFilter();
-  updateGraphSelection();
-  renderInspector();
-  applyFilterLayout();
-  highlightSidebar();
-  applyView();
-  // 手机：竖版图谱，镜头对准当前节点（可继续拖动/缩放）
-  if (window.innerWidth <= 800) setMobileView();
-  if (deepPoint !== null) {
-    var ph = inspector.querySelector(".point-head");
-    if (ph) ph.click();
-  }
-  try {
+    if (!initial) initial = diseaseById("D_CAP") ? "D_CAP" : RAW.diseases[0].id;
+    loadDisease(initial);
+    if (qNode && nodeById[qNode]) {
+      selectedId = qNode;
+      if (qFilter && FILTERS.some(function (f) { return f.key === qFilter; })) activeFilter = qFilter;
+      if (activeFilter !== "ALL" && !typeInFilter(nodeById[qNode].type, activeFilter)) activeFilter = "ALL";
+      currentTab = (nodeById[qNode].details || []).length ? "points" : "overview";
+      renderFilters();
+      updateGraphSelection();
+      renderInspector();
+      applyFilterLayout();
+      highlightSidebar();
+      if (layoutMobile) setMobileView();
+    } else if (qFilter && FILTERS.some(function (f) { return f.key === qFilter; })) {
+      activeFilter = qFilter;
+      ensureSelectionInFilter();
+      renderFilters();
+      updateGraphSelection();
+      applyFilterLayout();
+      highlightSidebar();
+      if (layoutMobile) setMobileView();
+    }
+    if (deepPoint !== null) {
+      var ph = inspector.querySelector(".point-head");
+      if (ph) ph.click();
+    }
     if (params.get("modal") === "refs") openReferenceModal();
     if (params.get("modal") === "path") openPathModal();
-  } catch (e) { /* 忽略 */ }
+  } catch (e) {
+    if (!currentDiseaseId) loadDisease("D_CAP");
+  }
 })();
