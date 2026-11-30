@@ -1499,8 +1499,10 @@
     Array.prototype.forEach.call(searchDrop.querySelectorAll(".search-item"), function (it) {
       it.addEventListener("click", function () {
         var did = it.getAttribute("data-disease");
+        var nid = it.getAttribute("data-id");
         if (did && did !== currentDiseaseId) loadDisease(did);
-        selectNode(it.getAttribute("data-id"));
+        if (rawById[nid] && rawById[nid].type === "Reference") openReferenceModal(nid);
+        else selectNode(nid);
         searchDrop.classList.remove("open");
         searchInput.value = "";
       });
@@ -1515,7 +1517,8 @@
       if (list.length) {
         var d0 = diseaseOfNode(list[0].id);
         if (d0 && d0.id !== currentDiseaseId) loadDisease(d0.id);
-        selectNode(list[0].id);
+        if (list[0].type === "Reference") openReferenceModal(list[0].id);
+        else selectNode(list[0].id);
         searchDrop.classList.remove("open");
         searchInput.value = "";
       }
