@@ -285,7 +285,8 @@ window.KG_DATA = {
           "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
           "nodes": [
             "D_URI",
-            "URI_P_VIRUS"
+            "URI_P_VIRUS",
+            "URI_E_LAB"
           ]
         },
         {
@@ -294,7 +295,8 @@ window.KG_DATA = {
           "nodes": [
             "URI_NA_SYMPTOM",
             "URI_NM_FEVER",
-            "URI_NM_HYGIENE"
+            "URI_NM_HYGIENE",
+            "URI_NM_NUTRITION"
           ]
         },
         {
@@ -310,6 +312,7 @@ window.KG_DATA = {
           "stage": "⑤ 并发症、预防与随访",
           "note": "回到并发症、预防宣教与复诊节点。",
           "nodes": [
+            "URI_C_COMPLICATIONS",
             "URI_PR_HYGIENE"
           ]
         }
@@ -320,15 +323,19 @@ window.KG_DATA = {
         "URI_S_FEVER",
         "URI_S_NASAL",
         "URI_S_COUGH",
+        "URI_E_LAB",
+        "URI_C_COMPLICATIONS",
         "URI_NA_SYMPTOM",
         "URI_NM_FEVER",
         "URI_NM_HYGIENE",
         "URI_T_SYMPTOM",
         "URI_M_PARA",
         "URI_M_IBU",
+        "URI_NM_NUTRITION",
         "URI_PR_HYGIENE",
         "REF-ANTIPY",
-        "REF-RRTI2008"
+        "REF-RRTI2008",
+        "REF-URI2013"
       ]
     },
     {
@@ -510,7 +517,8 @@ window.KG_DATA = {
           "nodes": [
             "ASTH_S_WHEEZE",
             "ASTH_S_COUGH",
-            "ASTH_S_DYSPNEA"
+            "ASTH_S_DYSPNEA",
+            "ASTH_S_NIGHT"
           ]
         },
         {
@@ -530,9 +538,11 @@ window.KG_DATA = {
           "nodes": [
             "ASTH_NA_CONTROL",
             "ASTH_NA_INHALER",
+            "ASTH_NA_ADHERENCE",
             "ASTH_NM_INHALER",
             "ASTH_NM_ACTION",
-            "ASTH_NM_TRIGGER"
+            "ASTH_NM_TRIGGER",
+            "ASTH_NM_SMOKE"
           ]
         },
         {
@@ -553,7 +563,9 @@ window.KG_DATA = {
           "note": "回到并发症、预防宣教与复诊节点。",
           "nodes": [
             "ASTH_C_EXACERBATION",
-            "ASTH_PR_FOLLOWUP"
+            "ASTH_C_RESP_FAILURE",
+            "ASTH_PR_FOLLOWUP",
+            "ASTH_PR_VACCINE"
           ]
         }
       ],
@@ -581,6 +593,11 @@ window.KG_DATA = {
         "ASTH_M_MONTELUKAST",
         "ASTH_C_EXACERBATION",
         "ASTH_PR_FOLLOWUP",
+        "ASTH_S_NIGHT",
+        "ASTH_NA_ADHERENCE",
+        "ASTH_NM_SMOKE",
+        "ASTH_C_RESP_FAILURE",
+        "ASTH_PR_VACCINE",
         "REF-ASTHMA-INTL-NOTES2012",
         "REF-ASTHMA-INTL2012",
         "REF-ASTHMA-SEVERE2004",
@@ -630,7 +647,8 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "CC_NA_HISTORY",
-            "CC_NM_ENV"
+            "CC_NM_ENV",
+            "CC_NM_ADHERENCE"
           ]
         },
         {
@@ -660,6 +678,7 @@ window.KG_DATA = {
         "CC_NA_HISTORY",
         "CC_T_CAUSE",
         "CC_NM_ENV",
+        "CC_NM_ADHERENCE",
         "CC_PR_FOLLOWUP",
         "REF-CC2008"
       ]
@@ -705,7 +724,8 @@ window.KG_DATA = {
           "nodes": [
             "BO_NA_RESP",
             "BO_NM_O2",
-            "BO_NM_CHESTPT"
+            "BO_NM_CHESTPT",
+            "BO_NM_NUTRITION"
           ]
         },
         {
@@ -737,6 +757,7 @@ window.KG_DATA = {
         "BO_NM_CHESTPT",
         "BO_T_STEROID",
         "BO_T_MACROLIDE",
+        "BO_NM_NUTRITION",
         "BO_PR_FOLLOWUP",
         "REF-BO2012"
       ]
@@ -2246,6 +2267,34 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "REF-URI2013",
+      "type": "Reference",
+      "name": "中国儿童普通感冒规范诊治专家共识（2013年）",
+      "summary": "中国儿童普通感冒规范诊治专家共识（2013年），涵盖定义、病原与危险因素、临床表现、诊断鉴别、治疗与预防。",
+      "aliases": [
+        "普通感冒共识 2013",
+        "儿童感冒共识"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中国实用儿科杂志 · 2013"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "共识",
+          "title": "中国儿童普通感冒规范诊治专家共识（2013年）",
+          "journal": "中国实用儿科杂志",
+          "year": 2013
+        }
+      ]
+    },
+    {
       "id": "REF-RRTI2008",
       "type": "Reference",
       "name": "反复呼吸道感染的临床概念和处理原则 2008",
@@ -2409,6 +2458,20 @@ window.KG_DATA = {
           "quote": "养成良好的卫生习惯、预防交叉感染",
           "src": "REF-RRTI2008",
           "page": 1
+        },
+        {
+          "k": "定义",
+          "v": "普通感冒即急性鼻咽炎，是上呼吸道感染最常见类型。",
+          "quote": "普通感冒即急性鼻咽炎，是上呼吸道感染",
+          "src": "REF-URI2013",
+          "page": 1
+        },
+        {
+          "k": "诱因",
+          "v": "营养不良、贫血、维生素 AD 缺乏、疲劳、着凉、拥挤和空气污染等是诱因。",
+          "quote": "营养不良、贫血、维生素AD 缺乏、过度疲劳、着凉或缺乏锻炼、居住环境拥挤、大气污染等均是普通感冒的诱因。",
+          "src": "REF-URI2013",
+          "page": 1
         }
       ],
       "resources": [
@@ -2431,6 +2494,13 @@ window.KG_DATA = {
           "quote": "由于大部分上呼吸道感染系病毒感染，故不应滥用抗菌药物",
           "src": "REF-RRTI2008",
           "page": 1
+        },
+        {
+          "k": "病毒谱",
+          "v": "鼻病毒最常见（30%–50%），其次为冠状病毒、RSV、副流感病毒、腺病毒等。",
+          "quote": "病毒的病原学地位突出，其中以鼻病毒最常见（30%～50%）",
+          "src": "REF-URI2013",
+          "page": 1
         }
       ]
     },
@@ -2446,6 +2516,13 @@ window.KG_DATA = {
           "quote": "目前认为最适于儿童使用的解热镇痛药为对乙酰氨基酚和布洛芬",
           "src": "REF-ANTIPY",
           "page": 5
+        },
+        {
+          "k": "阿司匹林禁忌",
+          "v": "急性呼吸道感染发热儿童不应使用阿司匹林。",
+          "quote": "世界卫生组织主张，急性呼吸道感染引起发热的儿童不应使用阿司匹林",
+          "src": "REF-ANTIPY",
+          "page": 3
         }
       ]
     },
@@ -2461,6 +2538,13 @@ window.KG_DATA = {
           "quote": "普通感冒或存在鼻塞、流涕时，可用含伪麻黄碱制剂缓解鼻塞和保持呼吸道通畅。婴儿应慎用局部减充血剂。",
           "src": "REF-ANTIPY",
           "page": 3
+        },
+        {
+          "k": "年龄差异",
+          "v": "普通感冒的临床症状常因年龄不同而各具特点。",
+          "quote": "临床症状常因年龄不同而各具特点",
+          "src": "REF-URI2013",
+          "page": 2
         }
       ]
     },
@@ -2476,6 +2560,50 @@ window.KG_DATA = {
           "quote": "儿童一般应少用镇咳药，多痰或肺淤血患儿应禁用",
           "src": "REF-ANTIPY",
           "page": 3
+        },
+        {
+          "k": "可待因禁用",
+          "v": "儿童禁用可待因及含可待因的复方镇咳药。",
+          "quote": "儿童必须禁用具有成瘾性的中枢镇咳药，如可待因及含可待因的复方制剂",
+          "src": "REF-ANTIPY",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "URI_E_LAB",
+      "type": "Exam",
+      "name": "血常规",
+      "summary": "病毒性上感白细胞总数多不高或偏低；细菌感染时白细胞和中性粒细胞可增高。",
+      "details": [
+        {
+          "k": "病毒性血象",
+          "v": "病毒感染者外周血白细胞总数不高或偏低，中性粒细胞减少，淋巴细胞比例相对增加。",
+          "quote": "病毒感染者外周血白细胞总数不高或偏低，中性粒细胞减少，淋巴细胞比例相对增加",
+          "src": "REF-URI2013",
+          "page": 2
+        },
+        {
+          "k": "细菌性血象",
+          "v": "细菌感染者外周血白细胞可增高，中性粒细胞增高。",
+          "quote": "细菌感染者外周血白细胞可增高，中性粒细胞增高",
+          "src": "REF-URI2013",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "URI_C_COMPLICATIONS",
+      "type": "Complication",
+      "name": "鼻窦炎、中耳炎与肺炎",
+      "summary": "普通感冒可波及邻近器官或向下蔓延，引起鼻窦炎、中耳炎、气管-支气管炎乃至肺炎。",
+      "details": [
+        {
+          "k": "并发症谱",
+          "v": "普通感冒可能并发鼻窦炎、中耳炎、气管-支气管炎乃至肺炎。",
+          "quote": "可能并发鼻窦炎、中耳炎、气管-支气管炎乃至肺炎",
+          "src": "REF-URI2013",
+          "page": 1
         }
       ]
     },
@@ -2491,6 +2619,13 @@ window.KG_DATA = {
           "quote": "解热镇痛药属对症治疗，有时可因用药掩盖了症状而影响诊断，故对诊断不明的小儿应慎重使用",
           "src": "REF-ANTIPY",
           "page": 5
+        },
+        {
+          "k": "用药风险",
+          "v": "小儿肝肾解毒排泄功能未完善，用药不当较易引起不良反应。",
+          "quote": "小儿肝脏解毒和肾脏排泄等功能发育尚不完善，用药不当较易引起不良反应",
+          "src": "REF-URI2013",
+          "page": 1
         }
       ]
     },
@@ -2506,6 +2641,13 @@ window.KG_DATA = {
           "quote": "应避免同时服用多种解热镇痛药，可采用交替给药的方式退热，增加退热疗效",
           "src": "REF-ANTIPY",
           "page": 5
+        },
+        {
+          "k": "复方感冒药叠加",
+          "v": "含退热成分的复方感冒制剂与退热药联用可致超量。",
+          "quote": "含退热成分的复方感冒制剂与退热药联用",
+          "src": "REF-URI2013",
+          "page": 2
         }
       ]
     },
@@ -2536,6 +2678,13 @@ window.KG_DATA = {
           "quote": "解热镇痛药属对症治疗，有时可因用药掩盖了症状而影响诊断，故对诊断不明的小儿应慎重使用",
           "src": "REF-ANTIPY",
           "page": 5
+        },
+        {
+          "k": "自限与对症",
+          "v": "普通感冒自限，症状轻无需药物；症状明显影响生活则对症治疗。",
+          "quote": "普通感冒具有一定自限性，症状较轻无需药物治疗，症状明显影响日常生活则需服药，以对症治疗为主",
+          "src": "REF-URI2013",
+          "page": 2
         }
       ]
     },
@@ -2570,6 +2719,28 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "URI_NM_NUTRITION",
+      "type": "NursingMeasure",
+      "name": "营养与休息",
+      "summary": "注意营养、饮食习惯与增强体质，保证休息与恢复。",
+      "details": [
+        {
+          "k": "营养指导",
+          "v": "注意营养、饮食习惯与增强体质。",
+          "quote": "注意营养和饮食习惯以及增强体质方面的指导",
+          "src": "REF-RRTI2008",
+          "page": 1
+        },
+        {
+          "k": "一般治疗",
+          "v": "适当卧床休息、多饮水、清淡饮食，保持鼻咽口腔卫生；首选口服，避免盲目静脉补液。",
+          "quote": "适当卧床休息，多饮水、清淡饮食，保持鼻、咽及口腔卫生。药物治疗首选口服途径，避免盲目静脉补液。",
+          "src": "REF-URI2013",
+          "page": 2
+        }
+      ]
+    },
+    {
       "id": "URI_PR_HYGIENE",
       "type": "Prevention",
       "name": "卫生习惯与交叉感染预防",
@@ -2581,6 +2752,20 @@ window.KG_DATA = {
           "quote": "养成良好的卫生习惯、预防交叉感染",
           "src": "REF-RRTI2008",
           "page": 1
+        },
+        {
+          "k": "洗手",
+          "v": "勤洗手是减少普通感冒的有效方法。",
+          "quote": "勤洗手是减少普通感冒的有效方法",
+          "src": "REF-URI2013",
+          "page": 6
+        },
+        {
+          "k": "疫苗边界",
+          "v": "普通感冒尚无疫苗；流感疫苗对普通感冒无效。",
+          "quote": "迄今尚未研发出普通感冒疫苗。流感病毒疫苗对普通感冒无效",
+          "src": "REF-URI2013",
+          "page": 6
         }
       ]
     },
@@ -2603,6 +2788,13 @@ window.KG_DATA = {
           "quote": "伴喘息的急性支气管炎/肺炎",
           "src": "REF-NEB2012",
           "page": 3
+        },
+        {
+          "k": "鉴别诊断",
+          "v": "反复气管支气管炎需与哮喘、喘息性支气管炎、复发性痉挛性喉炎等鉴别。",
+          "quote": "注意与支气管哮喘、喘息性支气管炎、复发性痉挛性喉炎等鉴别",
+          "src": "REF-RRTI2008",
+          "page": 2
         }
       ],
       "resources": [
@@ -2625,6 +2817,13 @@ window.KG_DATA = {
           "quote": "大多也是致病微生物引起",
           "src": "REF-RRTI2008",
           "page": 2
+        },
+        {
+          "k": "少数病因",
+          "v": "少数与原发性免疫功能缺陷及气道畸形有关。",
+          "quote": "少数与原发性免疫功能缺陷及气道畸形有关",
+          "src": "REF-RRTI2008",
+          "page": 2
         }
       ]
     },
@@ -2638,6 +2837,13 @@ window.KG_DATA = {
           "k": "镇咳边界",
           "v": "儿童一般少用镇咳药，多痰时禁用。",
           "quote": "儿童一般应少用镇咳药，多痰或肺淤血患儿应禁用",
+          "src": "REF-ANTIPY",
+          "page": 3
+        },
+        {
+          "k": "复诊指征",
+          "v": "儿童使用镇咳药 3–7 天效果不明显，应进一步检查。",
+          "quote": "儿童使用镇咳药3～7 d若效果不明显，应作进一步检查",
           "src": "REF-ANTIPY",
           "page": 3
         }
@@ -2670,6 +2876,13 @@ window.KG_DATA = {
           "quote": "伴喘息的急性支气管炎/肺炎",
           "src": "REF-NEB2012",
           "page": 3
+        },
+        {
+          "k": "SABA 试验",
+          "v": "有反复喘息症状的患儿，可考虑 SABA 吸入治疗。",
+          "quote": "有反复喘息症状的患儿，可以考虑使用SABA 吸入治疗",
+          "src": "REF-NEB2012",
+          "page": 2
         }
       ]
     },
@@ -2700,6 +2913,13 @@ window.KG_DATA = {
           "quote": "雾化吸入袪痰药物有利于痰液排出",
           "src": "REF-NEB2012",
           "page": 2
+        },
+        {
+          "k": "雾化液量",
+          "v": "射流雾化药池液量一般 3–4 ml，5–10 分钟输出全部药液。",
+          "quote": "药池的液量要充足，一般用量为3 ~ 4 ml，可在5 ~ 10 min 内输出全部药液",
+          "src": "REF-NEB-STEROID2014",
+          "page": 2
         }
       ]
     },
@@ -2728,6 +2948,13 @@ window.KG_DATA = {
           "k": "作用",
           "v": "氨溴索可稀释痰液并促进排痰。",
           "quote": "可使痰中的黏多糖纤维断裂从而稀释痰液，并通过抑制糖蛋白合成而降低痰黏度",
+          "src": "REF-ANTIPY",
+          "page": 2
+        },
+        {
+          "k": "药物相互作用",
+          "v": "氨溴索可提高阿莫西林、红霉素等在肺部的分布浓度。",
+          "quote": "氨溴索可增强阿莫西林及阿莫西林克拉维酸、红霉素等药物在肺部的分布浓度",
           "src": "REF-ANTIPY",
           "page": 2
         }
@@ -2772,6 +2999,13 @@ window.KG_DATA = {
           "quote": "In most children, bronchiolitis is mild and their breathing and feeding will get better within 5 days, though their cough may take longer to go (usually around 3 weeks, but sometimes it can be longer).",
           "src": "REF-NICE-QS122",
           "page": 11
+        },
+        {
+          "k": "季节与负担",
+          "v": "毛细支气管炎多见于冬季；约 1/3 儿童在 1 岁内发生，2%–3% 需住院。",
+          "quote": "Bronchiolitis is most common in the winter months. Approximately 1 in 3 children will develop bronchiolitis in the first year of life and 2% to 3% of them will require hospitalisation.",
+          "src": "REF-NICE-QS122",
+          "page": 13
         }
       ],
       "resources": [
@@ -2794,6 +3028,13 @@ window.KG_DATA = {
           "quote": "毛细支气管炎80%以上由呼吸道合胞病毒感染所致",
           "src": "REF-NEB2012",
           "page": 2
+        },
+        {
+          "k": "RSV 与下呼吸道",
+          "v": "RSV 感染可导致婴幼儿下呼吸道疾病，包括毛细支气管炎。",
+          "quote": "Respiratory syncytial virus (RSV) infection causes lower respiratory tract disease in infants, including bronchiolitis",
+          "src": "REF-GINA2026",
+          "page": 194
         }
       ]
     },
@@ -2809,6 +3050,13 @@ window.KG_DATA = {
           "quote": "A first episode of wheezing before age 12 months is usually due to bronchiolitis, not asthma.",
           "src": "REF-GINA2026",
           "page": 199
+        },
+        {
+          "k": "伴随体征",
+          "v": "12 月龄以下毛细支气管炎可表现为喘息，但常伴不支持哮喘的体征（如湿啰音）。",
+          "quote": "In infants younger than 12 months, bronchiolitis may present with wheeze, but is usually accompanied by other signs that do not suggest asthma, such as crackles on chest auscultation.",
+          "src": "REF-GINA2026",
+          "page": 194
         }
       ]
     },
@@ -2951,6 +3199,13 @@ window.KG_DATA = {
           "quote": "There are no medicines that can cure bronchiolitis, but the normal medicines you would give for a cold (like paracetamol or ibuprofen) can help make the symptoms better.",
           "src": "REF-NICE-QS122",
           "page": 11
+        },
+        {
+          "k": "不常规用支气管舒张剂",
+          "v": "AAP 推荐毛细支气管炎患儿无需常规吸入支气管舒张剂。",
+          "quote": "推荐毛细支气管炎患儿无需常规吸入支气管舒张剂",
+          "src": "REF-NEB2012",
+          "page": 2
         }
       ]
     },
@@ -2964,6 +3219,20 @@ window.KG_DATA = {
           "k": "证据与方案",
           "v": "3% 高渗盐水可缩短住院时间并降低症状评分严重度。",
           "quote": "3%高渗盐水能有效缩短急性毛细支气管炎患儿住院时间，有效降低毛细支气管炎患儿临床症状评分的严重度。",
+          "src": "REF-NEB2012",
+          "page": 2
+        },
+        {
+          "k": "轻症方案",
+          "v": "轻症患儿每日 3–4 次 3% 高渗盐水雾化，直至出院。",
+          "quote": "轻症患儿每日使用3 ~ 4 次，直至出院",
+          "src": "REF-NEB2012",
+          "page": 2
+        },
+        {
+          "k": "停用指征",
+          "v": "使用 3% 高渗盐水 48–72 小时不缓解或出现刺激性呛咳应停用；哮喘患儿禁用。",
+          "quote": "如果使用3%高渗盐水48 ~ 72 h患儿临床症状不缓解或有刺激性呛咳，应停用。支气管哮喘患儿禁用。",
           "src": "REF-NEB2012",
           "page": 2
         }
@@ -2996,6 +3265,13 @@ window.KG_DATA = {
           "quote": "pauses in their breathing for more than 10 seconds (apnoea)",
           "src": "REF-NICE-QS122",
           "page": 11
+        },
+        {
+          "k": "极度疲惫",
+          "v": "反应差、嗜睡、难以唤醒提示病情危重。",
+          "quote": "not responding as they usually would",
+          "src": "REF-NICE-QS122",
+          "page": 11
         }
       ]
     },
@@ -3022,6 +3298,20 @@ window.KG_DATA = {
           "quote": "Asthma is a heterogeneous disease, usually characterized by chronic airway inflammation.",
           "src": "REF-GINA2026",
           "page": 26
+        },
+        {
+          "k": "流行病学",
+          "v": "哮喘是儿童期最常见的慢性呼吸道疾病之一。",
+          "quote": "支气管哮喘是儿童时期最常见的呼吸道慢性疾病之一。",
+          "src": "REF-ASTHMA2004",
+          "page": 1
+        },
+        {
+          "k": "特应质识别",
+          "v": "特应质可通过皮肤点刺或特异性 IgE 识别，但不是所有哮喘都有。",
+          "quote": "Atopic status can be identified by skin prick testing or by measuring the level of specific immunoglobulin E (sIgE) in serum.",
+          "src": "REF-GINA2026",
+          "page": 35
         }
       ],
       "resources": [
@@ -3044,6 +3334,13 @@ window.KG_DATA = {
           "quote": "多与接触变应原、冷空气、物理或化学性刺激、病毒性上、下呼吸道感染、运动等有关",
           "src": "REF-ASTHMA2004",
           "page": 1
+        },
+        {
+          "k": "烟雾暴露",
+          "v": "家庭或工作环境中的烟草烟雾是持续刺激，应主动询问。",
+          "quote": "Ongoing exposure to sensitizing or irritant agents in the home or work environment, including tobacco smoke.",
+          "src": "REF-GINA2026",
+          "page": 52
         }
       ]
     },
@@ -3059,6 +3356,13 @@ window.KG_DATA = {
           "quote": "出现反复发作的喘息、气促、胸闷、咳嗽等症状,常在夜间和(或)清晨发作或加剧",
           "src": "REF-ASTHMA2004",
           "page": 1
+        },
+        {
+          "k": "可变性",
+          "v": "哮喘症状随时间与强度变化，是诊断线索之一。",
+          "quote": "that vary over time and vary in intensity",
+          "src": "REF-GINA2026",
+          "page": 26
         }
       ]
     },
@@ -3074,6 +3378,13 @@ window.KG_DATA = {
           "quote": "持续咳嗽>1月,常在夜间和(或)清晨发作,运动、遇冷空气或嗅到特殊气味后加重,痰少",
           "src": "REF-ASTHMA2004",
           "page": 1
+        },
+        {
+          "k": "夜间憋醒",
+          "v": "夜间因哮喘憋醒是控制评估的四项问题之一。",
+          "quote": "Any night waking due to asthma?",
+          "src": "REF-GINA2026",
+          "page": 42
         }
       ]
     },
@@ -3089,6 +3400,13 @@ window.KG_DATA = {
           "quote": "发作时双肺可闻及散在或弥漫性以呼气相为主的哮鸣音,呼气相延长",
           "src": "REF-ASTHMA2004",
           "page": 1
+        },
+        {
+          "k": "活动受限",
+          "v": "活动受限是哮喘控制评估的四项问题之一。",
+          "quote": "Any activity limitation due to asthma?",
+          "src": "REF-GINA2026",
+          "page": 42
         }
       ]
     },
@@ -3111,6 +3429,20 @@ window.KG_DATA = {
           "quote": "肺功能检测是临床胸、肺疾病及呼吸生理评估的重要内容，能够确定并量化呼吸系统功能的缺陷和异常",
           "src": "REF-PFT2014",
           "page": 1
+        },
+        {
+          "k": "阻塞判定",
+          "v": "儿童 FEV1/FVC 通常 >0.90；降低提示气流受限。",
+          "quote": "FEV1/FVC is typically >0.75–0.80 in healthy adults, and >0.90 in healthy children.",
+          "src": "REF-GINA2026",
+          "page": 32
+        },
+        {
+          "k": "舒张试验",
+          "v": "支气管舒张试验阳性（FEV1 增加 ≥12%）支持哮喘诊断。",
+          "quote": "increase from baseline in FEV1 of ≥12% predicted (or in PEF† of ≥15%)",
+          "src": "REF-GINA2026",
+          "page": 29
         }
       ],
       "aliases": [
@@ -3130,6 +3462,13 @@ window.KG_DATA = {
           "quote": "5岁以上患儿若有条件可在治疗前后测呼气峰流速(PEF)或第1秒用力呼气容积(FEV1),治疗后上升≥15%者为阳性。",
           "src": "REF-ASTHMA2004",
           "page": 1
+        },
+        {
+          "k": "儿童 PEF 变异",
+          "v": "儿童两次/日 PEF 平均日间变异 >13% 提示可变气流受限。",
+          "quote": "Children: average daily diurnal PEF variability >13%",
+          "src": "REF-GINA2026",
+          "page": 29
         }
       ]
     },
@@ -3145,6 +3484,13 @@ window.KG_DATA = {
           "quote": "有个人或家族过敏史、家族哮喘病史,过敏原(变应原)检测阳性可作辅助诊断",
           "src": "REF-ASTHMA2004",
           "page": 1
+        },
+        {
+          "k": "皮肤点刺",
+          "v": "常见环境过敏原皮肤点刺简单、快速、敏感性高。",
+          "quote": "Skin prick testing with common environmental allergens is simple and rapid to perform",
+          "src": "REF-GINA2026",
+          "page": 35
         }
       ]
     },
@@ -3160,6 +3506,20 @@ window.KG_DATA = {
           "quote": "根据患儿临床表现和肺功能,将哮喘全过程划分为急性发作期(exacerbation)、慢性持续期(persistent)及临床缓解期(remission)。",
           "src": "REF-ASTHMA2004",
           "page": 1
+        },
+        {
+          "k": "控制评估",
+          "v": "从日间/夜间症状、夜间憋醒、活动受限和缓解药使用频率评估控制。",
+          "quote": "Assess symptom control from the frequency of daytime and night-time asthma symptoms, night waking and activity limitation",
+          "src": "REF-GINA2026",
+          "page": 40
+        },
+        {
+          "k": "风险因素",
+          "v": "既往加重、SABA 单药、SABA 过度使用、依从性差、吸入技术错误等增加风险。",
+          "quote": "Risk factors for exacerbations that are independent of symptom control include a history of ≥1 exacerbation in the previous year, SABA-only treatment (without any ICS), over-use of SABA",
+          "src": "REF-GINA2026",
+          "page": 40
         }
       ]
     },
@@ -3175,6 +3535,13 @@ window.KG_DATA = {
           "quote": "Check inhaler technique and adherence frequently; correct as needed.",
           "src": "REF-GINA2026",
           "page": 62
+        },
+        {
+          "k": "技术常错误",
+          "v": "吸入技术常不正确，是药物无效的常见原因。",
+          "quote": "technique is often incorrect",
+          "src": "REF-GINA2026",
+          "page": 75
         }
       ]
     },
@@ -3190,6 +3557,13 @@ window.KG_DATA = {
           "quote": "Provide inhaler skills training: this is essential for medications to be effective, but technique is often incorrect.",
           "src": "REF-GINA2026",
           "page": 75
+        },
+        {
+          "k": "pMDI+储雾罐",
+          "v": "首选单次缓慢吸入并屏气；急性发作时可潮式呼吸 5–6 次。",
+          "quote": "For using a pMDI with spacer, the preferred technique is with a single slow inhalation and breath-hold, but if the patient is breathless during an exacerbation, tidal breathing may be more feasible, with 5–6 breaths after each actuation.",
+          "src": "REF-GINA2026",
+          "page": 120
         }
       ]
     },
@@ -3212,6 +3586,13 @@ window.KG_DATA = {
           "quote": "普遍推荐使用一个书面的个体化的管理计划，叫做“哮喘行动计划”。",
           "src": "REF-ASTHMA-INTL-NOTES2012",
           "page": 3
+        },
+        {
+          "k": "匹配健康素养",
+          "v": "行动计划应与患者健康素养相匹配。",
+          "quote": "Ensure patient has a written action plan appropriate for their health literacy.",
+          "src": "REF-GINA2026",
+          "page": 62
         }
       ]
     },
@@ -3227,6 +3608,13 @@ window.KG_DATA = {
           "quote": "确定并回避变应原也是十分重要的。",
           "src": "REF-ASTHMA-INTL2012",
           "page": 1
+        },
+        {
+          "k": "烟雾暴露",
+          "v": "家庭/工作环境中的烟草烟雾是持续刺激。",
+          "quote": "Ongoing exposure to sensitizing or irritant agents in the home or work environment, including tobacco smoke.",
+          "src": "REF-GINA2026",
+          "page": 52
         }
       ]
     },
@@ -3242,6 +3630,13 @@ window.KG_DATA = {
           "quote": "Patients in many regions lack access to inhaled corticosteroid (ICS)-containing medications, which are the cornerstone of care for all patients with asthma, regardless of its severity.",
           "src": "REF-GINA2026",
           "page": 16
+        },
+        {
+          "k": "低剂量 ICS-formoterol",
+          "v": "低剂量 ICS-formoterol 是减少加重与症状的简单高效策略。",
+          "quote": "Globally, the simplest and most efficient way to reduce the burden of asthma is by implementing the GINA Track 1 approach with low-dose ICS-formoterol",
+          "src": "REF-GINA2026",
+          "page": 24
         }
       ],
       "aliases": [
@@ -3261,6 +3656,13 @@ window.KG_DATA = {
           "quote": "是哮喘/喘息急性发作的首选药物，也可用于预防运动性哮喘",
           "src": "REF-NEB2012",
           "page": 1
+        },
+        {
+          "k": "过度使用风险",
+          "v": "高频 SABA 使用与加重和死亡风险增加相关。",
+          "quote": "High SABA use (≥3 x 200-dose canisters/year associated with increased risk of exacerbations, increased mortality particularly if ≥1 canister per month)",
+          "src": "REF-GINA2026",
+          "page": 42
         }
       ],
       "aliases": [
@@ -3280,6 +3682,13 @@ window.KG_DATA = {
           "quote": "全身应用糖皮质激素作为儿童危重哮喘治疗的一线药物,应尽早使用。",
           "src": "REF-ASTHMA-SEVERE2004",
           "page": 2
+        },
+        {
+          "k": "短疗程",
+          "v": "重症加重可短疗程全身激素。",
+          "quote": "including short course of OCS if severe",
+          "src": "REF-GINA2026",
+          "page": 82
         }
       ]
     },
@@ -3295,6 +3704,13 @@ window.KG_DATA = {
           "quote": "所有危重哮喘患儿均存在低氧血症,需用密闭面罩或双鼻导管提供高浓度湿化氧气,以维持氧饱和度≥0.95",
           "src": "REF-ASTHMA-SEVERE2004",
           "page": 2
+        },
+        {
+          "k": "氧疗目标",
+          "v": "严重加重时控制性低流量氧，目标 93–95%。",
+          "quote": "controlled low flow oxygen therapy using pulse oximetry to maintain saturation at 93–95%",
+          "src": "REF-GINA2026",
+          "page": 186
         }
       ]
     },
@@ -3310,6 +3726,13 @@ window.KG_DATA = {
           "quote": "目前国内已有布地奈德混悬液和丙酸倍氯米松混悬液可以用于儿童雾化吸入。",
           "src": "REF-NEB-STEROID2014",
           "page": 3
+        },
+        {
+          "k": "雾化起始剂量",
+          "v": "长期控制可用布地奈德混悬液 0.5–1 mg/d 起始。",
+          "quote": "可用0.5 ~ 1 mg/d 作为起始治疗剂量",
+          "src": "REF-NEB-STEROID2014",
+          "page": 6
         }
       ]
     },
@@ -3325,6 +3748,13 @@ window.KG_DATA = {
           "quote": "沙丁胺醇松弛气道平滑肌作用强，通常在5 min内起效，疗效可维持4 ~ 6 h，是哮喘/喘息急性发作的首选药物",
           "src": "REF-NEB2012",
           "page": 1
+        },
+        {
+          "k": "雾化剂量",
+          "v": "每次沙丁胺醇 2.5–5 mg 或特布他林 5–10 mg。",
+          "quote": "每次沙丁胺醇2.5～5mg或特布他林5～10mg",
+          "src": "REF-ASTHMA-SEVERE2004",
+          "page": 2
         }
       ]
     },
@@ -3355,6 +3785,13 @@ window.KG_DATA = {
           "quote": "主要用于过敏原诱发的哮喘、运动诱发的哮喘以及阿司匹林诱发的哮喘。与吸入型糖皮质激素联合应用治疗中、重度持续哮喘患儿,可以减少糖皮质激素的剂量",
           "src": "REF-ASTHMA-SEVERE2004",
           "page": 1
+        },
+        {
+          "k": "儿童剂量",
+          "v": "6–12 岁 5 mg 每日 1 次；2–5 岁 4 mg 每日 1 次。",
+          "quote": "6～12岁,5mg,每日1次;2～5岁,4mg,每日1次",
+          "src": "REF-ASTHMA-SEVERE2004",
+          "page": 1
         }
       ]
     },
@@ -3368,6 +3805,13 @@ window.KG_DATA = {
           "k": "定义",
           "v": "合理应用常规缓解药后仍有严重或进行性呼吸困难，称为哮喘危重状态。",
           "quote": "哮喘发作在合理应用常规缓解药物治疗后,仍有严重或进行性呼吸困难者,称为哮喘危重状态(哮喘持续状态,statusasthmaticus)。",
+          "src": "REF-ASTHMA-SEVERE2004",
+          "page": 1
+        },
+        {
+          "k": "危重表现",
+          "v": "端坐呼吸、语言不连贯、严重紫绀、意识障碍提示危重；呼吸音遥远提示气道严重阻塞。",
+          "quote": "甚者表现出端坐呼吸、语言不连贯、严重紫绀、意识障碍及心肺功能不全的征象。如肺部听诊呼吸音遥远或听不到哮鸣音,则提示气道严重阻塞",
           "src": "REF-ASTHMA-SEVERE2004",
           "page": 1
         }
@@ -3385,6 +3829,95 @@ window.KG_DATA = {
           "quote": "应该常规进行评估和监测来再评价和调整治疗。",
           "src": "REF-ASTHMA-INTL2012",
           "page": 1
+        },
+        {
+          "k": "高风险随访",
+          "v": "高风险患者应比低风险患者更频繁随访。",
+          "quote": "Review patient more frequently than low-risk patients.",
+          "src": "REF-GINA2026",
+          "page": 62
+        }
+      ]
+    },
+    {
+      "id": "ASTH_S_NIGHT",
+      "type": "SymptomSign",
+      "name": "夜间症状",
+      "summary": "夜间憋醒或清晨症状加重是哮喘控制评估的重要维度。",
+      "details": [
+        {
+          "k": "控制问题",
+          "v": "夜间憋醒是哮喘控制四项问题之一。",
+          "quote": "Any night waking due to asthma?",
+          "src": "REF-GINA2026",
+          "page": 42
+        },
+        {
+          "k": "夜间加重",
+          "v": "哮喘症状常在夜间和（或）清晨发作或加剧。",
+          "quote": "常在夜间和(或)清晨发作或加剧",
+          "src": "REF-ASTHMA2004",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_NA_ADHERENCE",
+      "type": "NursingAssessment",
+      "name": "依从性评估",
+      "summary": "评估用药依从性、吸入技术与副作用，是长期管理的一部分。",
+      "details": [
+        {
+          "k": "评估内容",
+          "v": "随访时应评估吸入技术、依从性与副作用。",
+          "quote": "Watch inhaler technique (Box 5-2, p.119), assess adherence (Box 5-3, p.121) and side-effects.",
+          "src": "REF-GINA2026",
+          "page": 41
+        }
+      ]
+    },
+    {
+      "id": "ASTH_NM_SMOKE",
+      "type": "NursingMeasure",
+      "name": "烟雾暴露回避",
+      "summary": "家庭与工作环境中的烟草烟雾是持续刺激，应主动询问并帮助回避。",
+      "details": [
+        {
+          "k": "暴露询问",
+          "v": "家庭/工作环境中的致敏或刺激物（包括烟草烟雾）是持续暴露风险。",
+          "quote": "Ongoing exposure to sensitizing or irritant agents in the home or work environment, including tobacco smoke.",
+          "src": "REF-GINA2026",
+          "page": 52
+        }
+      ]
+    },
+    {
+      "id": "ASTH_C_RESP_FAILURE",
+      "type": "Complication",
+      "name": "呼吸衰竭",
+      "summary": "重症哮喘可合并呼吸性酸中毒、呼吸肌疲劳，甚至死亡。",
+      "details": [
+        {
+          "k": "危重后果",
+          "v": "严重者可合并呼吸性酸中毒、呼吸肌疲劳，甚至死亡。",
+          "quote": "严重者可合并呼吸性酸中毒,呼吸肌疲劳,甚至死亡",
+          "src": "REF-ASTHMA-SEVERE2004",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "ASTH_PR_VACCINE",
+      "type": "Prevention",
+      "name": "流感疫苗接种",
+      "summary": "每年接种流感疫苗可降低流感感染风险。",
+      "details": [
+        {
+          "k": "疫苗作用",
+          "v": "每年接种流感疫苗可降低流感感染风险。",
+          "quote": "The risk of influenza infection itself can be reduced by annual vaccination.",
+          "src": "REF-GINA2026",
+          "page": 102
         }
       ]
     },
@@ -3413,6 +3946,13 @@ window.KG_DATA = {
           "src": "REF-CC2008",
           "page": 1,
           "verified": "page"
+        },
+        {
+          "k": "年龄差异",
+          "v": "儿童慢性咳嗽的病因与成人不尽相同，不同年龄病因也有差别。",
+          "quote": "儿童慢性咳嗽的病因与成人不尽相同，而不同年龄儿童慢性咳嗽的原因也有差别",
+          "src": "REF-CC2008",
+          "page": 1
         }
       ],
       "resources": [
@@ -3436,6 +3976,13 @@ window.KG_DATA = {
           "src": "REF-CC2008",
           "page": 2,
           "verified": "page"
+        },
+        {
+          "k": "临床特点",
+          "v": "慢性咳嗽伴或不伴咳痰，清晨或体位改变时加重，常伴鼻塞、流涕、咽干异物感。",
+          "quote": "慢性咳嗽伴或不伴咳痰，咳嗽以清晨或体位改变时为甚",
+          "src": "REF-CC2008",
+          "page": 2
         }
       ]
     },
@@ -3452,6 +3999,13 @@ window.KG_DATA = {
           "src": "REF-CC2008",
           "page": 2,
           "verified": "page"
+        },
+        {
+          "k": "诊断性治疗",
+          "v": "支气管扩张剂诊断性治疗可使咳嗽明显缓解。",
+          "quote": "支气管扩张剂诊断性治疗可使咳嗽症状明显缓解",
+          "src": "REF-CC2008",
+          "page": 2
         }
       ]
     },
@@ -3468,6 +4022,13 @@ window.KG_DATA = {
           "src": "REF-CC2008",
           "page": 2,
           "verified": "page"
+        },
+        {
+          "k": "自限性",
+          "v": "感染后咳嗽通常具有自限性。",
+          "quote": "咳嗽通常具有自限性",
+          "src": "REF-CC2008",
+          "page": 2
         }
       ]
     },
@@ -3484,6 +4045,13 @@ window.KG_DATA = {
           "src": "REF-CC2008",
           "page": 2,
           "verified": "page"
+        },
+        {
+          "k": "进食相关",
+          "v": "胃食管反流性咳嗽的症状大多出现在饮食后，可伴喂养困难。",
+          "quote": "症状大多出现在饮食后，喂养困难",
+          "src": "REF-CC2008",
+          "page": 2
         }
       ]
     },
@@ -3516,6 +4084,13 @@ window.KG_DATA = {
           "src": "REF-CC2008",
           "page": 1,
           "verified": "page"
+        },
+        {
+          "k": "鼻窦影像",
+          "v": "鼻窦 CT/MRI 是重要诊断手段，但不宜列为常规检查。",
+          "quote": "鼻窦部CT、MRI检查是不可或缺的诊断手段之一，但不宜列为常规检查",
+          "src": "REF-CC2008",
+          "page": 3
         }
       ]
     },
@@ -3532,6 +4107,13 @@ window.KG_DATA = {
           "src": "REF-CC2008",
           "page": 1,
           "verified": "page"
+        },
+        {
+          "k": "年龄分层",
+          "v": "5 岁以上儿童应常规行肺通气功能检查。",
+          "quote": "5岁以上儿童应常规行肺通气功能检查",
+          "src": "REF-CC2008",
+          "page": 3
         }
       ]
     },
@@ -3548,6 +4130,13 @@ window.KG_DATA = {
           "src": "REF-CC2008",
           "page": 1,
           "verified": "page"
+        },
+        {
+          "k": "病史要素",
+          "v": "注意咳嗽性质、加重因素、伴随症状与生长发育。",
+          "quote": "注意咳嗽的性质，如犬吠样、雁鸣样、断续性或阵发性等，注意咳嗽的加重因素及其伴随症状。",
+          "src": "REF-CC2008",
+          "page": 3
         }
       ]
     },
@@ -3564,6 +4153,13 @@ window.KG_DATA = {
           "src": "REF-CC2008",
           "page": 2,
           "verified": "page"
+        },
+        {
+          "k": "治疗原则",
+          "v": "儿童慢性咳嗽的处理原则是明确病因，针对病因治疗。",
+          "quote": "儿童慢性咳嗽的处理原则是明确病因",
+          "src": "REF-CC2008",
+          "page": 3
         }
       ]
     },
@@ -3584,6 +4180,21 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "CC_NM_ADHERENCE",
+      "type": "NursingMeasure",
+      "name": "随访与用药依从",
+      "summary": "强调治疗后随访和再评估，帮助家长按计划复诊与用药。",
+      "details": [
+        {
+          "k": "随访依从",
+          "v": "强调治疗后随访和再评估的重要性。",
+          "quote": "强调治疗后随访和再评估的重要性",
+          "src": "REF-CC2008",
+          "page": 4
+        }
+      ]
+    },
+    {
       "id": "CC_PR_FOLLOWUP",
       "type": "Prevention",
       "name": "复诊与再评估",
@@ -3596,6 +4207,13 @@ window.KG_DATA = {
           "src": "REF-CC2008",
           "page": 2,
           "verified": "page"
+        },
+        {
+          "k": "随访再评估",
+          "v": "强调治疗后随访和再评估的重要性。",
+          "quote": "强调治疗后随访和再评估的重要性",
+          "src": "REF-CC2008",
+          "page": 4
         }
       ]
     },
@@ -3625,6 +4243,22 @@ window.KG_DATA = {
           "src": "REF-BO2012",
           "page": 1,
           "verified": "page"
+        },
+        {
+          "k": "病理概念",
+          "v": "BO 是病理学概念：炎症和免疫反应损伤细支气管上皮及上皮下组织，导致纤维化和管腔闭塞。",
+          "quote": "BO是一个病理学的概念，由于炎症和免疫反应损伤细支气管上皮以及上皮下组织",
+          "src": "REF-BO2012",
+          "page": 1,
+          "verified": "page"
+        },
+        {
+          "k": "预后",
+          "v": "BO 预后不确定，可能与病因和病情进展速度相关。",
+          "quote": "BO的预后不确定，可能与BO的病因和病情发展的速度相关。",
+          "src": "REF-BO2012",
+          "page": 3,
+          "verified": "page"
         }
       ],
       "resources": [
@@ -3648,6 +4282,14 @@ window.KG_DATA = {
           "src": "REF-BO2012",
           "page": 1,
           "verified": "page"
+        },
+        {
+          "k": "其他病原",
+          "v": "麻疹病毒、肺炎支原体感染导致 BO 也较多见。",
+          "quote": "麻疹病毒、肺炎支原体感染导致BO也较多见。",
+          "src": "REF-BO2012",
+          "page": 1,
+          "verified": "page"
         }
       ]
     },
@@ -3664,6 +4306,14 @@ window.KG_DATA = {
           "src": "REF-BO2012",
           "page": 2,
           "verified": "page"
+        },
+        {
+          "k": "病程标准",
+          "v": "BO 的病程持续 6 周以上。",
+          "quote": "病程：持续6周以上。",
+          "src": "REF-BO2012",
+          "page": 1,
+          "verified": "page"
         }
       ]
     },
@@ -3679,6 +4329,14 @@ window.KG_DATA = {
           "quote": "双肺可闻及广泛哮鸣音、湿啰音，并持续存在",
           "src": "REF-BO2012",
           "page": 2,
+          "verified": "page"
+        },
+        {
+          "k": "杵状指",
+          "v": "杵状指（趾）不多见。",
+          "quote": "杵状指趾不多见。",
+          "src": "REF-BO2012",
+          "page": 1,
           "verified": "page"
         }
       ]
@@ -3712,6 +4370,14 @@ window.KG_DATA = {
           "src": "REF-BO2012",
           "page": 2,
           "verified": "page"
+        },
+        {
+          "k": "呼气相 CT",
+          "v": "5 岁以上能配合的患儿尽量行呼气相 CT，以提高小气道阻塞的检出。",
+          "quote": "建议5岁以上能配合的患儿尽量行呼气相CT以助BO诊断。",
+          "src": "REF-BO2012",
+          "page": 1,
+          "verified": "page"
         }
       ]
     },
@@ -3725,6 +4391,14 @@ window.KG_DATA = {
           "k": "通气功能",
           "v": "肺功能表现为不可逆的阻塞性通气功能障碍。",
           "quote": "BO患儿的肺功能特异性地表现为不可逆的阻塞性通气功能障碍",
+          "src": "REF-BO2012",
+          "page": 1,
+          "verified": "page"
+        },
+        {
+          "k": "血气",
+          "v": "动脉血气分析显示低氧血症和血氧饱和度降低。",
+          "quote": "动脉血气分析显示低氧血症和血氧饱和度的降低。",
           "src": "REF-BO2012",
           "page": 1,
           "verified": "page"
@@ -3760,6 +4434,14 @@ window.KG_DATA = {
           "src": "REF-BO2012",
           "page": 3,
           "verified": "page"
+        },
+        {
+          "k": "家庭氧疗",
+          "v": "家庭可通过氧气泵提供氧疗。",
+          "quote": "家庭可通过氧气泵提供氧疗。",
+          "src": "REF-BO2012",
+          "page": 3,
+          "verified": "page"
         }
       ]
     },
@@ -3792,6 +4474,14 @@ window.KG_DATA = {
           "src": "REF-BO2012",
           "page": 2,
           "verified": "page"
+        },
+        {
+          "k": "口服疗程",
+          "v": "口服激素总疗程不超过 3 个月，需定期评估并逐渐减量。",
+          "quote": "总疗程不超过3个月",
+          "src": "REF-BO2012",
+          "page": 2,
+          "verified": "page"
         }
       ]
     },
@@ -3807,6 +4497,30 @@ window.KG_DATA = {
           "quote": "阿奇霉素、红霉素有抗炎特性，作用机制不完全清楚",
           "src": "REF-BO2012",
           "page": 2,
+          "verified": "page"
+        },
+        {
+          "k": "儿童剂量",
+          "v": "建议儿童口服阿奇霉素 5 mg/(kg·d)，每周连服 3 天。",
+          "quote": "建议儿童口服阿奇霉素5mg/(kg·d)，每周连服3d",
+          "src": "REF-BO2012",
+          "page": 2,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_NM_NUTRITION",
+      "type": "NursingMeasure",
+      "name": "营养支持",
+      "summary": "BO 患儿能量消耗增加，需保证足够热卡与能量支持，维持生长发育与免疫功能。",
+      "details": [
+        {
+          "k": "能量需求",
+          "v": "BO 患儿能量消耗增加，需要足够热卡和能量支持。",
+          "quote": "BO患儿的能量消耗增加，需要给予足够热卡和能量支持",
+          "src": "REF-BO2012",
+          "page": 3,
           "verified": "page"
         }
       ]
@@ -3852,6 +4566,13 @@ window.KG_DATA = {
           "quote": "This guideline will focus on SDB, which affects between 2% and 11% of children, and causes a range of problems for children, including sleep disruption, educational and cognitive impairment, behavioural problems",
           "src": "REF-BTS-SDB2023",
           "page": 13
+        },
+        {
+          "k": "复杂类型",
+          "v": "有基础疾病的儿童可能有更复杂的呼吸异常，常为多因素。",
+          "quote": "More complex findings that are found in children",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
         }
       ],
       "resources": [
@@ -3874,6 +4595,13 @@ window.KG_DATA = {
           "quote": "Breathing abnormalities related to snoring and upper airway obstruction that are found in otherwise typically developing children",
           "src": "REF-BTS-SDB2023",
           "page": 13
+        },
+        {
+          "k": "呼吸用力",
+          "v": "呼吸用力增加、胸部凹陷是上气道阻塞的表现之一。",
+          "quote": "Increased effort breathing, chest caving in",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
         }
       ]
     },
@@ -3889,6 +4617,13 @@ window.KG_DATA = {
           "quote": "sleep-disordered breathing (SDB) in children without comorbidities is related to snoring and upper airway obstruction",
           "src": "REF-BTS-SDB2023",
           "page": 8
+        },
+        {
+          "k": "大声吸气",
+          "v": "响亮的吸气声（gasps）是 OSA 的常见家庭观察。",
+          "quote": "Loud inspiratory gasps",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
         }
       ]
     },
@@ -3904,6 +4639,13 @@ window.KG_DATA = {
           "quote": "the presence of snoring, obstructed breathing, increased effort of breathing, presence of apnoea and associated arousals",
           "src": "REF-BTS-SDB2023",
           "page": 15
+        },
+        {
+          "k": "夜间呛咳",
+          "v": "睡眠中呛咳或窒息感提示呼吸事件。",
+          "quote": "Choking or gagging in sleep",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
         }
       ]
     },
@@ -3919,6 +4661,20 @@ window.KG_DATA = {
           "quote": "If SDB is excluded, or effectively treated, and excessive daytime sleepiness (EDS) persists, other diagnoses including narcolepsy",
           "src": "REF-BTS-SDB2023",
           "page": 10
+        },
+        {
+          "k": "日间疲劳",
+          "v": "日间疲劳、注意力下降是 SDB 的常见表现。",
+          "quote": "Daytime tiredness",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
+        },
+        {
+          "k": "注意力",
+          "v": "日间注意力受损影响学习。",
+          "quote": "Impaired concentration during the day",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
         }
       ]
     },
@@ -3932,6 +4688,13 @@ window.KG_DATA = {
           "k": "认知行为",
           "v": "SDB 可导致教育与认知损害、行为问题。",
           "quote": "educational and cognitive impairment, behavioural problems",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
+        },
+        {
+          "k": "行为挑战",
+          "v": "行为挑战（易激惹、对抗）可与 SDB 相关。",
+          "quote": "Challenging behaviour",
           "src": "REF-BTS-SDB2023",
           "page": 13
         }
@@ -3949,6 +4712,13 @@ window.KG_DATA = {
           "quote": "they may have poor growth",
           "src": "REF-BTS-SDB2023",
           "page": 13
+        },
+        {
+          "k": "生长落后",
+          "v": "生长落后是 SDB 的伴随表现之一。",
+          "quote": "Poor growth",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
         }
       ]
     },
@@ -3962,6 +4732,13 @@ window.KG_DATA = {
           "k": "问卷阈值",
           "v": "SRBD-PSQ ≥0.33 或 OSA-18 ≥0.60 可用于 2 岁以上无合并症儿童中重度 SDB。",
           "quote": "can be considered for diagnosing moderate-to-severe SDB in children of at least 2 years of age with no comorbidities",
+          "src": "REF-BTS-SDB2023",
+          "page": 8
+        },
+        {
+          "k": "年龄限制",
+          "v": "2 岁以下或疑轻度 SDB 不宜仅凭问卷诊断。",
+          "quote": "Sleep questionnaires should not be considered for diagnosing SDB in children under 2 years of age, or if mild SDB is suspected.",
           "src": "REF-BTS-SDB2023",
           "page": 8
         }
@@ -3979,6 +4756,13 @@ window.KG_DATA = {
           "quote": "Pulse oximetry can be considered as a first-line diagnostic test for SDB in children, but a normal study does not exclude the presence of mild to moderate SDB. Pulse oximetry ODI4 >4/hour or ODI3 >7/hour is supportive of a diagnosis of SDB.",
           "src": "REF-BTS-SDB2023",
           "page": 32
+        },
+        {
+          "k": "2 岁以下慎用",
+          "v": "脉氧不能区分阻塞性与非阻塞性事件，2 岁以下慎用。",
+          "quote": "Pulse oximetry does not discriminate between obstructive and non-obstructive events, and for this reason should be used with caution in children under 2 years",
+          "src": "REF-BTS-SDB2023",
+          "page": 32
         }
       ]
     },
@@ -3992,6 +4776,13 @@ window.KG_DATA = {
           "k": "PSG 价值",
           "v": "PSG 提供睡眠结构、呼吸事件相关及非相关微觉醒信息。",
           "quote": "PSG provides information on sleep architecture, as well as arousals related and unrelated to respiratory events.",
+          "src": "REF-BTS-SDB2023",
+          "page": 32
+        },
+        {
+          "k": "监测场景",
+          "v": "PSG 多在监督下住院完成，也可在家进行无监督诊断性 PSG。",
+          "quote": "PSG is mostly performed with supervision and as an inpatient; unsupervised diagnostic PSG can be done in the home setting with good effectiveness.",
           "src": "REF-BTS-SDB2023",
           "page": 32
         }
@@ -4013,6 +4804,13 @@ window.KG_DATA = {
           "quote": "Sleep questionnaires combined with a ‘protocol-driven’ clinical assessment can be considered for diagnosing SDB in children",
           "src": "REF-BTS-SDB2023",
           "page": 8
+        },
+        {
+          "k": "评估耗时",
+          "v": "结构化睡眠临床记录约需 30 分钟。",
+          "quote": "the sleep clinical record (SCR) is labour-intensive, taking approximately 30 min to complete",
+          "src": "REF-BTS-SDB2023",
+          "page": 8
         }
       ]
     },
@@ -4028,6 +4826,13 @@ window.KG_DATA = {
           "quote": "If children are receiving continuous positive airway pressure (CPAP) therapy or bilevel positive airway pressure (BiPAP) therapy, regular monitoring should be provided with a minimum of pulse oximetry and CO2 monitoring.",
           "src": "REF-BTS-SDB2023",
           "page": 10
+        },
+        {
+          "k": "家庭监测",
+          "v": "家庭正压通气患儿应定期监测脉氧与 CO2。",
+          "quote": "If children are receiving CPAP or BiPAP therapy, regular monitoring should be provided with a minimum of pulse oximetry and CO2 monitoring.",
+          "src": "REF-BTS-SDB2023",
+          "page": 22
         }
       ]
     },
@@ -4041,6 +4846,13 @@ window.KG_DATA = {
           "k": "手术地位",
           "v": "腺样体/扁桃体切除术对 OSA 有效，尤其是无合并症的典型发育儿童。",
           "quote": "Adenotonsillectomy is an effective treatment for OSA, especially in typically developing children (ie, those without comorbidities).",
+          "src": "REF-BTS-SDB2023",
+          "page": 32
+        },
+        {
+          "k": "轻度可观察",
+          "v": "轻度 OSA 不一定需要手术，可先观察。",
+          "quote": "OSA might not necessitate surgery, especially if mild",
           "src": "REF-BTS-SDB2023",
           "page": 32
         }
@@ -4073,6 +4885,13 @@ window.KG_DATA = {
           "quote": "If children are receiving continuous positive airway pressure (CPAP) therapy or bilevel positive airway pressure (BiPAP) therapy, regular monitoring should be provided with a minimum of pulse oximetry and CO2 monitoring.",
           "src": "REF-BTS-SDB2023",
           "page": 10
+        },
+        {
+          "k": "家庭监测路径",
+          "v": "家庭监测可选择脉氧或 CRSS，需结合病情与家庭条件。",
+          "quote": "Home monitoring (pulse oximetry or CRSS)",
+          "src": "REF-BTS-SDB2023",
+          "page": 10
         }
       ]
     },
@@ -4086,6 +4905,13 @@ window.KG_DATA = {
           "k": "长期影响",
           "v": "SDB 可导致教育与认知损害、行为问题。",
           "quote": "educational and cognitive impairment, behavioural problems",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
+        },
+        {
+          "k": "学习影响",
+          "v": "日间注意力受损可影响学习表现。",
+          "quote": "Impaired concentration during the day",
           "src": "REF-BTS-SDB2023",
           "page": 13
         }
@@ -4515,6 +5341,18 @@ window.KG_DATA = {
     },
     {
       "source": "D_URI",
+      "target": "URI_E_LAB",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_URI",
+      "target": "URI_C_COMPLICATIONS",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_URI",
       "target": "URI_S_FEVER",
       "type": "PRESENTS",
       "label": "表现为"
@@ -4546,6 +5384,12 @@ window.KG_DATA = {
     {
       "source": "D_URI",
       "target": "URI_NM_HYGIENE",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_URI",
+      "target": "URI_NM_NUTRITION",
       "type": "NURSED_BY",
       "label": "护理"
     },
@@ -4737,6 +5581,12 @@ window.KG_DATA = {
     },
     {
       "source": "D_ASTHMA",
+      "target": "ASTH_S_NIGHT",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_ASTHMA",
       "target": "ASTH_E_SPIRO",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
@@ -4767,6 +5617,12 @@ window.KG_DATA = {
     },
     {
       "source": "D_ASTHMA",
+      "target": "ASTH_NA_ADHERENCE",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_ASTHMA",
       "target": "ASTH_NM_INHALER",
       "type": "NURSED_BY",
       "label": "护理"
@@ -4780,6 +5636,12 @@ window.KG_DATA = {
     {
       "source": "D_ASTHMA",
       "target": "ASTH_NM_TRIGGER",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_NM_SMOKE",
       "type": "NURSED_BY",
       "label": "护理"
     },
@@ -4821,7 +5683,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_ASTHMA",
+      "target": "ASTH_C_RESP_FAILURE",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_ASTHMA",
       "target": "ASTH_PR_FOLLOWUP",
+      "type": "PREVENTED_BY",
+      "label": "预防"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_PR_VACCINE",
       "type": "PREVENTED_BY",
       "label": "预防"
     },
@@ -4899,6 +5773,12 @@ window.KG_DATA = {
     },
     {
       "source": "D_CC",
+      "target": "CC_NM_ADHERENCE",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_CC",
       "target": "CC_T_CAUSE",
       "type": "TREATED_BY",
       "label": "治疗"
@@ -4960,6 +5840,12 @@ window.KG_DATA = {
     {
       "source": "D_BO",
       "target": "BO_NM_CHESTPT",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_NM_NUTRITION",
       "type": "NURSED_BY",
       "label": "护理"
     },
@@ -5078,8 +5964,20 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "D_URI",
+      "target": "REF-URI2013",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "URI_P_VIRUS",
       "target": "REF-RRTI2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_P_VIRUS",
+      "target": "REF-URI2013",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -5096,8 +5994,26 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "URI_S_NASAL",
+      "target": "REF-URI2013",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "URI_S_COUGH",
       "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_E_LAB",
+      "target": "REF-URI2013",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_C_COMPLICATIONS",
+      "target": "REF-URI2013",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -5108,8 +6024,20 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "URI_NA_SYMPTOM",
+      "target": "REF-URI2013",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "URI_NM_FEVER",
       "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_NM_FEVER",
+      "target": "REF-URI2013",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -5126,6 +6054,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "URI_T_SYMPTOM",
+      "target": "REF-URI2013",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "URI_M_PARA",
       "target": "REF-ANTIPY",
       "type": "SUPPORTED_BY",
@@ -5138,8 +6072,26 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "URI_NM_NUTRITION",
+      "target": "REF-RRTI2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_NM_NUTRITION",
+      "target": "REF-URI2013",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "URI_PR_HYGIENE",
       "target": "REF-RRTI2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_PR_HYGIENE",
+      "target": "REF-URI2013",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -5192,6 +6144,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "BRON_NM_NEB",
+      "target": "REF-NEB-STEROID2014",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "BRON_T_NEB",
       "target": "REF-NEB2012",
       "type": "SUPPORTED_BY",
@@ -5218,6 +6176,12 @@ window.KG_DATA = {
     {
       "source": "BCH_P_RSV",
       "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_P_RSV",
+      "target": "REF-GINA2026",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -5282,6 +6246,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "BCH_T_SUPPORTIVE",
+      "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "BCH_T_HTS",
       "target": "REF-NEB2012",
       "type": "SUPPORTED_BY",
@@ -5318,8 +6288,20 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "ASTH_C_TRIGGER",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "ASTH_S_WHEEZE",
       "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_S_WHEEZE",
+      "target": "REF-GINA2026",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -5330,8 +6312,20 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "ASTH_S_COUGH",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "ASTH_S_DYSPNEA",
       "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_S_DYSPNEA",
+      "target": "REF-GINA2026",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -5354,14 +6348,32 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "ASTH_E_PEF",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "ASTH_E_ALLERGY",
       "target": "REF-ASTHMA2004",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
     {
+      "source": "ASTH_E_ALLERGY",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "ASTH_NA_CONTROL",
       "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NA_CONTROL",
+      "target": "REF-GINA2026",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -5396,6 +6408,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "ASTH_NM_TRIGGER",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "ASTH_T_ICS",
       "target": "REF-GINA2026",
       "type": "SUPPORTED_BY",
@@ -5408,14 +6426,32 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "ASTH_T_SABA",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "ASTH_T_OCS",
       "target": "REF-ASTHMA-SEVERE2004",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
     {
+      "source": "ASTH_T_OCS",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "ASTH_T_O2",
       "target": "REF-ASTHMA-SEVERE2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_T_O2",
+      "target": "REF-GINA2026",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -5428,6 +6464,12 @@ window.KG_DATA = {
     {
       "source": "ASTH_M_SALBUTAMOL",
       "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_M_SALBUTAMOL",
+      "target": "REF-ASTHMA-SEVERE2004",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -5452,6 +6494,48 @@ window.KG_DATA = {
     {
       "source": "ASTH_PR_FOLLOWUP",
       "target": "REF-ASTHMA-INTL2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_PR_FOLLOWUP",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_S_NIGHT",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_S_NIGHT",
+      "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NA_ADHERENCE",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NM_SMOKE",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_C_RESP_FAILURE",
+      "target": "REF-ASTHMA-SEVERE2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_PR_VACCINE",
+      "target": "REF-GINA2026",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -5517,6 +6601,12 @@ window.KG_DATA = {
     },
     {
       "source": "CC_NM_ENV",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_NM_ADHERENCE",
       "target": "REF-CC2008",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -5595,6 +6685,12 @@ window.KG_DATA = {
     },
     {
       "source": "BO_T_MACROLIDE",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_NM_NUTRITION",
       "target": "REF-BO2012",
       "type": "SUPPORTED_BY",
       "label": "依据"
