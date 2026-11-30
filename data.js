@@ -248,6 +248,7 @@ window.KG_DATA = {
         "REF-ANTIPY",
         "REF-CAP2007A",
         "REF-CAP2007B",
+        "REF-CAP2024",
         "REF-IDSA-DEBRID",
         "REF-IDSA-DRAIN",
         "REF-IDSA-FIBRIN",
@@ -903,6 +904,27 @@ window.KG_DATA = {
       ],
       "details": [
         {
+          "k": "疾病负担",
+          "v": "肺炎是儿童常见呼吸系统疾病，也是全球 5 岁以下儿童感染性疾病发病和死亡的主要原因。",
+          "quote": "肺炎是儿童常见呼吸系统疾病，是全球5岁以下儿童感染性疾病发病和死亡的主要原因。",
+          "src": "REF-CAP2024",
+          "page": 2
+        },
+        {
+          "k": "年龄提示病原",
+          "v": "年龄可以很好地提示儿童肺炎的可能病原。",
+          "quote": "年龄可以很好地提示儿童肺炎可能病原",
+          "src": "REF-CAP2024",
+          "page": 2
+        },
+        {
+          "k": "年龄相关病原",
+          "v": "年幼儿肺炎 50% 以上由病毒引起，大龄儿童常由肺炎支原体或细菌感染所致。",
+          "quote": "年幼儿肺炎50%以上由病毒引起；大龄儿童常由MP或细菌感染所致",
+          "src": "REF-CAP2024",
+          "page": 2
+        },
+        {
           "k": "定义",
           "v": "原本健康的儿童在医院外获得的感染性肺炎。",
           "quote": "社区获得性肺炎(community acquired pneumonia，CAP)是指原本健康的儿童在医院外获得的感染性肺炎",
@@ -972,6 +994,13 @@ window.KG_DATA = {
       ],
       "details": [
         {
+          "k": "最重要细菌病原",
+          "v": "肺炎链球菌是新生儿期以后各年龄段儿童肺炎最重要的细菌病原。",
+          "quote": "是新生儿期以后各个年龄段儿童肺炎最重要的细菌病原。",
+          "src": "REF-CAP2024",
+          "page": 2
+        },
+        {
           "k": "经验治疗优先考虑",
           "v": "4 个月~5 岁尤其重症者，须考虑肺炎链球菌 CAP，首选大剂量阿莫西林或阿莫西林/克拉维酸。",
           "quote": "4个月~5岁尤其重症者，必须考虑肺炎链球菌CAP，应该首选大剂量阿莫西林或阿莫西林/克拉维酸",
@@ -1003,6 +1032,20 @@ window.KG_DATA = {
         }
       ],
       "details": [
+        {
+          "k": "主要病原",
+          "v": "肺炎支原体是我国主要的肺炎病原之一，检出率 8%~60%。",
+          "quote": "MP是我国主要的肺炎病原之一，检出率8%~60%",
+          "src": "REF-CAP2024",
+          "page": 2
+        },
+        {
+          "k": "耐药风险",
+          "v": "肺炎支原体对大环内酯类抗菌药物耐药率高。",
+          "quote": "对大环内酯类抗菌药物耐药率高",
+          "src": "REF-CAP2024",
+          "page": 2
+        },
         {
           "k": "年龄提示",
           "v": "5 岁以上者肺炎支原体肺炎比率较高，可首选大环内酯类。",
@@ -1119,6 +1162,13 @@ window.KG_DATA = {
       ],
       "details": [
         {
+          "k": "重症阈值",
+          "v": "重症肺炎的呼吸增快阈值为婴儿 ≥70 次/min、大龄儿童 ≥50 次/min。",
+          "quote": "婴儿≥70次/min，大龄儿童≥50次/min",
+          "src": "REF-CAP2024",
+          "page": 6
+        },
+        {
           "k": "年龄判定标准",
           "v": "WHO 标准：<2 个月 RR>60 次/min；2~12 个月 RR>50 次/min；>12 个月 RR>40 次/min。",
           "quote": "WHO对<5岁的儿童呼吸增快(tachypnoea)的判定标准：<2个月RR>60次/min；2~12个月RR>50次/min；>12个月RR>40次/min",
@@ -1150,6 +1200,13 @@ window.KG_DATA = {
         }
       ],
       "details": [
+        {
+          "k": "WHO 重症征象",
+          "v": "2 月龄至 5 岁儿童出现胸壁吸气性凹陷、鼻翼扇动、呻吟之一，提示低氧血症，为重症肺炎。",
+          "quote": "世界卫生组织推荐2月龄至5岁儿童出现胸壁吸气性凹陷、鼻翼扇动、呻吟之一，提示有低氧血症，为重症肺炎",
+          "src": "REF-CAP2024",
+          "page": 5
+        },
         {
           "k": "严重度提示",
           "v": "高热伴胸壁吸气性凹陷和呼吸增快应视为病情严重。",
@@ -1290,6 +1347,13 @@ window.KG_DATA = {
       ],
       "details": [
         {
+          "k": "随访指征",
+          "v": "初始治疗 48~72 小时临床无改善或加重，应重新评估并考虑影像随访。",
+          "quote": "开始治疗后48~72h临床无改善或加重",
+          "src": "REF-CAP2024",
+          "page": 4
+        },
+        {
           "k": "拍片指征",
           "v": "轻度无合并症的急性下呼吸道感染患儿不必常规拍摄胸片。",
           "quote": "对轻度无合并症的急性下呼吸道感染患儿不必常规拍摄胸片",
@@ -1322,6 +1386,13 @@ window.KG_DATA = {
         }
       ],
       "details": [
+        {
+          "k": "吸氧指征",
+          "v": "海平面呼吸空气下 SaO2≤0.92 或动脉血氧分压≤80 mmHg 为吸氧指征。",
+          "quote": "吸氧指征：在海平面、呼吸空气条件下，SaO2≤0.92或动脉血氧分压≤80mmHg",
+          "src": "REF-CAP2024",
+          "page": 6
+        },
         {
           "k": "住院必测",
           "v": "国外学者推荐对每一位住院 CAP 患儿均必须检测脉搏血氧饱和度。",
@@ -1581,6 +1652,27 @@ window.KG_DATA = {
       ],
       "details": [
         {
+          "k": "抗菌指征",
+          "v": "抗菌药物只用于细菌、肺炎支原体和衣原体肺炎等，单纯病毒性肺炎无使用指征。",
+          "quote": "抗菌药物治疗应限于细菌、MP和衣原体肺炎等，单纯病毒性肺炎无使用抗菌药物指征。",
+          "src": "REF-CAP2024",
+          "page": 6
+        },
+        {
+          "k": "经验治疗",
+          "v": "初始治疗是经验性的，不能因等待病原学检测而延误治疗。",
+          "quote": "初始治疗均是经验性的，不能因等待病原学检测而延误治疗。",
+          "src": "REF-CAP2024",
+          "page": 6
+        },
+        {
+          "k": "轻症口服",
+          "v": "轻症肺炎可口服抗菌药物，不强调联合用药。",
+          "quote": "轻症肺炎可口服抗菌药物，不强调抗菌药物联合使用。",
+          "src": "REF-CAP2024",
+          "page": 6
+        },
+        {
           "k": "口服优先",
           "v": "CAP 患儿口服抗生素是安全有效的；仅重症或呕吐等口服难以吸收时考虑胃肠道外抗生素。",
           "quote": "CAP患儿口服抗生素是安全有效的。仅在重症肺炎或因呕吐等致口服难以吸收时才考虑胃肠道外抗生素疗法",
@@ -1670,6 +1762,20 @@ window.KG_DATA = {
         }
       ],
       "details": [
+        {
+          "k": "年龄分层",
+          "v": "5 岁以上首选大环内酯类口服，8 岁以上也可选多西环素或米诺环素。",
+          "quote": "5岁以上首选大环内酯类口服，8岁以上也可口服多西环素或米诺环素。",
+          "src": "REF-CAP2024",
+          "page": 6
+        },
+        {
+          "k": "序贯疗程",
+          "v": "阿奇霉素序贯治疗疗程一般不超过 10 天。",
+          "quote": "阿奇霉素序贯治疗疗程一般不超过10d（A）。",
+          "src": "REF-CAP2024",
+          "page": 6
+        },
         {
           "k": "替代选择",
           "v": "克拉霉素、阿奇霉素作为替代选择。",
@@ -1763,6 +1869,13 @@ window.KG_DATA = {
       ],
       "details": [
         {
+          "k": "呼吸系统并发症谱",
+          "v": "包括胸腔积液或脓胸、脓气胸、肺脓肿、坏死性肺炎、塑形性支气管炎、肺不张、肺栓塞及急性呼吸衰竭等。",
+          "quote": "呼吸系统并发症：胸腔积液或脓胸、脓气胸、肺脓肿、坏死性肺炎、塑形性支气管炎、肺不张、肺栓塞以及急性呼吸衰竭等",
+          "src": "REF-CAP2024",
+          "page": 3
+        },
+        {
           "k": "超声评估",
           "v": "影像学提示中大量肺炎旁积液时，建议胸腔超声而非 CT/MRI 评估大小与复杂性。",
           "quote": "In children with radiographic evidence of a moderate to large parapneumonic effusion, the panel suggests obtaining a chest ultrasound over CT or MRI to characterize the size and complexity of the effusion",
@@ -1839,6 +1952,13 @@ window.KG_DATA = {
         }
       ],
       "details": [
+        {
+          "k": "疫苗清单",
+          "v": "特异性预防包括 SP、b 型流感嗜血杆菌、流感、新冠和 RSV 疫苗等。",
+          "quote": "疫苗：包括免疫规划类和非免疫规划类（SP疫苗、B型流感嗜血杆菌结合疫苗、流感病毒疫苗、新型冠状病毒疫苗、RSV疫苗等）。",
+          "src": "REF-CAP2024",
+          "page": 7
+        },
         {
           "k": "疫苗种类",
           "v": "已有百日咳疫苗、流感病毒疫苗、肺炎链球菌疫苗、b 型流感嗜血杆菌疫苗等；预防接种对减少 CAP 患病率效果肯定。",
@@ -2062,6 +2182,35 @@ window.KG_DATA = {
           "title": "儿童呼吸安全用药专家共识：感冒和退热用药",
           "journal": "中国实用儿科杂志",
           "year": 2009
+        }
+      ]
+    },
+    {
+      "id": "REF-CAP2024",
+      "type": "Reference",
+      "name": "儿童社区获得性肺炎管理指南（2024修订）",
+      "summary": "中华医学会儿科学分会呼吸学组等 2024 年发布的儿童社区获得性肺炎管理指南，覆盖病原、临床特征、影像、严重度评估、治疗与预防。",
+      "aliases": [
+        "CAP 2024",
+        "儿童CAP 2024",
+        "社区获得性肺炎2024"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中华儿科杂志 · 2024"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童社区获得性肺炎管理指南（2024修订）",
+          "journal": "中华儿科杂志",
+          "year": 2024
         }
       ]
     },
@@ -6286,6 +6435,72 @@ window.KG_DATA = {
       "target": "SDB_PR_MONITOR",
       "type": "PREVENTED_BY",
       "label": "预防"
+    },
+    {
+      "source": "D_CAP",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_SP",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_MP",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "S_TACHYPNEA",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "S_RETRACTION",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "E_CXR",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "E_SPO2",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "T_ABX",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "M_AZITHRO",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "C_EFFUSION",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PR_VACCINE",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
     },
     {
       "source": "D_URI",
