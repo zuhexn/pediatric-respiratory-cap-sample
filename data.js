@@ -613,6 +613,7 @@ window.KG_DATA = {
         "REF-ASTHMA-INTL2012",
         "REF-ASTHMA-SEVERE2004",
         "REF-ASTHMA2004",
+        "REF-ASTHMA2025",
         "REF-GINA2026",
         "REF-NEB-STEROID2014",
         "REF-NEB2012",
@@ -2186,6 +2187,35 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "REF-ASTHMA2025",
+      "type": "Reference",
+      "name": "儿童支气管哮喘诊断与防治指南（2025）",
+      "summary": "中华医学会儿科学分会呼吸学组等 2025 年发布的儿童哮喘诊断与防治指南，覆盖定义、诊断、控制评估、分级治疗、急性发作与长期管理。",
+      "aliases": [
+        "哮喘 2025",
+        "儿童哮喘 2025",
+        "哮喘指南2025"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "中华儿科杂志 · 2025"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童支气管哮喘诊断与防治指南（2025）",
+          "journal": "中华儿科杂志",
+          "year": 2025
+        }
+      ]
+    },
+    {
       "id": "REF-CAP2024",
       "type": "Reference",
       "name": "儿童社区获得性肺炎管理指南（2024修订）",
@@ -3642,6 +3672,20 @@ window.KG_DATA = {
       ],
       "details": [
         {
+          "k": "2025 定义",
+          "v": "哮喘是以慢性气道炎症和气道高反应性为特征的异质性疾病，以反复发作的喘息、咳嗽、气促、胸闷为主要表现，常在夜间或凌晨发作或加剧。",
+          "quote": "哮喘是以慢性气道炎症和气道高反应性（airway hyperresponsiveness，AHR）为特征的异质性疾病，以反复发作的喘息、咳嗽、气促、胸闷为主要临床表现，常在夜间和（或）凌晨发作或加剧。",
+          "src": "REF-ASTHMA2025",
+          "page": 2
+        },
+        {
+          "k": "控制现状",
+          "v": "我国儿童哮喘总体控制水平尚不理想，20% 以上患儿未达到良好控制。",
+          "quote": "我国儿童哮喘的总体控制水平尚不理想，20%以上的哮喘患儿未达到良好控制",
+          "src": "REF-ASTHMA2025",
+          "page": 1
+        },
+        {
           "k": "定义（中文常规）",
           "v": "哮喘是多种细胞和细胞组分参与的气道慢性炎症性疾患。",
           "quote": "支气管哮喘是由多种细胞(如嗜酸性粒细胞、肥大细胞、T淋巴细胞、中性粒细胞及气道上皮细胞等)和细胞组分共同参与的气道慢性炎症性疾患。",
@@ -3706,6 +3750,20 @@ window.KG_DATA = {
       "name": "喘息",
       "summary": "反复发作的喘息，常在夜间和（或）清晨发作或加剧。",
       "details": [
+        {
+          "k": "时间节律",
+          "v": "典型症状常在夜间及凌晨发作或加重。",
+          "quote": "常在夜间及凌晨发作或加重",
+          "src": "REF-ASTHMA2025",
+          "page": 2
+        },
+        {
+          "k": "可逆性",
+          "v": "平喘药通常能缓解症状，缓解期可无明显症状、肺功能也可正常。",
+          "quote": "平喘药通常能够缓解症状，可有明显的缓解期",
+          "src": "REF-ASTHMA2025",
+          "page": 2
+        },
         {
           "k": "典型表现",
           "v": "反复发作的喘息、气促、胸闷、咳嗽，夜间或清晨加重。",
@@ -3773,6 +3831,13 @@ window.KG_DATA = {
       "summary": "所有哮喘患者（除学龄前或危及生命发作外）均强烈建议做肺功能检查。",
       "details": [
         {
+          "k": "检查覆盖",
+          "v": "所有可配合的可疑哮喘患儿，均强调尽可能做肺通气功能检查。",
+          "quote": "对于所有可配合完成肺通气功能检测的可疑哮喘患儿，均强调尽可能进行肺通气功能检查",
+          "src": "REF-ASTHMA2025",
+          "page": 2
+        },
+        {
           "k": "诊断价值",
           "v": "肺功能（无 spirometry 时用峰流）强烈推荐用于所有患者，并在出院前复查。",
           "quote": "Lung function measurement using spirometry (peak flow if spirometry is not available) is strongly recommended for all patients (except preschool children, or life-threatening presentations), and again before discharge.",
@@ -3835,6 +3900,20 @@ window.KG_DATA = {
       "summary": "过敏原检测阳性可作为咳嗽变异性哮喘的辅助诊断依据。",
       "details": [
         {
+          "k": "检测指征",
+          "v": "所有反复喘息、怀疑哮喘的患儿均推荐做变应原检测。",
+          "quote": "对于所有反复喘息怀疑哮喘的患儿，均推荐进行变应原检测",
+          "src": "REF-ASTHMA2025",
+          "page": 3
+        },
+        {
+          "k": "阴性不能排除",
+          "v": "过敏状态检测阴性不能作为排除哮喘诊断的依据。",
+          "quote": "过敏状态检测阴性不能作为排除哮喘诊断的依据",
+          "src": "REF-ASTHMA2025",
+          "page": 3
+        },
+        {
           "k": "辅助诊断",
           "v": "个人或家族过敏史、过敏原检测阳性可辅助诊断咳嗽变异性哮喘。",
           "quote": "有个人或家族过敏史、家族哮喘病史,过敏原(变应原)检测阳性可作辅助诊断",
@@ -3856,6 +3935,13 @@ window.KG_DATA = {
       "name": "分期与控制评估",
       "summary": "按临床表现和肺功能分为急性发作期、慢性持续期和临床缓解期，据此调整护理与用药。",
       "details": [
+        {
+          "k": "管理循环",
+          "v": "治疗过程遵循「评估-调整-监测」的管理循环，避免治疗不足和治疗过度。",
+          "quote": "治疗过程中遵循“评估‑调整‑监测”的管理循环",
+          "src": "REF-ASTHMA2025",
+          "page": 6
+        },
         {
           "k": "分期",
           "v": "哮喘全过程分为急性发作期、慢性持续期和临床缓解期。",
@@ -3974,6 +4060,13 @@ window.KG_DATA = {
       "summary": "含 ICS 的药物是所有哮喘严重度患者的治疗基石。",
       "details": [
         {
+          "k": "身高影响",
+          "v": "ICS 对身高影响呈剂量依赖；应尽可能用低剂量达到良好控制，并定期监测生长发育。",
+          "quote": "尽可能使用低剂量ICS达到哮喘良好控制，并定期监测患儿的生长发育状况",
+          "src": "REF-ASTHMA2025",
+          "page": 7
+        },
+        {
           "k": "治疗基石",
           "v": "含 ICS 的药物是所有哮喘患者（不论严重度）的治疗基石。",
           "quote": "Patients in many regions lack access to inhaled corticosteroid (ICS)-containing medications, which are the cornerstone of care for all patients with asthma, regardless of its severity.",
@@ -4025,6 +4118,13 @@ window.KG_DATA = {
       "name": "全身糖皮质激素",
       "summary": "儿童危重哮喘的一线药物，应尽早使用；好转后改口服并逐渐减量。",
       "details": [
+        {
+          "k": "重度发作剂量",
+          "v": "泼尼松或泼尼松龙 1~2 mg/(kg·d)，疗程 3~5 天。",
+          "quote": "泼尼松或泼尼松龙1~2mg/（kg·d），疗程3~5d",
+          "src": "REF-ASTHMA2025",
+          "page": 7
+        },
         {
           "k": "一线地位",
           "v": "全身糖皮质激素是儿童危重哮喘治疗的一线药物，应尽早使用。",
@@ -4151,6 +4251,13 @@ window.KG_DATA = {
       "summary": "常规缓解药后仍有严重或进行性呼吸困难，称哮喘危重状态，可危及生命。",
       "details": [
         {
+          "k": "沉默肺",
+          "v": "严重气道阻塞时呼吸音可明显减弱、哮鸣音减弱甚至消失，提示危重。",
+          "quote": "呼吸音可明显减弱，哮鸣音反而减弱甚至消失（沉默肺）",
+          "src": "REF-ASTHMA2025",
+          "page": 2
+        },
+        {
           "k": "定义",
           "v": "合理应用常规缓解药后仍有严重或进行性呼吸困难，称为哮喘危重状态。",
           "quote": "哮喘发作在合理应用常规缓解药物治疗后,仍有严重或进行性呼吸困难者,称为哮喘危重状态(哮喘持续状态,statusasthmaticus)。",
@@ -4172,6 +4279,13 @@ window.KG_DATA = {
       "name": "定期评估与随访",
       "summary": "定期评估、监测并调整治疗，是哮喘长期管理的一部分。",
       "details": [
+        {
+          "k": "随访内容",
+          "v": "每 1~3 个月随访，检查哮喘日记、吸药技术与肺功能。",
+          "quote": "定期（1~3个月）随访。随访内容包括检查哮喘日记，检查吸药技术是否正确，监测肺功能。",
+          "src": "REF-ASTHMA2025",
+          "page": 11
+        },
         {
           "k": "长期管理",
           "v": "应常规进行评估和监测，再评价和调整治疗。",
@@ -6882,6 +6996,12 @@ window.KG_DATA = {
     },
     {
       "source": "D_ASTHMA",
+      "target": "REF-ASTHMA2025",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "D_ASTHMA",
       "target": "REF-ASTHMA2004",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -6906,6 +7026,12 @@ window.KG_DATA = {
     },
     {
       "source": "ASTH_S_WHEEZE",
+      "target": "REF-ASTHMA2025",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_S_WHEEZE",
       "target": "REF-ASTHMA2004",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -6937,6 +7063,12 @@ window.KG_DATA = {
     {
       "source": "ASTH_S_DYSPNEA",
       "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_E_SPIRO",
+      "target": "REF-ASTHMA2025",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -6966,6 +7098,12 @@ window.KG_DATA = {
     },
     {
       "source": "ASTH_E_ALLERGY",
+      "target": "REF-ASTHMA2025",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_E_ALLERGY",
       "target": "REF-ASTHMA2004",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -6973,6 +7111,12 @@ window.KG_DATA = {
     {
       "source": "ASTH_E_ALLERGY",
       "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NA_CONTROL",
+      "target": "REF-ASTHMA2025",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -7020,6 +7164,12 @@ window.KG_DATA = {
     },
     {
       "source": "ASTH_T_ICS",
+      "target": "REF-ASTHMA2025",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_T_ICS",
       "target": "REF-GINA2026",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -7033,6 +7183,12 @@ window.KG_DATA = {
     {
       "source": "ASTH_T_SABA",
       "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_T_OCS",
+      "target": "REF-ASTHMA2025",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -7092,7 +7248,19 @@ window.KG_DATA = {
     },
     {
       "source": "ASTH_C_EXACERBATION",
+      "target": "REF-ASTHMA2025",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_C_EXACERBATION",
       "target": "REF-ASTHMA-SEVERE2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_PR_FOLLOWUP",
+      "target": "REF-ASTHMA2025",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
