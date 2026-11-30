@@ -334,6 +334,7 @@ window.KG_DATA = {
         "URI_NM_NUTRITION",
         "URI_PR_HYGIENE",
         "REF-ANTIPY",
+        "REF-NICE-NG120",
         "REF-RRTI2008",
         "REF-URI2013"
       ]
@@ -407,7 +408,9 @@ window.KG_DATA = {
         "BRON_M_AMBROXOL",
         "BRON_PR_HYGIENE",
         "REF-ANTIPY",
+        "REF-NEB-STEROID2014",
         "REF-NEB2012",
+        "REF-NICE-NG120",
         "REF-RRTI2008"
       ]
     },
@@ -598,7 +601,6 @@ window.KG_DATA = {
         "ASTH_NM_SMOKE",
         "ASTH_C_RESP_FAILURE",
         "ASTH_PR_VACCINE",
-        "REF-ASTHMA-INTL-NOTES2012",
         "REF-ASTHMA-INTL2012",
         "REF-ASTHMA-SEVERE2004",
         "REF-ASTHMA2004",
@@ -2212,33 +2214,6 @@ window.KG_DATA = {
       ]
     },
     {
-      "id": "REF-ASTHMA-INTL-NOTES2012",
-      "type": "Reference",
-      "name": "解读 2012 年儿童哮喘国际共识",
-      "summary": "对 2012 年儿童哮喘国际共识的解读，补充诊断、评估与长期管理要点。",
-      "aliases": [
-        "国际共识解读 2012"
-      ],
-      "attrs": [
-        {
-          "k": "发布",
-          "v": "中华儿科杂志 · 2012"
-        },
-        {
-          "k": "性质",
-          "v": "指南 / 共识"
-        }
-      ],
-      "evidence": [
-        {
-          "type": "指南",
-          "title": "解读 2012 年儿童哮喘国际共识",
-          "journal": "中华儿科杂志",
-          "year": 2012
-        }
-      ]
-    },
-    {
       "id": "REF-CC2008",
       "type": "Reference",
       "name": "儿童慢性咳嗽诊断与治疗指南（试行）2008",
@@ -2263,6 +2238,34 @@ window.KG_DATA = {
           "title": "儿童慢性咳嗽诊断与治疗指南（试行）2008",
           "journal": "中华儿科杂志",
           "year": 2008
+        }
+      ]
+    },
+    {
+      "id": "REF-NICE-NG120",
+      "type": "Reference",
+      "name": "NICE NG120 急性咳嗽抗菌药物处方 2019",
+      "summary": "NICE 急性咳嗽抗菌药物处方指南，覆盖儿童与成人急性咳嗽（上呼吸道感染或急性支气管炎）的评估、自我照护、抗生素与复诊建议。",
+      "aliases": [
+        "NICE NG120",
+        "急性咳嗽抗菌药物"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "NICE · 2019"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "NICE NG120 急性咳嗽抗菌药物处方 2019",
+          "journal": "NICE",
+          "year": 2019
         }
       ]
     },
@@ -2460,6 +2463,13 @@ window.KG_DATA = {
           "page": 1
         },
         {
+          "k": "反复感染定义",
+          "v": "反复呼吸道感染指 1 年内上、下呼吸道感染次数频繁，超出正常范围。",
+          "quote": "反复呼吸道感染指1年以内发生上、下呼吸道感染的次数频繁，超出正常范围。",
+          "src": "REF-RRTI2008",
+          "page": 1
+        },
+        {
           "k": "定义",
           "v": "普通感冒即急性鼻咽炎，是上呼吸道感染最常见类型。",
           "quote": "普通感冒即急性鼻咽炎，是上呼吸道感染",
@@ -2472,6 +2482,13 @@ window.KG_DATA = {
           "quote": "营养不良、贫血、维生素AD 缺乏、过度疲劳、着凉或缺乏锻炼、居住环境拥挤、大气污染等均是普通感冒的诱因。",
           "src": "REF-URI2013",
           "page": 1
+        },
+        {
+          "k": "急性咳嗽病程",
+          "v": "急性咳嗽通常自限，3–4 周内好转，多为病毒性上呼吸道感染。",
+          "quote": "is usually self-limiting and gets better within 3 to 4 weeks without antibiotics",
+          "src": "REF-NICE-NG120",
+          "page": 5
         }
       ],
       "resources": [
@@ -2536,6 +2553,13 @@ window.KG_DATA = {
           "k": "对症处理",
           "v": "普通感冒鼻塞、流涕可用含伪麻黄碱制剂缓解，婴儿慎用局部减充血剂。",
           "quote": "普通感冒或存在鼻塞、流涕时，可用含伪麻黄碱制剂缓解鼻塞和保持呼吸道通畅。婴儿应慎用局部减充血剂。",
+          "src": "REF-ANTIPY",
+          "page": 3
+        },
+        {
+          "k": "药物性鼻炎",
+          "v": "长期鼻腔使用减充血剂可致药物性鼻炎和反跳性鼻充血。",
+          "quote": "鼻腔长期使用鼻减充血剂可并发药物性鼻炎和鼻黏膜充血反弹",
           "src": "REF-ANTIPY",
           "page": 3
         },
@@ -2643,6 +2667,13 @@ window.KG_DATA = {
           "page": 5
         },
         {
+          "k": "疗程限制",
+          "v": "退热药避免长期应用，疗程不应超过 1 周。",
+          "quote": "小儿应避免长期应用此类药物，疗程不应> 1周",
+          "src": "REF-ANTIPY",
+          "page": 4
+        },
+        {
           "k": "复方感冒药叠加",
           "v": "含退热成分的复方感冒制剂与退热药联用可致超量。",
           "quote": "含退热成分的复方感冒制剂与退热药联用",
@@ -2678,6 +2709,13 @@ window.KG_DATA = {
           "quote": "解热镇痛药属对症治疗，有时可因用药掩盖了症状而影响诊断，故对诊断不明的小儿应慎重使用",
           "src": "REF-ANTIPY",
           "page": 5
+        },
+        {
+          "k": "激素退热",
+          "v": "不可滥用糖皮质激素退热。",
+          "quote": "不可滥用糖皮质激素退热",
+          "src": "REF-ANTIPY",
+          "page": 4
         },
         {
           "k": "自限与对症",
@@ -2737,6 +2775,13 @@ window.KG_DATA = {
           "quote": "适当卧床休息，多饮水、清淡饮食，保持鼻、咽及口腔卫生。药物治疗首选口服途径，避免盲目静脉补液。",
           "src": "REF-URI2013",
           "page": 2
+        },
+        {
+          "k": "蜂蜜",
+          "v": "1 岁以上儿童可尝试蜂蜜缓解咳嗽症状（证据有限）。",
+          "quote": "honey (in people aged over 1 year)",
+          "src": "REF-NICE-NG120",
+          "page": 9
         }
       ]
     },
@@ -2750,6 +2795,13 @@ window.KG_DATA = {
           "k": "预防要点",
           "v": "养成良好的卫生习惯、预防交叉感染。",
           "quote": "养成良好的卫生习惯、预防交叉感染",
+          "src": "REF-RRTI2008",
+          "page": 1
+        },
+        {
+          "k": "营养与体质",
+          "v": "注意营养、饮食习惯与增强体质。",
+          "quote": "注意营养和饮食习惯以及增强体质方面的指导",
           "src": "REF-RRTI2008",
           "page": 1
         },
@@ -2773,7 +2825,7 @@ window.KG_DATA = {
       "id": "D_BRON",
       "type": "Disease",
       "name": "急性支气管炎",
-      "summary": "支气管黏膜的急性炎症，多在呼吸道感染后出现咳嗽、咳痰，部分伴喘息；以对症与祛痰为主。",
+      "summary": "支气管黏膜的急性炎症，多在呼吸道感染后出现咳嗽、咳痰，部分伴喘息；以对症为主，不常规使用抗生素。",
       "details": [
         {
           "k": "常见诱因",
@@ -2795,6 +2847,20 @@ window.KG_DATA = {
           "quote": "注意与支气管哮喘、喘息性支气管炎、复发性痉挛性喉炎等鉴别",
           "src": "REF-RRTI2008",
           "page": 2
+        },
+        {
+          "k": "定义与病原",
+          "v": "急性支气管炎是下呼吸道感染，通常为病毒性，也可为细菌性。",
+          "quote": "can also be caused by acute bronchitis, a lower respiratory tract infection, which is usually a viral infection but can be bacterial",
+          "src": "REF-NICE-NG120",
+          "page": 5
+        },
+        {
+          "k": "抗生素边界",
+          "v": "对无全身严重表现或高危因素者，不常规使用抗生素。",
+          "quote": "Do not routinely offer an antibiotic to treat an acute cough associated with acute bronchitis",
+          "src": "REF-NICE-NG120",
+          "page": 7
         }
       ],
       "resources": [
@@ -2824,6 +2890,13 @@ window.KG_DATA = {
           "quote": "少数与原发性免疫功能缺陷及气道畸形有关",
           "src": "REF-RRTI2008",
           "page": 2
+        },
+        {
+          "k": "病毒为主",
+          "v": "急性支气管炎通常为病毒感染，但也可为细菌感染。",
+          "quote": "which is usually a viral infection but can be bacterial",
+          "src": "REF-NICE-NG120",
+          "page": 5
         }
       ]
     },
@@ -2846,6 +2919,13 @@ window.KG_DATA = {
           "quote": "儿童使用镇咳药3～7 d若效果不明显，应作进一步检查",
           "src": "REF-ANTIPY",
           "page": 3
+        },
+        {
+          "k": "咳嗽病程",
+          "v": "急性咳嗽可持续 3–4 周。",
+          "quote": "the usual course of acute cough (lasts up to 3 or 4 weeks)",
+          "src": "REF-NICE-NG120",
+          "page": 6
         }
       ]
     },
@@ -2927,7 +3007,7 @@ window.KG_DATA = {
       "id": "BRON_T_NEB",
       "type": "Treatment",
       "name": "雾化吸入治疗",
-      "summary": "用于稀释痰液、辅助排痰；药物与剂量按共识选择。",
+      "summary": "部分国内共识用于痰液黏稠的辅助排痰；NICE NG120 不推荐对急性咳嗽常规使用支气管舒张剂/激素/祛痰药，需按病情与本地实践选择。",
       "details": [
         {
           "k": "适应证",
@@ -2935,6 +3015,13 @@ window.KG_DATA = {
           "quote": "雾化吸入袪痰药物有利于痰液排出",
           "src": "REF-NEB2012",
           "page": 2
+        },
+        {
+          "k": "不推荐常规使用",
+          "v": "NICE 不推荐对急性咳嗽常规使用支气管舒张剂、激素或祛痰药，除非合并哮喘等气道疾病。",
+          "quote": "Do not offer the following treatments to people for an acute cough",
+          "src": "REF-NICE-NG120",
+          "page": 6
         }
       ]
     },
@@ -2942,7 +3029,7 @@ window.KG_DATA = {
       "id": "BRON_M_AMBROXOL",
       "type": "Drug",
       "name": "氨溴索",
-      "summary": "黏液调节剂，可稀释痰液、促进纤毛运动；有口服与雾化等剂型，按年龄体重给药。",
+      "summary": "国内共识用于痰液黏稠；NICE NG120 不推荐常规使用黏液溶解剂，需结合病情与本地实践。",
       "details": [
         {
           "k": "作用",
@@ -2957,6 +3044,13 @@ window.KG_DATA = {
           "quote": "氨溴索可增强阿莫西林及阿莫西林克拉维酸、红霉素等药物在肺部的分布浓度",
           "src": "REF-ANTIPY",
           "page": 2
+        },
+        {
+          "k": "NICE 观点",
+          "v": "NICE 不推荐常规使用黏液溶解剂治疗急性咳嗽。",
+          "quote": "Do not offer a mucolytic (for example acetylcysteine or carbocisteine) to treat an acute cough associated with an upper respiratory tract infection or acute bronchitis.",
+          "src": "REF-NICE-NG120",
+          "page": 6
         }
       ]
     },
@@ -3579,13 +3673,6 @@ window.KG_DATA = {
           "quote": "Provide a written asthma action plan (Box 9-2, p.174) so the patient/caregiver knows how to recognize and respond if symptoms worsen.",
           "src": "REF-GINA2026",
           "page": 37
-        },
-        {
-          "k": "行动计划形式",
-          "v": "普遍推荐使用书面的个体化管理计划（哮喘行动计划）。",
-          "quote": "普遍推荐使用一个书面的个体化的管理计划，叫做“哮喘行动计划”。",
-          "src": "REF-ASTHMA-INTL-NOTES2012",
-          "page": 3
         },
         {
           "k": "匹配健康素养",
@@ -5970,6 +6057,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "D_URI",
+      "target": "REF-NICE-NG120",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "URI_P_VIRUS",
       "target": "REF-RRTI2008",
       "type": "SUPPORTED_BY",
@@ -6084,6 +6177,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "URI_NM_NUTRITION",
+      "target": "REF-NICE-NG120",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "URI_PR_HYGIENE",
       "target": "REF-RRTI2008",
       "type": "SUPPORTED_BY",
@@ -6108,14 +6207,32 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "D_BRON",
+      "target": "REF-NICE-NG120",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "BRON_P_MICROBE",
       "target": "REF-RRTI2008",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
     {
+      "source": "BRON_P_MICROBE",
+      "target": "REF-NICE-NG120",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "BRON_S_COUGH",
       "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_S_COUGH",
+      "target": "REF-NICE-NG120",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -6156,8 +6273,20 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "BRON_T_NEB",
+      "target": "REF-NICE-NG120",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "BRON_M_AMBROXOL",
       "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_M_AMBROXOL",
+      "target": "REF-NICE-NG120",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -6392,12 +6521,6 @@ window.KG_DATA = {
     {
       "source": "ASTH_NM_ACTION",
       "target": "REF-GINA2026",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "ASTH_NM_ACTION",
-      "target": "REF-ASTHMA-INTL-NOTES2012",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
