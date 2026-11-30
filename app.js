@@ -1747,6 +1747,8 @@
       applyFilterLayout();
       highlightSidebar();
       if (layoutMobile) setMobileView();
+      // 手机深链直达节点：直接展开详情抽屉，避免只选中但看不到详情。
+      if (sheetMobile()) openInspectorSheet();
     } else if (qFilter && FILTERS.some(function (f) { return f.key === qFilter; })) {
       activeFilter = qFilter;
       ensureSelectionInFilter();
