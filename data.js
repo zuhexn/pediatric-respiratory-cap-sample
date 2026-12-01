@@ -245,6 +245,9 @@ window.KG_DATA = {
         "C_EFFUSION",
         "C_ATELECTASIS",
         "PR_VACCINE",
+        "NA_SEVERITY",
+        "NM_SYMPTOM",
+        "NM_NUTRITION",
         "REF-ANTIPY",
         "REF-CAP2007A",
         "REF-CAP2007B",
@@ -299,7 +302,8 @@ window.KG_DATA = {
             "URI_NM_GENERAL",
             "URI_NM_FEVER",
             "URI_NM_HYGIENE",
-            "URI_NM_NUTRITION"
+            "URI_NM_NUTRITION",
+            "URI_NM_NASAL"
           ]
         },
         {
@@ -337,6 +341,7 @@ window.KG_DATA = {
         "URI_M_PARA",
         "URI_M_IBU",
         "URI_NM_NUTRITION",
+        "URI_NM_NASAL",
         "URI_PR_HYGIENE",
         "REF-ANTIPY",
         "REF-NICE-NG120",
@@ -382,6 +387,7 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "BRON_NA_RESP",
+            "BRON_NA_SPUTUM",
             "BRON_NA_COURSE",
             "BRON_NM_NEB",
             "BRON_NM_SELFCARE"
@@ -410,6 +416,7 @@ window.KG_DATA = {
         "BRON_S_SPUTUM",
         "BRON_S_WHEEZE",
         "BRON_NA_RESP",
+        "BRON_NA_SPUTUM",
         "BRON_NA_COURSE",
         "BRON_NM_NEB",
         "BRON_NM_SELFCARE",
@@ -464,6 +471,8 @@ window.KG_DATA = {
           "nodes": [
             "BCH_NA_RESP",
             "BCH_NA_FEEDING",
+            "BCH_NA_TREND",
+            "BCH_NM_EDUCATION",
             "BCH_NM_FEEDING",
             "BCH_NM_SAFETY"
           ]
@@ -495,6 +504,8 @@ window.KG_DATA = {
         "BCH_S_CYANOSIS",
         "BCH_NA_RESP",
         "BCH_NA_FEEDING",
+        "BCH_NA_TREND",
+        "BCH_NM_EDUCATION",
         "BCH_NM_FEEDING",
         "BCH_NM_SAFETY",
         "BCH_T_SUPPORTIVE",
@@ -550,10 +561,12 @@ window.KG_DATA = {
           "nodes": [
             "ASTH_NA_CONTROL",
             "ASTH_NA_INHALER",
+            "ASTH_NA_TRIGGER",
             "ASTH_NA_ADHERENCE",
             "ASTH_NM_INHALER",
             "ASTH_NM_ACTION",
             "ASTH_NM_TRIGGER",
+            "ASTH_NM_EDUCATION",
             "ASTH_NM_SMOKE"
           ]
         },
@@ -592,6 +605,7 @@ window.KG_DATA = {
         "ASTH_E_ALLERGY",
         "ASTH_NA_CONTROL",
         "ASTH_NA_INHALER",
+        "ASTH_NA_TRIGGER",
         "ASTH_NM_INHALER",
         "ASTH_NM_ACTION",
         "ASTH_NM_TRIGGER",
@@ -606,6 +620,7 @@ window.KG_DATA = {
         "ASTH_C_EXACERBATION",
         "ASTH_PR_FOLLOWUP",
         "ASTH_S_NIGHT",
+        "ASTH_NM_EDUCATION",
         "ASTH_NA_ADHERENCE",
         "ASTH_NM_SMOKE",
         "ASTH_C_RESP_FAILURE",
@@ -660,6 +675,10 @@ window.KG_DATA = {
           "nodes": [
             "CC_NA_HISTORY",
             "CC_NA_REASSESS",
+            "CC_NA_TRIGGER",
+            "CC_NM_AIRWAY",
+            "CC_NM_PSYCH",
+            "CC_NM_VACCINE",
             "CC_NM_ENV",
             "CC_NM_ADHERENCE"
           ]
@@ -690,6 +709,10 @@ window.KG_DATA = {
         "CC_E_PFT",
         "CC_NA_HISTORY",
         "CC_NA_REASSESS",
+        "CC_NA_TRIGGER",
+        "CC_NM_AIRWAY",
+        "CC_NM_PSYCH",
+        "CC_NM_VACCINE",
         "CC_T_CAUSE",
         "CC_NM_ENV",
         "CC_NM_ADHERENCE",
@@ -739,6 +762,8 @@ window.KG_DATA = {
           "nodes": [
             "BO_NA_RESP",
             "BO_NA_NUTRITION",
+            "BO_NA_INFECTION",
+            "BO_NM_HOME_O2",
             "BO_NM_O2",
             "BO_NM_CHESTPT",
             "BO_NM_NUTRITION"
@@ -770,6 +795,8 @@ window.KG_DATA = {
         "BO_E_PFT",
         "BO_NA_RESP",
         "BO_NA_NUTRITION",
+        "BO_NA_INFECTION",
+        "BO_NM_HOME_O2",
         "BO_NM_O2",
         "BO_NM_CHESTPT",
         "BO_T_STEROID",
@@ -824,6 +851,9 @@ window.KG_DATA = {
           "nodes": [
             "SDB_NA_SLEEP",
             "SDB_NA_HOME",
+            "SDB_NA_SYMPTOMS",
+            "SDB_NA_COMORBID",
+            "SDB_NM_PERIOP",
             "SDB_NM_CPAP",
             "SDB_NM_TRAINING",
             "SDB_NM_SHARED"
@@ -859,6 +889,9 @@ window.KG_DATA = {
         "SDB_E_PSG",
         "SDB_NA_SLEEP",
         "SDB_NA_HOME",
+        "SDB_NA_SYMPTOMS",
+        "SDB_NA_COMORBID",
+        "SDB_NM_PERIOP",
         "SDB_NM_CPAP",
         "SDB_NM_TRAINING",
         "SDB_NM_SHARED",
@@ -955,6 +988,13 @@ window.KG_DATA = {
           "v": "关键指征是低氧血症。",
           "quote": "收住院的关键指征是低氧血症",
           "src": "REF-CAP2007A"
+        },
+        {
+          "k": "随访宣教",
+          "v": "治疗后要随访并进行健康宣教。",
+          "quote": "治疗后随访，并进行健康宣教",
+          "src": "REF-CAP2024",
+          "page": 7
         }
       ],
       "resources": [
@@ -1142,6 +1182,13 @@ window.KG_DATA = {
           "v": "CAP 患儿可有发热、咳嗽、喘憋、呼吸增快、呼吸困难、胸壁吸气性凹陷等。",
           "quote": "CAP患儿可有发热、咳嗽、喘憋、呼吸增快、呼吸困难、胸壁吸气性凹陷、屏气、胸痛、头痛或腹痛等症状",
           "src": "REF-CAP2007A"
+        },
+        {
+          "k": "主要症状",
+          "v": "发热和咳嗽是肺炎的主要症状。",
+          "quote": "发热和咳嗽是肺炎的主要症状",
+          "src": "REF-CAP2024",
+          "page": 2
         }
       ]
     },
@@ -1181,6 +1228,13 @@ window.KG_DATA = {
           "v": "在所有临床征象中，呼吸增快对放射学已诊断肺炎的患儿敏感性最高（74%），特异性 67%。",
           "quote": "在所有临床征象中，呼吸增快对放射学已诊断肺炎的患儿有最高的敏感性(74%)与特异性(67%)",
           "src": "REF-CAP2007A"
+        },
+        {
+          "k": "呼吸频率判定",
+          "v": "平静时呼吸频率：<2 月龄≥60、2 月龄至 1 岁≥50、>1~5 岁≥40、>5 岁≥30 次/min。",
+          "quote": "呼吸频率<2月龄，≥60次/min；2月龄至1岁，≥50次/min；>1~5岁，≥40次/min；>5岁，≥30次/min",
+          "src": "REF-CAP2024",
+          "page": 2
         }
       ]
     },
@@ -1241,6 +1295,13 @@ window.KG_DATA = {
           "v": "3 岁以上小儿，肺部湿啰音和管状呼吸音敏感性 75%、特异性 57%。",
           "quote": "对于3岁以上的小儿，呼吸增快及胸部吸气性凹陷提示肺炎并不敏感，而肺部湿啰音和管状呼吸音却有较高敏感性(75%)和特异性(57%)",
           "src": "REF-CAP2007A"
+        },
+        {
+          "k": "听诊表现",
+          "v": "肺部听诊可有湿性啰音、管状呼吸音或呼吸音减低。",
+          "quote": "肺部听诊可有湿性啰音、管状呼吸音或呼吸音减低",
+          "src": "REF-CAP2024",
+          "page": 2
         }
       ]
     },
@@ -1300,6 +1361,13 @@ window.KG_DATA = {
           "v": "这些指标区分细菌与非细菌病原的敏感性和特异性均低。",
           "quote": "但使用这些指标明确区分细菌与非细菌病原的敏感性和特异性均低",
           "src": "REF-CAP2007A"
+        },
+        {
+          "k": "炎症标志物",
+          "v": "推荐常规检测白细胞计数及分类、C 反应蛋白和降钙素原，但特异性不足。",
+          "quote": "推荐常规检测外周血白细胞计数及分类、C反应蛋白和降钙素原（B），但这些指标的特异性不足。",
+          "src": "REF-CAP2024",
+          "page": 4
         }
       ]
     },
@@ -1327,6 +1395,13 @@ window.KG_DATA = {
           "v": "病原培养分离、免疫学特异性抗原和抗体检测、PCR 检测。",
           "quote": "儿童CAP病原特异性诊断方法大致分为3种：(1)病原培养分离；(2)免疫学特异性抗原和抗体检测；(3)应用聚合酶链反应(PCR)技术对病原特异性基因片段进行检测",
           "src": "REF-CAP2007B"
+        },
+        {
+          "k": "检查时机",
+          "v": "住院或重症患儿应及早进行病原学检查。",
+          "quote": "住院或重症患儿及早进行病原学检查",
+          "src": "REF-CAP2024",
+          "page": 7
         }
       ]
     },
@@ -1516,6 +1591,13 @@ window.KG_DATA = {
           "v": "使 SaO2 维持在 0.92 以上。",
           "quote": "使SaO2维持在0.92以上",
           "src": "REF-CAP2007B"
+        },
+        {
+          "k": "给氧方法",
+          "v": "根据缺氧程度选择鼻导管、面罩或头罩给氧。",
+          "quote": "给氧方法根据缺氧程度选择鼻导管、面罩、头罩等",
+          "src": "REF-CAP2024",
+          "page": 6
         }
       ]
     },
@@ -1580,6 +1662,13 @@ window.KG_DATA = {
           "v": "总液量按基础代谢正常需要量的 80% 计算，监测血清电解质。",
           "quote": "如必须静脉补液，总液量按基础代谢正常需要量的80%计算，应监测血清电解质",
           "src": "REF-CAP2007B"
+        },
+        {
+          "k": "电解质监测",
+          "v": "补液时注意监测并纠正电解质紊乱。",
+          "quote": "注意监测并纠正电解质紊乱",
+          "src": "REF-CAP2024",
+          "page": 6
         }
       ]
     },
@@ -1743,6 +1832,13 @@ window.KG_DATA = {
           "v": "4 个月~5 岁尤其重症者首选大剂量阿莫西林或阿莫西林/克拉维酸。",
           "quote": "4个月~5岁尤其重症者，必须考虑肺炎链球菌CAP，应该首选大剂量阿莫西林或阿莫西林/克拉维酸",
           "src": "REF-CAP2007B"
+        },
+        {
+          "k": "首选人群",
+          "v": "4 月龄至 5 岁轻症肺炎首选阿莫西林。",
+          "quote": "4月龄至≤5岁首选阿莫西林",
+          "src": "REF-CAP2024",
+          "page": 6
         }
       ]
     },
@@ -1789,6 +1885,13 @@ window.KG_DATA = {
           "v": "5 岁以上 CAP 可首选大环内酯类。",
           "quote": "5岁以上者肺炎支原体(MP)肺炎、肺炎衣原体(CP)肺炎比率较高，故均可首选大环内酯类",
           "src": "REF-CAP2007B"
+        },
+        {
+          "k": "联合治疗",
+          "v": "考虑合并肺炎支原体或衣原体肺炎时，可联合大环内酯类与头孢曲松或头孢噻肟。",
+          "quote": "考虑合并有MP或CP肺炎，可联合使用大环内酯类+头孢曲松或头孢噻肟",
+          "src": "REF-CAP2024",
+          "page": 6
         }
       ]
     },
@@ -1966,6 +2069,58 @@ window.KG_DATA = {
           "v": "已有百日咳疫苗、流感病毒疫苗、肺炎链球菌疫苗、b 型流感嗜血杆菌疫苗等；预防接种对减少 CAP 患病率效果肯定。",
           "quote": "已有百日咳疫苗、流感病毒疫苗、肺炎链球菌疫苗、b型流感嗜血杆菌疫苗等，疫苗的预防接种对减少CAP患病率效果肯定",
           "src": "REF-CAP2007B"
+        }
+      ]
+    },
+    {
+      "id": "NA_SEVERITY",
+      "type": "NursingAssessment",
+      "name": "严重度与住院指征评估",
+      "summary": "评估重症肺炎危险因素与住院指征：年龄、基础疾病、病程、家庭观察条件，决定门诊还是住院。",
+      "details": [
+        {
+          "k": "重症危险因素",
+          "v": "年龄<2 月龄、有基础疾病、病程>1 周经济疗无好转是重症肺炎的危险因素。",
+          "quote": "发生重症肺炎的危险因素（B）：（1）年龄<2月龄；（2）有基础疾病包括早产儿、先天性心脏病、支气管肺发育不良",
+          "src": "REF-CAP2024",
+          "page": 5
+        },
+        {
+          "k": "住院指征",
+          "v": "重症肺炎、存在重症危险因素的轻症肺炎、家庭不能提供恰当观察监护，满足任一项应住院。",
+          "quote": "住院指征（≥1项）：（1）重症肺炎；（2）存在重症肺炎危险因素的轻症肺炎；（3）家庭不能提供恰当充分的观察和监护。",
+          "src": "REF-CAP2024",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "NM_SYMPTOM",
+      "type": "NursingMeasure",
+      "name": "对症护理与雾化配合",
+      "summary": "发热、咳嗽咯痰可酌情退热祛痰；喘息时配合雾化吸入支气管舒张剂。",
+      "details": [
+        {
+          "k": "对症处理",
+          "v": "发热、咳嗽咯痰可酌情退热、祛痰；喘息时雾化沙丁胺醇或特布他林联合异丙托溴铵。",
+          "quote": "对于发热、咳嗽咯痰患儿，可酌情给予退热、祛痰治疗；喘息时推荐雾化吸入沙丁胺醇或特布他林联合异丙托溴铵（B）。",
+          "src": "REF-CAP2024",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "NM_NUTRITION",
+      "type": "NursingMeasure",
+      "name": "营养与作息支持",
+      "summary": "均衡膳食、规律作息、充足睡眠和适量运动，支持恢复并减少复发。",
+      "details": [
+        {
+          "k": "膳食与作息",
+          "v": "均衡膳食、规律作息、充足睡眠、适量运动。",
+          "quote": "均衡膳食、作息规律、充足睡眠、适量运动",
+          "src": "REF-CAP2024",
+          "page": 7
         }
       ]
     },
@@ -3028,6 +3183,28 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "URI_NM_NASAL",
+      "type": "NursingMeasure",
+      "name": "鼻塞用药护理",
+      "summary": "鼻塞流涕可用减充血剂缓解，但连续使用不宜超过 7 天；长期鼻腔用药需警惕药物性鼻炎和反跳性充血。",
+      "details": [
+        {
+          "k": "使用时限",
+          "v": "减充血剂连续使用不宜超过 7 天。",
+          "quote": "减充血剂连续使用不宜超过7d",
+          "src": "REF-URI2013",
+          "page": 3
+        },
+        {
+          "k": "长期风险",
+          "v": "鼻腔长期使用减充血剂可能导致药物性鼻炎和鼻黏膜充血反弹。",
+          "quote": "鼻腔长期使用减充血剂有可能导致药物性鼻炎和鼻黏膜充血反弹",
+          "src": "REF-URI2013",
+          "page": 3
+        }
+      ]
+    },
+    {
       "id": "URI_PR_HYGIENE",
       "type": "Prevention",
       "name": "卫生习惯与交叉感染预防",
@@ -3224,6 +3401,21 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "BRON_NA_SPUTUM",
+      "type": "NursingAssessment",
+      "name": "痰液性状与排痰能力",
+      "summary": "黏稠分泌物和黏液脓栓可阻塞气道，护理评估要关注痰液性状、咳出能力与气道阻塞风险。",
+      "details": [
+        {
+          "k": "气道阻塞风险",
+          "v": "黏液脓栓或黏稠分泌物是气道阻塞的常见原因。",
+          "quote": "黏液脓栓或黏稠分泌物是气道阻塞的常见原因",
+          "src": "REF-NEB2012",
+          "page": 2
+        }
+      ]
+    },
+    {
       "id": "BRON_NA_COURSE",
       "type": "NursingAssessment",
       "name": "咳嗽病程与就医信号",
@@ -3264,6 +3456,34 @@ window.KG_DATA = {
           "quote": "药池的液量要充足，一般用量为3 ~ 4 ml，可在5 ~ 10 min 内输出全部药液",
           "src": "REF-NEB-STEROID2014",
           "page": 2
+        },
+        {
+          "k": "装置消毒",
+          "v": "定期消毒雾化器，避免污染和交叉感染。",
+          "quote": "定期消毒雾化器，避免污染和交叉感染。",
+          "src": "REF-NEB2012",
+          "page": 3
+        },
+        {
+          "k": "定期更换",
+          "v": "定期更换雾化器，保证有效输出量。",
+          "quote": "定期更换雾化器，保证有效输出量。",
+          "src": "REF-NEB2012",
+          "page": 3
+        },
+        {
+          "k": "用氧安全",
+          "v": "氧气驱动雾化时注意用氧安全，禁止在有氧附近吸烟或燃明火。",
+          "quote": "使用氧气驱动雾化时，应注意用氧安全，禁止在有氧附近吸烟或燃明火",
+          "src": "REF-NEB2012",
+          "page": 3
+        },
+        {
+          "k": "雾化前禁食",
+          "v": "雾化前半小时尽量不进食，避免气雾刺激引起呕吐。",
+          "quote": "雾化前半小时尽量不进食，避免雾化吸入过程中气雾刺激引起呕吐",
+          "src": "REF-NEB2012",
+          "page": 4
         }
       ]
     },
@@ -3538,6 +3758,57 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "BCH_NA_TREND",
+      "type": "NursingAssessment",
+      "name": "病情变化与就医信号",
+      "summary": "毛细支气管炎病情可能快速恶化，护理观察要能识别需要立即就医的信号。",
+      "details": [
+        {
+          "k": "快速恶化",
+          "v": "毛细支气管炎患儿病情可能快速恶化。",
+          "quote": "Children may deteriorate rapidly",
+          "src": "REF-NICE-QS122",
+          "page": 9
+        },
+        {
+          "k": "识别就医信号",
+          "v": "家长和照护者必须能识别需要寻求专业帮助的症状和体征。",
+          "quote": "it is vital that parents and carers can identify the signs and symptoms that mean they need to seek appropriate help",
+          "src": "REF-NICE-QS122",
+          "page": 9
+        },
+        {
+          "k": "立即求助",
+          "v": "出现这些危险信号时，必须立即寻求专业帮助。",
+          "quote": "If you notice any of these signs, you must get help from a healthcare professional immediately",
+          "src": "REF-NICE-QS122",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "id": "BCH_NM_EDUCATION",
+      "type": "NursingMeasure",
+      "name": "家长解释与信心支持",
+      "summary": "向家长解释毛细支气管炎多为自限性、呼吸和喂养通常在 5 天内改善，可提高家庭照护信心。",
+      "details": [
+        {
+          "k": "解释自限性",
+          "v": "帮助家长理解疾病的自限性，可提高其在家照护的信心。",
+          "quote": "Helping parents and carers to understand this can increase their confidence in caring for their child at home",
+          "src": "REF-NICE-QS122",
+          "page": 6
+        },
+        {
+          "k": "交代观察重点",
+          "v": "让家长知道哪些重要体征提示病情加重、需要尽快求助。",
+          "quote": "you need to know these important signs and if they may be getting worse so you can get help as quickly as you can",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        }
+      ]
+    },
+    {
       "id": "BCH_NM_FEEDING",
       "type": "NursingMeasure",
       "name": "喂养支持",
@@ -3657,6 +3928,13 @@ window.KG_DATA = {
           "k": "极度疲惫",
           "v": "反应差、嗜睡、难以唤醒提示病情危重。",
           "quote": "not responding as they usually would",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        },
+        {
+          "k": "发绀",
+          "v": "口唇内侧或舌下皮肤发蓝是发绀，提示缺氧。",
+          "quote": "skin inside the lips or under the tongue turning blue (cyanosis)",
           "src": "REF-NICE-QS122",
           "page": 11
         }
@@ -3989,6 +4267,28 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "ASTH_NA_TRIGGER",
+      "type": "NursingAssessment",
+      "name": "触发因素暴露评估",
+      "summary": "评估变应原、病毒感染、污染物、烟草烟雾和药物等触发因素，结合过敏检测与家长观察寻找个体诱因。",
+      "details": [
+        {
+          "k": "常见触发因素",
+          "v": "变应原、病毒感染、污染物、烟草烟雾及药物等均可触发哮喘急性加重。",
+          "quote": "包括变应原、病毒感染、污染物、烟草烟雾及药物等",
+          "src": "REF-ASTHMA2025",
+          "page": 11
+        },
+        {
+          "k": "寻找个体诱因",
+          "v": "通过临床变应原测定及家长日常生活观察寻找变应原。",
+          "quote": "通过临床变应原测定及家长的日常生活观察寻找变应原",
+          "src": "REF-ASTHMA2025",
+          "page": 11
+        }
+      ]
+    },
+    {
       "id": "ASTH_NM_INHALER",
       "type": "NursingMeasure",
       "name": "吸入技术训练",
@@ -4007,6 +4307,13 @@ window.KG_DATA = {
           "quote": "For using a pMDI with spacer, the preferred technique is with a single slow inhalation and breath-hold, but if the patient is breathless during an exacerbation, tidal breathing may be more feasible, with 5–6 breaths after each actuation.",
           "src": "REF-GINA2026",
           "page": 120
+        },
+        {
+          "k": "升级前核查",
+          "v": "升级治疗前应检查吸入技术、依从性和暴露情况。",
+          "quote": "在升级前应检查吸入技术、依从性和暴露情况",
+          "src": "REF-ASTHMA2025",
+          "page": 9
         }
       ]
     },
@@ -4029,6 +4336,13 @@ window.KG_DATA = {
           "quote": "Ensure patient has a written action plan appropriate for their health literacy.",
           "src": "REF-GINA2026",
           "page": 62
+        },
+        {
+          "k": "交通信号灯模式",
+          "v": "中国儿童哮喘行动计划采用绿、黄、红交通信号灯模式。",
+          "quote": "CCAAP采用国际上通用的交通信号灯模式",
+          "src": "REF-ASTHMA2025",
+          "page": 11
         }
       ]
     },
@@ -4051,6 +4365,13 @@ window.KG_DATA = {
           "quote": "Ongoing exposure to sensitizing or irritant agents in the home or work environment, including tobacco smoke.",
           "src": "REF-GINA2026",
           "page": 52
+        },
+        {
+          "k": "减少暴露的收益",
+          "v": "减少触发因素接触可改善哮喘控制并减少治疗药物需求量。",
+          "quote": "减少患儿对危险因素的接触，可改善哮喘控制并减少治疗药物需求量",
+          "src": "REF-ASTHMA2025",
+          "page": 11
         }
       ]
     },
@@ -4326,6 +4647,28 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "ASTH_NM_EDUCATION",
+      "type": "NursingMeasure",
+      "name": "哮喘教育与自我管理",
+      "summary": "教育内容覆盖诱因回避、发作先兆、家庭自我处理和行动计划，帮助家长和患儿逐步实现自我管理。",
+      "details": [
+        {
+          "k": "教育内容",
+          "v": "教育应包含避免触发因素的方法。",
+          "quote": "避免触发哮喘发作的各种因素的方法",
+          "src": "REF-ASTHMA2025",
+          "page": 11
+        },
+        {
+          "k": "家庭自我处理",
+          "v": "教育应包含哮喘加重先兆、发作规律及相应家庭自我处理方法。",
+          "quote": "哮喘加重的先兆、发作规律及相应家庭自我处理方法",
+          "src": "REF-ASTHMA2025",
+          "page": 11
+        }
+      ]
+    },
+    {
       "id": "ASTH_NA_ADHERENCE",
       "type": "NursingAssessment",
       "name": "依从性评估",
@@ -4337,6 +4680,13 @@ window.KG_DATA = {
           "quote": "Watch inhaler technique (Box 5-2, p.119), assess adherence (Box 5-3, p.121) and side-effects.",
           "src": "REF-GINA2026",
           "page": 41
+        },
+        {
+          "k": "依从性风险",
+          "v": "未启动 ICS、剂量不足、吸入方法不正确、依从性差都是未来急性发作和肺功能损伤的重要危险因素。",
+          "quote": "未启动ICS治疗或ICS使用不当（包括ICS剂量不足、吸入方法不正确、用药依从性差）",
+          "src": "REF-ASTHMA2025",
+          "page": 5
         }
       ]
     },
@@ -4634,6 +4984,80 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "CC_NA_TRIGGER",
+      "type": "NursingAssessment",
+      "name": "诱因与加重因素评估",
+      "summary": "慢性咳嗽护理评估要寻找诱发和加重因素，包括过敏原、受凉、烟雾及共病。",
+      "details": [
+        {
+          "k": "去除诱因",
+          "v": "注意去除或避免诱发、加重咳嗽的因素。",
+          "quote": "注意去除或避免诱发、加重咳嗽的因素",
+          "src": "REF-CC2008",
+          "page": 4
+        },
+        {
+          "k": "环境因素",
+          "v": "避免接触过敏原、受凉和烟雾环境。",
+          "quote": "避免接触过敏原、受凉、烟雾的环境",
+          "src": "REF-CC2008",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "CC_NM_AIRWAY",
+      "type": "NursingMeasure",
+      "name": "鼻腔与体位饮食护理",
+      "summary": "鼻窦炎可做鼻腔灌洗、选用减充血药；胃食管反流相关咳嗽可调整体位、食物性状和进餐方式。",
+      "details": [
+        {
+          "k": "鼻腔护理",
+          "v": "鼻窦炎可进行鼻腔灌洗、选用减充血药。",
+          "quote": "对鼻窦炎可进行鼻腔灌洗、选用减充血药",
+          "src": "REF-CC2008",
+          "page": 4
+        },
+        {
+          "k": "反流相关护理",
+          "v": "体位变化、改变食物性状、少量多餐对胃食管反流性咳嗽有效。",
+          "quote": "体位变化，改变食物性状，少量多餐等对GERC有效",
+          "src": "REF-CC2008",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "CC_NM_PSYCH",
+      "type": "NursingMeasure",
+      "name": "心因性咳嗽心理支持",
+      "summary": "对心因性咳嗽可在排除器质性疾病后给予心理疗法。",
+      "details": [
+        {
+          "k": "心理疗法",
+          "v": "心因性咳嗽可给予心理疗法。",
+          "quote": "对心因性咳嗽则可给予心理疗法",
+          "src": "REF-CC2008",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "CC_NM_VACCINE",
+      "type": "NursingMeasure",
+      "name": "疫苗接种与感染预防",
+      "summary": "及时接种疫苗，预防呼吸道传染病和呼吸道感染，减少咳嗽复发诱因。",
+      "details": [
+        {
+          "k": "疫苗接种",
+          "v": "及时接种疫苗可预防呼吸道传染病和呼吸道感染。",
+          "quote": "及时接种疫苗，预防呼吸道传染病和呼吸道感染",
+          "src": "REF-CC2008",
+          "page": 4
+        }
+      ]
+    },
+    {
       "id": "CC_T_CAUSE",
       "type": "Treatment",
       "name": "病因导向治疗",
@@ -4682,6 +5106,13 @@ window.KG_DATA = {
           "k": "随访依从",
           "v": "强调治疗后随访和再评估的重要性。",
           "quote": "强调治疗后随访和再评估的重要性",
+          "src": "REF-CC2008",
+          "page": 4
+        },
+        {
+          "k": "关注家长期望",
+          "v": "慢性咳嗽诊治中应关注并重视患儿父母的期望。",
+          "quote": "患儿父母的期望应该得到关注与重视",
           "src": "REF-CC2008",
           "page": 4
         }
@@ -4807,6 +5238,14 @@ window.KG_DATA = {
           "src": "REF-BO2012",
           "page": 1,
           "verified": "page"
+        },
+        {
+          "k": "舒张反应差",
+          "v": "BO 患儿对支气管舒张反应差。",
+          "quote": "对支气管舒张反应差",
+          "src": "REF-BO2012",
+          "page": 2,
+          "verified": "page"
         }
       ]
     },
@@ -4931,6 +5370,46 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "BO_NA_INFECTION",
+      "type": "NursingAssessment",
+      "name": "呼吸道感染加重评估",
+      "summary": "BO 患儿易反复呼吸道感染，感染会使咳嗽、喘息加重；护理要评估发热、痰量和喘息变化。",
+      "details": [
+        {
+          "k": "感染易感性",
+          "v": "BO 患儿易患呼吸道感染，使症状进一步加重。",
+          "quote": "易患呼吸道感染，使症状进一步加重",
+          "src": "REF-BO2012",
+          "page": 1,
+          "verified": "page"
+        },
+        {
+          "k": "感染征象",
+          "v": "出现发热、喘息症状加重、痰量增多时提示感染，应及时评估。",
+          "quote": "当患儿有感染征象如出现发热、喘息症状加重、痰量增多时建议使用抗生素",
+          "src": "REF-BO2012",
+          "page": 3,
+          "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_NM_HOME_O2",
+      "type": "NursingMeasure",
+      "name": "家庭氧疗指导",
+      "summary": "持续低氧血症患儿需氧疗，目标 SpO2 94% 以上；家庭可通过氧气泵提供氧疗。",
+      "details": [
+        {
+          "k": "家庭氧疗",
+          "v": "家庭可通过氧气泵提供氧疗。",
+          "quote": "家庭可通过氧气泵提供氧疗",
+          "src": "REF-BO2012",
+          "page": 3,
+          "verified": "page"
+        }
+      ]
+    },
+    {
       "id": "BO_NM_O2",
       "type": "NursingMeasure",
       "name": "氧疗护理",
@@ -5028,6 +5507,14 @@ window.KG_DATA = {
           "k": "能量需求",
           "v": "BO 患儿能量消耗增加，需要足够热卡和能量支持。",
           "quote": "BO患儿的能量消耗增加，需要给予足够热卡和能量支持",
+          "src": "REF-BO2012",
+          "page": 3,
+          "verified": "page"
+        },
+        {
+          "k": "减少反复感染",
+          "v": "营养支持可减少反复感染。",
+          "quote": "减少反复感染",
           "src": "REF-BO2012",
           "page": 3,
           "verified": "page"
@@ -5339,6 +5826,58 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "SDB_NA_SYMPTOMS",
+      "type": "NursingAssessment",
+      "name": "夜间与日间症状评估",
+      "summary": "系统询问打鼾、呼吸暂停、夜间憋醒、晨起头痛、日间嗜睡、注意力与行为问题及异常睡姿。",
+      "details": [
+        {
+          "k": "症状清单",
+          "v": "夜间可有不安、反复微觉醒、晨起疲倦；日间可有嗜睡、注意力下降、行为问题和异常睡姿。",
+          "quote": "Restlessness, recurrent arousals Waking tired in the morning Daytime tiredness Impaired concentration during the day Challenging behaviour Odd sleep positions",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
+        },
+        {
+          "k": "晨起与夜间线索",
+          "v": "晨起头痛、睡眠中呛咳或窒息感也是 SDB 线索。",
+          "quote": "Choking or gagging in sleep Morning headaches",
+          "src": "REF-BTS-SDB2023",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "id": "SDB_NA_COMORBID",
+      "type": "NursingAssessment",
+      "name": "合并症与术前评估",
+      "summary": "肥胖、唐氏综合征、脑瘫、神经肌肉病等合并症会影响 SDB 诊断与围手术期风险，术前需评估。",
+      "details": [
+        {
+          "k": "合并症范围",
+          "v": "肥胖、唐氏综合征、脑瘫、神经肌肉病等合并症患儿，术前应确认 SDB 诊断并做好术前规划。",
+          "quote": "children of all ages with comorbidities (eg, obesity, Down syndrome, cerebral palsy, neuromuscular disease) and suspected SDB to confirm a diagnosis of SDB and allow preoperative planning",
+          "src": "REF-BTS-SDB2023",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "id": "SDB_NM_PERIOP",
+      "type": "NursingMeasure",
+      "name": "腺样体扁桃体切除术前准备",
+      "summary": "2 岁以下患儿行腺样体/扁桃体切除术前应考虑睡眠监测，以便术前规划。",
+      "details": [
+        {
+          "k": "术前监测",
+          "v": "2 岁以下儿童在扁桃体切除术前应考虑睡眠监测，以便术前规划。",
+          "quote": "Preoperative sleep monitoring before tonsillectomy (with or without adenoidectomy) should be considered for children who are less than 2 years of age",
+          "src": "REF-BTS-SDB2023",
+          "page": 10
+        }
+      ]
+    },
+    {
       "id": "SDB_NM_CPAP",
       "type": "NursingMeasure",
       "name": "CPAP/BiPAP 监测",
@@ -5357,6 +5896,13 @@ window.KG_DATA = {
           "quote": "If children are receiving CPAP or BiPAP therapy, regular monitoring should be provided with a minimum of pulse oximetry and CO2 monitoring.",
           "src": "REF-BTS-SDB2023",
           "page": 22
+        },
+        {
+          "k": "设备数据",
+          "v": "CPAP/呼吸机数据下载可补充睡眠监测结果。",
+          "quote": "Data download from a CPAP device or ventilator can help complement results from a sleep study",
+          "src": "REF-BTS-SDB2023",
+          "page": 10
         }
       ]
     },
@@ -5370,6 +5916,13 @@ window.KG_DATA = {
           "k": "培训支持",
           "v": "选择家庭监测的家长应接受培训，以优化家庭睡眠监测的数据采集。",
           "quote": "Parents who choose home monitoring should be supported with training in order to optimise data acquisition of sleep studies in the home environment.",
+          "src": "REF-BTS-SDB2023",
+          "page": 9
+        },
+        {
+          "k": "培训形式",
+          "v": "培训可采用患者手册、视频或视频会议等形式。",
+          "quote": "This training might involve patient leaflets, patient videos or videoconferencing",
           "src": "REF-BTS-SDB2023",
           "page": 9
         }
@@ -5387,6 +5940,13 @@ window.KG_DATA = {
           "quote": "When deciding on which type of sleep study to perform, the relative risks and benefits of each should be discussed with the patient and/or carer.",
           "src": "REF-BTS-SDB2023",
           "page": 10
+        },
+        {
+          "k": "CRSS 异常解读",
+          "v": "CRSS 异常时应认真解读结果，并结合临床判断。",
+          "quote": "If a CRSS is abnormal, the significance of the findings should be carefully considered",
+          "src": "REF-BTS-SDB2023",
+          "page": 9
         }
       ]
     },
@@ -5888,6 +6448,24 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "D_CAP",
+      "target": "NA_SEVERITY",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_CAP",
+      "target": "NM_SYMPTOM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_CAP",
+      "target": "NM_NUTRITION",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
       "source": "D_URI",
       "target": "URI_P_VIRUS",
       "type": "CAUSED_BY",
@@ -5961,6 +6539,12 @@ window.KG_DATA = {
     },
     {
       "source": "D_URI",
+      "target": "URI_NM_NASAL",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_URI",
       "target": "URI_T_SYMPTOM",
       "type": "TREATED_BY",
       "label": "治疗"
@@ -6016,6 +6600,12 @@ window.KG_DATA = {
     {
       "source": "D_BRON",
       "target": "BRON_NA_COURSE",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_NA_SPUTUM",
       "type": "ASSESSED_BY",
       "label": "评估"
     },
@@ -6099,6 +6689,12 @@ window.KG_DATA = {
     },
     {
       "source": "D_BCH",
+      "target": "BCH_NA_TREND",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BCH",
       "target": "BCH_NM_FEEDING",
       "type": "NURSED_BY",
       "label": "护理"
@@ -6106,6 +6702,12 @@ window.KG_DATA = {
     {
       "source": "D_BCH",
       "target": "BCH_NM_SAFETY",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_NM_EDUCATION",
       "type": "NURSED_BY",
       "label": "护理"
     },
@@ -6201,6 +6803,12 @@ window.KG_DATA = {
     },
     {
       "source": "D_ASTHMA",
+      "target": "ASTH_NA_TRIGGER",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_ASTHMA",
       "target": "ASTH_NM_INHALER",
       "type": "NURSED_BY",
       "label": "护理"
@@ -6220,6 +6828,12 @@ window.KG_DATA = {
     {
       "source": "D_ASTHMA",
       "target": "ASTH_NM_SMOKE",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "ASTH_NM_EDUCATION",
       "type": "NURSED_BY",
       "label": "护理"
     },
@@ -6351,6 +6965,12 @@ window.KG_DATA = {
     },
     {
       "source": "D_CC",
+      "target": "CC_NA_TRIGGER",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_CC",
       "target": "CC_NM_ENV",
       "type": "NURSED_BY",
       "label": "护理"
@@ -6358,6 +6978,24 @@ window.KG_DATA = {
     {
       "source": "D_CC",
       "target": "CC_NM_ADHERENCE",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_NM_AIRWAY",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_NM_PSYCH",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_NM_VACCINE",
       "type": "NURSED_BY",
       "label": "护理"
     },
@@ -6423,6 +7061,12 @@ window.KG_DATA = {
     },
     {
       "source": "D_BO",
+      "target": "BO_NA_INFECTION",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BO",
       "target": "BO_NM_O2",
       "type": "NURSED_BY",
       "label": "护理"
@@ -6436,6 +7080,12 @@ window.KG_DATA = {
     {
       "source": "D_BO",
       "target": "BO_NM_NUTRITION",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_NM_HOME_O2",
       "type": "NURSED_BY",
       "label": "护理"
     },
@@ -6525,6 +7175,18 @@ window.KG_DATA = {
     },
     {
       "source": "D_SDB",
+      "target": "SDB_NA_SYMPTOMS",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_NA_COMORBID",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_SDB",
       "target": "SDB_NM_CPAP",
       "type": "NURSED_BY",
       "label": "护理"
@@ -6538,6 +7200,12 @@ window.KG_DATA = {
     {
       "source": "D_SDB",
       "target": "SDB_NM_SHARED",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_NM_PERIOP",
       "type": "NURSED_BY",
       "label": "护理"
     },
@@ -6584,6 +7252,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "S_COUGH",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "S_TACHYPNEA",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
@@ -6591,6 +7265,24 @@ window.KG_DATA = {
     },
     {
       "source": "S_RETRACTION",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "S_CRACKLES",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "E_LAB",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "E_PATH",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -6608,7 +7300,25 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "NM_O2",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NM_FLUID",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "T_ABX",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "M_AMOX",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -6627,6 +7337,24 @@ window.KG_DATA = {
     },
     {
       "source": "PR_VACCINE",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NA_SEVERITY",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NM_SYMPTOM",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NM_NUTRITION",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -6782,6 +7510,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "URI_NM_NASAL",
+      "target": "REF-URI2013",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "URI_PR_HYGIENE",
       "target": "REF-RRTI2008",
       "type": "SUPPORTED_BY",
@@ -6850,6 +7584,12 @@ window.KG_DATA = {
     {
       "source": "BRON_NA_RESP",
       "target": "REF-ANTIPY",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_NA_SPUTUM",
+      "target": "REF-NEB2012",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -6963,6 +7703,18 @@ window.KG_DATA = {
     },
     {
       "source": "BCH_NA_FEEDING",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_NA_TREND",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_NM_EDUCATION",
       "target": "REF-NICE-QS122",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -7154,14 +7906,32 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "ASTH_NA_TRIGGER",
+      "target": "REF-ASTHMA2025",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "ASTH_NM_INHALER",
       "target": "REF-GINA2026",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
     {
+      "source": "ASTH_NM_INHALER",
+      "target": "REF-ASTHMA2025",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "ASTH_NM_ACTION",
       "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NM_ACTION",
+      "target": "REF-ASTHMA2025",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -7174,6 +7944,12 @@ window.KG_DATA = {
     {
       "source": "ASTH_NM_TRIGGER",
       "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NM_TRIGGER",
+      "target": "REF-ASTHMA2025",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -7304,8 +8080,20 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "ASTH_NM_EDUCATION",
+      "target": "REF-ASTHMA2025",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "ASTH_NA_ADHERENCE",
       "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_NA_ADHERENCE",
+      "target": "REF-ASTHMA2025",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -7394,6 +8182,30 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "CC_NA_TRIGGER",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_NM_AIRWAY",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_NM_PSYCH",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_NM_VACCINE",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "CC_T_CAUSE",
       "target": "REF-CC2008",
       "type": "SUPPORTED_BY",
@@ -7467,6 +8279,18 @@ window.KG_DATA = {
     },
     {
       "source": "BO_NA_NUTRITION",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_NA_INFECTION",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_NM_HOME_O2",
       "target": "REF-BO2012",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -7575,6 +8399,24 @@ window.KG_DATA = {
     },
     {
       "source": "SDB_NA_HOME",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_NA_SYMPTOMS",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_NA_COMORBID",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_NM_PERIOP",
       "target": "REF-BTS-SDB2023",
       "type": "SUPPORTED_BY",
       "label": "依据"
