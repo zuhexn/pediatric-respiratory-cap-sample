@@ -335,10 +335,43 @@
     snapshotHome();
   }
 
-  // 筛选只控制显隐，不改布局：被选中的类目留在原位置，图谱结构不变
-  // （隐藏类目的节点与边都不画；可见节点之间的边照常显示）
+  // 类目节点较多时，桌面端改用网格排布，保证标签不互相遮挡；
+  // 其余情况仍用固定放射位置，只控制显隐。
+  function layoutCategoryGrid(ids) {
+    var center = ids.filter(function (id) { return nodeById[id].type === "Disease"; })[0];
+    var others = ids.filter(function (id) { return id !== center; });
+    var rows = Math.max(3, Math.ceil(others.length / 3));
+    var startY = 130 + Math.max(0, 5 - rows) * 70;
+    var gapY = 145;
+    if (center) POS[center] = { x: 230, y: 430, fixed: false, ax: 230, ay: 430 };
+    others.forEach(function (id, i) {
+      var col = Math.floor(i / rows);
+      var row = i % rows;
+      var x = 480 + col * 260;
+      var y = startY + row * gapY;
+      POS[id] = { x: x, y: y, fixed: false, ax: x, ay: y };
+    });
+  }
+
   function applyFilterLayout() {
     if (!HOME) return;
+    var gridIds = null;
+    if (!layoutMobile && activeFilter !== "ALL" && activeFilter !== "REF") {
+      gridIds = DATA.nodes.filter(function (n) {
+        return n.type === "Disease" || typeInFilter(n.type, activeFilter);
+      }).map(function (n) { return n.id; });
+    }
+    if (gridIds && gridIds.length > 6) {
+      layoutCategoryGrid(gridIds);
+      Array.prototype.forEach.call(gNodes.children, function (g) {
+        var id = g.getAttribute("data-id");
+        var p = POS[id];
+        if (p) g.setAttribute("transform", "translate(" + p.x + "," + p.y + ")");
+      });
+      refreshEdges();
+      fitNodes(gridIds, 420);
+      return;
+    }
     Object.keys(POS).forEach(function (id) {
       if (HOME[id]) { POS[id].x = HOME[id].x; POS[id].y = HOME[id].y; }
     });
