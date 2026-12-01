@@ -259,7 +259,8 @@ window.KG_DATA = {
         "REF-IDSA-DRAIN",
         "REF-IDSA-FIBRIN",
         "REF-IDSA-TUBE",
-        "REF-IDSA-US"
+        "REF-IDSA-US",
+        "REF-NEB2012"
       ]
     },
     {
@@ -1128,6 +1129,13 @@ window.KG_DATA = {
           "v": "3 个月以下小儿有沙眼衣原体肺炎可能。",
           "quote": "3个月以下小儿有沙眼衣原体(CT)肺炎可能",
           "src": "REF-CAP2007B"
+        },
+        {
+          "k": "临床特征",
+          "v": "沙眼衣原体肺炎多见于 3 个月以下婴儿，大多无发热，类似百日咳样咳嗽，细湿啰音多见。",
+          "quote": "大多无发热，类似百日咳样咳嗽，细湿啰音多见",
+          "src": "REF-CAP2024",
+          "page": 4
         }
       ]
     },
@@ -1331,6 +1339,13 @@ window.KG_DATA = {
           "v": "烦躁不安提示缺氧，应避免不必要操作以减少氧耗。",
           "quote": "烦躁不安是患儿缺氧的重要症状。应避免不必要操作以减少氧耗",
           "src": "REF-CAP2007B"
+        },
+        {
+          "k": "极重症信号",
+          "v": "出现意识障碍（嗜睡、昏迷、惊厥）之一，提示极重症肺炎。",
+          "quote": "意识障碍（嗜睡、昏迷、惊厥）之一为极重症肺炎",
+          "src": "REF-CAP2024",
+          "page": 5
         }
       ]
     },
@@ -1536,6 +1551,13 @@ window.KG_DATA = {
           "v": "腋温≥38.5℃伴胸壁吸气性凹陷和呼吸增快应视为病情严重。",
           "quote": "高热(腋温≥38.5℃)伴胸壁吸气性凹陷和呼吸增快(除外因哭吵、发热等所致者)应视为病情严重",
           "src": "REF-CAP2007A"
+        },
+        {
+          "k": "监测频次",
+          "v": "住院肺炎患儿至少每 4 小时监测 1 次体温、脉搏、呼吸和氧饱和度。",
+          "quote": "对氧疗患儿应至少每4小时监测1次体温、脉搏、呼吸和氧饱和度",
+          "src": "REF-CAP2024",
+          "page": 6
         }
       ]
     },
@@ -1562,6 +1584,13 @@ window.KG_DATA = {
           "v": "家长须有 CAP 护理、病情观察的知识。",
           "quote": "家庭治疗的基本条件是家长须有CAP护理、病情观察的知识",
           "src": "REF-CAP2007B"
+        },
+        {
+          "k": "住院指征",
+          "v": "家庭不能提供恰当充分的观察和监护，是肺炎住院指征之一。",
+          "quote": "家庭不能提供恰当充分的观察和监护",
+          "src": "REF-CAP2024",
+          "page": 5
         }
       ]
     },
@@ -1724,6 +1753,13 @@ window.KG_DATA = {
           "v": "呼吸空气条件下 SaO2≤0.92 或 PaO2≤60 mmHg 应予吸氧。",
           "quote": "呼吸空气条件下，SaO2≤0.92或PaO2≤60mmHg(1mmHg=0.133kPa)患儿，应予鼻导管/面罩/头罩吸氧",
           "src": "REF-CAP2007B"
+        },
+        {
+          "k": "给氧方法",
+          "v": "根据缺氧程度选择鼻导管、面罩或头罩给氧。",
+          "quote": "给氧方法根据缺氧程度选择鼻导管、面罩、头罩等",
+          "src": "REF-CAP2024",
+          "page": 6
         }
       ]
     },
@@ -1922,6 +1958,13 @@ window.KG_DATA = {
           "v": "口服每次 10~15 mg/kg，或每日 1.5 g/m²，每 4~6 h 1 次；3~12 岁每 24 h 不超过 5 次，疗程不超过 5 d。",
           "quote": "儿童常规剂量：口服给药，每次10～15 mg/kg，或每日1.5 g/m²，每4～6 h 1次。3～12岁小儿每24 h不超过5次，疗程不超过5 d",
           "src": "REF-ANTIPY"
+        },
+        {
+          "k": "避免叠加",
+          "v": "应避免同时服用多种解热镇痛药。",
+          "quote": "应避免同时服用多种解热镇痛药",
+          "src": "REF-ANTIPY",
+          "page": 5
         }
       ]
     },
@@ -1947,6 +1990,13 @@ window.KG_DATA = {
           "v": "5~10 mg/kg，每 6~8 h 1 次；美国允许 6 个月以上儿童使用。",
           "quote": "布洛芬的推荐剂量为5～10 mg/kg，6～8 h 1次。美国允许6个月以上儿童使用",
           "src": "REF-ANTIPY"
+        },
+        {
+          "k": "交替给药",
+          "v": "必要时可采用交替给药的方式退热。",
+          "quote": "可采用交替给药的方式退热",
+          "src": "REF-ANTIPY",
+          "page": 5
         }
       ]
     },
@@ -2038,6 +2088,13 @@ window.KG_DATA = {
           "v": "所有肺叶不张的 CAP 患儿应接受胸 X 线检查的全程随访和观察。",
           "quote": "所有肺叶不张的CAP患儿应接受胸X线检查的全程随访和观察",
           "src": "REF-CAP2007A"
+        },
+        {
+          "k": "随访指征",
+          "v": "首次胸 X 线片有肺不张或圆形病灶，属于影像随访指征。",
+          "quote": "首次胸X线片有肺不张或圆形病灶",
+          "src": "REF-CAP2024",
+          "page": 4
         }
       ]
     },
@@ -2083,7 +2140,7 @@ window.KG_DATA = {
       "details": [
         {
           "k": "重症危险因素",
-          "v": "年龄<2 月龄、有基础疾病、病程>1 周经济疗无好转是重症肺炎的危险因素。",
+          "v": "年龄<2 月龄、有基础疾病、病程>1 周经积极治疗无好转是重症肺炎的危险因素。",
           "quote": "发生重症肺炎的危险因素（B）：（1）年龄<2月龄；（2）有基础疾病包括早产儿、先天性心脏病、支气管肺发育不良",
           "src": "REF-CAP2024",
           "page": 5
@@ -2109,6 +2166,13 @@ window.KG_DATA = {
           "quote": "对于发热、咳嗽咯痰患儿，可酌情给予退热、祛痰治疗；喘息时推荐雾化吸入沙丁胺醇或特布他林联合异丙托溴铵（B）。",
           "src": "REF-CAP2024",
           "page": 6
+        },
+        {
+          "k": "雾化前禁食",
+          "v": "雾化前半小时尽量不进食，避免气雾刺激引起呕吐。",
+          "quote": "雾化前半小时尽量不进食，避免雾化吸入过程中气雾刺激引起呕吐",
+          "src": "REF-NEB2012",
+          "page": 4
         }
       ]
     },
@@ -3094,6 +3158,13 @@ window.KG_DATA = {
           "quote": "养成良好的卫生习惯、预防交叉感染",
           "src": "REF-RRTI2008",
           "page": 1
+        },
+        {
+          "k": "手卫生",
+          "v": "勤洗手是减少普通感冒的有效方法。",
+          "quote": "勤洗手是减少普通感冒的有效方法",
+          "src": "REF-URI2013",
+          "page": 6
         }
       ]
     },
@@ -3138,6 +3209,13 @@ window.KG_DATA = {
           "quote": "儿童常规剂量：口服给药，每次10～15 mg/kg，或每日1.5 g/m2，每4～6 h 1次。3～12 岁小儿每24 h 不超过5 次，疗程不超过5 d。",
           "src": "REF-ANTIPY",
           "page": 4
+        },
+        {
+          "k": "避免叠加",
+          "v": "应避免同时服用多种解热镇痛药。",
+          "quote": "应避免同时服用多种解热镇痛药",
+          "src": "REF-ANTIPY",
+          "page": 5
         }
       ]
     },
@@ -3153,6 +3231,13 @@ window.KG_DATA = {
           "quote": "布洛芬的推荐剂量为5～10 mg/ kg ，6～8 h 1 次。美国允许6 个月以上儿童使用",
           "src": "REF-ANTIPY",
           "page": 4
+        },
+        {
+          "k": "交替给药",
+          "v": "必要时可采用交替给药的方式退热。",
+          "quote": "可采用交替给药的方式退热",
+          "src": "REF-ANTIPY",
+          "page": 5
         }
       ]
     },
@@ -3400,6 +3485,13 @@ window.KG_DATA = {
           "quote": "宜先查明咳嗽、咳痰的原因，区别咳嗽性质和痰的性状，有针对性地选择祛痰药",
           "src": "REF-ANTIPY",
           "page": 2
+        },
+        {
+          "k": "镇咳边界",
+          "v": "儿童一般应少用镇咳药，多痰或肺淤血时禁用。",
+          "quote": "儿童一般应少用镇咳药",
+          "src": "REF-ANTIPY",
+          "page": 3
         }
       ]
     },
@@ -3413,6 +3505,13 @@ window.KG_DATA = {
           "k": "气道阻塞风险",
           "v": "黏液脓栓或黏稠分泌物是气道阻塞的常见原因。",
           "quote": "黏液脓栓或黏稠分泌物是气道阻塞的常见原因",
+          "src": "REF-NEB2012",
+          "page": 2
+        },
+        {
+          "k": "雾化祛痰",
+          "v": "痰液黏稠时可配合雾化吸入祛痰药物。",
+          "quote": "雾化吸入袪痰药物有利于痰液排出",
           "src": "REF-NEB2012",
           "page": 2
         }
@@ -3582,6 +3681,13 @@ window.KG_DATA = {
           "quote": "多由于反复上呼吸道感染治疗不当，使病情向下蔓延所致",
           "src": "REF-RRTI2008",
           "page": 2
+        },
+        {
+          "k": "卫生习惯",
+          "v": "养成良好的卫生习惯、预防交叉感染。",
+          "quote": "养成良好的卫生习惯、预防交叉感染",
+          "src": "REF-RRTI2008",
+          "page": 1
         }
       ]
     },
@@ -3712,6 +3818,13 @@ window.KG_DATA = {
           "quote": "pauses in their breathing for more than 10 seconds (apnoea)",
           "src": "REF-NICE-QS122",
           "page": 11
+        },
+        {
+          "k": "立即就医",
+          "v": "出现呼吸暂停等危险信号，必须立即寻求专业帮助。",
+          "quote": "If you notice any of these signs, you must get help from a healthcare professional immediately",
+          "src": "REF-NICE-QS122",
+          "page": 12
         }
       ]
     },
@@ -3727,6 +3840,13 @@ window.KG_DATA = {
           "quote": "skin inside the lips or under the tongue turning blue (cyanosis)",
           "src": "REF-NICE-QS122",
           "page": 11
+        },
+        {
+          "k": "立即就医",
+          "v": "出现发绀等危险信号，必须立即寻求专业帮助。",
+          "quote": "If you notice any of these signs, you must get help from a healthcare professional immediately",
+          "src": "REF-NICE-QS122",
+          "page": 12
         }
       ]
     },
@@ -3740,6 +3860,13 @@ window.KG_DATA = {
           "k": "呼吸做功",
           "v": "呼吸变费力可表现为呻吟、鼻翼扇动、肋间凹陷或腹式呼吸。",
           "quote": "breathing becoming harder work – this may mean they are making an 'effort noise' every time they breathe out (often called grunting), flaring their nostrils, their chest might 'suck in' between the ribs, or they may use their stomach to breathe",
+          "src": "REF-NICE-QS122",
+          "page": 11
+        },
+        {
+          "k": "呼吸暂停",
+          "v": "呼吸暂停超过 10 秒是需要立即评估的危险信号。",
+          "quote": "pauses in their breathing for more than 10 seconds (apnoea)",
           "src": "REF-NICE-QS122",
           "page": 11
         }
@@ -3836,6 +3963,13 @@ window.KG_DATA = {
           "k": "安全信息",
           "v": "家长需知道预期病程与需要立即求助的信号。",
           "quote": "Parents and carers of children with bronchiolitis are given key safety information about what to expect and when to be concerned if caring for the child at home.",
+          "src": "REF-NICE-QS122",
+          "page": 9
+        },
+        {
+          "k": "快速恶化",
+          "v": "毛细支气管炎病情可能快速恶化，家庭观察要能及时识别。",
+          "quote": "Children may deteriorate rapidly",
           "src": "REF-NICE-QS122",
           "page": 9
         }
@@ -4544,6 +4678,13 @@ window.KG_DATA = {
           "quote": "与吸入型糖皮质激素联合应用治疗中、重度持续哮喘患儿,可以减少糖皮质激素的剂量",
           "src": "REF-ASTHMA-SEVERE2004",
           "page": 1
+        },
+        {
+          "k": "适用人群",
+          "v": "无法应用或不愿使用 ICS，或伴过敏性鼻炎的患儿可选用 LTRA。",
+          "quote": "无法应用或不愿使用ICS，或伴过敏性鼻炎的患儿可选用白三烯受体拮抗剂",
+          "src": "REF-ASTHMA2025",
+          "page": 7
         }
       ]
     },
@@ -4705,6 +4846,13 @@ window.KG_DATA = {
           "quote": "Ongoing exposure to sensitizing or irritant agents in the home or work environment, including tobacco smoke.",
           "src": "REF-GINA2026",
           "page": 52
+        },
+        {
+          "k": "触发因素",
+          "v": "烟草烟雾是哮喘常见触发因素之一，应主动评估并帮助回避。",
+          "quote": "包括变应原、病毒感染、污染物、烟草烟雾及药物等",
+          "src": "REF-ASTHMA2025",
+          "page": 11
         }
       ]
     },
@@ -4720,6 +4868,13 @@ window.KG_DATA = {
           "quote": "严重者可合并呼吸性酸中毒,呼吸肌疲劳,甚至死亡",
           "src": "REF-ASTHMA-SEVERE2004",
           "page": 1
+        },
+        {
+          "k": "机械通气",
+          "v": "出现呼吸衰竭征象时，应及时给予机械通气。",
+          "quote": "出现呼吸衰竭征象时，或初始即判定为危重度急性发作，在以上重度发作治疗措施基础上，及时给予机械通气。",
+          "src": "REF-ASTHMA2025",
+          "page": 7
         }
       ]
     },
@@ -4899,6 +5054,13 @@ window.KG_DATA = {
           "src": "REF-CC2008",
           "page": 1,
           "verified": "page"
+        },
+        {
+          "k": "定义",
+          "v": "咳嗽症状持续超过 4 周称为慢性咳嗽。",
+          "quote": "咳嗽症状持续>4周称为慢性咳嗽",
+          "src": "REF-CC2008",
+          "page": 1
         }
       ]
     },
@@ -4983,6 +5145,13 @@ window.KG_DATA = {
           "quote": "如果治疗后咳嗽症状没有缓解，应重新评估",
           "src": "REF-CC2008",
           "page": 4
+        },
+        {
+          "k": "8 周再评估",
+          "v": "咳嗽时间超过 8 周，应考虑其他诊断。",
+          "quote": "如果咳嗽时间超过8周，应考虑其他诊断",
+          "src": "REF-CC2008",
+          "page": 2
         }
       ]
     },
@@ -5042,6 +5211,13 @@ window.KG_DATA = {
           "quote": "对心因性咳嗽则可给予心理疗法",
           "src": "REF-CC2008",
           "page": 4
+        },
+        {
+          "k": "行为干预",
+          "v": "心因性咳嗽需经行为干预或心理治疗后咳嗽改善才能诊断。",
+          "quote": "经过行为干预或心理治疗后咳嗽得到改善才能诊断",
+          "src": "REF-CC2008",
+          "page": 2
         }
       ]
     },
@@ -5240,14 +5416,6 @@ window.KG_DATA = {
           "quote": "病程：持续6周以上。",
           "src": "REF-BO2012",
           "page": 1,
-          "verified": "page"
-        },
-        {
-          "k": "舒张反应差",
-          "v": "BO 患儿对支气管舒张反应差。",
-          "quote": "对支气管舒张反应差",
-          "src": "REF-BO2012",
-          "page": 2,
           "verified": "page"
         }
       ]
@@ -5825,6 +5993,13 @@ window.KG_DATA = {
           "quote": "Home CRSS can be considered for diagnosing SDB in children without comorbidities where the patients and/or carers are deemed appropriate for implementing a home sleep study.",
           "src": "REF-BTS-SDB2023",
           "page": 9
+        },
+        {
+          "k": "家庭监测培训",
+          "v": "选择家庭监测的家长应接受培训，以优化数据采集。",
+          "quote": "Parents who choose home monitoring should be supported with training",
+          "src": "REF-BTS-SDB2023",
+          "page": 9
         }
       ]
     },
@@ -5862,6 +6037,13 @@ window.KG_DATA = {
           "quote": "children of all ages with comorbidities (eg, obesity, Down syndrome, cerebral palsy, neuromuscular disease) and suspected SDB to confirm a diagnosis of SDB and allow preoperative planning",
           "src": "REF-BTS-SDB2023",
           "page": 10
+        },
+        {
+          "k": "神经肌肉病/唐氏",
+          "v": "神经肌肉疾病或唐氏综合征患儿，可考虑 CRSS 诊断 SDB。",
+          "quote": "For children with neuromuscular disorders or Down Syndrome predisposing to SDB, CRSS can be considered for diagnosing SDB.",
+          "src": "REF-BTS-SDB2023",
+          "page": 9
         }
       ]
     },
@@ -7255,6 +7437,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "P_CT",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "S_COUGH",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
@@ -7274,6 +7462,12 @@ window.KG_DATA = {
     },
     {
       "source": "S_CRACKLES",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "S_RESTLESS",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -7303,6 +7497,18 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "NA_TEMP",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NA_FAMILY",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "NM_O2",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
@@ -7310,6 +7516,12 @@ window.KG_DATA = {
     },
     {
       "source": "NM_FLUID",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "T_O2",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -7339,6 +7551,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "C_ATELECTASIS",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "PR_VACCINE",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
@@ -7353,6 +7571,12 @@ window.KG_DATA = {
     {
       "source": "NM_SYMPTOM",
       "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "NM_SYMPTOM",
+      "target": "REF-NEB2012",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -7467,6 +7691,12 @@ window.KG_DATA = {
     {
       "source": "URI_NM_HYGIENE",
       "target": "REF-RRTI2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "URI_NM_HYGIENE",
+      "target": "REF-URI2013",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -8035,6 +8265,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "ASTH_T_LTRA",
+      "target": "REF-ASTHMA2025",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "ASTH_M_MONTELUKAST",
       "target": "REF-ASTHMA-SEVERE2004",
       "type": "SUPPORTED_BY",
@@ -8107,8 +8343,20 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "ASTH_NM_SMOKE",
+      "target": "REF-ASTHMA2025",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "ASTH_C_RESP_FAILURE",
       "target": "REF-ASTHMA-SEVERE2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTH_C_RESP_FAILURE",
+      "target": "REF-ASTHMA2025",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },

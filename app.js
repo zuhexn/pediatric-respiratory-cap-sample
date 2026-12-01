@@ -786,6 +786,7 @@
 
     if (currentTab === "overview") {
       html += '<p class="summary">' + esc(n.summary) + '</p>';
+      html += renderQuickRead(n);
       if (n.attrs && n.attrs.length) {
         html += '<div class="attrs">';
         n.attrs.forEach(function (a) {
@@ -795,10 +796,11 @@
       }
       html += renderEvidenceBlock(n);
     } else if (currentTab === "points") {
+      html += '<p class="summary">' + esc(n.summary) + '</p>';
       if (isRef && citing.length) {
-        html += '<div class="block"><div class="block-title">被引用的要点 <span>' + citing.length + ' 条 · 点开看原文</span></div><div class="point-list">';
+        html += '<div class="block"><div class="block-title">被引用的要点 <span>' + citing.length + ' 条 · 含逐字原文</span></div><div class="point-list">';
         citing.forEach(function (c, i) {
-          html += '<div class="point" data-point="' + i + '">';
+          html += '<div class="point' + (i < 2 ? ' open' : '') + '" data-point="' + i + '">';
           html += '<div class="point-head"><span class="idx">' + (i + 1) + '</span>' + esc(c.node.name) + ' · ' + esc(c.detail.k) + '<span class="arrow">›</span></div>';
           html += '<div class="point-body"><div class="quote"><span class="q-label">逐字原文</span>' + esc(c.detail.quote) + '<span class="q-src">节点：<b data-ref="' + c.node.id + '">' + esc(c.node.name) + '</b></span></div></div></div>';
         });
@@ -806,10 +808,10 @@
       } else if (!details.length) {
         html += '<p class="void-note" style="margin-top:10px">该节点暂无要点。</p>';
       } else {
-        html += '<div class="block"><div class="block-title">知识要点 <span>' + details.length + ' 条 · 点开看逐字原文</span></div><div class="point-list">';
+        html += '<div class="block"><div class="block-title">知识要点 <span>' + details.length + ' 条 · 含逐字原文</span></div><div class="point-list">';
         details.forEach(function (d, i) {
           var srcNode = nodeById[d.src];
-          html += '<div class="point" data-point="' + i + '">';
+          html += '<div class="point' + (i < 2 ? ' open' : '') + '" data-point="' + i + '">';
           html += '<div class="point-head"><span class="idx">' + (i + 1) + '</span>' + esc(d.k) + '<span class="arrow">›</span></div>';
           html += '<div class="point-body"><p>' + esc(d.v) + '</p>';
           html += '<div class="quote"><span class="q-label">逐字原文</span>' + esc(d.quote);
@@ -893,6 +895,16 @@
     var ref = srcId && nodeById[srcId];
     if (ref && ref.evidence && ref.evidence.length) return ref.evidence[0];
     return (n.evidence && n.evidence.length) ? n.evidence[0] : null;
+  }
+  function renderQuickRead(n) {
+    var ds = (n.details || []).slice(0, 3);
+    if (!ds.length) return "";
+    var html = '<div class="quick-read"><div class="block-title">快速阅读 <span>' + ds.length + ' 条</span></div><ul>';
+    ds.forEach(function (d) {
+      html += '<li><b>' + esc(d.k) + '</b> ' + esc(d.v) + '</li>';
+    });
+    html += '</ul></div>';
+    return html;
   }
   function renderEvidenceBlock(n) {
     var e = primaryEvidence(n);
