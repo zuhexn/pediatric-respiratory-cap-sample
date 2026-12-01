@@ -183,7 +183,8 @@ window.KG_DATA = {
             "NA_RESP",
             "NA_TEMP",
             "NA_FAMILY",
-            "E_SPO2"
+            "E_SPO2",
+            "NA_SEVERITY"
           ]
         },
         {
@@ -199,7 +200,9 @@ window.KG_DATA = {
             "M_IBU",
             "NM_O2",
             "NM_FEVER",
-            "NM_FLUID"
+            "NM_FLUID",
+            "NM_SYMPTOM",
+            "NM_NUTRITION"
           ]
         },
         {
