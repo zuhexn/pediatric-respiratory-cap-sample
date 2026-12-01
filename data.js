@@ -251,6 +251,8 @@ window.KG_DATA = {
         "NA_SEVERITY",
         "NM_SYMPTOM",
         "NM_NUTRITION",
+        "CAP_C_COINFECTION",
+        "CAP_PR_GENERAL",
         "REF-ANTIPY",
         "REF-CAP2007A",
         "REF-CAP2007B",
@@ -999,6 +1001,20 @@ window.KG_DATA = {
           "quote": "治疗后随访，并进行健康宣教",
           "src": "REF-CAP2024",
           "page": 7
+        },
+        {
+          "k": "首位死因",
+          "v": "肺炎是 5 岁以下儿童感染性疾病首位死亡原因。",
+          "quote": "是5岁以下儿童感染性疾病首位死亡原因",
+          "src": "REF-CAP2024",
+          "page": 2
+        },
+        {
+          "k": "轻症门诊",
+          "v": "轻症肺炎可以在门诊或家中治疗，由社区或乡镇医疗中心管理。",
+          "quote": "轻症肺炎可以在门诊或家中治疗，由社区或乡镇医疗中心管理",
+          "src": "REF-CAP2024",
+          "page": 5
         }
       ],
       "resources": [
@@ -1168,6 +1184,13 @@ window.KG_DATA = {
           "v": "高热（腋温≥38.5℃）伴胸壁吸气性凹陷和呼吸增快，应视为病情严重。",
           "quote": "高热(腋温≥38.5℃)伴胸壁吸气性凹陷和呼吸增快(除外因哭吵、发热等所致者)应视为病情严重",
           "src": "REF-CAP2007A"
+        },
+        {
+          "k": "RSV 可无发热",
+          "v": "RSV 肺炎可表现为喘息为主、无发热或低热。",
+          "quote": "喘息为主，无发热或低热",
+          "src": "REF-CAP2024",
+          "page": 3
         }
       ]
     },
@@ -1813,6 +1836,27 @@ window.KG_DATA = {
           "v": "初始治疗 48h 后评估；疗程一般用至热退且平稳、全身症状明显改善、呼吸道症状部分改善后 3~5d。",
           "quote": "初始治疗48h后应作病情和疗效评估，CAP抗生素疗程一般用至热退且平稳、全身症状明显改善、呼吸道症状部分改善后3~5d",
           "src": "REF-CAP2007B"
+        },
+        {
+          "k": "喹诺酮禁用",
+          "v": "喹诺酮类抗菌药避免用于 18 岁以下未成年人。",
+          "quote": "喹诺酮类抗菌药避免用于18岁以下的未成年人",
+          "src": "REF-CAP2024",
+          "page": 6
+        },
+        {
+          "k": "四环素慎用",
+          "v": "四环素类抗菌药物慎用于 8 岁以下患儿。",
+          "quote": "四环素类抗菌药物慎用于8岁以下患儿",
+          "src": "REF-CAP2024",
+          "page": 6
+        },
+        {
+          "k": "SA 肺炎备选",
+          "v": "怀疑金黄色葡萄球菌肺炎，首选苯唑西林或氯唑西林，备选万古霉素、利奈唑胺。",
+          "quote": "怀疑SA肺炎，首选苯唑西林或氯唑西林，备选万古霉素、利奈唑胺",
+          "src": "REF-CAP2024",
+          "page": 6
         }
       ]
     },
@@ -2151,6 +2195,13 @@ window.KG_DATA = {
           "quote": "住院指征（≥1项）：（1）重症肺炎；（2）存在重症肺炎危险因素的轻症肺炎；（3）家庭不能提供恰当充分的观察和监护。",
           "src": "REF-CAP2024",
           "page": 5
+        },
+        {
+          "k": "ICU 指征",
+          "v": "吸入氧浓度≥0.60 且 SaO2≤0.92，或休克/意识障碍等，满足任一项应考虑重症监护。",
+          "quote": "入住重症监护病房的指征（≥1项）：（1）吸入氧浓度≥0.60，SaO2≤0.92（海平面）或0.90（高原）；（2）休克和（或）意识障碍",
+          "src": "REF-CAP2024",
+          "page": 5
         }
       ]
     },
@@ -2186,6 +2237,57 @@ window.KG_DATA = {
           "k": "膳食与作息",
           "v": "均衡膳食、规律作息、充足睡眠、适量运动。",
           "quote": "均衡膳食、作息规律、充足睡眠、适量运动",
+          "src": "REF-CAP2024",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "CAP_C_COINFECTION",
+      "type": "Pathogen",
+      "name": "混合感染",
+      "summary": "儿童肺炎共感染并不少见，年龄越小越易发生；病毒-病毒、病毒-支原体、病毒-细菌、细菌-支原体组合各有年龄特点。",
+      "details": [
+        {
+          "k": "共感染率",
+          "v": "儿童肺炎共感染不少见，发生率为 20%~30%，年龄越小越易发生。",
+          "quote": "儿童肺炎共感染不少见，发生率为20%~30%",
+          "src": "REF-CAP2024",
+          "page": 2
+        },
+        {
+          "k": "年龄分布",
+          "v": "病毒-病毒共感染多见于婴幼儿，病毒-支原体共感染多见于 5 岁以下儿童。",
+          "quote": "病毒‑病毒共感染常见于婴幼儿，病毒‑MP共感染多见于5岁以下儿童",
+          "src": "REF-CAP2024",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "CAP_PR_GENERAL",
+      "type": "Prevention",
+      "name": "一般预防",
+      "summary": "保持社交距离、正确佩戴口罩、手卫生与居室通风，减少儿童呼吸道感染暴露。",
+      "details": [
+        {
+          "k": "呼吸道防护",
+          "v": "保持社交距离、正确佩戴口罩，避免儿童在无有效防护下接触呼吸道感染者。",
+          "quote": "保持社交距离，正确佩戴口罩，避免儿童在无有效防护的情况下与呼吸道感染者接触",
+          "src": "REF-CAP2024",
+          "page": 7
+        },
+        {
+          "k": "手卫生",
+          "v": "推荐儿童使用肥皂和流动水洗手。",
+          "quote": "正确执行手卫生，推荐儿童使用肥皂和流动水洗手",
+          "src": "REF-CAP2024",
+          "page": 7
+        },
+        {
+          "k": "居室通风",
+          "v": "居室适当通风。",
+          "quote": "居室适当通风",
           "src": "REF-CAP2024",
           "page": 7
         }
@@ -6651,6 +6753,18 @@ window.KG_DATA = {
       "label": "护理"
     },
     {
+      "source": "D_CAP",
+      "target": "CAP_C_COINFECTION",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_CAP",
+      "target": "CAP_PR_GENERAL",
+      "type": "PREVENTED_BY",
+      "label": "预防"
+    },
+    {
       "source": "D_URI",
       "target": "URI_P_VIRUS",
       "type": "CAUSED_BY",
@@ -7443,6 +7557,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "S_FEVER",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "S_COUGH",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
@@ -7582,6 +7702,18 @@ window.KG_DATA = {
     },
     {
       "source": "NM_NUTRITION",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CAP_C_COINFECTION",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CAP_PR_GENERAL",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
       "label": "依据"
