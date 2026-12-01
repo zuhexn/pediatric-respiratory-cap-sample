@@ -133,6 +133,11 @@ window.KG_DATA = {
       "key": "SUPPORTED_BY",
       "label": "依据",
       "desc": "任意 → 文献"
+    },
+    {
+      "key": "HIGH_RISK",
+      "label": "高危因素",
+      "desc": "疾病 → 高危儿童"
     }
   ],
   "diseases": [
@@ -146,12 +151,13 @@ window.KG_DATA = {
         "Pathogen": "P_SP",
         "SymptomSign": "S_FEVER",
         "Exam": "E_CXR",
-        "NursingAssessment": "NA_RESP",
-        "NursingMeasure": "NM_O2",
-        "Treatment": "T_O2",
+        "NursingAssessment": "NA_SEVERITY",
+        "NursingMeasure": "NM_SYMPTOM",
+        "Treatment": "T_ABX",
         "Drug": "M_AMOX",
         "Complication": "C_EFFUSION",
-        "Prevention": "PR_VACCINE"
+        "Prevention": "CAP_PR_GENERAL",
+        "Cause": "CAP_C_HIGH_RISK"
       },
       "path": [
         {
@@ -253,6 +259,15 @@ window.KG_DATA = {
         "NM_NUTRITION",
         "CAP_C_COINFECTION",
         "CAP_PR_GENERAL",
+        "P_RSV",
+        "P_ADV",
+        "P_IFV",
+        "P_RHINO",
+        "P_SA",
+        "P_HI",
+        "P_CP",
+        "P_BP",
+        "CAP_C_HIGH_RISK",
         "REF-ANTIPY",
         "REF-CAP2007A",
         "REF-CAP2007B",
@@ -1015,6 +1030,13 @@ window.KG_DATA = {
           "quote": "轻症肺炎可以在门诊或家中治疗，由社区或乡镇医疗中心管理",
           "src": "REF-CAP2024",
           "page": 5
+        },
+        {
+          "k": "发病率",
+          "v": "我国 5 岁以下儿童肺炎城市发病率为 65.8/千人年。",
+          "quote": "我国儿童肺炎城市发病率5岁以下为65.8/千人年",
+          "src": "REF-CAP2024",
+          "page": 2
         }
       ],
       "resources": [
@@ -1482,6 +1504,13 @@ window.KG_DATA = {
           "v": "所有肺叶不张的 CAP 患儿应接受胸 X 线检查的全程随访和观察。",
           "quote": "所有肺叶不张的CAP患儿应接受胸X线检查的全程随访和观察",
           "src": "REF-CAP2007A"
+        },
+        {
+          "k": "CT 分型",
+          "v": "胸部 CT 主要分为大叶性肺炎、支气管肺炎、间质性肺炎三型。",
+          "quote": "胸部CT主要分为大叶性肺炎、支气管肺炎、间质性肺炎3种类型",
+          "src": "REF-CAP2024",
+          "page": 4
         }
       ]
     },
@@ -1620,12 +1649,12 @@ window.KG_DATA = {
     {
       "id": "NM_O2",
       "type": "NursingMeasure",
-      "name": "氧疗护理",
+      "name": "氧疗监测与护理",
       "aliases": [
         "吸氧护理",
         "氧疗"
       ],
-      "summary": "氧疗护理的核心是维持 SaO2 在 0.92 以上，并在氧疗期间每 4 小时监测生命体征与血氧。",
+      "summary": "氧疗期间每 4 小时监测体温、脉率、呼吸和 SaO2，维持 SaO2 在 0.92 以上。",
       "evidence": [
         {
           "type": "指南",
@@ -1756,12 +1785,12 @@ window.KG_DATA = {
     {
       "id": "T_O2",
       "type": "Treatment",
-      "name": "氧疗",
+      "name": "氧疗指征与给氧方式",
       "aliases": [
         "吸氧",
         "oxygen therapy"
       ],
-      "summary": "SaO2≤0.92 或 PaO2≤60 mmHg 时给予鼻导管/面罩/头罩吸氧，目标 SaO2 维持在 0.92 以上。",
+      "summary": "SaO2≤0.92 或 PaO2≤60 mmHg 时启动氧疗；按缺氧程度选择鼻导管、面罩或头罩，目标 SaO2 维持 0.92 以上。",
       "evidence": [
         {
           "type": "指南",
@@ -1857,6 +1886,34 @@ window.KG_DATA = {
           "quote": "怀疑SA肺炎，首选苯唑西林或氯唑西林，备选万古霉素、利奈唑胺",
           "src": "REF-CAP2024",
           "page": 6
+        },
+        {
+          "k": "静脉给药",
+          "v": "重症肺炎多选择静脉途径给药。",
+          "quote": "重症肺炎多选择静脉途径给药",
+          "src": "REF-CAP2024",
+          "page": 6
+        },
+        {
+          "k": "头孢曲松",
+          "v": "重症经验方案可选头孢呋辛、头孢曲松或头孢噻肟。",
+          "quote": "头孢呋辛或头孢曲松或头孢噻肟",
+          "src": "REF-CAP2024",
+          "page": 6
+        },
+        {
+          "k": "SP 疗程",
+          "v": "肺炎链球菌肺炎疗程一般 7~10 天。",
+          "quote": "一般SP肺炎疗程7~10d",
+          "src": "REF-CAP2024",
+          "page": 7
+        },
+        {
+          "k": "MP/CP 疗程",
+          "v": "肺炎支原体/衣原体肺炎疗程一般 10~14 天。",
+          "quote": "MP、CP肺炎疗程10~14d",
+          "src": "REF-CAP2024",
+          "page": 7
         }
       ]
     },
@@ -2244,7 +2301,7 @@ window.KG_DATA = {
     },
     {
       "id": "CAP_C_COINFECTION",
-      "type": "Pathogen",
+      "type": "Cause",
       "name": "混合感染",
       "summary": "儿童肺炎共感染并不少见，年龄越小越易发生；病毒-病毒、病毒-支原体、病毒-细菌、细菌-支原体组合各有年龄特点。",
       "details": [
@@ -2259,6 +2316,13 @@ window.KG_DATA = {
           "k": "年龄分布",
           "v": "病毒-病毒共感染多见于婴幼儿，病毒-支原体共感染多见于 5 岁以下儿童。",
           "quote": "病毒‑病毒共感染常见于婴幼儿，病毒‑MP共感染多见于5岁以下儿童",
+          "src": "REF-CAP2024",
+          "page": 2
+        },
+        {
+          "k": "病毒+细菌",
+          "v": "病毒-细菌共感染可见于任何年龄段儿童，重症肺炎中更应警惕。",
+          "quote": "病毒‑细菌共感染可见于任何年龄段的儿童",
           "src": "REF-CAP2024",
           "page": 2
         }
@@ -2290,6 +2354,211 @@ window.KG_DATA = {
           "quote": "居室适当通风",
           "src": "REF-CAP2024",
           "page": 7
+        }
+      ]
+    },
+    {
+      "id": "P_RSV",
+      "type": "Pathogen",
+      "name": "呼吸道合胞病毒",
+      "summary": "CAP 常见病毒病原，≤3 岁尤其≤6 月龄多见；以喘息为主，可无发热或低热。",
+      "details": [
+        {
+          "k": "好发年龄",
+          "v": "≤3 岁，尤其≤6 月龄。",
+          "quote": "≤3岁，尤其≤6月龄",
+          "src": "REF-CAP2024",
+          "page": 3
+        },
+        {
+          "k": "临床特征",
+          "v": "喘息为主，无发热或低热，可有呼吸困难。",
+          "quote": "喘息为主，无发热或低热，可有呼吸困难",
+          "src": "REF-CAP2024",
+          "page": 3
+        },
+        {
+          "k": "并发症",
+          "v": "少见，重症可出现呼吸衰竭、中毒性脑病等。",
+          "quote": "少见，重症可出现呼吸衰竭、中毒性脑病等",
+          "src": "REF-CAP2024",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "P_ADV",
+      "type": "Pathogen",
+      "name": "腺病毒",
+      "summary": "6 月龄至 5 岁多见；起病急，持续高热、咳嗽、喘息，肺部细湿啰音或喘鸣音。",
+      "details": [
+        {
+          "k": "好发年龄",
+          "v": "6 月龄至 5 岁。",
+          "quote": "6月龄至5岁",
+          "src": "REF-CAP2024",
+          "page": 3
+        },
+        {
+          "k": "临床特征",
+          "v": "起病急，持续高热、咳嗽、喘息；肺部细湿啰音和（或）喘鸣音，重者呼吸困难。",
+          "quote": "起病急，持续高热、咳嗽、喘息，肺部有细湿啰音和（或）喘鸣音，重者出现呼吸困难",
+          "src": "REF-CAP2024",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "P_IFV",
+      "type": "Pathogen",
+      "name": "流感病毒",
+      "summary": "≤5 岁多见；中高热、咳嗽，部分有喘息，重者呼吸困难。",
+      "details": [
+        {
+          "k": "好发年龄",
+          "v": "≤5 岁。",
+          "quote": "≤5岁",
+          "src": "REF-CAP2024",
+          "page": 3
+        },
+        {
+          "k": "临床特征",
+          "v": "中高热、咳嗽，部分有喘息，重者出现呼吸困难。",
+          "quote": "中高热、咳嗽，部分有喘息，重者出现呼吸困难",
+          "src": "REF-CAP2024",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "P_RHINO",
+      "type": "Pathogen",
+      "name": "鼻病毒等其他病毒",
+      "summary": "除 RSV、流感、腺病毒外，鼻病毒、博卡病毒、偏肺病毒和冠状病毒也常见。",
+      "details": [
+        {
+          "k": "常见性",
+          "v": "鼻病毒、博卡病毒、偏肺病毒和冠状病毒亦常见。",
+          "quote": "鼻病毒、博卡病毒、偏肺病毒和冠状病毒亦常见",
+          "src": "REF-CAP2024",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "P_SA",
+      "type": "Pathogen",
+      "name": "金黄色葡萄球菌",
+      "summary": "≤3 岁多见；高热、咳嗽、呼吸困难明显，易出现皮疹，体征出现早。",
+      "details": [
+        {
+          "k": "好发年龄",
+          "v": "≤3 岁。",
+          "quote": "≤3岁",
+          "src": "REF-CAP2024",
+          "page": 3
+        },
+        {
+          "k": "临床特征",
+          "v": "高热、咳嗽、呼吸困难明显；易出现皮疹；呼吸音减低，散在湿啰音。",
+          "quote": "高热、咳嗽、呼吸困难明显；易出现皮疹；体征出现较早，呼吸音减低，散在湿啰音",
+          "src": "REF-CAP2024",
+          "page": 3
+        },
+        {
+          "k": "并发症",
+          "v": "可并发肺脓肿、脓胸、脓气胸、肺大疱、坏死性肺炎等。",
+          "quote": "肺脓肿、脓胸、脓气胸、肺大疱、坏死性肺炎等",
+          "src": "REF-CAP2024",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "P_HI",
+      "type": "Pathogen",
+      "name": "流感嗜血杆菌",
+      "summary": "≤3 岁多见；发热、咳嗽、气促，可有痉挛性咳嗽和喘息。",
+      "details": [
+        {
+          "k": "好发年龄",
+          "v": "≤3 岁。",
+          "quote": "≤3岁",
+          "src": "REF-CAP2024",
+          "page": 3
+        },
+        {
+          "k": "临床特征",
+          "v": "发热、咳嗽、气促，可有痉挛性咳嗽，有时伴喘息。",
+          "quote": "发热、咳嗽、气促，可有痉挛性咳嗽，有时可伴有喘息",
+          "src": "REF-CAP2024",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "P_CP",
+      "type": "Pathogen",
+      "name": "肺炎衣原体",
+      "summary": "5 岁以上多见；临床表现与 MP 肺炎相似，类似百日咳样咳嗽。",
+      "details": [
+        {
+          "k": "好发年龄",
+          "v": ">5 岁。",
+          "quote": ">5岁",
+          "src": "REF-CAP2024",
+          "page": 4
+        },
+        {
+          "k": "临床特征",
+          "v": "与 MP 肺炎相似，类似百日咳样咳嗽。",
+          "quote": "与MP肺炎相似，类似百日咳样咳嗽",
+          "src": "REF-CAP2024",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "P_BP",
+      "type": "Pathogen",
+      "name": "百日咳鲍特菌",
+      "summary": "国内婴儿百日咳报告增多，致病株对大环内酯类药物耐药常见。",
+      "details": [
+        {
+          "k": "流行与耐药",
+          "v": "国内婴儿百日咳报告病例数明显上升，致病株对大环内酯类药物耐药常见。",
+          "quote": "国内婴儿百日咳报告病例数明显上升，且致病株对大环内酯类药物耐药常见",
+          "src": "REF-CAP2024",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "CAP_C_HIGH_RISK",
+      "type": "Cause",
+      "name": "高危儿童",
+      "summary": "年龄<2 月龄、早产/低出生体重、先天性心脏病、营养不良、免疫缺陷、哮喘等基础病患儿，重症风险更高。",
+      "details": [
+        {
+          "k": "年龄与基础病",
+          "v": "年龄<2 月龄、早产、先天性心脏病、支气管肺发育不良等是重症肺炎危险因素。",
+          "quote": "发生重症肺炎的危险因素（B）：（1）年龄<2月龄；（2）有基础疾病包括早产儿、先天性心脏病、支气管肺发育不良",
+          "src": "REF-CAP2024",
+          "page": 5
+        },
+        {
+          "k": "其他基础病",
+          "v": "呼吸道畸形、严重过敏或哮喘、遗传代谢病、神经肌肉病、免疫缺陷、贫血、中重度营养不良、慢性肝肾病也增加重症风险。",
+          "quote": "呼吸道畸形、严重过敏或哮喘、遗传代谢性疾病、神经和肌肉疾病、免疫缺陷病、贫血、Ⅱ度及以上营养不良、慢性肝肾疾病等",
+          "src": "REF-CAP2024",
+          "page": 5
+        },
+        {
+          "k": "病程因素",
+          "v": "病程>1 周、经积极治疗病情无好转，也是重症危险因素。",
+          "quote": "病程>1周，经积极治疗，病情无好转",
+          "src": "REF-CAP2024",
+          "page": 5
         }
       ]
     },
@@ -6765,6 +7034,60 @@ window.KG_DATA = {
       "label": "预防"
     },
     {
+      "source": "D_CAP",
+      "target": "P_RSV",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_CAP",
+      "target": "P_ADV",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_CAP",
+      "target": "P_IFV",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_CAP",
+      "target": "P_RHINO",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_CAP",
+      "target": "P_SA",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_CAP",
+      "target": "P_HI",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_CAP",
+      "target": "P_CP",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_CAP",
+      "target": "P_BP",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_CAP",
+      "target": "CAP_C_HIGH_RISK",
+      "type": "HIGH_RISK",
+      "label": "高危因素"
+    },
+    {
       "source": "D_URI",
       "target": "URI_P_VIRUS",
       "type": "CAUSED_BY",
@@ -7714,6 +8037,60 @@ window.KG_DATA = {
     },
     {
       "source": "CAP_PR_GENERAL",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_RSV",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_ADV",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_IFV",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_RHINO",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_SA",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_HI",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_CP",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "P_BP",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CAP_C_HIGH_RISK",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
       "label": "依据"

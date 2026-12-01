@@ -43,20 +43,20 @@
   };
 
   /* ---------- 布局：按类型分簇 + 简单碰撞松弛 ---------- */
-  var VIEW = { x: 0, y: 0, w: 1100, h: 780 };
-  var CENTER = { x: 550, y: 390 };
+  var VIEW = { x: 0, y: 0, w: 1200, h: 860 };
+  var CENTER = { x: 600, y: 430 };
 
   var CLUSTER = {
-    Pathogen:          { angle: -138, radius: 230, arc: 1.05 },
-    Cause:             { angle: -150, radius: 250, arc: 0.9 },
-    SymptomSign:       { angle: 178,  radius: 300, arc: 1.55 },
-    Exam:              { angle: 142,  radius: 330, arc: 1.05 },
-    NursingAssessment: { angle: 106,  radius: 300, arc: 0.78 },
-    NursingMeasure:    { angle: 62,   radius: 335, arc: 1.02 },
-    Treatment:         { angle: 6,    radius: 280, arc: 0.72 },
-    Drug:              { angle: -30,  radius: 380, arc: 0.86 },
-    Complication:      { angle: 36,   radius: 340, arc: 0.55 },
-    Prevention:        { angle: -74,  radius: 310, arc: 0.3 }
+    Pathogen:          { angle: -140, radius: 310, arc: 1.80 },
+    Cause:             { angle: -165, radius: 300, arc: 0.95 },
+    SymptomSign:       { angle: 178,  radius: 330, arc: 1.55 },
+    Exam:              { angle: 132,  radius: 440, arc: 1.15 },
+    NursingAssessment: { angle: 100,  radius: 350, arc: 0.95 },
+    NursingMeasure:    { angle: 60,   radius: 365, arc: 1.10 },
+    Treatment:         { angle: 5,    radius: 310, arc: 0.80 },
+    Drug:              { angle: -30,  radius: 420, arc: 1.00 },
+    Complication:      { angle: 35,   radius: 375, arc: 0.65 },
+    Prevention:        { angle: -75,  radius: 345, arc: 0.35 }
   };
 
   function computeLayout() {
@@ -76,7 +76,9 @@
       list.forEach(function (node, i) {
         var t = n === 1 ? 0 : (i / (n - 1) - 0.5);
         var ang = base + t * cfg.arc;
-        var r = cfg.radius + (i % 2 === 0 ? 0 : 70);
+        var ringCount = type === "Pathogen" ? 3 : 2;
+        var ringStep = type === "Pathogen" ? 62 : 70;
+        var r = cfg.radius + (i % ringCount) * ringStep;
         var x = CENTER.x + Math.cos(ang) * r;
         var y = CENTER.y + Math.sin(ang) * r;
         pos[node.id] = { x: x, y: y, fixed: false, ax: x, ay: y };
@@ -95,7 +97,7 @@
     var ids = Object.keys(pos);
     function half(id) {
       var st = TYPE_STYLE[nodeById[id].type];
-      return { w: st.w / 2 + 13, h: st.h / 2 + 10 };
+      return { w: st.w / 2 + 30, h: st.h / 2 + 24 };
     }
     function clampNode(id) {
       var p = pos[id];
@@ -105,7 +107,7 @@
       p.y = Math.max(h.h + 42, Math.min(VIEW.h - h.h - 22, p.y));
     }
     ids.forEach(clampNode);
-    for (var iter = 0; iter < 600; iter++) {
+    for (var iter = 0; iter < 900; iter++) {
       for (var i = 0; i < ids.length; i++) {
         for (var j = i + 1; j < ids.length; j++) {
           // 文献节点默认隐藏，不参与内容节点的碰撞松弛，避免挤乱主图
@@ -136,6 +138,32 @@
         p.y += (p.ay - p.y) * 0.004;
         clampNode(id);
       });
+    }
+    // 第二次：只做碰撞分离，不再回拉锚点，专门消掉分簇边界的残余重叠。
+    for (var iter2 = 0; iter2 < 500; iter2++) {
+      for (var ii = 0; ii < ids.length; ii++) {
+        for (var jj = ii + 1; jj < ids.length; jj++) {
+          var ida = ids[ii], idb = ids[jj];
+          if (nodeById[ida].type === "Reference" || nodeById[idb].type === "Reference") continue;
+          var pa = pos[ida], pb = pos[idb];
+          var hha = half(ida), hhb = half(idb);
+          var ddx = pb.x - pa.x, ddy = pb.y - pa.y;
+          var oox = hha.w + hhb.w - Math.abs(ddx);
+          var ooy = hha.h + hhb.h - Math.abs(ddy);
+          if (oox > 0 && ooy > 0) {
+            if (oox < ooy) {
+              var ppx = oox * Math.sign(ddx || 1) * 0.5;
+              if (!pa.fixed) pa.x -= ppx;
+              if (!pb.fixed) pb.x += ppx;
+            } else {
+              var ppy = ooy * Math.sign(ddy || 1) * 0.5;
+              if (!pa.fixed) pa.y -= ppy;
+              if (!pb.fixed) pb.y += ppy;
+            }
+          }
+        }
+      }
+      ids.forEach(function (id) { clampNode(id); });
     }
     return pos;
   }
@@ -234,7 +262,7 @@
       var st = TYPE_STYLE[nodeById[id].type];
       return { w: st.w / 2 + 9, h: st.h / 2 + 9 };
     }
-    for (var iter = 0; iter < 600; iter++) {
+    for (var iter = 0; iter < 900; iter++) {
       for (var i = 0; i < ids.length; i++) {
         for (var j = i + 1; j < ids.length; j++) {
           // 文献节点默认隐藏，不参与内容节点的碰撞松弛，避免挤乱主图
@@ -451,7 +479,7 @@
       var isCenter = n.type === "Disease";
       if (egoMode) {
         visible[n.id] = !!egoSet[n.id];
-      } else if (activeFilter === "ALL" && layoutMobile && !expandedAll) {
+      } else if (activeFilter === "ALL" && !expandedAll) {
         visible[n.id] = isCenter || CORE_IDS[n.id];
       } else {
         visible[n.id] = activeFilter === "ALL"
@@ -1328,10 +1356,13 @@
   function renderSidebar() {
     var box = document.getElementById("sideItems");
     var groups = [
-      { key: "NURSING", label: "护理（评估+措施）", dot: "#247a6b", types: ["NursingAssessment", "NursingMeasure"] },
-      { key: "TREAT", label: "治疗与药物", dot: "#c69636", types: ["Treatment", "Drug"] },
+      { key: "PATHOGEN", label: "病原 / 病因", dot: "#9b7bb8", types: ["Pathogen", "Cause"] },
       { key: "SYMPTOM", label: "症状体征", dot: "#c98a4b", types: ["SymptomSign"] },
       { key: "EXAM", label: "检查", dot: "#517f9f", types: ["Exam"] },
+      { key: "NURSING", label: "护理（评估+措施）", dot: "#247a6b", types: ["NursingAssessment", "NursingMeasure"] },
+      { key: "TREAT", label: "治疗与药物", dot: "#c69636", types: ["Treatment", "Drug"] },
+      { key: "COMP", label: "并发症", dot: "#b06a6a", types: ["Complication"] },
+      { key: "PREV", label: "预防", dot: "#7a9a5a", types: ["Prevention"] },
       { key: "REF", label: "指南与证据", dot: "#54758a", types: ["Reference"] }
     ];
     var html = "";
@@ -1399,6 +1430,13 @@
     if (pick) pick.textContent = d.name;
     document.title = "儿科呼吸循证图谱 · " + d.name;
   }
+  function updateViewAllButton() {
+    var b = document.getElementById("viewAllNodes");
+    if (!b) return;
+    b.textContent = expandedAll ? "核心节点" : "全部节点";
+    b.classList.toggle("active", expandedAll);
+  }
+
   function loadDisease(id) {
     var d = diseaseById(id) || diseaseById("D_CAP");
     if (!d) return;
@@ -1417,6 +1455,7 @@
     selectedId = d.id;
     activeFilter = "ALL";
     expandedAll = false;
+    updateViewAllButton();
     egoSet = null;
     egoLabel = null;
     currentTab = "overview";
@@ -1675,6 +1714,14 @@
   });
 
   document.getElementById("viewPath").addEventListener("click", openPathModal);
+  var viewAllNodesBtn = document.getElementById("viewAllNodes");
+  if (viewAllNodesBtn) viewAllNodesBtn.addEventListener("click", function () {
+    expandedAll = !expandedAll;
+    activeFilter = "ALL";
+    updateViewAllButton();
+    renderFilters(); updateGraphSelection(); applyFilterLayout(); highlightSidebar();
+    if (layoutMobile) setMobileView();
+  });
   var diseaseSwitchBtn = document.getElementById("diseaseSwitch");
   if (diseaseSwitchBtn) diseaseSwitchBtn.addEventListener("click", openDiseasePicker);
 
