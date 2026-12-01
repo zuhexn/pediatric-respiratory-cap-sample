@@ -179,7 +179,11 @@ window.KG_DATA = {
             "D_CAP",
             "P_SP",
             "P_MP",
-            "P_CT"
+            "P_CT",
+            "P_RSV",
+            "P_SA",
+            "CAP_C_COINFECTION",
+            "CAP_C_HIGH_RISK"
           ]
         },
         {
@@ -218,7 +222,8 @@ window.KG_DATA = {
             "C_EFFUSION",
             "C_ATELECTASIS",
             "PR_VACCINE",
-            "NM_CHESTPT"
+            "NM_CHESTPT",
+            "CAP_PR_GENERAL"
           ]
         }
       ],
