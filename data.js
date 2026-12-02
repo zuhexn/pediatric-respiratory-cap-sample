@@ -91,13 +91,13 @@ window.KG_DATA = {
     {
       "key": "Definition",
       "label": "定义",
-      "color": "#6d8fae",
+      "color": "#145c52",
       "desc": "疾病定义与疾病负担"
     },
     {
       "key": "Anatomy",
       "label": "解剖",
-      "color": "#a67c60",
+      "color": "#145c52",
       "desc": "呼吸系统解剖特点"
     }
   ],

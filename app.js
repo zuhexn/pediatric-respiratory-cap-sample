@@ -39,8 +39,8 @@
     Drug:              { fill: "#fbf4e4", stroke: "#d3b478", text: "#8a6a2b", sub: "#b29457", rx: 12, w: 116, h: 40 },
     Complication:      { fill: "#fbece7", stroke: "#e2a893", text: "#a84d3c", sub: "#c18472", rx: 13, w: 136, h: 42 },
     Prevention:        { fill: "#eef5e9", stroke: "#a9c79e", text: "#4c7044", sub: "#84a37a", rx: 13, w: 120, h: 40 },
-    Definition:        { fill: "#eef4fa", stroke: "#9fb8ce", text: "#4f6d85", sub: "#8aa3b8", rx: 13, w: 150, h: 42 },
-    Anatomy:           { fill: "#f7f1ec", stroke: "#c9a98f", text: "#7a5a45", sub: "#a98a72", rx: 13, w: 150, h: 42 },
+    Definition:        { fill: "#f4fbf8", stroke: "#145c52", text: "#145c52", sub: "#5f8f84", rx: 14, w: 150, h: 42 },
+    Anatomy:           { fill: "#f4fbf8", stroke: "#145c52", text: "#145c52", sub: "#5f8f84", rx: 14, w: 150, h: 42 },
     Category:          { fill: "#f4fbf8", stroke: "#145c52", text: "#145c52", sub: "#5f8f84", rx: 16, w: 180, h: 48 },
     Reference:         { fill: "#f3f7f9", stroke: "#c4d6e1", text: "#5d7c90", sub: "#93aab8", rx: 8,  w: 190, h: 48 }
   };
