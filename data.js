@@ -87,6 +87,18 @@ window.KG_DATA = {
       "label": "大类",
       "color": "#145c52",
       "desc": "核心知识大类"
+    },
+    {
+      "key": "Definition",
+      "label": "定义",
+      "color": "#6d8fae",
+      "desc": "疾病定义与疾病负担"
+    },
+    {
+      "key": "Anatomy",
+      "label": "解剖",
+      "color": "#a67c60",
+      "desc": "呼吸系统解剖特点"
     }
   ],
   "relationTypes": [
@@ -307,6 +319,9 @@ window.KG_DATA = {
         "CAT_CAP_SEVERITY",
         "CAT_CAP_COMPLICATION",
         "CAT_CAP_PREVENTION",
+        "CAP_DEFINITION",
+        "CAP_ANATOMY_UPPER",
+        "CAP_ANATOMY_LOWER",
         "REF-ANTIPY",
         "REF-CAP2007A",
         "REF-CAP2007B",
@@ -2761,6 +2776,76 @@ window.KG_DATA = {
         {
           "k": "疫苗",
           "v": "按现行免疫规划接种肺炎链球菌、Hib、流感、新冠等疫苗。"
+        }
+      ]
+    },
+    {
+      "id": "CAP_DEFINITION",
+      "type": "Definition",
+      "name": "CAP 定义与疾病负担",
+      "summary": "原本健康的儿童在医院外获得的感染性肺炎；肺炎也是儿童期常见的感染性疾病。",
+      "details": [
+        {
+          "k": "疾病定义",
+          "v": "原本健康的儿童在医院外获得的感染性肺炎，包括入院后潜伏期内发病的肺炎。",
+          "quote": "社区获得性肺炎（简称肺炎）是指原本健康的儿童在医院外获得的感染性肺炎，包括感染了具有明确潜伏期的病原体而在入院后潜伏期内发病的肺炎，是儿童期常见的感染性疾病",
+          "src": "REF-CAP2024",
+          "page": 1
+        },
+        {
+          "k": "疾病负担",
+          "v": "肺炎是儿童常见呼吸系统疾病，也是全球 5 岁以下儿童感染性疾病发病和死亡的主要原因。",
+          "quote": "肺炎是儿童常见呼吸系统疾病，也是全球5岁以下儿童感染性疾病发病和死亡的主要原因",
+          "src": "REF-CAP2024",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "CAP_ANATOMY_UPPER",
+      "type": "Anatomy",
+      "name": "上呼吸道解剖特点",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。",
+      "attrs": [
+        {
+          "k": "鼻咽与咽鼓管",
+          "v": "鼻咽管短、平、直；咽鼓管宽、短，感染易波及中耳。"
+        },
+        {
+          "k": "鼻腔",
+          "v": "鼻腔短、无鼻毛，黏膜柔嫩、血管丰富，易充血肿胀导致鼻塞。"
+        },
+        {
+          "k": "临床意义",
+          "v": "上气道阻塞时以张口呼吸为主，易发生喂养困难。"
+        },
+        {
+          "k": "来源",
+          "v": "客户提供的结构参考；待《儿科护理学》/诸福棠原文核对。"
+        }
+      ]
+    },
+    {
+      "id": "CAP_ANATOMY_LOWER",
+      "type": "Anatomy",
+      "name": "下呼吸道解剖特点",
+      "summary": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "气管支气管",
+          "v": "气管支气管相对狭窄，软骨柔软，黏膜血管丰富，炎症时易肿胀狭窄。"
+        },
+        {
+          "k": "纤毛与肺泡",
+          "v": "纤毛运动差、清除能力弱；肺泡数量少、弹力组织发育差。"
+        },
+        {
+          "k": "临床意义",
+          "v": "分泌物易潴留，易发生气道阻塞、肺不张；代偿能力弱，病情变化快。"
+        },
+        {
+          "k": "来源",
+          "v": "客户提供的结构参考；待《儿科护理学》/诸福棠原文核对。"
         }
       ]
     },
@@ -7578,6 +7663,24 @@ window.KG_DATA = {
       "label": "包含"
     },
     {
+      "source": "CAT_CAP_DEF",
+      "target": "CAP_DEFINITION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_ANATOMY",
+      "target": "CAP_ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_ANATOMY",
+      "target": "CAP_ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
       "source": "D_URI",
       "target": "URI_P_VIRUS",
       "type": "CAUSED_BY",
@@ -8575,6 +8678,12 @@ window.KG_DATA = {
     },
     {
       "source": "CAP_C_HIGH_RISK",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CAP_DEFINITION",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
       "label": "依据"

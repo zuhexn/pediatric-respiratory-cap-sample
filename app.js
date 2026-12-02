@@ -39,6 +39,8 @@
     Drug:              { fill: "#fbf4e4", stroke: "#d3b478", text: "#8a6a2b", sub: "#b29457", rx: 12, w: 116, h: 40 },
     Complication:      { fill: "#fbece7", stroke: "#e2a893", text: "#a84d3c", sub: "#c18472", rx: 13, w: 136, h: 42 },
     Prevention:        { fill: "#eef5e9", stroke: "#a9c79e", text: "#4c7044", sub: "#84a37a", rx: 13, w: 120, h: 40 },
+    Definition:        { fill: "#eef4fa", stroke: "#9fb8ce", text: "#4f6d85", sub: "#8aa3b8", rx: 13, w: 150, h: 42 },
+    Anatomy:           { fill: "#f7f1ec", stroke: "#c9a98f", text: "#7a5a45", sub: "#a98a72", rx: 13, w: 150, h: 42 },
     Category:          { fill: "#f4fbf8", stroke: "#145c52", text: "#145c52", sub: "#5f8f84", rx: 16, w: 180, h: 48 },
     Reference:         { fill: "#f3f7f9", stroke: "#c4d6e1", text: "#5d7c90", sub: "#93aab8", rx: 8,  w: 190, h: 48 }
   };
@@ -57,7 +59,9 @@
     Treatment:         { angle: 5,    radius: 310, arc: 0.80 },
     Drug:              { angle: -30,  radius: 420, arc: 1.00 },
     Complication:      { angle: 35,   radius: 375, arc: 0.65 },
-    Prevention:        { angle: -75,  radius: 345, arc: 0.35 }
+    Prevention:        { angle: -75,  radius: 345, arc: 0.35 },
+    Definition:        { angle: -95,  radius: 215, arc: 0.35 },
+    Anatomy:           { angle: 150,  radius: 270, arc: 0.55 }
   };
 
   function noRelax(type) { return type === "Reference" || type === "Category"; }
@@ -195,7 +199,7 @@
       place(n, W / 2, y);
     });
     y += 82;
-    ["Pathogen", "Cause", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention"].forEach(function (type) {
+    ["Pathogen", "Cause", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention", "Definition", "Anatomy"].forEach(function (type) {
       var arr = DATA.nodes.filter(function (n) { return n.type === type; });
       if (!arr.length) return;
       for (var i = 0; i < arr.length; i += 3) {
@@ -258,7 +262,7 @@
       put(nodeById[id], cx + Math.cos(ang) * rx, cy + Math.sin(ang) * ry);
     });
     // 其余节点：两圈外环，按类型顺序铺开
-    var order = ["Pathogen", "Cause", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention"];
+    var order = ["Pathogen", "Cause", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention", "Definition", "Anatomy"];
     var rest = [];
     order.forEach(function (t) {
       DATA.nodes.filter(function (n) {
@@ -497,16 +501,6 @@
         t.textContent = line;
         g.appendChild(t);
       });
-      if (n.type === "Category") {
-        var kidCount = categoryChildIds(n.id).length;
-        if (kidCount) {
-          var bx = st.w / 2 - 14, by = -st.h / 2 + 14;
-          g.appendChild(el("circle", { "class": "badge", cx: bx, cy: by, r: 9 }));
-          var bt = el("text", { "class": "badge-text", x: bx, y: by + 2.6, "text-anchor": "middle" });
-          bt.textContent = kidCount;
-          g.appendChild(bt);
-        }
-      }
       g.addEventListener("click", function (ev) {
         ev.stopPropagation();
         // 拖拽后浏览器可能仍补发 click：吞掉这一次，避免拖完节点误开详情
@@ -1870,7 +1864,7 @@
 
   function renderMobile() {
     var box = document.getElementById("mobileList");
-    var order = ["Disease", "Category", "Pathogen", "Cause", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention", "Reference"];
+    var order = ["Disease", "Category", "Pathogen", "Cause", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention", "Definition", "Anatomy", "Reference"];
     var groups = {};
     DATA.nodes.forEach(function (n) { (groups[n.type] = groups[n.type] || []).push(n); });
     var html = "";
