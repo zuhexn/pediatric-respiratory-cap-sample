@@ -39,6 +39,7 @@
     Drug:              { fill: "#fbf4e4", stroke: "#d3b478", text: "#8a6a2b", sub: "#b29457", rx: 12, w: 116, h: 40 },
     Complication:      { fill: "#fbece7", stroke: "#e2a893", text: "#a84d3c", sub: "#c18472", rx: 13, w: 136, h: 42 },
     Prevention:        { fill: "#eef5e9", stroke: "#a9c79e", text: "#4c7044", sub: "#84a37a", rx: 13, w: 120, h: 40 },
+    Category:          { fill: "#f4fbf8", stroke: "#145c52", text: "#145c52", sub: "#5f8f84", rx: 16, w: 180, h: 48 },
     Reference:         { fill: "#f3f7f9", stroke: "#c4d6e1", text: "#5d7c90", sub: "#93aab8", rx: 8,  w: 190, h: 48 }
   };
 
@@ -59,13 +60,25 @@
     Prevention:        { angle: -75,  radius: 345, arc: 0.35 }
   };
 
+  function noRelax(type) { return type === "Reference" || type === "Category"; }
+
   function computeLayout() {
     var pos = {};
     var groups = {};
     DATA.nodes.forEach(function (n) {
       if (n.type === "Disease") { pos[n.id] = { x: CENTER.x, y: CENTER.y, fixed: true, ax: CENTER.x, ay: CENTER.y }; return; }
-      if (n.type === "Reference") return;
+      if (n.type === "Reference" || n.type === "Category") return;
       (groups[n.type] = groups[n.type] || []).push(n);
+    });
+
+    // 客户指定的大类节点：围绕疾病中心独立成环，仅核心视图显示；
+    // 不参与内容节点的碰撞松弛，避免展开全部时挤乱外围类目。
+    var cats = DATA.nodes.filter(function (n) { return n.type === "Category"; });
+    cats.forEach(function (node, i) {
+      var ang = (-90 + i * (360 / Math.max(1, cats.length))) * Math.PI / 180;
+      var x = CENTER.x + Math.cos(ang) * 370;
+      var y = CENTER.y + Math.sin(ang) * 370;
+      pos[node.id] = { x: x, y: y, fixed: true, ax: x, ay: y };
     });
 
     Object.keys(groups).forEach(function (type) {
@@ -111,7 +124,7 @@
       for (var i = 0; i < ids.length; i++) {
         for (var j = i + 1; j < ids.length; j++) {
           // 文献节点默认隐藏，不参与内容节点的碰撞松弛，避免挤乱主图
-          if (nodeById[ids[i]].type === "Reference" || nodeById[ids[j]].type === "Reference") continue;
+          if (noRelax(nodeById[ids[i]].type) || noRelax(nodeById[ids[j]].type)) continue;
           var a = pos[ids[i]], b = pos[ids[j]];
           var ha = half(ids[i]), hb = half(ids[j]);
           var dx = b.x - a.x, dy = b.y - a.y;
@@ -144,7 +157,7 @@
       for (var ii = 0; ii < ids.length; ii++) {
         for (var jj = ii + 1; jj < ids.length; jj++) {
           var ida = ids[ii], idb = ids[jj];
-          if (nodeById[ida].type === "Reference" || nodeById[idb].type === "Reference") continue;
+          if (noRelax(nodeById[ida].type) || noRelax(nodeById[idb].type)) continue;
           var pa = pos[ida], pb = pos[idb];
           var hha = half(ida), hhb = half(idb);
           var ddx = pb.x - pa.x, ddy = pb.y - pa.y;
@@ -226,9 +239,19 @@
     DATA.nodes.filter(function (n) { return n.type === "Disease"; }).forEach(function (n) {
       pos[n.id] = { x: cx, y: cy, fixed: true, ax: cx, ay: cy };
     });
+    // 客户指定的大类：手机端独立椭圆环，仅核心视图显示；
+    // 不参与内容节点碰撞，展开全部时不会挤乱外围节点。
+    var cats = DATA.nodes.filter(function (n) { return n.type === "Category"; });
+    cats.forEach(function (n, i) {
+      var ang = (-90 + i * (360 / Math.max(1, cats.length))) * Math.PI / 180;
+      var x = cx + Math.cos(ang) * 290;
+      var y = cy + Math.sin(ang) * 390;
+      pos[n.id] = { x: x, y: y, fixed: true, ax: x, ay: y };
+    });
     // 核心环：每类一个代表，均匀分布在中心四周
     var core = Object.keys(CORE_NODES).map(function (k) { return CORE_NODES[k]; }).filter(function (id) { return nodeById[id]; });
     core.forEach(function (id, i) {
+      if (nodeById[id].type === "Category") return;
       var ang = (-90 + i * (360 / core.length)) * Math.PI / 180;
       var rx = 150 + (i % 2 === 0 ? 0 : 14);
       var ry = 200 + (i % 2 === 0 ? 0 : 18);
@@ -266,7 +289,7 @@
       for (var i = 0; i < ids.length; i++) {
         for (var j = i + 1; j < ids.length; j++) {
           // 文献节点默认隐藏，不参与内容节点的碰撞松弛，避免挤乱主图
-          if (nodeById[ids[i]].type === "Reference" || nodeById[ids[j]].type === "Reference") continue;
+          if (noRelax(nodeById[ids[i]].type) || noRelax(nodeById[ids[j]].type)) continue;
           var a = pos[ids[i]], b = pos[ids[j]];
           var ha = half(ids[i]), hb = half(ids[j]);
           var dx = b.x - a.x, dy = b.y - a.y;
@@ -463,7 +486,7 @@
       g.appendChild(body);
       var isRef = n.type === "Reference";
       var lines = wrapName(n.name, isRef ? 2 : 3);
-      var fs = isRef ? 9.0 : (lines.length >= 3 ? 9.2 : 10.6);
+      var fs = isRef ? 9.0 : (n.type === "Category" ? (lines.length >= 3 ? 10.0 : 10.8) : (lines.length >= 3 ? 9.2 : 10.6));
       var lh = fs + (isRef ? 4.2 : 2.4);
       var startY = -(lines.length - 1) * lh / 2 + fs * 0.36;
       lines.forEach(function (line, i) {
@@ -516,7 +539,7 @@
         visible[n.id] = isCenter || CORE_IDS[n.id];
       } else {
         visible[n.id] = activeFilter === "ALL"
-          ? (n.type !== "Reference" || showRefs)
+          ? (n.type !== "Reference" && n.type !== "Category")
           : (isCenter || typeInFilter(n.type, activeFilter));
       }
     });
@@ -548,6 +571,7 @@
     if (selectedId && selNode && selNode.type !== "Disease") {
       (edgesByNode[selectedId] || []).slice(0, 10).forEach(function (e) {
         if (e.type === "SUPPORTED_BY") return;
+        if (!visible[e.source] || !visible[e.target]) return;
         var p = POS[selectedId];
         var other = e.source === selectedId ? POS[e.target] : POS[e.source];
         if (!other) return;
@@ -572,7 +596,7 @@
     if (egoSet) return Object.keys(egoSet);
     if (activeFilter === "ALL") {
       if (!expandedAll) return [currentDiseaseId].concat(Object.keys(CORE_IDS));
-      return DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).map(function (n) { return n.id; });
+      return DATA.nodes.filter(function (n) { return n.type !== "Reference" && n.type !== "Category"; }).map(function (n) { return n.id; });
     }
     return DATA.nodes.filter(function (n) {
       return n.type === "Disease" || typeInFilter(n.type, activeFilter);
@@ -768,6 +792,14 @@
     }).filter(function (r) { return r.other; });
   }
 
+  function categoryChildIds(id) {
+    var out = [];
+    (edgesByNode[id] || []).forEach(function (e) {
+      if (e.type === "CATEGORY_ITEM" && e.source === id && nodeById[e.target]) out.push(e.target);
+    });
+    return out;
+  }
+
   function countByType(id, types) {
     var n = 0;
     (edgesByNode[id] || []).forEach(function (e) {
@@ -793,6 +825,8 @@
     var resourceCount = (n.resources || []).length;
     var details = n.details || [];
     var isRef = n.type === "Reference";
+    var isCategory = n.type === "Category";
+    var categoryKids = isCategory ? categoryChildIds(n.id) : [];
     // 文献节点：统计「谁引用了它」
     var citing = [];
     if (isRef) {
@@ -817,11 +851,26 @@
       html += '<div class="latin">' + n.aliases.map(esc).join(" · ") + '</div>';
     }
     html += '<div class="tag-row"><span class="tag hot">当前选中</span><span class="tag">' + esc(t.label) + '</span>';
-    if (n.type !== "Reference") html += '<span class="tag">样例数据</span>';
+    if (isCategory) html += '<span class="tag">导航节点</span>';
+    else if (n.type !== "Reference") html += '<span class="tag">样例数据</span>';
     html += '</div>';
 
     html += '<div class="stats">';
-    if (isRef) {
+    if (isCategory) {
+      var categoryRefs = {};
+      categoryKids.forEach(function (kid) {
+        (nodeById[kid].details || []).forEach(function (d) { categoryRefs[d.src] = true; });
+      });
+      if (categoryKids.length) {
+        html += '<div class="stat"><strong>' + categoryKids.length + '</strong><span>包含节点</span></div>';
+        html += '<div class="stat"><strong>' + Object.keys(categoryRefs).length + '</strong><span>关联文献</span></div>';
+        html += '<div class="stat"><strong>0</strong><span>挂载资源</span></div>';
+      } else {
+        html += '<div class="stat"><strong>' + (n.attrs || []).length + '</strong><span>内容要点</span></div>';
+        html += '<div class="stat"><strong>1</strong><span>所属疾病</span></div>';
+        html += '<div class="stat"><strong>0</strong><span>挂载资源</span></div>';
+      }
+    } else if (isRef) {
       html += '<div class="stat"><strong>' + citingNodeTotal + '</strong><span>引用节点</span></div>';
       html += '<div class="stat"><strong>' + citing.length + '</strong><span>引用要点</span></div>';
       html += '<div class="stat"><strong>0</strong><span>挂载资源</span></div>';
@@ -832,7 +881,9 @@
     }
     html += '</div>';
 
-    if (sheetMobile() && !inspectorFromList && n.type !== "Reference") {
+    if (isCategory && categoryKids.length) {
+      html += '<button class="expand-near" id="expandNear">展开本大类 <span>' + categoryKids.length + ' 个</span></button>';
+    } else if (sheetMobile() && !inspectorFromList && n.type !== "Reference") {
       var sameN = Object.keys(sameTypeIds(selectedId)).length;
       var btnLabel = n.type === "Disease" ? "展开全部节点" : "展开同类节点";
       html += '<button class="expand-near" id="expandNear">' + btnLabel + ' <span>' + sameN + ' 个</span></button>';
@@ -907,7 +958,8 @@
       html += renderEvidenceBlock(n);
     }
 
-    html += '<div class="fine">样例数据 · 医学内容需逐条审核；引文已回原页核对，来源以原名标注。</div>';
+    if (isCategory) html += '<div class="fine">导航节点 · 大类概述用于目录导航；具体知识要点见子节点，待逐条核对。</div>';
+    else html += '<div class="fine">样例数据 · 医学内容需逐条审核；引文已回原页核对，来源以原名标注。</div>';
 
     inspector.innerHTML = html;
 
@@ -1208,15 +1260,24 @@
 
   function expandNear(id) {
     var n = nodeById[id];
-    egoSet = sameTypeIds(id);
-    egoLabel = n && n.type === "Disease" ? "全部节点" : ((typeByKey[n.type] && typeByKey[n.type].label) || "同类");
+    if (n && n.type === "Category") {
+      egoSet = {};
+      egoSet[id] = true;
+      egoSet[currentDiseaseId] = true;
+      categoryChildIds(id).forEach(function (kid) { egoSet[kid] = true; });
+      egoLabel = n.name;
+    } else {
+      egoSet = sameTypeIds(id);
+      egoLabel = n && n.type === "Disease" ? "全部节点" : ((typeByKey[n.type] && typeByKey[n.type].label) || "同类");
+    }
     selectedId = id;
     activeFilter = "ALL";
     expandedAll = false;
     updateGraphSelection();
-    setMobileView();
+    if (layoutMobile) setMobileView();
+    else fitNodes(Object.keys(egoSet), 420);
     updateCatLabel();
-    closeSheetFromUI();
+    if (sheetMobile()) closeSheetFromUI();
   }
 
   var inspectorFromList = false;   // 从移动端列表打开：详情里不出现「展开同类节点」
@@ -1291,7 +1352,7 @@
     FILTERS.forEach(function (f) {
       var count = f.types
         ? DATA.nodes.filter(function (n) { return f.types.indexOf(n.type) !== -1; }).length
-        : DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).length;
+        : DATA.nodes.filter(function (n) { return n.type !== "Reference" && n.type !== "Category"; }).length;
       html += '<button class="filter' + (activeFilter === f.key ? " active" : "") + '" data-filter="' + f.key + '">' + f.label + ' <b class="n">' + count + '</b></button>';
     });
     box.innerHTML = html;
@@ -1342,7 +1403,7 @@
     var pop = document.getElementById("catPop");
     if (!pop) return;
     var coreN = 1 + Object.keys(CORE_IDS).length;
-    var allN = DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).length;
+    var allN = DATA.nodes.filter(function (n) { return n.type !== "Reference" && n.type !== "Category"; }).length;
     var coreActive = activeFilter === "ALL" && !expandedAll && !egoSet;
     var allActive = activeFilter === "ALL" && expandedAll && !egoSet;
     var html = "";
@@ -1351,7 +1412,7 @@
     FILTERS.slice(1).filter(function (f) { return f.key !== "DISEASE"; }).forEach(function (f) {
       var count = f.types
         ? DATA.nodes.filter(function (n) { return f.types.indexOf(n.type) !== -1; }).length
-        : DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).length;
+        : DATA.nodes.filter(function (n) { return n.type !== "Reference" && n.type !== "Category"; }).length;
       html += '<button data-filter="' + f.key + '" class="' + (activeFilter === f.key && !egoSet ? "active" : "") + '">' + f.label + '<span>' + count + '</span></button>';
     });
     pop.innerHTML = html;
@@ -1435,10 +1496,18 @@
   }
   function contentCount(d) {
     return d.members.filter(function (m) {
-      return rawById[m] && rawById[m].type !== "Reference";
+      return rawById[m] && rawById[m].type !== "Reference" && rawById[m].type !== "Category";
     }).length;
   }
   function coreFor(d) {
+    // 客户指定的大类优先：一份有序列表，映射为可直接渲染的 core 对象。
+    if (d.coreList && d.coreList.length) {
+      var listCore = {};
+      d.coreList.forEach(function (id, i) {
+        if (nodeById[id]) listCore["c" + i] = id;
+      });
+      if (Object.keys(listCore).length) return listCore;
+    }
     var core = {};
     var src = d.core || {};
     Object.keys(src).forEach(function (k) {
@@ -1775,9 +1844,13 @@
 
   /* ---------- 统计与移动端 ---------- */
   function renderStats() {
-    var content = DATA.nodes.filter(function (n) { return n.type !== "Reference"; }).length;
+    function isContentNode(n) { return n && n.type !== "Reference" && n.type !== "Category"; }
+    var content = DATA.nodes.filter(isContentNode).length;
     var refs = DATA.nodes.filter(function (n) { return n.type === "Reference"; }).length;
-    var contentEdges = DATA.edges.filter(function (e) { return e.type !== "SUPPORTED_BY"; }).length;
+    // 大类边是导航结构，不计入“内容关系”总数，保持与知识节点口径一致。
+    var contentEdges = DATA.edges.filter(function (e) {
+      return e.type !== "SUPPORTED_BY" && isContentNode(nodeById[e.source]) && isContentNode(nodeById[e.target]);
+    }).length;
     var supportEdges = DATA.edges.filter(function (e) { return e.type === "SUPPORTED_BY"; }).length;
     document.getElementById("statNodes").textContent = content;
     document.getElementById("statEdges").textContent = contentEdges;
@@ -1787,7 +1860,7 @@
 
   function renderMobile() {
     var box = document.getElementById("mobileList");
-    var order = ["Disease", "Pathogen", "Cause", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention", "Reference"];
+    var order = ["Disease", "Category", "Pathogen", "Cause", "SymptomSign", "Exam", "NursingAssessment", "NursingMeasure", "Treatment", "Drug", "Complication", "Prevention", "Reference"];
     var groups = {};
     DATA.nodes.forEach(function (n) { (groups[n.type] = groups[n.type] || []).push(n); });
     var html = "";

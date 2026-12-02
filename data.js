@@ -6,8 +6,8 @@ window.KG_DATA = {
     "topicKey": "pediatric-respiratory-atlas",
     "topicName": "儿科呼吸循证图谱",
     "subtitle": "疾病 × 护理 × 指南",
-    "generatedAt": "2026-11-30",
-    "version": "v0.2 全病种"
+    "generatedAt": "2026-12-02",
+    "version": "v0.3 客户大类版"
   },
   "nodeTypes": [
     {
@@ -81,6 +81,12 @@ window.KG_DATA = {
       "label": "病因",
       "color": "#9b7bb8",
       "desc": "病因与诱因"
+    },
+    {
+      "key": "Category",
+      "label": "大类",
+      "color": "#145c52",
+      "desc": "核心知识大类"
     }
   ],
   "relationTypes": [
@@ -138,6 +144,16 @@ window.KG_DATA = {
       "key": "HIGH_RISK",
       "label": "高危因素",
       "desc": "疾病 → 高危儿童"
+    },
+    {
+      "key": "HAS_CATEGORY",
+      "label": "大类",
+      "desc": "疾病 → 知识大类"
+    },
+    {
+      "key": "CATEGORY_ITEM",
+      "label": "包含",
+      "desc": "知识大类 → 具体节点"
     }
   ],
   "diseases": [
@@ -159,6 +175,17 @@ window.KG_DATA = {
         "Prevention": "CAP_PR_GENERAL",
         "Cause": "CAP_C_HIGH_RISK"
       },
+      "coreList": [
+        "CAT_CAP_DIAGNOSIS",
+        "CAT_CAP_DEF",
+        "CAT_CAP_PATHOGEN",
+        "CAT_CAP_ANATOMY",
+        "CAT_CAP_DRUG",
+        "CAT_CAP_NURSING",
+        "CAT_CAP_SEVERITY",
+        "CAT_CAP_COMPLICATION",
+        "CAT_CAP_PREVENTION"
+      ],
       "path": [
         {
           "stage": "① 识别症状",
@@ -273,6 +300,15 @@ window.KG_DATA = {
         "P_CP",
         "P_BP",
         "CAP_C_HIGH_RISK",
+        "CAT_CAP_DEF",
+        "CAT_CAP_PATHOGEN",
+        "CAT_CAP_ANATOMY",
+        "CAT_CAP_DIAGNOSIS",
+        "CAT_CAP_DRUG",
+        "CAT_CAP_NURSING",
+        "CAT_CAP_SEVERITY",
+        "CAT_CAP_COMPLICATION",
+        "CAT_CAP_PREVENTION",
         "REF-ANTIPY",
         "REF-CAP2007A",
         "REF-CAP2007B",
@@ -2564,6 +2600,194 @@ window.KG_DATA = {
           "quote": "病程>1周，经积极治疗，病情无好转",
           "src": "REF-CAP2024",
           "page": 5
+        }
+      ]
+    },
+    {
+      "id": "CAT_CAP_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "社区获得性肺炎（CAP）指原本健康的儿童在医院外获得的感染性肺炎，累及肺实质和/或肺间质。",
+      "attrs": [
+        {
+          "k": "定义要点",
+          "v": "医院外获得；肺实质和/或肺间质受累；需与院内肺炎、吸入性肺炎等区分。"
+        },
+        {
+          "k": "典型表现",
+          "v": "发热、咳嗽、呼吸增快、呼吸困难、胸壁吸气性凹陷、湿啰音及胸部 X 线异常。"
+        }
+      ]
+    },
+    {
+      "id": "CAT_CAP_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "病毒、细菌、非典型病原均可引起；年幼儿以病毒为主，年长儿肺炎支原体和细菌比例升高，需关注混合感染。",
+      "attrs": [
+        {
+          "k": "病毒",
+          "v": "呼吸道合胞病毒、流感病毒、腺病毒、鼻病毒等。"
+        },
+        {
+          "k": "细菌",
+          "v": "肺炎链球菌、金黄色葡萄球菌、流感嗜血杆菌等。"
+        },
+        {
+          "k": "非典型",
+          "v": "肺炎支原体、肺炎衣原体、百日咳鲍特菌等。"
+        },
+        {
+          "k": "混合感染",
+          "v": "儿童肺炎共感染并不少见，年龄越小越易发生。"
+        }
+      ]
+    },
+    {
+      "id": "CAT_CAP_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "儿童呼吸道在解剖和生理上与成人不同，感染后更容易出现气道阻塞、肺不张和呼吸衰竭。",
+      "attrs": [
+        {
+          "k": "上呼吸道",
+          "v": "鼻咽管短、平、直；鼻腔短且无鼻毛，黏液腺分泌不足，气道易干燥、易充血。"
+        },
+        {
+          "k": "下呼吸道",
+          "v": "纤毛运动差、清除能力弱；气管支气管相对狭窄；肺泡数量少、弹力组织发育差。"
+        },
+        {
+          "k": "临床意义",
+          "v": "分泌物易潴留，炎症时易发生气道阻塞、肺不张；代偿能力弱，病情变化快。"
+        },
+        {
+          "k": "来源",
+          "v": "客户提供的结构参考；待《儿科护理学》/诸福棠原文核对，未伪造引文。"
+        }
+      ]
+    },
+    {
+      "id": "CAT_CAP_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "结合临床表现、实验室检查、病原学与影像学综合判断；轻症初诊不常规拍胸片，重症或住院患儿尽早病原学检查。",
+      "attrs": [
+        {
+          "k": "临床",
+          "v": "发热、咳嗽、呼吸增快、胸壁吸气性凹陷、湿啰音等。"
+        },
+        {
+          "k": "实验室",
+          "v": "血常规、C 反应蛋白、病原学检查。"
+        },
+        {
+          "k": "影像",
+          "v": "胸部 X 线；按指征选择胸部 CT。"
+        }
+      ]
+    },
+    {
+      "id": "CAT_CAP_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "轻症可口服；4 月龄~5 岁无基础病患儿首选阿莫西林；怀疑支原体/衣原体首选大环内酯类；按年龄和病情选择剂型与给药途径。",
+      "attrs": [
+        {
+          "k": "一线",
+          "v": "阿莫西林（4 月龄~5 岁无基础病患儿）。"
+        },
+        {
+          "k": "非典型",
+          "v": "阿奇霉素等大环内酯类。"
+        },
+        {
+          "k": "对症",
+          "v": "对乙酰氨基酚或布洛芬退热。"
+        },
+        {
+          "k": "注意",
+          "v": "喹诺酮类 <18 岁避免；四环素类 <8 岁慎用；重症静脉给药。"
+        }
+      ]
+    },
+    {
+      "id": "CAT_CAP_NURSING",
+      "type": "Category",
+      "name": "护理（气道廓清、雾化、氧疗等）",
+      "summary": "围绕气道廓清、雾化、氧疗、发热、补液与家庭照护；氧疗期间监测血氧，雾化前后注意禁食与用氧安全。",
+      "attrs": [
+        {
+          "k": "气道廓清",
+          "v": "胸部物理治疗、体位引流、有效咳嗽。"
+        },
+        {
+          "k": "雾化",
+          "v": "雾化吸入支气管舒张剂或祛痰药，注意雾化前后禁食。"
+        },
+        {
+          "k": "氧疗",
+          "v": "按指征给氧，监测血氧与用氧安全。"
+        },
+        {
+          "k": "基础护理",
+          "v": "退热、补液、营养与家庭照护。"
+        }
+      ]
+    },
+    {
+      "id": "CAT_CAP_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "评估重症危险因素、住院指征与 ICU 指征；关注呼吸频率、胸壁凹陷、发绀、意识状态、拒食/脱水和血氧。",
+      "attrs": [
+        {
+          "k": "重症危险因素",
+          "v": "年龄 <2 月龄、有基础疾病、病程 >1 周经积极治疗无好转。"
+        },
+        {
+          "k": "住院指征",
+          "v": "重症肺炎、存在危险因素的轻症肺炎、家庭不能提供观察监护。"
+        },
+        {
+          "k": "监测",
+          "v": "呼吸频率、胸壁凹陷、发绀、意识、拒食/脱水、血氧饱和度。"
+        }
+      ]
+    },
+    {
+      "id": "CAT_CAP_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "胸腔积液/脓胸、脓气胸、肺脓肿、坏死性肺炎、肺不张、呼吸衰竭等；中大量积液首选超声评估。",
+      "attrs": [
+        {
+          "k": "胸腔积液/脓胸",
+          "v": "中大量积液超声定位，必要时引流。"
+        },
+        {
+          "k": "肺不张",
+          "v": "气道分泌物阻塞或炎症后改变。"
+        },
+        {
+          "k": "其他",
+          "v": "脓气胸、肺脓肿、坏死性肺炎、呼吸衰竭。"
+        }
+      ]
+    },
+    {
+      "id": "CAT_CAP_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "一般预防（口罩、社交距离、手卫生、通风）与特异性预防（按现行免疫规划接种疫苗）并重。",
+      "attrs": [
+        {
+          "k": "一般预防",
+          "v": "正确佩戴口罩、保持社交距离、手卫生、居室通风。"
+        },
+        {
+          "k": "疫苗",
+          "v": "按现行免疫规划接种肺炎链球菌、Hib、流感、新冠等疫苗。"
         }
       ]
     },
@@ -7091,6 +7315,306 @@ window.KG_DATA = {
       "target": "CAP_C_HIGH_RISK",
       "type": "HIGH_RISK",
       "label": "高危因素"
+    },
+    {
+      "source": "D_CAP",
+      "target": "CAT_CAP_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CAP_DIAGNOSIS",
+      "target": "E_LAB",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DIAGNOSIS",
+      "target": "E_PATH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DIAGNOSIS",
+      "target": "E_CXR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DIAGNOSIS",
+      "target": "E_SPO2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CAP",
+      "target": "CAT_CAP_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "D_CAP",
+      "target": "CAT_CAP_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CAP_PATHOGEN",
+      "target": "P_SP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_PATHOGEN",
+      "target": "P_MP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_PATHOGEN",
+      "target": "P_CT",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_PATHOGEN",
+      "target": "P_RSV",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_PATHOGEN",
+      "target": "P_ADV",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_PATHOGEN",
+      "target": "P_IFV",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_PATHOGEN",
+      "target": "P_RHINO",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_PATHOGEN",
+      "target": "P_SA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_PATHOGEN",
+      "target": "P_HI",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_PATHOGEN",
+      "target": "P_CP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_PATHOGEN",
+      "target": "P_BP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_PATHOGEN",
+      "target": "CAP_C_COINFECTION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CAP",
+      "target": "CAT_CAP_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "D_CAP",
+      "target": "CAT_CAP_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CAP_DRUG",
+      "target": "T_ABX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DRUG",
+      "target": "T_ANTIPY",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DRUG",
+      "target": "M_AMOX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DRUG",
+      "target": "M_AZITHRO",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DRUG",
+      "target": "M_PARA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DRUG",
+      "target": "M_IBU",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CAP",
+      "target": "CAT_CAP_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CAP_NURSING",
+      "target": "NA_RESP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_NURSING",
+      "target": "NA_TEMP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_NURSING",
+      "target": "NA_FAMILY",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_NURSING",
+      "target": "NM_O2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_NURSING",
+      "target": "NM_FEVER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_NURSING",
+      "target": "NM_FLUID",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_NURSING",
+      "target": "NM_CHESTPT",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_NURSING",
+      "target": "NM_SYMPTOM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_NURSING",
+      "target": "NM_NUTRITION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CAP",
+      "target": "CAT_CAP_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CAP_SEVERITY",
+      "target": "NA_SEVERITY",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_SEVERITY",
+      "target": "CAP_C_HIGH_RISK",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_SEVERITY",
+      "target": "S_TACHYPNEA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_SEVERITY",
+      "target": "S_RETRACTION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_SEVERITY",
+      "target": "S_RESTLESS",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_SEVERITY",
+      "target": "E_SPO2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CAP",
+      "target": "CAT_CAP_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CAP_COMPLICATION",
+      "target": "C_EFFUSION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_COMPLICATION",
+      "target": "C_ATELECTASIS",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CAP",
+      "target": "CAT_CAP_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CAP_PREVENTION",
+      "target": "PR_VACCINE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_PREVENTION",
+      "target": "CAP_PR_GENERAL",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
     },
     {
       "source": "D_URI",
