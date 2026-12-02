@@ -253,8 +253,8 @@
     var cats = DATA.nodes.filter(function (n) { return n.type === "Category"; });
     cats.forEach(function (n, i) {
       var ang = (-90 + i * (360 / Math.max(1, cats.length))) * Math.PI / 180;
-      var x = cx + Math.cos(ang) * 290;
-      var y = cy + Math.sin(ang) * 390;
+      var x = cx + Math.cos(ang) * 215;
+      var y = cy + Math.sin(ang) * 290;
       pos[n.id] = { x: x, y: y, fixed: true, ax: x, ay: y };
     });
     // 核心环：每类一个代表，均匀分布在中心四周
@@ -330,7 +330,7 @@
     return pos;
   }
 
-  function fitNodes(ids, minW) {
+  function fitNodes(ids, minW, padX, padY) {
     var card = document.querySelector(".graph-card");
     var cw = card ? card.getBoundingClientRect().width : 366;
     var ch = card ? card.getBoundingClientRect().height : 500;
@@ -344,7 +344,9 @@
       n++;
     });
     if (!n) return;
-    var w = Math.max(minW || 420, (maxX - minX) + 70, ((maxY - minY) + 90) / aspect);
+    padX = padX == null ? 70 : padX;
+    padY = padY == null ? 90 : padY;
+    var w = Math.max(minW || 420, (maxX - minX) + padX, ((maxY - minY) + padY) / aspect);
     var h = w * aspect;
     view = { x: (minX + maxX) / 2 - w / 2, y: (minY + maxY) / 2 - h / 2, w: w, h: h };
     applyView();
@@ -613,7 +615,9 @@
   }
   function setMobileView() {
     var coreMode = activeFilter === "ALL" && !expandedAll && !egoSet;
-    fitNodes(mobileViewIds(), coreMode ? 420 : 460);
+    // CAP 核心视图有 9 个大类，减少取景留白，避免整张图被缩小。
+    var capCore = coreMode && currentDiseaseId === "D_CAP";
+    fitNodes(mobileViewIds(), coreMode ? 420 : 460, capCore ? 10 : 70, capCore ? 10 : 90);
   }
   function focusMobileFilter() { setMobileView(); }
 
@@ -1285,7 +1289,7 @@
     updateGraphSelection();
     if (n && n.type === "Category") {
       // 大类展开只显示少量子节点，限制镜头缩放，避免卡片突然被放得很大。
-      fitNodes(Object.keys(egoSet), layoutMobile ? baseView.w * 0.7 : baseView.w);
+      fitNodes(Object.keys(egoSet), layoutMobile ? 560 : baseView.w);
     } else if (layoutMobile) {
       setMobileView();
     } else {
