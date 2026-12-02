@@ -228,7 +228,6 @@ window.KG_DATA = {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与雾化、补液等护理措施一起看。",
           "nodes": [
-            "T_O2",
             "T_ABX",
             "T_ANTIPY",
             "M_AMOX",
