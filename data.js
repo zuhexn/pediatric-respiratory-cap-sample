@@ -91,13 +91,13 @@ window.KG_DATA = {
     {
       "key": "Definition",
       "label": "定义",
-      "color": "#145c52",
+      "color": "#54758a",
       "desc": "疾病定义与疾病负担"
     },
     {
       "key": "Anatomy",
       "label": "解剖",
-      "color": "#145c52",
+      "color": "#8a5a2b",
       "desc": "呼吸系统解剖特点"
     }
   ],
@@ -2609,7 +2609,8 @@ window.KG_DATA = {
           "k": "影像",
           "v": "胸部 X 线；按指征选择胸部 CT。"
         }
-      ]
+      ],
+      "styleType": "Exam"
     },
     {
       "id": "CAT_CAP_DEF",
@@ -2625,7 +2626,8 @@ window.KG_DATA = {
           "k": "典型表现",
           "v": "发热、咳嗽、呼吸增快、呼吸困难、胸壁吸气性凹陷、湿啰音及胸部 X 线异常。"
         }
-      ]
+      ],
+      "styleType": "Definition"
     },
     {
       "id": "CAT_CAP_PATHOGEN",
@@ -2649,7 +2651,8 @@ window.KG_DATA = {
           "k": "混合感染",
           "v": "儿童肺炎共感染并不少见，年龄越小越易发生。"
         }
-      ]
+      ],
+      "styleType": "Pathogen"
     },
     {
       "id": "CAT_CAP_ANATOMY",
@@ -2673,7 +2676,8 @@ window.KG_DATA = {
           "k": "来源",
           "v": "客户提供的结构参考；待《儿科护理学》/诸福棠原文核对，未伪造引文。"
         }
-      ]
+      ],
+      "styleType": "Anatomy"
     },
     {
       "id": "CAT_CAP_DRUG",
@@ -2697,12 +2701,13 @@ window.KG_DATA = {
           "k": "注意",
           "v": "喹诺酮类 <18 岁避免；四环素类 <8 岁慎用；重症静脉给药。"
         }
-      ]
+      ],
+      "styleType": "Drug"
     },
     {
       "id": "CAT_CAP_NURSING",
       "type": "Category",
-      "name": "护理（气道廓清、雾化、氧疗等）",
+      "name": "护理",
       "summary": "围绕气道廓清、雾化、氧疗、发热、补液与家庭照护；氧疗期间监测血氧，雾化前后注意禁食与用氧安全。",
       "attrs": [
         {
@@ -2721,7 +2726,8 @@ window.KG_DATA = {
           "k": "基础护理",
           "v": "退热、补液、营养与家庭照护。"
         }
-      ]
+      ],
+      "styleType": "NursingMeasure"
     },
     {
       "id": "CAT_CAP_SEVERITY",
@@ -2741,7 +2747,8 @@ window.KG_DATA = {
           "k": "监测",
           "v": "呼吸频率、胸壁凹陷、发绀、意识、拒食/脱水、血氧饱和度。"
         }
-      ]
+      ],
+      "styleType": "NursingAssessment"
     },
     {
       "id": "CAT_CAP_COMPLICATION",
@@ -2761,7 +2768,8 @@ window.KG_DATA = {
           "k": "其他",
           "v": "脓气胸、肺脓肿、坏死性肺炎、呼吸衰竭。"
         }
-      ]
+      ],
+      "styleType": "Complication"
     },
     {
       "id": "CAT_CAP_PREVENTION",
@@ -2777,7 +2785,8 @@ window.KG_DATA = {
           "k": "疫苗",
           "v": "按现行免疫规划接种肺炎链球菌、Hib、流感、新冠等疫苗。"
         }
-      ]
+      ],
+      "styleType": "Prevention"
     },
     {
       "id": "CAP_DEFINITION",
@@ -2799,7 +2808,8 @@ window.KG_DATA = {
           "src": "REF-CAP2024",
           "page": 2
         }
-      ]
+      ],
+      "styleType": "Definition"
     },
     {
       "id": "CAP_ANATOMY_UPPER",
@@ -2823,7 +2833,8 @@ window.KG_DATA = {
           "k": "来源",
           "v": "客户提供的结构参考；待《儿科护理学》/诸福棠原文核对。"
         }
-      ]
+      ],
+      "styleType": "Anatomy"
     },
     {
       "id": "CAP_ANATOMY_LOWER",
@@ -2847,7 +2858,8 @@ window.KG_DATA = {
           "k": "来源",
           "v": "客户提供的结构参考；待《儿科护理学》/诸福棠原文核对。"
         }
-      ]
+      ],
+      "styleType": "Anatomy"
     },
     {
       "id": "REF-CAP2007A",

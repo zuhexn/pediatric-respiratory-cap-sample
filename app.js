@@ -39,11 +39,16 @@
     Drug:              { fill: "#fbf4e4", stroke: "#d3b478", text: "#8a6a2b", sub: "#b29457", rx: 12, w: 116, h: 40 },
     Complication:      { fill: "#fbece7", stroke: "#e2a893", text: "#a84d3c", sub: "#c18472", rx: 13, w: 136, h: 42 },
     Prevention:        { fill: "#eef5e9", stroke: "#a9c79e", text: "#4c7044", sub: "#84a37a", rx: 13, w: 120, h: 40 },
-    Definition:        { fill: "#f4fbf8", stroke: "#145c52", text: "#145c52", sub: "#5f8f84", rx: 14, w: 150, h: 42 },
-    Anatomy:           { fill: "#f4fbf8", stroke: "#145c52", text: "#145c52", sub: "#5f8f84", rx: 14, w: 150, h: 42 },
-    Category:          { fill: "#f4fbf8", stroke: "#145c52", text: "#145c52", sub: "#5f8f84", rx: 16, w: 180, h: 48 },
+    Definition:        { fill: "#edf4f8", stroke: "#a9c4d5", text: "#54758a", sub: "#8aa5b8", rx: 12, w: 128, h: 40 },
+    Anatomy:           { fill: "#fdf1e8", stroke: "#e0b98e", text: "#8a5a2b", sub: "#b08a60", rx: 13, w: 128, h: 40 },
+    Category:          { fill: "#f4fbf8", stroke: "#145c52", text: "#145c52", sub: "#5f8f84", rx: 13, w: 128, h: 40 },
     Reference:         { fill: "#f3f7f9", stroke: "#c4d6e1", text: "#5d7c90", sub: "#93aab8", rx: 8,  w: 190, h: 48 }
   };
+
+  // 卡片样式优先取 styleType（大类按所属知识类型着色），否则按节点类型。
+  function styleOf(n) {
+    return TYPE_STYLE[(n && n.styleType) || (n && n.type)] || TYPE_STYLE.Category;
+  }
 
   /* ---------- 布局：按类型分簇 + 简单碰撞松弛 ---------- */
   var VIEW = { x: 0, y: 0, w: 1200, h: 860 };
@@ -80,8 +85,8 @@
     var cats = DATA.nodes.filter(function (n) { return n.type === "Category"; });
     cats.forEach(function (node, i) {
       var ang = (-90 + i * (360 / Math.max(1, cats.length))) * Math.PI / 180;
-      var x = CENTER.x + Math.cos(ang) * 370;
-      var y = CENTER.y + Math.sin(ang) * 370;
+      var x = CENTER.x + Math.cos(ang) * 340;
+      var y = CENTER.y + Math.sin(ang) * 340;
       pos[node.id] = { x: x, y: y, fixed: true, ax: x, ay: y };
     });
 
@@ -113,7 +118,7 @@
     // AABB 碰撞松弛
     var ids = Object.keys(pos);
     function half(id) {
-      var st = TYPE_STYLE[nodeById[id].type];
+      var st = styleOf(nodeById[id]);
       return { w: st.w / 2 + 30, h: st.h / 2 + 24 };
     }
     function clampNode(id) {
@@ -286,7 +291,7 @@
     // 碰撞松弛
     var ids = Object.keys(pos);
     function half(id) {
-      var st = TYPE_STYLE[nodeById[id].type];
+      var st = styleOf(nodeById[id]);
       return { w: st.w / 2 + 9, h: st.h / 2 + 9 };
     }
     for (var iter = 0; iter < 900; iter++) {
@@ -333,7 +338,7 @@
     var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9, n = 0;
     ids.forEach(function (id) {
       var p = POS[id]; if (!p) return;
-      var st = TYPE_STYLE[nodeById[id].type];
+      var st = styleOf(nodeById[id]);
       minX = Math.min(minX, p.x - st.w / 2); maxX = Math.max(maxX, p.x + st.w / 2);
       minY = Math.min(minY, p.y - st.h / 2); maxY = Math.max(maxY, p.y + st.h / 2);
       n++;
@@ -453,7 +458,7 @@
     var len = Math.sqrt(dx * dx + dy * dy) || 1;
     var ux = dx / len, uy = dy / len;
     // 从节点边缘起画
-    var sa = TYPE_STYLE[nodeById[e.source].type], sb = TYPE_STYLE[nodeById[e.target].type];
+    var sa = styleOf(nodeById[e.source]), sb = styleOf(nodeById[e.target]);
     var oa = Math.max(sa.w, sa.h) / 2 * 0.62 + 6;
     var ob = Math.max(sb.w, sb.h) / 2 * 0.62 + 6;
     var x1 = a.x + ux * oa, y1 = a.y + uy * oa;
@@ -481,7 +486,7 @@
     });
 
     DATA.nodes.forEach(function (n) {
-      var st = TYPE_STYLE[n.type];
+      var st = styleOf(n);
       var p = POS[n.id] || POS_TALL[n.id] || POS_WIDE[n.id];
       var g = el("g", { "class": "node", transform: "translate(" + p.x + "," + p.y + ")", "data-id": n.id, "data-type": n.type });
       var halo = el("rect", { "class": "halo", x: -st.w / 2 - 5, y: -st.h / 2 - 5, width: st.w + 10, height: st.h + 10, rx: st.rx + 4 });
@@ -490,7 +495,7 @@
       g.appendChild(body);
       var isRef = n.type === "Reference";
       var lines = wrapName(n.name, isRef ? 2 : 3);
-      var fs = isRef ? 9.0 : (n.type === "Category" ? (lines.length >= 3 ? 10.0 : 10.8) : (lines.length >= 3 ? 9.2 : 10.6));
+      var fs = isRef ? 9.0 : (lines.length >= 3 ? 9.2 : 10.6);
       var lh = fs + (isRef ? 4.2 : 2.4);
       var startY = -(lines.length - 1) * lh / 2 + fs * 0.36;
       lines.forEach(function (line, i) {
@@ -1278,8 +1283,14 @@
     activeFilter = "ALL";
     expandedAll = false;
     updateGraphSelection();
-    if (layoutMobile) setMobileView();
-    else fitNodes(Object.keys(egoSet), 420);
+    if (n && n.type === "Category") {
+      // 大类展开只显示少量子节点，限制镜头缩放，避免卡片突然被放得很大。
+      fitNodes(Object.keys(egoSet), layoutMobile ? baseView.w * 0.7 : baseView.w);
+    } else if (layoutMobile) {
+      setMobileView();
+    } else {
+      fitNodes(Object.keys(egoSet), 420);
+    }
     updateCatLabel();
     if (sheetMobile()) closeSheetFromUI();
   }

@@ -292,8 +292,6 @@ button{font-family:inherit}
 .edge.hot{stroke:#d66a55;stroke-width:1.5;opacity:.72}
 .node.selected rect.body{stroke-width:2.4;filter:drop-shadow(0 6px 14px rgba(214,106,85,.2))}
 .node.selected rect.halo{fill:none;stroke:#d66a55;stroke-width:7;opacity:.08}
-.node[data-type="Category"] rect.body{stroke-width:1.8}
-.node[data-type="Category"] text{font-weight:700;letter-spacing:.2px}
 .cluster-label{fill:#9aaba2;font-size:8px;letter-spacing:.14em;font-weight:600}
 .edge-label{fill:#91a299;font-size:8px;letter-spacing:.05em}
 
