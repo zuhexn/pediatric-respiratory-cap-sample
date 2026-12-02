@@ -1250,7 +1250,7 @@
     var set = {}; set[id] = true;
     if (!n) return set;
     if (n.type === "Disease") {
-      DATA.nodes.forEach(function (x) { if (x.type !== "Reference") set[x.id] = true; });
+      DATA.nodes.forEach(function (x) { if (x.type !== "Reference" && x.type !== "Category") set[x.id] = true; });
       return set;
     }
     DATA.nodes.forEach(function (x) { if (x.type === n.type) set[x.id] = true; });
