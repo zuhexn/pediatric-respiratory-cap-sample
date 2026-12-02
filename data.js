@@ -300,10 +300,10 @@ window.KG_DATA = {
         "P_CP",
         "P_BP",
         "CAP_C_HIGH_RISK",
+        "CAT_CAP_DIAGNOSIS",
         "CAT_CAP_DEF",
         "CAT_CAP_PATHOGEN",
         "CAT_CAP_ANATOMY",
-        "CAT_CAP_DIAGNOSIS",
         "CAT_CAP_DRUG",
         "CAT_CAP_NURSING",
         "CAT_CAP_SEVERITY",
@@ -2604,6 +2604,26 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "CAT_CAP_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "结合临床表现、实验室检查、病原学与影像学综合判断；轻症初诊不常规拍胸片，重症或住院患儿尽早病原学检查。",
+      "attrs": [
+        {
+          "k": "临床",
+          "v": "发热、咳嗽、呼吸增快、胸壁吸气性凹陷、湿啰音等。"
+        },
+        {
+          "k": "实验室",
+          "v": "血常规、C 反应蛋白、病原学检查。"
+        },
+        {
+          "k": "影像",
+          "v": "胸部 X 线；按指征选择胸部 CT。"
+        }
+      ]
+    },
+    {
       "id": "CAT_CAP_DEF",
       "type": "Category",
       "name": "定义",
@@ -2664,26 +2684,6 @@ window.KG_DATA = {
         {
           "k": "来源",
           "v": "客户提供的结构参考；待《儿科护理学》/诸福棠原文核对，未伪造引文。"
-        }
-      ]
-    },
-    {
-      "id": "CAT_CAP_DIAGNOSIS",
-      "type": "Category",
-      "name": "诊断",
-      "summary": "结合临床表现、实验室检查、病原学与影像学综合判断；轻症初诊不常规拍胸片，重症或住院患儿尽早病原学检查。",
-      "attrs": [
-        {
-          "k": "临床",
-          "v": "发热、咳嗽、呼吸增快、胸壁吸气性凹陷、湿啰音等。"
-        },
-        {
-          "k": "实验室",
-          "v": "血常规、C 反应蛋白、病原学检查。"
-        },
-        {
-          "k": "影像",
-          "v": "胸部 X 线；按指征选择胸部 CT。"
         }
       ]
     },
