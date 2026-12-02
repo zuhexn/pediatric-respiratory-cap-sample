@@ -497,6 +497,16 @@
         t.textContent = line;
         g.appendChild(t);
       });
+      if (n.type === "Category") {
+        var kidCount = categoryChildIds(n.id).length;
+        if (kidCount) {
+          var bx = st.w / 2 - 14, by = -st.h / 2 + 14;
+          g.appendChild(el("circle", { "class": "badge", cx: bx, cy: by, r: 9 }));
+          var bt = el("text", { "class": "badge-text", x: bx, y: by + 2.6, "text-anchor": "middle" });
+          bt.textContent = kidCount;
+          g.appendChild(bt);
+        }
+      }
       g.addEventListener("click", function (ev) {
         ev.stopPropagation();
         // 拖拽后浏览器可能仍补发 click：吞掉这一次，避免拖完节点误开详情
