@@ -275,7 +275,6 @@ window.KG_DATA = {
         "NM_FEVER",
         "NM_FLUID",
         "NM_CHESTPT",
-        "T_O2",
         "T_ABX",
         "T_ANTIPY",
         "M_AMOX",
@@ -1689,12 +1688,14 @@ window.KG_DATA = {
     {
       "id": "NM_O2",
       "type": "NursingMeasure",
-      "name": "氧疗监测与护理",
+      "name": "氧疗",
       "aliases": [
+        "oxygen therapy",
+        "吸氧",
         "吸氧护理",
         "氧疗"
       ],
-      "summary": "氧疗期间每 4 小时监测体温、脉率、呼吸和 SaO2，维持 SaO2 在 0.92 以上。",
+      "summary": "按指征给氧，按缺氧程度选择鼻导管、面罩或头罩，目标 SaO2 维持 0.92 以上；氧疗期间监测生命体征与血氧。",
       "evidence": [
         {
           "type": "指南",
@@ -1714,6 +1715,12 @@ window.KG_DATA = {
           "k": "目标血氧",
           "v": "使 SaO2 维持在 0.92 以上。",
           "quote": "使SaO2维持在0.92以上",
+          "src": "REF-CAP2007B"
+        },
+        {
+          "k": "启动指征",
+          "v": "呼吸空气条件下 SaO2≤0.92 或 PaO2≤60 mmHg 应予吸氧。",
+          "quote": "呼吸空气条件下，SaO2≤0.92或PaO2≤60mmHg(1mmHg=0.133kPa)患儿，应予鼻导管/面罩/头罩吸氧",
           "src": "REF-CAP2007B"
         },
         {
@@ -1819,39 +1826,6 @@ window.KG_DATA = {
           "v": "胸部物理治疗无确切益处，不必常规采用。",
           "quote": "胸部物理治疗无确切益处，不必常规采用",
           "src": "REF-CAP2007B"
-        }
-      ]
-    },
-    {
-      "id": "T_O2",
-      "type": "Treatment",
-      "name": "氧疗指征与给氧方式",
-      "aliases": [
-        "吸氧",
-        "oxygen therapy"
-      ],
-      "summary": "SaO2≤0.92 或 PaO2≤60 mmHg 时启动氧疗；按缺氧程度选择鼻导管、面罩或头罩，目标 SaO2 维持 0.92 以上。",
-      "evidence": [
-        {
-          "type": "指南",
-          "title": "儿童社区获得性肺炎管理指南（试行）（下）",
-          "journal": "中华儿科杂志",
-          "year": 2007
-        }
-      ],
-      "details": [
-        {
-          "k": "启动指征",
-          "v": "呼吸空气条件下 SaO2≤0.92 或 PaO2≤60 mmHg 应予吸氧。",
-          "quote": "呼吸空气条件下，SaO2≤0.92或PaO2≤60mmHg(1mmHg=0.133kPa)患儿，应予鼻导管/面罩/头罩吸氧",
-          "src": "REF-CAP2007B"
-        },
-        {
-          "k": "给氧方法",
-          "v": "根据缺氧程度选择鼻导管、面罩或头罩给氧。",
-          "quote": "给氧方法根据缺氧程度选择鼻导管、面罩、头罩等",
-          "src": "REF-CAP2024",
-          "page": 6
         }
       ]
     },
@@ -6897,12 +6871,6 @@ window.KG_DATA = {
     },
     {
       "source": "D_CAP",
-      "target": "T_O2",
-      "type": "TREATED_BY",
-      "label": "治疗"
-    },
-    {
-      "source": "D_CAP",
       "target": "T_ABX",
       "type": "TREATED_BY",
       "label": "治疗"
@@ -7137,12 +7105,6 @@ window.KG_DATA = {
     },
     {
       "source": "NM_CHESTPT",
-      "target": "REF-CAP2007B",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "T_O2",
       "target": "REF-CAP2007B",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -8487,12 +8449,6 @@ window.KG_DATA = {
     },
     {
       "source": "NM_FLUID",
-      "target": "REF-CAP2024",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "T_O2",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
       "label": "依据"
