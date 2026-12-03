@@ -973,35 +973,72 @@ window.KG_DATA = {
       "name": "喉软化",
       "en": "Laryngomalacia",
       "tagline": "先天性喉软骨软化 × 吸气性喉鸣 × 喂养与体位",
-      "summary": "婴幼儿最常见的先天性喉鸣原因；多在出生后数周出现吸气性喉鸣，俯卧或哭闹时加重，多数可自行缓解。",
+      "summary": "婴幼儿最常见的先天性喉鸣原因；多在出生后数周出现吸气性喉鸣，俯卧或哭闹时加重，多数可自行缓解。重点看呼吸做功、喂养和体重。",
       "core": {
         "Definition": "LARYNGOMALACIA_DEF",
+        "Cause": "LARYNGOMALACIA_CAUSE",
+        "SymptomSign": "LARYNGOMALACIA_S",
         "Exam": "LARYNGOMALACIA_EXAM",
-        "Treatment": "LARYNGOMALACIA_MGMT"
+        "NursingAssessment": "LARYNGOMALACIA_NA",
+        "NursingMeasure": "LARYNGOMALACIA_NM",
+        "Treatment": "LARYNGOMALACIA_TX",
+        "Complication": "LARYNGOMALACIA_C",
+        "Prevention": "LARYNGOMALACIA_PR"
       },
       "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "LARYNGOMALACIA_S"
+          ]
+        },
         {
           "stage": "② 理解疾病",
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_LARYNGOMALACIA",
             "LARYNGOMALACIA_DEF",
+            "LARYNGOMALACIA_CAUSE",
             "LARYNGOMALACIA_EXAM"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "LARYNGOMALACIA_NA",
+            "LARYNGOMALACIA_NM"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "LARYNGOMALACIA_MGMT"
+            "LARYNGOMALACIA_TX"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "LARYNGOMALACIA_C",
+            "LARYNGOMALACIA_PR"
           ]
         }
       ],
       "members": [
         "D_LARYNGOMALACIA",
         "LARYNGOMALACIA_DEF",
+        "LARYNGOMALACIA_CAUSE",
+        "LARYNGOMALACIA_S",
         "LARYNGOMALACIA_EXAM",
-        "LARYNGOMALACIA_MGMT"
+        "LARYNGOMALACIA_NA",
+        "LARYNGOMALACIA_NM",
+        "LARYNGOMALACIA_TX",
+        "LARYNGOMALACIA_C",
+        "LARYNGOMALACIA_PR",
+        "REF-LARYNGO2020"
       ]
     },
     {
@@ -1009,35 +1046,72 @@ window.KG_DATA = {
       "name": "病毒性肺炎",
       "en": "Viral pneumonia",
       "tagline": "病毒病原 × 喘息/咳嗽 × 支持治疗",
-      "summary": "病毒是儿童肺炎的常见病原，年幼儿以 RSV、流感、腺病毒、鼻病毒等为主；以对症支持为主，部分病毒有特异性抗病毒治疗。",
+      "summary": "病毒是儿童肺炎的常见病原，年幼儿以 RSV、流感、腺病毒、鼻病毒等为主；以对症支持为主，单纯病毒性肺炎不常规使用抗菌药物。",
       "core": {
         "Definition": "VIRAL_PN_DEF",
+        "Pathogen": "VIRAL_PN_PATH",
+        "SymptomSign": "VIRAL_PN_S",
         "Exam": "VIRAL_PN_EXAM",
-        "Treatment": "VIRAL_PN_MGMT"
+        "NursingAssessment": "VIRAL_PN_NA",
+        "NursingMeasure": "VIRAL_PN_NM",
+        "Treatment": "VIRAL_PN_TX",
+        "Complication": "VIRAL_PN_C",
+        "Prevention": "VIRAL_PN_PR"
       },
       "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "VIRAL_PN_S"
+          ]
+        },
         {
           "stage": "② 理解疾病",
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_VIRAL_PN",
             "VIRAL_PN_DEF",
+            "VIRAL_PN_PATH",
             "VIRAL_PN_EXAM"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "VIRAL_PN_NA",
+            "VIRAL_PN_NM"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "VIRAL_PN_MGMT"
+            "VIRAL_PN_TX"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "VIRAL_PN_C",
+            "VIRAL_PN_PR"
           ]
         }
       ],
       "members": [
         "D_VIRAL_PN",
         "VIRAL_PN_DEF",
+        "VIRAL_PN_PATH",
+        "VIRAL_PN_S",
         "VIRAL_PN_EXAM",
-        "VIRAL_PN_MGMT"
+        "VIRAL_PN_NA",
+        "VIRAL_PN_NM",
+        "VIRAL_PN_TX",
+        "VIRAL_PN_C",
+        "VIRAL_PN_PR",
+        "REF-CAP2024"
       ]
     },
     {
@@ -1045,35 +1119,72 @@ window.KG_DATA = {
       "name": "细菌性肺炎",
       "en": "Bacterial pneumonia",
       "tagline": "细菌病原 × 高热/局灶体征 × 抗菌治疗",
-      "summary": "肺炎链球菌、金黄色葡萄球菌、流感嗜血杆菌等是儿童细菌性肺炎的常见病原；按年龄、病情和耐药风险选择抗菌药物。",
+      "summary": "肺炎链球菌、金黄色葡萄球菌、流感嗜血杆菌等是儿童细菌性肺炎的常见病原；感染中毒症状较重，按年龄、病情和耐药风险选择抗菌药物。",
       "core": {
         "Definition": "BACTERIAL_PN_DEF",
+        "Pathogen": "BACTERIAL_PN_PATH",
+        "SymptomSign": "BACTERIAL_PN_S",
         "Exam": "BACTERIAL_PN_EXAM",
-        "Treatment": "BACTERIAL_PN_MGMT"
+        "NursingAssessment": "BACTERIAL_PN_NA",
+        "NursingMeasure": "BACTERIAL_PN_NM",
+        "Treatment": "BACTERIAL_PN_TX",
+        "Complication": "BACTERIAL_PN_C",
+        "Prevention": "BACTERIAL_PN_PR"
       },
       "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "BACTERIAL_PN_S"
+          ]
+        },
         {
           "stage": "② 理解疾病",
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_BACTERIAL_PN",
             "BACTERIAL_PN_DEF",
+            "BACTERIAL_PN_PATH",
             "BACTERIAL_PN_EXAM"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "BACTERIAL_PN_NA",
+            "BACTERIAL_PN_NM"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "BACTERIAL_PN_MGMT"
+            "BACTERIAL_PN_TX"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "BACTERIAL_PN_C",
+            "BACTERIAL_PN_PR"
           ]
         }
       ],
       "members": [
         "D_BACTERIAL_PN",
         "BACTERIAL_PN_DEF",
+        "BACTERIAL_PN_PATH",
+        "BACTERIAL_PN_S",
         "BACTERIAL_PN_EXAM",
-        "BACTERIAL_PN_MGMT"
+        "BACTERIAL_PN_NA",
+        "BACTERIAL_PN_NM",
+        "BACTERIAL_PN_TX",
+        "BACTERIAL_PN_C",
+        "BACTERIAL_PN_PR",
+        "REF-CAP2024"
       ]
     },
     {
@@ -1084,32 +1195,69 @@ window.KG_DATA = {
       "summary": "肺炎支原体和肺炎衣原体是学龄儿童肺炎的重要病原；咳嗽常较突出，肺部体征与影像可不完全平行。",
       "core": {
         "Definition": "ATYPICAL_PN_DEF",
+        "Pathogen": "ATYPICAL_PN_PATH",
+        "SymptomSign": "ATYPICAL_PN_S",
         "Exam": "ATYPICAL_PN_EXAM",
-        "Treatment": "ATYPICAL_PN_MGMT"
+        "NursingAssessment": "ATYPICAL_PN_NA",
+        "NursingMeasure": "ATYPICAL_PN_NM",
+        "Treatment": "ATYPICAL_PN_TX",
+        "Complication": "ATYPICAL_PN_C",
+        "Prevention": "ATYPICAL_PN_PR"
       },
       "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "ATYPICAL_PN_S"
+          ]
+        },
         {
           "stage": "② 理解疾病",
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_ATYPICAL_PN",
             "ATYPICAL_PN_DEF",
+            "ATYPICAL_PN_PATH",
             "ATYPICAL_PN_EXAM"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "ATYPICAL_PN_NA",
+            "ATYPICAL_PN_NM"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "ATYPICAL_PN_MGMT"
+            "ATYPICAL_PN_TX"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "ATYPICAL_PN_C",
+            "ATYPICAL_PN_PR"
           ]
         }
       ],
       "members": [
         "D_ATYPICAL_PN",
         "ATYPICAL_PN_DEF",
+        "ATYPICAL_PN_PATH",
+        "ATYPICAL_PN_S",
         "ATYPICAL_PN_EXAM",
-        "ATYPICAL_PN_MGMT"
+        "ATYPICAL_PN_NA",
+        "ATYPICAL_PN_NM",
+        "ATYPICAL_PN_TX",
+        "ATYPICAL_PN_C",
+        "ATYPICAL_PN_PR",
+        "REF-CAP2024"
       ]
     },
     {
@@ -1117,35 +1265,72 @@ window.KG_DATA = {
       "name": "真菌性肺炎",
       "en": "Fungal pneumonia",
       "tagline": "免疫受损 × 持续发热 × 影像结节/空洞",
-      "summary": "真菌性肺炎多见于免疫功能受损、长期广谱抗菌药物或留置导管患儿；诊断需结合宿主因素、影像和真菌学证据。",
+      "summary": "真菌性肺炎多见于免疫功能受损、长期广谱抗菌药物或留置导管患儿；以侵袭性肺曲霉病为代表，诊断需结合宿主因素、影像和真菌学证据。",
       "core": {
         "Definition": "FUNGAL_PN_DEF",
+        "Pathogen": "FUNGAL_PN_PATH",
+        "SymptomSign": "FUNGAL_PN_S",
         "Exam": "FUNGAL_PN_EXAM",
-        "Treatment": "FUNGAL_PN_MGMT"
+        "NursingAssessment": "FUNGAL_PN_NA",
+        "NursingMeasure": "FUNGAL_PN_NM",
+        "Treatment": "FUNGAL_PN_TX",
+        "Complication": "FUNGAL_PN_C",
+        "Prevention": "FUNGAL_PN_PR"
       },
       "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "FUNGAL_PN_S"
+          ]
+        },
         {
           "stage": "② 理解疾病",
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_FUNGAL_PN",
             "FUNGAL_PN_DEF",
+            "FUNGAL_PN_PATH",
             "FUNGAL_PN_EXAM"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "FUNGAL_PN_NA",
+            "FUNGAL_PN_NM"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "FUNGAL_PN_MGMT"
+            "FUNGAL_PN_TX"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "FUNGAL_PN_C",
+            "FUNGAL_PN_PR"
           ]
         }
       ],
       "members": [
         "D_FUNGAL_PN",
         "FUNGAL_PN_DEF",
+        "FUNGAL_PN_PATH",
+        "FUNGAL_PN_S",
         "FUNGAL_PN_EXAM",
-        "FUNGAL_PN_MGMT"
+        "FUNGAL_PN_NA",
+        "FUNGAL_PN_NM",
+        "FUNGAL_PN_TX",
+        "FUNGAL_PN_C",
+        "FUNGAL_PN_PR",
+        "REF-FUNGAL2023"
       ]
     },
     {
@@ -1156,32 +1341,70 @@ window.KG_DATA = {
       "summary": "儿童肺结核常有结核接触史，表现为慢性咳嗽、发热、盗汗、体重不增；诊断结合免疫学、病原学和影像。",
       "core": {
         "Definition": "TB_DEF",
+        "Pathogen": "TB_PATH",
+        "SymptomSign": "TB_S",
         "Exam": "TB_EXAM",
-        "Treatment": "TB_MGMT"
+        "NursingAssessment": "TB_NA",
+        "NursingMeasure": "TB_NM",
+        "Treatment": "TB_TX",
+        "Complication": "TB_C",
+        "Prevention": "TB_PR"
       },
       "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "TB_S"
+          ]
+        },
         {
           "stage": "② 理解疾病",
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_TB",
             "TB_DEF",
+            "TB_PATH",
             "TB_EXAM"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "TB_NA",
+            "TB_NM"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "TB_MGMT"
+            "TB_TX"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "TB_C",
+            "TB_PR"
           ]
         }
       ],
       "members": [
         "D_TB",
         "TB_DEF",
+        "TB_PATH",
+        "TB_S",
         "TB_EXAM",
-        "TB_MGMT"
+        "TB_NA",
+        "TB_NM",
+        "TB_TX",
+        "TB_C",
+        "TB_PR",
+        "REF-TB-REVIEW2023",
+        "REF-TB-WHO2026"
       ]
     },
     {
@@ -1189,35 +1412,73 @@ window.KG_DATA = {
       "name": "肺脓肿",
       "en": "Lung abscess",
       "tagline": "坏死性感染 × 高热咳嗽 × 影像空洞",
-      "summary": "肺脓肿是肺组织坏死液化形成的空洞性病变，常继发于细菌性肺炎或吸入；需抗菌治疗和必要的引流。",
+      "summary": "肺脓肿是肺组织坏死液化形成的空洞性病变，常继发于细菌性肺炎或吸入；以抗生素为主，必要时经皮引流或手术。",
       "core": {
         "Definition": "LUNG_ABSCESS_DEF",
+        "Pathogen": "LUNG_ABSCESS_PATH",
+        "SymptomSign": "LUNG_ABSCESS_S",
         "Exam": "LUNG_ABSCESS_EXAM",
-        "Treatment": "LUNG_ABSCESS_MGMT"
+        "NursingAssessment": "LUNG_ABSCESS_NA",
+        "NursingMeasure": "LUNG_ABSCESS_NM",
+        "Treatment": "LUNG_ABSCESS_TX",
+        "Complication": "LUNG_ABSCESS_C",
+        "Prevention": "LUNG_ABSCESS_PR"
       },
       "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "LUNG_ABSCESS_S"
+          ]
+        },
         {
           "stage": "② 理解疾病",
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_LUNG_ABSCESS",
             "LUNG_ABSCESS_DEF",
+            "LUNG_ABSCESS_PATH",
             "LUNG_ABSCESS_EXAM"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "LUNG_ABSCESS_NA",
+            "LUNG_ABSCESS_NM"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "LUNG_ABSCESS_MGMT"
+            "LUNG_ABSCESS_TX"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "LUNG_ABSCESS_C",
+            "LUNG_ABSCESS_PR"
           ]
         }
       ],
       "members": [
         "D_LUNG_ABSCESS",
         "LUNG_ABSCESS_DEF",
+        "LUNG_ABSCESS_PATH",
+        "LUNG_ABSCESS_S",
         "LUNG_ABSCESS_EXAM",
-        "LUNG_ABSCESS_MGMT"
+        "LUNG_ABSCESS_NA",
+        "LUNG_ABSCESS_NM",
+        "LUNG_ABSCESS_TX",
+        "LUNG_ABSCESS_C",
+        "LUNG_ABSCESS_PR",
+        "REF-LUNG-ABSCESS2024",
+        "REF-LUNG-ABSCESS2026"
       ]
     },
     {
@@ -1228,32 +1489,71 @@ window.KG_DATA = {
       "summary": "气胸是气体进入胸膜腔导致肺萎陷；儿童可继发于肺炎、哮喘、异物或机械通气，张力性气胸需紧急处理。",
       "core": {
         "Definition": "PNEUMOTHORAX_DEF",
+        "Cause": "PNEUMOTHORAX_CAUSE",
+        "SymptomSign": "PNEUMOTHORAX_S",
         "Exam": "PNEUMOTHORAX_EXAM",
-        "Treatment": "PNEUMOTHORAX_MGMT"
+        "NursingAssessment": "PNEUMOTHORAX_NA",
+        "NursingMeasure": "PNEUMOTHORAX_NM",
+        "Treatment": "PNEUMOTHORAX_TX",
+        "Complication": "PNEUMOTHORAX_C",
+        "Prevention": "PNEUMOTHORAX_PR"
       },
       "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "PNEUMOTHORAX_S"
+          ]
+        },
         {
           "stage": "② 理解疾病",
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_PNEUMOTHORAX",
             "PNEUMOTHORAX_DEF",
+            "PNEUMOTHORAX_CAUSE",
             "PNEUMOTHORAX_EXAM"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "PNEUMOTHORAX_NA",
+            "PNEUMOTHORAX_NM"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "PNEUMOTHORAX_MGMT"
+            "PNEUMOTHORAX_TX"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "PNEUMOTHORAX_C",
+            "PNEUMOTHORAX_PR"
           ]
         }
       ],
       "members": [
         "D_PNEUMOTHORAX",
         "PNEUMOTHORAX_DEF",
+        "PNEUMOTHORAX_CAUSE",
+        "PNEUMOTHORAX_S",
         "PNEUMOTHORAX_EXAM",
-        "PNEUMOTHORAX_MGMT"
+        "PNEUMOTHORAX_NA",
+        "PNEUMOTHORAX_NM",
+        "PNEUMOTHORAX_TX",
+        "PNEUMOTHORAX_C",
+        "PNEUMOTHORAX_PR",
+        "REF-PNEUMOTHORAX2012",
+        "REF-PNEUMOTHORAX2020",
+        "REF-PNEUMOTHORAX2023"
       ]
     },
     {
@@ -1264,32 +1564,70 @@ window.KG_DATA = {
       "summary": "支气管扩张表现为慢性湿咳、反复呼吸道感染和气流受限；诊断依赖 HRCT，治疗核心是气道廓清和感染控制。",
       "core": {
         "Definition": "BRONCHIECTASIS_DEF",
+        "Cause": "BRONCHIECTASIS_CAUSE",
+        "SymptomSign": "BRONCHIECTASIS_S",
         "Exam": "BRONCHIECTASIS_EXAM",
-        "Treatment": "BRONCHIECTASIS_MGMT"
+        "NursingAssessment": "BRONCHIECTASIS_NA",
+        "NursingMeasure": "BRONCHIECTASIS_NM",
+        "Treatment": "BRONCHIECTASIS_TX",
+        "Complication": "BRONCHIECTASIS_C",
+        "Prevention": "BRONCHIECTASIS_PR"
       },
       "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "BRONCHIECTASIS_S"
+          ]
+        },
         {
           "stage": "② 理解疾病",
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_BRONCHIECTASIS",
             "BRONCHIECTASIS_DEF",
+            "BRONCHIECTASIS_CAUSE",
             "BRONCHIECTASIS_EXAM"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "BRONCHIECTASIS_NA",
+            "BRONCHIECTASIS_NM"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "BRONCHIECTASIS_MGMT"
+            "BRONCHIECTASIS_TX"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "BRONCHIECTASIS_C",
+            "BRONCHIECTASIS_PR"
           ]
         }
       ],
       "members": [
         "D_BRONCHIECTASIS",
         "BRONCHIECTASIS_DEF",
+        "BRONCHIECTASIS_CAUSE",
+        "BRONCHIECTASIS_S",
         "BRONCHIECTASIS_EXAM",
-        "BRONCHIECTASIS_MGMT"
+        "BRONCHIECTASIS_NA",
+        "BRONCHIECTASIS_NM",
+        "BRONCHIECTASIS_TX",
+        "BRONCHIECTASIS_C",
+        "BRONCHIECTASIS_PR",
+        "REF-BRONCHIECTASIS-LANCET2018",
+        "REF-BRONCHIECTASIS2024"
       ]
     },
     {
@@ -1300,32 +1638,70 @@ window.KG_DATA = {
       "summary": "迁延性细菌性支气管炎以持续超过 4 周的湿咳为主要表现，常见病原为流感嗜血杆菌、肺炎链球菌等；需与哮喘、支气管扩张鉴别。",
       "core": {
         "Definition": "PBB_DEF",
+        "Pathogen": "PBB_PATH",
+        "SymptomSign": "PBB_S",
         "Exam": "PBB_EXAM",
-        "Treatment": "PBB_MGMT"
+        "NursingAssessment": "PBB_NA",
+        "NursingMeasure": "PBB_NM",
+        "Treatment": "PBB_TX",
+        "Complication": "PBB_C",
+        "Prevention": "PBB_PR"
       },
       "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "PBB_S"
+          ]
+        },
         {
           "stage": "② 理解疾病",
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_PBB",
             "PBB_DEF",
+            "PBB_PATH",
             "PBB_EXAM"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "PBB_NA",
+            "PBB_NM"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "PBB_MGMT"
+            "PBB_TX"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "PBB_C",
+            "PBB_PR"
           ]
         }
       ],
       "members": [
         "D_PBB",
         "PBB_DEF",
+        "PBB_PATH",
+        "PBB_S",
         "PBB_EXAM",
-        "PBB_MGMT"
+        "PBB_NA",
+        "PBB_NM",
+        "PBB_TX",
+        "PBB_C",
+        "PBB_PR",
+        "REF-PBB2017",
+        "REF-PBB2020"
       ]
     },
     {
@@ -1336,32 +1712,69 @@ window.KG_DATA = {
       "summary": "气道异物多见于 3 岁以下儿童，常有呛咳史；可表现为突发咳嗽、喘息、单侧呼吸音减弱，属急症。",
       "core": {
         "Definition": "FOREIGN_BODY_DEF",
+        "Cause": "FOREIGN_BODY_CAUSE",
+        "SymptomSign": "FOREIGN_BODY_S",
         "Exam": "FOREIGN_BODY_EXAM",
-        "Treatment": "FOREIGN_BODY_MGMT"
+        "NursingAssessment": "FOREIGN_BODY_NA",
+        "NursingMeasure": "FOREIGN_BODY_NM",
+        "Treatment": "FOREIGN_BODY_TX",
+        "Complication": "FOREIGN_BODY_C",
+        "Prevention": "FOREIGN_BODY_PR"
       },
       "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "FOREIGN_BODY_S"
+          ]
+        },
         {
           "stage": "② 理解疾病",
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_FOREIGN_BODY",
             "FOREIGN_BODY_DEF",
+            "FOREIGN_BODY_CAUSE",
             "FOREIGN_BODY_EXAM"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "FOREIGN_BODY_NA",
+            "FOREIGN_BODY_NM"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "FOREIGN_BODY_MGMT"
+            "FOREIGN_BODY_TX"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "FOREIGN_BODY_C",
+            "FOREIGN_BODY_PR"
           ]
         }
       ],
       "members": [
         "D_FOREIGN_BODY",
         "FOREIGN_BODY_DEF",
+        "FOREIGN_BODY_CAUSE",
+        "FOREIGN_BODY_S",
         "FOREIGN_BODY_EXAM",
-        "FOREIGN_BODY_MGMT"
+        "FOREIGN_BODY_NA",
+        "FOREIGN_BODY_NM",
+        "FOREIGN_BODY_TX",
+        "FOREIGN_BODY_C",
+        "FOREIGN_BODY_PR",
+        "REF-FOREIGN-BODY2023"
       ]
     },
     {
@@ -1372,32 +1785,70 @@ window.KG_DATA = {
       "summary": "百日咳由百日咳鲍特菌引起，表现为阵发性痉挛性咳嗽、鸡鸣样回声和咳后呕吐；婴儿可表现呼吸暂停。",
       "core": {
         "Definition": "PERTUSSIS_DEF",
+        "Pathogen": "PERTUSSIS_PATH",
+        "SymptomSign": "PERTUSSIS_S",
         "Exam": "PERTUSSIS_EXAM",
-        "Treatment": "PERTUSSIS_MGMT"
+        "NursingAssessment": "PERTUSSIS_NA",
+        "NursingMeasure": "PERTUSSIS_NM",
+        "Treatment": "PERTUSSIS_TX",
+        "Complication": "PERTUSSIS_C",
+        "Prevention": "PERTUSSIS_PR"
       },
       "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "PERTUSSIS_S"
+          ]
+        },
         {
           "stage": "② 理解疾病",
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_PERTUSSIS",
             "PERTUSSIS_DEF",
+            "PERTUSSIS_PATH",
             "PERTUSSIS_EXAM"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "PERTUSSIS_NA",
+            "PERTUSSIS_NM"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "PERTUSSIS_MGMT"
+            "PERTUSSIS_TX"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "PERTUSSIS_C",
+            "PERTUSSIS_PR"
           ]
         }
       ],
       "members": [
         "D_PERTUSSIS",
         "PERTUSSIS_DEF",
+        "PERTUSSIS_PATH",
+        "PERTUSSIS_S",
         "PERTUSSIS_EXAM",
-        "PERTUSSIS_MGMT"
+        "PERTUSSIS_NA",
+        "PERTUSSIS_NM",
+        "PERTUSSIS_TX",
+        "PERTUSSIS_C",
+        "PERTUSSIS_PR",
+        "REF-CAP2024",
+        "REF-PERTUSSIS2024"
       ]
     }
   ],
@@ -4035,6 +4486,454 @@ window.KG_DATA = {
           "title": "糖皮质激素雾化吸入疗法在儿科应用的专家共识（2014 修订）",
           "journal": "临床儿科杂志",
           "year": 2014
+        }
+      ]
+    },
+    {
+      "id": "REF-LARYNGO2020",
+      "type": "Reference",
+      "name": "儿童喉软化症诊断与治疗临床实践指南（2020）",
+      "summary": "中国妇幼保健学会微创分会儿童耳鼻咽喉学组 2020 年发布的儿童喉软化症诊断与治疗临床实践指南，含定义、分度、喉镜诊断、保守治疗与声门上成形术。",
+      "aliases": [
+        "喉软化 2020",
+        "喉软化指南"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "临床耳鼻咽喉头颈外科杂志 · 2020"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "儿童喉软化症诊断与治疗临床实践指南（2020）",
+          "journal": "临床耳鼻咽喉头颈外科杂志",
+          "year": 2020
+        }
+      ]
+    },
+    {
+      "id": "REF-FUNGAL2023",
+      "type": "Reference",
+      "name": "Management of pulmonary aspergillosis in children: a systematic review",
+      "summary": "2023 年意大利儿科学杂志发表的儿童肺曲霉病系统综述，覆盖高危宿主、影像与真菌标志物、伏立康唑/两性霉素 B 及预防。",
+      "aliases": [
+        "儿童肺曲霉病 2023",
+        "fungal pneumonia 2023"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "Italian Journal of Pediatrics · 2023"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "系统综述",
+          "title": "Management of pulmonary aspergillosis in children: a systematic review",
+          "journal": "Italian Journal of Pediatrics",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "id": "REF-TB-WHO2026",
+      "type": "Reference",
+      "name": "WHO 结核病实况报道（2026）",
+      "summary": "世界卫生组织 2026 年结核病实况报道，含传播、儿童风险、症状、快速诊断、4–6 个月治疗方案、BCG 与结核预防治疗。",
+      "aliases": [
+        "WHO TB 2026",
+        "结核病实况报道"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "World Health Organization · 2026"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "实况报道",
+          "title": "WHO 结核病实况报道（2026）",
+          "journal": "World Health Organization",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "id": "REF-TB-REVIEW2023",
+      "type": "Reference",
+      "name": "What's new in childhood tuberculosis",
+      "summary": "2023 年 Current Opinion in Pediatrics 儿童结核综述，重点介绍 WHO 2022 更新：Xpert Ultra、粪便标本、短程方案与细菌学确认。",
+      "aliases": [
+        "儿童结核 2023",
+        "childhood TB 2023"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "Current Opinion in Pediatrics · 2023"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "综述",
+          "title": "What's new in childhood tuberculosis",
+          "journal": "Current Opinion in Pediatrics",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "id": "REF-LUNG-ABSCESS2026",
+      "type": "Reference",
+      "name": "Pediatric lung abscesses: a 13-year journey from diagnosis to treatment",
+      "summary": "2026 年 BMC Infectious Diseases 的 13 年儿童肺脓肿队列，报告发热/咳嗽/呼吸困难表现、CT 与超声、4–6 周抗生素及经皮引流。",
+      "aliases": [
+        "儿童肺脓肿 2026",
+        "pediatric lung abscess"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "BMC Infectious Diseases · 2026"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "队列研究",
+          "title": "Pediatric lung abscesses: a 13-year journey from diagnosis to treatment",
+          "journal": "BMC Infectious Diseases",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "id": "REF-LUNG-ABSCESS2024",
+      "type": "Reference",
+      "name": "Diagnostic and Therapeutic Approach in Pediatric Pulmonary Abscess: Two Cases and Literature Review",
+      "summary": "2024 年 Journal of Clinical Medicine 儿童肺脓肿病例与文献综述，含原发/继发分类、CT 诊断、抗生素与手术边界。",
+      "aliases": [
+        "儿童肺脓肿 2024",
+        "pulmonary abscess review"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "Journal of Clinical Medicine · 2024"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "综述",
+          "title": "Diagnostic and Therapeutic Approach in Pediatric Pulmonary Abscess: Two Cases and Literature Review",
+          "journal": "Journal of Clinical Medicine",
+          "year": 2024
+        }
+      ]
+    },
+    {
+      "id": "REF-PNEUMOTHORAX2012",
+      "type": "Reference",
+      "name": "Pediatric spontaneous pneumothorax",
+      "summary": "2012 年 Pediatric Emergency Care 儿童自发性气胸综述，讨论儿童气胸的流行病学、病理生理、诊断与急诊处理争议。",
+      "aliases": [
+        "儿童气胸 2012",
+        "pediatric spontaneous pneumothorax"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "Pediatric Emergency Care · 2012"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "综述",
+          "title": "Pediatric spontaneous pneumothorax",
+          "journal": "Pediatric Emergency Care",
+          "year": 2012
+        }
+      ]
+    },
+    {
+      "id": "REF-PNEUMOTHORAX2023",
+      "type": "Reference",
+      "name": "APSA 儿童原发性自发性气胸系统综述（2023）",
+      "summary": "美国小儿外科协会 2023 年系统综述，回答青春期原发性自发性气胸的初始处理、影像、手术时机、VATS 与复发处理。",
+      "aliases": [
+        "儿童气胸 2023",
+        "APSA pneumothorax"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "Journal of Pediatric Surgery · 2023"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "系统综述",
+          "title": "APSA 儿童原发性自发性气胸系统综述（2023）",
+          "journal": "Journal of Pediatric Surgery",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "id": "REF-PNEUMOTHORAX2020",
+      "type": "Reference",
+      "name": "Management of Spontaneous Pneumothorax in Children: A Systematic Review and Meta-Analysis",
+      "summary": "2020 年欧洲小儿外科杂志系统综述与荟萃分析，比较儿童原发性自发性气胸保守、抽吸/引流与手术的住院时间和复发率。",
+      "aliases": [
+        "儿童气胸 2020",
+        "pneumothorax meta-analysis"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "European Journal of Pediatric Surgery · 2020"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "系统综述",
+          "title": "Management of Spontaneous Pneumothorax in Children: A Systematic Review and Meta-Analysis",
+          "journal": "European Journal of Pediatric Surgery",
+          "year": 2020
+        }
+      ]
+    },
+    {
+      "id": "REF-BRONCHIECTASIS-LANCET2018",
+      "type": "Reference",
+      "name": "Bronchiectasis in children: diagnosis and treatment",
+      "summary": "2018 年 Lancet 儿童支气管扩张诊断与治疗综述，讨论不可逆扩张定义、早期可逆性、诊断与治疗争议。",
+      "aliases": [
+        "儿童支气管扩张 2018",
+        "Lancet bronchiectasis"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "The Lancet · 2018"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "综述",
+          "title": "Bronchiectasis in children: diagnosis and treatment",
+          "journal": "The Lancet",
+          "year": 2018
+        }
+      ]
+    },
+    {
+      "id": "REF-BRONCHIECTASIS2021",
+      "type": "Reference",
+      "name": "ERS guidelines for the management of children and adolescents with bronchiectasis",
+      "summary": "欧洲呼吸学会 2021 年儿童与青少年支气管扩张管理指南，覆盖定义、诊断、急性加重抗菌治疗、病原清除、长期抗生素、气道廓清与监测。",
+      "aliases": [
+        "儿童支气管扩张 ERS 2021",
+        "ERS bronchiectasis"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "European Respiratory Journal · 2021"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "ERS guidelines for the management of children and adolescents with bronchiectasis",
+          "journal": "European Respiratory Journal",
+          "year": 2021
+        }
+      ]
+    },
+    {
+      "id": "REF-BRONCHIECTASIS2024",
+      "type": "Reference",
+      "name": "Therapeutic Management of Bronchiectasis in Children and Adolescents: A Concise Narrative Review",
+      "summary": "2024 年 Journal of Clinical Medicine 儿童支气管扩张治疗综述，整理 ERS/TSANZ 指南中的气道廓清、祛痰药、抗生素、疫苗与手术边界。",
+      "aliases": [
+        "儿童支气管扩张 2024",
+        "bronchiectasis review"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "Journal of Clinical Medicine · 2024"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "综述",
+          "title": "Therapeutic Management of Bronchiectasis in Children and Adolescents: A Concise Narrative Review",
+          "journal": "Journal of Clinical Medicine",
+          "year": 2024
+        }
+      ]
+    },
+    {
+      "id": "REF-PBB2017",
+      "type": "Reference",
+      "name": "CHEST Guideline: Management of Children With Chronic Wet Cough and Protracted Bacterial Bronchitis",
+      "summary": "CHEST 2017 年儿童慢性湿咳与迁延性细菌性支气管炎指南，回答抗生素疗程、进一步检查与转诊指征。",
+      "aliases": [
+        "儿童 PBB 2017",
+        "CHEST PBB"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "Chest · 2017"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "指南",
+          "title": "CHEST Guideline: Management of Children With Chronic Wet Cough and Protracted Bacterial Bronchitis",
+          "journal": "Chest",
+          "year": 2017
+        }
+      ]
+    },
+    {
+      "id": "REF-PBB2020",
+      "type": "Reference",
+      "name": "When the Cough Does Not Improve: A Review on Protracted Bacterial Bronchitis in Children",
+      "summary": "2020 年 Frontiers in Pediatrics 儿童迁延性细菌性支气管炎综述，覆盖临床诊断、常见病原、阿莫西林克拉维酸与支气管扩张风险。",
+      "aliases": [
+        "儿童 PBB 2020",
+        "PBB review"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "Frontiers in Pediatrics · 2020"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "综述",
+          "title": "When the Cough Does Not Improve: A Review on Protracted Bacterial Bronchitis in Children",
+          "journal": "Frontiers in Pediatrics",
+          "year": 2020
+        }
+      ]
+    },
+    {
+      "id": "REF-FOREIGN-BODY2023",
+      "type": "Reference",
+      "name": "Foreign Body Aspiration and Ingestion in Children",
+      "summary": "2023 年 Acta Clinica Croatica 儿童异物吸入与吞入综述，含高危年龄、症状、影像、支气管镜、麻醉管理与预防。",
+      "aliases": [
+        "儿童气道异物 2023",
+        "foreign body aspiration"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "Acta Clinica Croatica · 2023"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "综述",
+          "title": "Foreign Body Aspiration and Ingestion in Children",
+          "journal": "Acta Clinica Croatica",
+          "year": 2023
+        }
+      ]
+    },
+    {
+      "id": "REF-PERTUSSIS2024",
+      "type": "Reference",
+      "name": "Expert consensus for pertussis in children: new concepts in diagnosis and treatment",
+      "summary": "2024 年 World Journal of Pediatrics 儿童百日咳专家共识，含三期病程、重症高危、qPCR/培养、TMP-SMX/大环内酯/哌拉西林与隔离。",
+      "aliases": [
+        "儿童百日咳 2024",
+        "pertussis consensus"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "World Journal of Pediatrics · 2024"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "共识",
+          "title": "Expert consensus for pertussis in children: new concepts in diagnosis and treatment",
+          "journal": "World Journal of Pediatrics",
+          "year": 2024
         }
       ]
     },
@@ -7265,7 +8164,12 @@ window.KG_DATA = {
       "id": "D_LARYNGOMALACIA",
       "type": "Disease",
       "name": "喉软化",
-      "summary": "婴幼儿最常见的先天性喉鸣原因；多在出生后数周出现吸气性喉鸣，俯卧或哭闹时加重，多数可自行缓解。",
+      "summary": "婴幼儿最常见的先天性喉鸣原因；多在出生后数周出现吸气性喉鸣，俯卧或哭闹时加重，多数可自行缓解。重点看呼吸做功、喂养和体重。",
+      "aliases": [
+        "喉软化症",
+        "laryngomalacia",
+        "先天性喉鸣"
+      ],
       "attrs": [
         {
           "k": "英文",
@@ -7274,10 +8178,6 @@ window.KG_DATA = {
         {
           "k": "定位",
           "v": "先天性喉软骨软化 × 吸气性喉鸣 × 喂养与体位"
-        },
-        {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
         }
       ]
     },
@@ -7285,19 +8185,109 @@ window.KG_DATA = {
       "id": "LARYNGOMALACIA_DEF",
       "type": "Definition",
       "name": "定义与临床特征",
-      "summary": "喉部软骨支撑不足导致吸气时声门上结构塌陷，产生吸气性喉鸣。",
+      "summary": "喉软化症是婴幼儿最常见的先天性喉部畸形，以吸气性喉鸣和上气道梗阻为主要表现。",
       "attrs": [
         {
+          "k": "高发年龄",
+          "v": "出生后 2–4 周起病，婴幼儿期最常见。"
+        },
+        {
+          "k": "核心表现",
+          "v": "吸气性喉鸣、喂养困难、生长迟缓；无声嘶。"
+        },
+        {
+          "k": "自然病程",
+          "v": "多数 2 岁左右缓解，仍需按分度随访。"
+        }
+      ],
+      "details": [
+        {
           "k": "定义",
-          "v": "喉部软骨支撑不足导致吸气时声门上结构塌陷，产生吸气性喉鸣。"
+          "v": "吸气时声门上软组织向声门塌陷，造成间歇性气流受阻和吸气性喉鸣。",
+          "quote": "喉软化症是以吸气时声门上区软组织向声门塌陷导致间歇性气流受阻,进而产生以吸气性喉喘鸣和上气道梗阻为主要表现的临床病理现象。",
+          "src": "REF-LARYNGO2020"
         },
         {
-          "k": "临床特征",
-          "v": "吸气性喉鸣、喂养困难、体重增长慢；严重时呼吸困难、发绀。"
+          "k": "自然病程",
+          "v": "多在出生后 2–4 周出现，80% 以上在 2 岁左右自行缓解。",
+          "quote": "通常在出生后2~4周出现,80%以上的患儿2岁左右可自行缓解。",
+          "src": "REF-LARYNGO2020"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_CAUSE",
+      "type": "Cause",
+      "name": "病因与加重因素",
+      "summary": "与喉软骨解剖形态异常、神经肌肉发育不成熟及胃食管/喉咽反流有关；反流又会加重声门上黏膜水肿。",
+      "attrs": [
+        {
+          "k": "解剖",
+          "v": "会厌软化/过长、杓会厌襞短小、声门上组织脱垂。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "神经肌肉",
+          "v": "喉部感觉运动整合不成熟、肌张力低下。"
+        },
+        {
+          "k": "反流",
+          "v": "胃食管/喉咽反流形成黏膜水肿与塌陷的恶性循环。"
+        },
+        {
+          "k": "合并因素",
+          "v": "早产、心肺疾病、先天综合征需一并评估。"
+        }
+      ],
+      "details": [
+        {
+          "k": "解剖因素",
+          "v": "会厌软化或过长，吸气时声门上结构向声门内塌陷。",
+          "quote": "喉软化症解剖结构异常包括会厌软化或过长,吸气时声门上结构(杓会厌皱襞、杓状软骨黏膜、楔状软骨和小角软骨黏膜等)向声门内塌陷",
+          "src": "REF-LARYNGO2020"
+        },
+        {
+          "k": "反流因素",
+          "v": "胃食管反流和喉咽反流是最常见病因之一。",
+          "quote": "反流包括胃食管的反流和喉咽反流,是喉软化症最常见的病因。",
+          "src": "REF-LARYNGO2020"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "以吸气性喉鸣为主，哭闹、进食、仰卧或呼吸道感染时加重；重症出现呼吸困难、发绀、喂养困难和生长停滞。",
+      "attrs": [
+        {
+          "k": "轻度",
+          "v": "安静时无明显症状，进食时偶有呛咳和喉鸣。"
+        },
+        {
+          "k": "中度",
+          "v": "进食常有呛咳/喉鸣，仰卧、活动、感染时加重。"
+        },
+        {
+          "k": "重度",
+          "v": "安静时喉鸣、三凹征、发绀、喂养困难、生长停滞。"
+        },
+        {
+          "k": "就诊信号",
+          "v": "呼吸暂停、发绀、明显三凹征、拒食或体重不增。"
+        }
+      ],
+      "details": [
+        {
+          "k": "典型表现",
+          "v": "出生后逐渐出现喉鸣，用力吸气时加重，伴喂养困难、生长迟缓，通常无声嘶。",
+          "quote": "婴儿出生后逐渐出现喉喘鸣,常见表现为间断性、持续性加重,用力吸气时喘鸣声加重,呼吸困难,喂养困难,生长发育迟缓,无声嘶。",
+          "src": "REF-LARYNGO2020"
+        },
+        {
+          "k": "重度信号",
+          "v": "安静时也有吸气性喉鸣，可出现呼吸困难、紫绀、反流、反复感染、生长停滞或心衰。",
+          "quote": "重度:进食时常有呛咳,缓慢且少,喂养困难。安静时有吸气性喉喘鸣,可出现呼吸困难、紫绀、胃食管反流、反复发作的呼吸道感染、生长停滞或心力衰竭,严重者可窒息死亡。",
+          "src": "REF-LARYNGO2020"
         }
       ]
     },
@@ -7305,31 +8295,209 @@ window.KG_DATA = {
       "id": "LARYNGOMALACIA_EXAM",
       "type": "Exam",
       "name": "诊断与评估",
-      "summary": "以病史和体格检查为主；必要时纤维喉镜确认声门上塌陷。",
+      "summary": "清醒喉镜见吸气期声门上结构塌陷、Narcy 征阳性；必要时评估吞咽、睡眠、反流和合并气道畸形。",
       "attrs": [
         {
-          "k": "评估",
-          "v": "以病史和体格检查为主；必要时纤维喉镜确认声门上塌陷。"
+          "k": "首选",
+          "v": "纤维/电子喉镜，观察声门上塌陷和吞咽。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "分型",
+          "v": "Type I–IV，按塌陷结构选择术式。"
+        },
+        {
+          "k": "加做",
+          "v": "多导睡眠、24 h pH、气道 CT、心脏彩超按需。"
+        },
+        {
+          "k": "鉴别",
+          "v": "喉麻痹、喉裂、声门下狭窄、喉囊肿、喉异物。"
+        }
+      ],
+      "details": [
+        {
+          "k": "喉镜",
+          "v": "清醒喉镜可见吸气期声门上结构塌陷、杓会厌襞短小。",
+          "quote": "清醒时的喉内镜检查:可见典型的吸气期声门上结构塌陷,杓会厌皱襞短小,劈裂向喉内塌陷。",
+          "src": "REF-LARYNGO2020"
+        },
+        {
+          "k": "诊断依据",
+          "v": "喉镜吸引负压诱发会厌和杓状软骨脱垂，即 Narcy 征阳性。",
+          "quote": "此称Narcy 征阳性,为本病的直接诊断依据",
+          "src": "REF-LARYNGO2020"
         }
       ]
     },
     {
-      "id": "LARYNGOMALACIA_MGMT",
-      "type": "Treatment",
-      "name": "处理与护理",
-      "summary": "轻症体位与喂养管理，监测体重和呼吸；重症或生长受阻时转耳鼻喉评估手术。",
+      "id": "LARYNGOMALACIA_NA",
+      "type": "NursingAssessment",
+      "name": "呼吸、喂养与生长评估",
+      "summary": "重点观察呼吸做功、喉鸣变化、喂养与体重增长，识别重度梗阻、反流和睡眠呼吸暂停。",
       "attrs": [
         {
-          "k": "处理",
-          "v": "轻症体位与喂养管理，监测体重和呼吸；重症或生长受阻时转耳鼻喉评估手术。"
+          "k": "呼吸",
+          "v": "呼吸频率、三凹征、鼻翼扇动、发绀、喉鸣是否加重。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "喂养",
+          "v": "每次奶量、呛咳、喂养时间、有无疲惫。"
+        },
+        {
+          "k": "生长",
+          "v": "体重/身高曲线，生长停滞是重度信号。"
+        },
+        {
+          "k": "睡眠",
+          "v": "打鼾、呼吸暂停、张口呼吸、夜醒。"
+        }
+      ],
+      "details": [
+        {
+          "k": "随访重点",
+          "v": "呼吸情况、发育评估及有无继发心肺并发症。",
+          "quote": "要密切随访的患儿,观察的重点在于患儿的呼吸情况、发育评估及有无继发心肺方面的并发症等方面。",
+          "src": "REF-LARYNGO2020"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_NM",
+      "type": "NursingMeasure",
+      "name": "体位、喂养与反流护理",
+      "summary": "轻中度以立位喂奶、侧卧睡眠、反流管理和感染预防为主；呛咳明显或生长受阻时按医嘱鼻饲。",
+      "attrs": [
+        {
+          "k": "喂养",
+          "v": "立位/半卧位喂奶，少量多次，喂后竖抱拍嗝。"
+        },
+        {
+          "k": "体位",
+          "v": "侧卧睡眠；避免仰卧时舌根/声门上组织后坠。"
+        },
+        {
+          "k": "鼻饲",
+          "v": "呛咳明显、经口耐受差时按医嘱鼻饲，记录残余奶量。"
+        },
+        {
+          "k": "反流",
+          "v": "按医嘱短期 PPI；观察呛咳、呕吐和肺部感染。"
+        },
+        {
+          "k": "感染",
+          "v": "手卫生、避免呼吸道感染患者接触。"
+        }
+      ],
+      "details": [
+        {
+          "k": "保守护理",
+          "v": "立位喂奶、侧卧睡眠、预防呼吸道感染，反流患儿抗反流治疗。",
+          "quote": "轻、中度喉软化症患儿在诊断明确后建议做进一步观察和评估,需要给患儿家属具体指导,如立位喂奶、侧卧睡眠,预防呼吸道感染。有胃食管反流的患儿要予以抗反流治疗等。",
+          "src": "REF-LARYNGO2020"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_TX",
+      "type": "Treatment",
+      "name": "保守治疗与声门上成形术",
+      "summary": "轻中度保守治疗；重度喉鸣、呼吸困难、生长受阻或反复肺部感染时考虑声门上成形术。",
+      "attrs": [
+        {
+          "k": "保守",
+          "v": "体位、喂养、反流管理、感染预防、密切随访。"
+        },
+        {
+          "k": "CPAP",
+          "v": "中重度梗阻或不适合手术者可按医嘱使用。"
+        },
+        {
+          "k": "手术",
+          "v": "声门上成形术；按 Type I–IV 选择术式。"
+        },
+        {
+          "k": "术后",
+          "v": "气道、喂养、出血/水肿/狭窄监测。"
+        }
+      ],
+      "details": [
+        {
+          "k": "手术指征",
+          "v": "严重喉鸣/呼吸困难伴三凹征、活动后紫绀；严重喂养困难伴生长迟滞；反复肺部感染、漏斗胸、肺心病、肺动脉高压。",
+          "quote": "严重喉喘鸣、吸气性呼吸困难伴有吸凹征、活动后紫绀;②严重喂养困难伴有生长发育迟滞;③反复肺部感染、漏斗胸、肺心病、肺动脉高压等。",
+          "src": "REF-LARYNGO2020"
+        },
+        {
+          "k": "手术地位",
+          "v": "声门上成形术是重度喉软化症的主流方案，约 12%–15% 需要手术。",
+          "quote": "重度喉软化症进行声门上成形术被认为是主流方案,12% ~15% 的喉软化症患儿需要手术治疗",
+          "src": "REF-LARYNGO2020"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_C",
+      "type": "Complication",
+      "name": "并发症",
+      "summary": "重症可窒息、肺心病；术后可出血、水肿、感染、声门上狭窄或误吸。",
+      "attrs": [
+        {
+          "k": "气道",
+          "v": "窒息、呼吸衰竭、肺心病、肺动脉高压。"
+        },
+        {
+          "k": "生长",
+          "v": "长期喂养困难导致生长停滞。"
+        },
+        {
+          "k": "术后",
+          "v": "出血、水肿、感染/肉芽、声门上狭窄、误吸。"
+        }
+      ],
+      "details": [
+        {
+          "k": "重度风险",
+          "v": "严重气道梗阻可导致窒息死亡。",
+          "quote": "严重者可窒息死亡。",
+          "src": "REF-LARYNGO2020"
+        },
+        {
+          "k": "术后并发症",
+          "v": "声门上成形术并发症低于 10%，声门上狭窄约 4%。",
+          "quote": "声门上成形术的并发症发生率低于10%；声门上狭窄:发生率约为4%",
+          "src": "REF-LARYNGO2020"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_PR",
+      "type": "Prevention",
+      "name": "随访与预防",
+      "summary": "按 1、3、6 个月随访呼吸、吞咽与生长；预防呼吸道感染和反流，重度术后继续评估。",
+      "attrs": [
+        {
+          "k": "随访",
+          "v": "1/3/6 个月复诊，电子喉镜、呼吸、吞咽、生长评估。"
+        },
+        {
+          "k": "感染",
+          "v": "避免呼吸道感染，按免疫规划接种。"
+        },
+        {
+          "k": "反流",
+          "v": "继续反流管理，减少术后炎症和肉芽。"
+        },
+        {
+          "k": "预警",
+          "v": "喉鸣/呼吸困难复发、睡眠呼吸暂停、生长停滞需再评估。"
+        }
+      ],
+      "details": [
+        {
+          "k": "随访",
+          "v": "建议治疗后 1、3、6 个月随访。",
+          "quote": "建议于治疗后1、3和6个月进行随访跟踪",
+          "src": "REF-LARYNGO2020"
         }
       ]
     },
@@ -7337,7 +8505,12 @@ window.KG_DATA = {
       "id": "D_VIRAL_PN",
       "type": "Disease",
       "name": "病毒性肺炎",
-      "summary": "病毒是儿童肺炎的常见病原，年幼儿以 RSV、流感、腺病毒、鼻病毒等为主；以对症支持为主，部分病毒有特异性抗病毒治疗。",
+      "summary": "病毒是儿童肺炎的常见病原，年幼儿以 RSV、流感、腺病毒、鼻病毒等为主；以对症支持为主，单纯病毒性肺炎不常规使用抗菌药物。",
+      "aliases": [
+        "病毒肺炎",
+        "viral pneumonia",
+        "RSV 肺炎"
+      ],
       "attrs": [
         {
           "k": "英文",
@@ -7346,10 +8519,6 @@ window.KG_DATA = {
         {
           "k": "定位",
           "v": "病毒病原 × 喘息/咳嗽 × 支持治疗"
-        },
-        {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
         }
       ]
     },
@@ -7357,19 +8526,103 @@ window.KG_DATA = {
       "id": "VIRAL_PN_DEF",
       "type": "Definition",
       "name": "定义与临床特征",
-      "summary": "病毒侵犯肺实质/肺间质引起的肺炎，常见于婴幼儿。",
+      "summary": "病毒侵犯肺实质/肺间质引起的肺炎，多见于婴幼儿，常有季节性、流行或聚集性发病。",
       "attrs": [
         {
+          "k": "高发年龄",
+          "v": "婴幼儿，尤其 ≤3 岁；RSV 多见于 ≤6 月龄。"
+        },
+        {
+          "k": "季节",
+          "v": "RSV 秋冬；流感冬春；腺病毒冬春/春夏。"
+        },
+        {
+          "k": "典型画像",
+          "v": "发热/低热、咳嗽、喘息、呼吸增快。"
+        }
+      ],
+      "details": [
+        {
           "k": "定义",
-          "v": "病毒侵犯肺实质/肺间质引起的肺炎，常见于婴幼儿。"
+          "v": "病毒性肺炎多见于婴幼儿，有季节性，容易流行或聚集性发病。",
+          "quote": "病毒性肺炎多见于婴幼儿,有一定的季节性,容易流行或聚集性发病",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_PATH",
+      "type": "Pathogen",
+      "name": "常见病毒",
+      "summary": "RSV、流感病毒、腺病毒、副流感病毒、鼻病毒、偏肺病毒、博卡病毒和冠状病毒等均可引起。",
+      "attrs": [
+        {
+          "k": "RSV",
+          "v": "≤3 岁，尤其 ≤6 月龄；喘息为主。"
         },
         {
-          "k": "临床特征",
-          "v": "发热、咳嗽、呼吸增快、喘息；重症可有呼吸困难和低氧。"
+          "k": "腺病毒",
+          "v": "6 月龄–5 岁；持续高热、喘息、中毒症状重。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "流感",
+          "v": "冬春；中高热、咳嗽，部分喘息。"
+        },
+        {
+          "k": "混合感染",
+          "v": "病毒-病毒、病毒-细菌/MP 共感染并不少见。"
+        }
+      ],
+      "details": [
+        {
+          "k": "病原构成",
+          "v": "年幼儿肺炎 50% 以上由病毒引起。",
+          "quote": "年幼儿肺炎50%以上由病毒引起",
+          "src": "REF-CAP2024"
+        },
+        {
+          "k": "住院比例",
+          "v": "住院肺炎患儿中病毒感染比例可达 46.9%–73%。",
+          "quote": "在住院肺炎患儿中,病毒感染比例可达46.9%~73%",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "发热、咳嗽、喘息、呼吸增快；重症出现呼吸困难、发绀、拒食和意识改变。",
+      "attrs": [
+        {
+          "k": "呼吸",
+          "v": "呼吸增快、三凹征、鼻翼扇动、呻吟。"
+        },
+        {
+          "k": "缺氧",
+          "v": "发绀、血氧下降、烦躁或嗜睡。"
+        },
+        {
+          "k": "喂养",
+          "v": "拒食、喂养困难、尿量减少。"
+        },
+        {
+          "k": "重症",
+          "v": "呼吸衰竭、中毒性脑病、ARDS。"
+        }
+      ],
+      "details": [
+        {
+          "k": "RSV 画像",
+          "v": "喘息为主，无发热或低热，可有呼吸困难。",
+          "quote": "喘息为主,无发热或低热,可有呼吸困难",
+          "src": "REF-CAP2024"
+        },
+        {
+          "k": "腺病毒画像",
+          "v": "起病急，持续高热、咳嗽、喘息，肺部细湿啰音和/或喘鸣音，重者呼吸困难。",
+          "quote": "起病急,持续高热、咳嗽、喘息,肺部有细湿啰音和(或)喘鸣音,重者出现呼吸困难",
+          "src": "REF-CAP2024"
         }
       ]
     },
@@ -7377,31 +8630,203 @@ window.KG_DATA = {
       "id": "VIRAL_PN_EXAM",
       "type": "Exam",
       "name": "诊断与评估",
-      "summary": "血常规、CRP、病原学检测、胸部影像；按病情评估严重度。",
+      "summary": "血常规/CRP、病原学核酸或抗原、胸部影像；单份血清 IgM 不能单独诊断病毒感染。",
       "attrs": [
         {
-          "k": "评估",
-          "v": "血常规、CRP、病原学检测、胸部影像；按病情评估严重度。"
+          "k": "实验室",
+          "v": "血常规、CRP、血气/电解质按病情。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "病原",
+          "v": "鼻咽拭子核酸/抗原；重症下呼吸道标本。"
+        },
+        {
+          "k": "影像",
+          "v": "胸片按指征；CT 不常规。"
+        },
+        {
+          "k": "严重度",
+          "v": "血氧、呼吸频率、三凹征、意识、脱水。"
+        }
+      ],
+      "details": [
+        {
+          "k": "病原检测",
+          "v": "NAAT 具有高敏感性和高特异性；单份血清 IgM 阳性不能诊断病毒感染。",
+          "quote": "单份血清呼吸道病毒特异性IgM抗体阳性不能诊断病毒感染",
+          "src": "REF-CAP2024"
+        },
+        {
+          "k": "核酸",
+          "v": "NAAT 具有高敏感性和高特异性。",
+          "quote": "NAAT 具有高敏感性和高特异性",
+          "src": "REF-CAP2024"
         }
       ]
     },
     {
-      "id": "VIRAL_PN_MGMT",
-      "type": "Treatment",
-      "name": "处理与护理",
-      "summary": "氧疗、补液、退热等支持治疗；流感等按指征抗病毒；不常规使用抗菌药物。",
+      "id": "VIRAL_PN_NA",
+      "type": "NursingAssessment",
+      "name": "呼吸与氧合评估",
+      "summary": "所有肺炎患儿监测脉搏血氧饱和度；观察呼吸频率、三凹征、发绀、意识和喂养。",
       "attrs": [
         {
-          "k": "处理",
-          "v": "氧疗、补液、退热等支持治疗；流感等按指征抗病毒；不常规使用抗菌药物。"
+          "k": "呼吸",
+          "v": "平静 1 min 计呼吸频率；观察三凹征/呻吟。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "氧合",
+          "v": "SpO₂ 持续/间歇监测，低氧及时报告。"
+        },
+        {
+          "k": "意识",
+          "v": "烦躁、嗜睡、惊厥提示重症。"
+        },
+        {
+          "k": "喂养",
+          "v": "奶量、呛咳、尿量、脱水征。"
+        }
+      ],
+      "details": [
+        {
+          "k": "氧合监测",
+          "v": "推荐所有肺炎患儿监测脉搏血氧饱和度。",
+          "quote": "推荐所有肺炎患儿监测脉搏血氧饱和度",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_NM",
+      "type": "NursingMeasure",
+      "name": "氧疗、雾化与支持护理",
+      "summary": "按指征氧疗；喘息时按医嘱雾化支气管舒张剂；保证液体/营养，做好隔离与手卫生。",
+      "attrs": [
+        {
+          "k": "氧疗",
+          "v": "按医嘱给氧，监测 SpO₂ 和用氧安全。"
+        },
+        {
+          "k": "雾化",
+          "v": "雾化前后禁食，观察心率、震颤和疗效。"
+        },
+        {
+          "k": "液体",
+          "v": "能进食者口服；不能进食按医嘱补液。"
+        },
+        {
+          "k": "隔离",
+          "v": "呼吸道隔离、手卫生、通风。"
+        }
+      ],
+      "details": [
+        {
+          "k": "雾化",
+          "v": "喘息时推荐雾化吸入沙丁胺醇或特布他林联合异丙托溴铵。",
+          "quote": "喘息时推荐雾化吸入沙丁胺醇或特布他林联合异丙托溴铵",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_TX",
+      "type": "Treatment",
+      "name": "治疗与用药",
+      "summary": "以对症支持为主；单纯病毒性肺炎无抗菌药物指征。流感可抗病毒，RSV 以支持治疗为主。",
+      "attrs": [
+        {
+          "k": "支持",
+          "v": "退热、补液、营养、鼻腔清理、氧疗。"
+        },
+        {
+          "k": "流感",
+          "v": "神经氨酸酶抑制剂/玛巴洛沙韦按指征。"
+        },
+        {
+          "k": "抗菌",
+          "v": "仅合并细菌/MP/衣原体感染时使用。"
+        },
+        {
+          "k": "复查",
+          "v": "48–72 h 无改善或加重需复评。"
+        }
+      ],
+      "details": [
+        {
+          "k": "抗菌边界",
+          "v": "单纯病毒性肺炎无使用抗菌药物指征。",
+          "quote": "单纯病毒性肺炎无使用抗菌药物指征",
+          "src": "REF-CAP2024"
+        },
+        {
+          "k": "抗病毒",
+          "v": "干扰素具有广谱抗病毒作用，可用于病毒性肺炎的治疗。",
+          "quote": "干扰素具有广谱抗病毒作用,可用于病毒性肺炎的治疗",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_C",
+      "type": "Complication",
+      "name": "并发症",
+      "summary": "重症可出现呼吸衰竭、中毒性脑病、ARDS；腺病毒和流感重症风险更高。",
+      "attrs": [
+        {
+          "k": "呼吸",
+          "v": "呼吸衰竭、ARDS、呼吸暂停。"
+        },
+        {
+          "k": "神经",
+          "v": "中毒性脑病、惊厥。"
+        },
+        {
+          "k": "混合感染",
+          "v": "细菌/MP 共感染可加重病情。"
+        },
+        {
+          "k": "远期",
+          "v": "重症腺病毒后闭塞性细支气管炎。"
+        }
+      ],
+      "details": [
+        {
+          "k": "重症并发症",
+          "v": "重症可出现呼吸衰竭、中毒性脑病等。",
+          "quote": "重症可出现呼吸衰竭、中毒性脑病等",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_PR",
+      "type": "Prevention",
+      "name": "预防与随访",
+      "summary": "口罩、手卫生、通风、避免接触呼吸道感染者；按免疫规划接种流感、肺炎链球菌等疫苗。",
+      "attrs": [
+        {
+          "k": "疫苗",
+          "v": "流感、肺炎链球菌、Hib、新冠按现行免疫规划。"
+        },
+        {
+          "k": "家庭",
+          "v": "患者物品清洁消毒，家庭成员手卫生。"
+        },
+        {
+          "k": "随访",
+          "v": "重症出院后复评肺功能/影像。"
+        },
+        {
+          "k": "复诊",
+          "v": "持续发热、喘息、精神差需复诊。"
+        }
+      ],
+      "details": [
+        {
+          "k": "一般预防",
+          "v": "保持社交距离、正确佩戴口罩、手卫生、居室通风。",
+          "quote": "保持社交距离,正确佩戴口罩,避免儿童在无有效防护的情况下与呼吸道感染者接触",
+          "src": "REF-CAP2024"
         }
       ]
     },
@@ -7409,7 +8834,12 @@ window.KG_DATA = {
       "id": "D_BACTERIAL_PN",
       "type": "Disease",
       "name": "细菌性肺炎",
-      "summary": "肺炎链球菌、金黄色葡萄球菌、流感嗜血杆菌等是儿童细菌性肺炎的常见病原；按年龄、病情和耐药风险选择抗菌药物。",
+      "summary": "肺炎链球菌、金黄色葡萄球菌、流感嗜血杆菌等是儿童细菌性肺炎的常见病原；感染中毒症状较重，按年龄、病情和耐药风险选择抗菌药物。",
+      "aliases": [
+        "细菌肺炎",
+        "bacterial pneumonia",
+        "肺炎链球菌肺炎"
+      ],
       "attrs": [
         {
           "k": "英文",
@@ -7418,10 +8848,6 @@ window.KG_DATA = {
         {
           "k": "定位",
           "v": "细菌病原 × 高热/局灶体征 × 抗菌治疗"
-        },
-        {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
         }
       ]
     },
@@ -7429,19 +8855,91 @@ window.KG_DATA = {
       "id": "BACTERIAL_PN_DEF",
       "type": "Definition",
       "name": "定义与临床特征",
-      "summary": "细菌感染引起的肺实质炎症，可伴胸腔积液、脓胸等并发症。",
+      "summary": "细菌感染引起的肺实质炎症，可伴胸腔积液、脓胸、坏死性肺炎等并发症。",
       "attrs": [
         {
-          "k": "定义",
-          "v": "细菌感染引起的肺实质炎症，可伴胸腔积液、脓胸等并发症。"
+          "k": "起病",
+          "v": "多急骤，发热、咳嗽、呼吸增快。"
         },
         {
-          "k": "临床特征",
-          "v": "高热、咳嗽、呼吸增快、胸壁凹陷、局灶湿啰音；重症可出现中毒症状。"
+          "k": "体征",
+          "v": "湿啰音、呼吸音减低、肺实变体征。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "重症",
+          "v": "中毒面容、循环差、意识改变。"
+        }
+      ],
+      "details": [
+        {
+          "k": "临床画像",
+          "v": "感染中毒症状重，多中高热，喘息少见；可有湿啰音和肺实变体征。",
+          "quote": "细菌性肺炎感染中毒症状重,多中高热,喘息少见;可有湿啰音和肺实变体征及影像学改变",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_PATH",
+      "type": "Pathogen",
+      "name": "常见细菌",
+      "summary": "肺炎链球菌是各年龄段最重要的细菌病原；金黄色葡萄球菌、流感嗜血杆菌、卡他莫拉菌等也常见。",
+      "attrs": [
+        {
+          "k": "肺炎链球菌",
+          "v": "各年龄；大叶性肺炎、脓胸/坏死性肺炎。"
+        },
+        {
+          "k": "金葡菌",
+          "v": "≤3 岁；高热、呼吸困难、皮疹、肺脓肿/脓气胸。"
+        },
+        {
+          "k": "流感嗜血杆菌",
+          "v": "≤3 岁；起病较缓，痉挛性咳嗽。"
+        },
+        {
+          "k": "耐药",
+          "v": "结合当地耐药谱和药敏调整。"
+        }
+      ],
+      "details": [
+        {
+          "k": "首位病原",
+          "v": "肺炎链球菌是新生儿期以后各年龄段儿童肺炎最重要的细菌病原。",
+          "quote": "肺炎链球菌是新生儿期以后各个年龄段儿童肺炎最重要的细菌病原",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "高热、咳嗽、呼吸增快、胸壁凹陷、局灶湿啰音；重症出现中毒症状、发绀和意识改变。",
+      "attrs": [
+        {
+          "k": "呼吸",
+          "v": "呼吸增快、三凹征、鼻翼扇动、呻吟。"
+        },
+        {
+          "k": "全身",
+          "v": "高热、精神差、拒食、脱水。"
+        },
+        {
+          "k": "局部",
+          "v": "胸痛、腹痛、患侧呼吸音减低。"
+        },
+        {
+          "k": "重症",
+          "v": "发绀、意识改变、休克。"
+        }
+      ],
+      "details": [
+        {
+          "k": "年龄差异",
+          "v": "≥5 岁可有畏寒、高热、呼吸增快、胸痛；<5 岁症状不典型，早期体征不明显。",
+          "quote": "≥5 岁:畏寒、高热、呼吸增快、胸痛等;<5 岁:症状不典型,早期体征不明显,与呼吸困难不平行",
+          "src": "REF-CAP2024"
         }
       ]
     },
@@ -7449,31 +8947,197 @@ window.KG_DATA = {
       "id": "BACTERIAL_PN_EXAM",
       "type": "Exam",
       "name": "诊断与评估",
-      "summary": "血常规、CRP、血培养/病原学、胸部影像；评估住院与重症指征。",
+      "summary": "血常规/CRP、血培养/病原学、胸部影像；CRP 明显升高支持细菌感染，但需结合临床。",
       "attrs": [
         {
-          "k": "评估",
-          "v": "血常规、CRP、血培养/病原学、胸部影像；评估住院与重症指征。"
+          "k": "实验室",
+          "v": "血常规、CRP、PCT、血培养按指征。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "病原",
+          "v": "痰/胸腔积液/血培养；重症下呼吸道标本。"
+        },
+        {
+          "k": "影像",
+          "v": "胸片；CT 用于并发症/鉴别。"
+        },
+        {
+          "k": "严重度",
+          "v": "血氧、呼吸频率、意识、脱水、循环。"
+        }
+      ],
+      "details": [
+        {
+          "k": "炎症标志物",
+          "v": "CRP ≥40 mg/L 有助于区分 5 岁以下儿童细菌性肺炎和 RSV 肺炎。",
+          "quote": "C反应蛋白≥40 mg/L 有助于区分5岁以下儿童细菌性肺炎和RSV肺炎",
+          "src": "REF-CAP2024"
         }
       ]
     },
     {
-      "id": "BACTERIAL_PN_MGMT",
-      "type": "Treatment",
-      "name": "处理与护理",
-      "summary": "按指南经验性抗菌治疗，必要时调整；氧疗、补液、退热和并发症处理。",
+      "id": "BACTERIAL_PN_NA",
+      "type": "NursingAssessment",
+      "name": "呼吸与循环评估",
+      "summary": "监测血氧、呼吸频率、三凹征、意识、尿量和灌注；抗菌治疗 48–72 h 复评。",
       "attrs": [
         {
-          "k": "处理",
-          "v": "按指南经验性抗菌治疗，必要时调整；氧疗、补液、退热和并发症处理。"
+          "k": "呼吸",
+          "v": "呼吸频率、三凹征、呻吟、发绀。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "循环",
+          "v": "心率、毛细血管再充盈、尿量、血压。"
+        },
+        {
+          "k": "意识",
+          "v": "烦躁、嗜睡、惊厥。"
+        },
+        {
+          "k": "疗效",
+          "v": "48–72 h 体温、精神、呼吸、进食。"
+        }
+      ],
+      "details": [
+        {
+          "k": "氧合监测",
+          "v": "推荐所有肺炎患儿监测脉搏血氧饱和度。",
+          "quote": "推荐所有肺炎患儿监测脉搏血氧饱和度",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_NM",
+      "type": "NursingMeasure",
+      "name": "氧疗、补液与用药护理",
+      "summary": "按指征氧疗；不能进食者按医嘱补液；静脉抗菌药物按时、按浓度输注，观察不良反应。",
+      "attrs": [
+        {
+          "k": "氧疗",
+          "v": "按医嘱给氧，监测 SpO₂ 和用氧安全。"
+        },
+        {
+          "k": "补液",
+          "v": "记录出入量，监测电解质和尿量。"
+        },
+        {
+          "k": "抗菌",
+          "v": "按时给药，观察过敏、腹泻、静脉炎。"
+        },
+        {
+          "k": "基础",
+          "v": "退热、口腔护理、翻身拍背、营养。"
+        }
+      ],
+      "details": [
+        {
+          "k": "液体疗法",
+          "v": "轻症无须常规静脉补液；不能进食者按基础代谢需要量的 80% 补液。",
+          "quote": "轻症肺炎患儿无须常规静脉补液。不能进食者需予液体疗法,总液量为基础代谢正常需要量的80%",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_TX",
+      "type": "Treatment",
+      "name": "抗菌治疗",
+      "summary": "轻症口服，4 月龄–5 岁无基础病首选阿莫西林；重症静脉给药，按病原和药敏调整。",
+      "attrs": [
+        {
+          "k": "门诊",
+          "v": "口服阿莫西林/阿莫西林克拉维酸，48–72 h 复评。"
+        },
+        {
+          "k": "住院",
+          "v": "静脉 β-内酰胺类，覆盖 SP/HI/SA 等。"
+        },
+        {
+          "k": "疗程",
+          "v": "热退平稳、症状改善后 3–5 d，按病原调整。"
+        },
+        {
+          "k": "禁忌",
+          "v": "喹诺酮 <18 岁避免；四环素 <8 岁慎用。"
+        }
+      ],
+      "details": [
+        {
+          "k": "轻症首选",
+          "v": "4 月龄至 ≤5 岁首选阿莫西林。",
+          "quote": "4 月龄至≤5 岁首选阿莫西林",
+          "src": "REF-CAP2024"
+        },
+        {
+          "k": "重症给药",
+          "v": "重症肺炎多选择静脉途径给药。",
+          "quote": "重症肺炎多选择静脉途径给药",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_C",
+      "type": "Complication",
+      "name": "并发症",
+      "summary": "胸腔积液/脓胸、脓气胸、肺脓肿、坏死性肺炎、肺不张、呼吸衰竭；远期支气管扩张。",
+      "attrs": [
+        {
+          "k": "胸腔",
+          "v": "积液/脓胸、脓气胸；超声评估。"
+        },
+        {
+          "k": "肺",
+          "v": "肺脓肿、坏死性肺炎、肺不张。"
+        },
+        {
+          "k": "全身",
+          "v": "脓毒症、休克、脑病。"
+        },
+        {
+          "k": "远期",
+          "v": "闭塞性细支气管炎、支气管扩张。"
+        }
+      ],
+      "details": [
+        {
+          "k": "呼吸系统并发症",
+          "v": "胸腔积液或脓胸、脓气胸、肺脓肿、坏死性肺炎、塑形性支气管炎、肺不张、肺栓塞及急性呼吸衰竭。",
+          "quote": "胸腔积液或脓胸、脓气胸、肺脓肿、坏死性肺炎、塑形性支气管炎、肺不张、肺栓塞以及急性呼吸衰竭等",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_PR",
+      "type": "Prevention",
+      "name": "预防与随访",
+      "summary": "按免疫规划接种肺炎链球菌、Hib、流感等疫苗；一般预防同呼吸道感染；出院后复评并发症。",
+      "attrs": [
+        {
+          "k": "疫苗",
+          "v": "肺炎链球菌、Hib、流感、百日咳按免疫规划。"
+        },
+        {
+          "k": "随访",
+          "v": "出院后复评呼吸、影像和肺功能。"
+        },
+        {
+          "k": "复诊",
+          "v": "持续发热、呼吸困难、胸痛需复诊。"
+        },
+        {
+          "k": "基础病",
+          "v": "控制先心病、营养不良、免疫缺陷。"
+        }
+      ],
+      "details": [
+        {
+          "k": "一般预防",
+          "v": "保持社交距离、正确佩戴口罩、手卫生、居室通风。",
+          "quote": "保持社交距离,正确佩戴口罩,避免儿童在无有效防护的情况下与呼吸道感染者接触",
+          "src": "REF-CAP2024"
         }
       ]
     },
@@ -7482,6 +9146,12 @@ window.KG_DATA = {
       "type": "Disease",
       "name": "支原体/衣原体肺炎",
       "summary": "肺炎支原体和肺炎衣原体是学龄儿童肺炎的重要病原；咳嗽常较突出，肺部体征与影像可不完全平行。",
+      "aliases": [
+        "支原体肺炎",
+        "衣原体肺炎",
+        "mycoplasma pneumonia",
+        "MP 肺炎"
+      ],
       "attrs": [
         {
           "k": "英文",
@@ -7490,10 +9160,6 @@ window.KG_DATA = {
         {
           "k": "定位",
           "v": "学龄期 × 干咳突出 × 大环内酯类"
-        },
-        {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
         }
       ]
     },
@@ -7501,19 +9167,91 @@ window.KG_DATA = {
       "id": "ATYPICAL_PN_DEF",
       "type": "Definition",
       "name": "定义与临床特征",
-      "summary": "由肺炎支原体或肺炎衣原体引起的非典型肺炎。",
+      "summary": "由肺炎支原体或肺炎衣原体引起的非典型肺炎；MP 肺炎症状相对显著，而肺部体征不明显。",
       "attrs": [
         {
-          "k": "定义",
-          "v": "由肺炎支原体或肺炎衣原体引起的非典型肺炎。"
+          "k": "年龄",
+          "v": "MP/CP 多见于 >5 岁；沙眼衣原体多见于 ≤1 岁。"
         },
         {
-          "k": "临床特征",
-          "v": "发热、阵发性干咳、咽痛、头痛；肺部体征可不明显。"
+          "k": "起病",
+          "v": "可急可缓，发热、咳嗽突出。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "体征",
+          "v": "肺部体征可不明显，与影像不平行。"
+        }
+      ],
+      "details": [
+        {
+          "k": "临床特点",
+          "v": "MP 肺炎症状相对显著，而肺部体征不明显。",
+          "quote": "非典型病原肺炎中MP肺炎症状相对显著,而肺部体征不明显",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_PATH",
+      "type": "Pathogen",
+      "name": "病原与耐药",
+      "summary": "肺炎支原体是我国主要肺炎病原之一，对大环内酯类耐药率高；肺炎衣原体多见于 5 岁以上。",
+      "attrs": [
+        {
+          "k": "MP",
+          "v": "学龄期；阵发性干咳、发热、头痛。"
+        },
+        {
+          "k": "CP",
+          "v": ">5 岁；类似百日咳样咳嗽。"
+        },
+        {
+          "k": "沙眼衣原体",
+          "v": "≤1 岁，3 月龄以下多见；无热或低热。"
+        },
+        {
+          "k": "耐药",
+          "v": "大环内酯耐药需结合病情/药敏调整。"
+        }
+      ],
+      "details": [
+        {
+          "k": "MP 地位",
+          "v": "MP 是我国主要肺炎病原之一，检出率 8%–60%，对大环内酯类耐药率高。",
+          "quote": "MP 是我国主要的肺炎病原之一,检出率8%~60%,对大环内酯类抗菌药物耐药率高",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "发热、阵发性干咳、咽痛、头痛；肺部体征可不明显，重症出现呼吸困难和低氧。",
+      "attrs": [
+        {
+          "k": "咳嗽",
+          "v": "阵发性干咳，夜间/晨起明显，可持续数周。"
+        },
+        {
+          "k": "发热",
+          "v": "中高热或低热，部分无热。"
+        },
+        {
+          "k": "肺外",
+          "v": "皮疹、头痛、心肌损伤、脑炎等。"
+        },
+        {
+          "k": "重症",
+          "v": "呼吸困难、低氧、胸腔积液、坏死性肺炎。"
+        }
+      ],
+      "details": [
+        {
+          "k": "典型表现",
+          "v": "发热、咳嗽，可有喘息，肺部可出现干湿啰音。",
+          "quote": "发热、咳嗽,可有喘息,肺部可出现干湿啰音",
+          "src": "REF-CAP2024"
         }
       ]
     },
@@ -7521,31 +9259,209 @@ window.KG_DATA = {
       "id": "ATYPICAL_PN_EXAM",
       "type": "Exam",
       "name": "诊断与评估",
-      "summary": "病原学检测（核酸/抗体）、血常规、胸部影像；注意与其他病原鉴别。",
+      "summary": "病原学核酸/抗体、血常规、胸部影像；颗粒凝集抗体 ≥1:160 提示近期或现症感染。",
       "attrs": [
         {
-          "k": "评估",
-          "v": "病原学检测（核酸/抗体）、血常规、胸部影像；注意与其他病原鉴别。"
+          "k": "实验室",
+          "v": "血常规、CRP；重症血气/电解质。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "病原",
+          "v": "咽拭子/痰核酸；抗体需结合病程。"
+        },
+        {
+          "k": "影像",
+          "v": "胸片/CT：斑片影、实变、胸腔积液。"
+        },
+        {
+          "k": "严重度",
+          "v": "血氧、呼吸频率、肺外表现。"
+        }
+      ],
+      "details": [
+        {
+          "k": "血清抗体",
+          "v": "颗粒凝集法抗体滴度 ≥1:160 提示近期或现症感染。",
+          "quote": "血清抗体检查颗粒凝集法抗体滴度≥1∶160 提示近期或现症感染",
+          "src": "REF-CAP2024"
+        },
+        {
+          "k": "核酸",
+          "v": "有条件的医院使用 NAAT，需结合临床表现综合判断。",
+          "quote": "有条件的医院使用NAAT",
+          "src": "REF-CAP2024"
         }
       ]
     },
     {
-      "id": "ATYPICAL_PN_MGMT",
-      "type": "Treatment",
-      "name": "处理与护理",
-      "summary": "大环内酯类为首选；按病情选择口服或静脉，配合对症和护理。",
+      "id": "ATYPICAL_PN_NA",
+      "type": "NursingAssessment",
+      "name": "呼吸与用药评估",
+      "summary": "监测血氧、呼吸频率、咳嗽程度和肺外症状；观察大环内酯/替代药物的胃肠道和心脏不良反应。",
       "attrs": [
         {
-          "k": "处理",
-          "v": "大环内酯类为首选；按病情选择口服或静脉，配合对症和护理。"
+          "k": "呼吸",
+          "v": "呼吸频率、三凹征、低氧。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "咳嗽",
+          "v": "频率、夜间影响、痰液。"
+        },
+        {
+          "k": "肺外",
+          "v": "皮疹、关节痛、心悸、头痛、意识。"
+        },
+        {
+          "k": "用药",
+          "v": "胃肠道反应、QT 间期风险、肝功能。"
+        }
+      ],
+      "details": [
+        {
+          "k": "氧合",
+          "v": "推荐所有肺炎患儿监测脉搏血氧饱和度。",
+          "quote": "推荐所有肺炎患儿监测脉搏血氧饱和度",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_NM",
+      "type": "NursingMeasure",
+      "name": "支持护理与用药配合",
+      "summary": "氧疗、补液、退热、雾化按需；大环内酯按时给药，观察胃肠道反应和疗效。",
+      "attrs": [
+        {
+          "k": "氧疗",
+          "v": "按医嘱给氧，监测 SpO₂。"
+        },
+        {
+          "k": "补液",
+          "v": "能进食者口服；不能进食按医嘱补液。"
+        },
+        {
+          "k": "用药",
+          "v": "大环内酯按时按量，观察呕吐/腹痛。"
+        },
+        {
+          "k": "隔离",
+          "v": "呼吸道隔离、手卫生、通风。"
+        }
+      ],
+      "details": [
+        {
+          "k": "雾化",
+          "v": "喘息时推荐雾化吸入沙丁胺醇或特布他林联合异丙托溴铵。",
+          "quote": "喘息时推荐雾化吸入沙丁胺醇或特布他林联合异丙托溴铵",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_TX",
+      "type": "Treatment",
+      "name": "治疗与用药",
+      "summary": "5 岁以上首选大环内酯类口服；重症或合并 CP 可联合头孢曲松/头孢噻肟；阿奇霉素序贯一般不超过 10 d。",
+      "attrs": [
+        {
+          "k": "门诊",
+          "v": "口服大环内酯，按体重给药。"
+        },
+        {
+          "k": "住院",
+          "v": "静脉大环内酯/联合 β-内酰胺类。"
+        },
+        {
+          "k": "耐药",
+          "v": "评估耐药风险，必要时按指南调整。"
+        },
+        {
+          "k": "对症",
+          "v": "退热、补液、氧疗、雾化。"
+        }
+      ],
+      "details": [
+        {
+          "k": "首选",
+          "v": "5 岁以上首选大环内酯类口服。",
+          "quote": "5 岁以上首选大环内酯类口服",
+          "src": "REF-CAP2024"
+        },
+        {
+          "k": "联合",
+          "v": "考虑合并 MP 或 CP 肺炎，可联合大环内酯类 + 头孢曲松或头孢噻肟。",
+          "quote": "考虑合并有 MP 或CP 肺炎,可联合使用大环内酯类+头孢曲松或头孢噻肟",
+          "src": "REF-CAP2024"
+        },
+        {
+          "k": "疗程",
+          "v": "阿奇霉素序贯治疗疗程一般不超过 10 d。",
+          "quote": "阿奇霉素序贯治疗疗程一般不超过 10 d",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_C",
+      "type": "Complication",
+      "name": "并发症",
+      "summary": "胸腔积液、肺不张、坏死性肺炎、肺栓塞；肺外可有皮疹、心肌损伤、脑炎等。",
+      "attrs": [
+        {
+          "k": "胸腔",
+          "v": "积液、脓胸。"
+        },
+        {
+          "k": "肺",
+          "v": "肺不张、坏死性肺炎、塑形性支气管炎。"
+        },
+        {
+          "k": "肺外",
+          "v": "皮疹、Stevens-Johnson、心肌损伤、脑炎。"
+        },
+        {
+          "k": "远期",
+          "v": "闭塞性细支气管炎、支气管扩张。"
+        }
+      ],
+      "details": [
+        {
+          "k": "呼吸系统",
+          "v": "胸腔积液、肺不张、坏死性肺炎、肺栓塞等。",
+          "quote": "胸腔积液、肺不张、坏死性肺炎、肺栓塞等",
+          "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_PR",
+      "type": "Prevention",
+      "name": "预防与随访",
+      "summary": "无特异性疫苗；一般呼吸道预防、手卫生、通风；咳嗽持续或复发需复评。",
+      "attrs": [
+        {
+          "k": "家庭",
+          "v": "患者物品清洁，家庭成员手卫生。"
+        },
+        {
+          "k": "复诊",
+          "v": "持续发热、咳嗽>4 周、呼吸困难复诊。"
+        },
+        {
+          "k": "随访",
+          "v": "重症复评影像/肺功能。"
+        },
+        {
+          "k": "疫苗",
+          "v": "无 MP/CP 特异性疫苗。"
+        }
+      ],
+      "details": [
+        {
+          "k": "一般预防",
+          "v": "保持社交距离、正确佩戴口罩、手卫生、居室通风。",
+          "quote": "保持社交距离,正确佩戴口罩,避免儿童在无有效防护的情况下与呼吸道感染者接触",
+          "src": "REF-CAP2024"
         }
       ]
     },
@@ -7553,7 +9469,13 @@ window.KG_DATA = {
       "id": "D_FUNGAL_PN",
       "type": "Disease",
       "name": "真菌性肺炎",
-      "summary": "真菌性肺炎多见于免疫功能受损、长期广谱抗菌药物或留置导管患儿；诊断需结合宿主因素、影像和真菌学证据。",
+      "summary": "真菌性肺炎多见于免疫功能受损、长期广谱抗菌药物或留置导管患儿；以侵袭性肺曲霉病为代表，诊断需结合宿主因素、影像和真菌学证据。",
+      "aliases": [
+        "肺曲霉病",
+        "侵袭性肺曲霉病",
+        "fungal pneumonia",
+        "aspergillosis"
+      ],
       "attrs": [
         {
           "k": "英文",
@@ -7562,10 +9484,6 @@ window.KG_DATA = {
         {
           "k": "定位",
           "v": "免疫受损 × 持续发热 × 影像结节/空洞"
-        },
-        {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
         }
       ]
     },
@@ -7573,19 +9491,103 @@ window.KG_DATA = {
       "id": "FUNGAL_PN_DEF",
       "type": "Definition",
       "name": "定义与临床特征",
-      "summary": "条件致病真菌引起的肺部感染，常见于免疫抑制宿主。",
+      "summary": "条件致病真菌引起的肺部感染，常见于免疫抑制宿主；侵袭性肺曲霉病是儿童最重要的类型之一。",
       "attrs": [
         {
+          "k": "宿主",
+          "v": "血液肿瘤、移植、长期中性粒细胞减少、免疫缺陷。"
+        },
+        {
+          "k": "病原",
+          "v": "曲霉最常见；其他真菌按宿主和地区。"
+        },
+        {
+          "k": "起病",
+          "v": "可隐匿，持续发热、咳嗽、呼吸困难。"
+        }
+      ],
+      "details": [
+        {
           "k": "定义",
-          "v": "条件致病真菌引起的肺部感染，常见于免疫抑制宿主。"
+          "v": "侵袭性肺曲霉病是免疫受损儿童的重症感染。",
+          "quote": "Invasive pulmonary aspergillosis (IPA) is a severe condition in immunocompromised children",
+          "src": "REF-FUNGAL2023"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_PATH",
+      "type": "Pathogen",
+      "name": "病原与高危宿主",
+      "summary": "曲霉广泛存在于环境，免疫受损时侵入肺部；血液肿瘤、器官移植和其他免疫缺陷是主要危险因素。",
+      "attrs": [
+        {
+          "k": "曲霉",
+          "v": "环境霉菌，吸入孢子后侵袭肺部。"
         },
         {
-          "k": "临床特征",
-          "v": "持续发热、咳嗽、呼吸困难；可有结节、空洞或晕征等影像表现。"
+          "k": "其他",
+          "v": "念珠菌、隐球菌、毛霉等按宿主/地区。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "高危",
+          "v": "中性粒细胞减少、HSCT、实体器官移植、长期激素。"
+        },
+        {
+          "k": "环境",
+          "v": "装修、园艺、霉变环境暴露。"
+        }
+      ],
+      "details": [
+        {
+          "k": "高危宿主",
+          "v": "血液肿瘤、既往器官移植和其他原发/获得性免疫缺陷是儿童 IPA 的危险因素。",
+          "quote": "Haematological malignancies, previous organ transplant and other primary or acquired immunodeficiency were identified as risk factors for IPA in children.",
+          "src": "REF-FUNGAL2023"
+        },
+        {
+          "k": "病原",
+          "v": "曲霉是 ubiquitous、生长缓慢的霉菌，常定植于呼吸道。",
+          "quote": "Aspergillus spp. is a ubiquitous, slow-growing mold that commonly colonises the respiratory tract.",
+          "src": "REF-FUNGAL2023"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "持续发热、咳嗽、咳痰、呼吸困难、胸痛、咯血；高危患儿发热对抗生素无反应需警惕。",
+      "attrs": [
+        {
+          "k": "发热",
+          "v": "持续发热，广谱抗生素无效。"
+        },
+        {
+          "k": "呼吸",
+          "v": "咳嗽、咳痰、呼吸困难、低氧。"
+        },
+        {
+          "k": "胸膜",
+          "v": "胸痛、胸腔积液。"
+        },
+        {
+          "k": "咯血",
+          "v": "提示血管侵犯，需紧急评估。"
+        }
+      ],
+      "details": [
+        {
+          "k": "典型线索",
+          "v": "高危儿童发热对抗生素无反应，或咳嗽伴咳痰、呼吸困难。",
+          "quote": "fever unresponsive to antibiotic therapy, or cough with sputum and dyspnoea in high-risk children",
+          "src": "REF-FUNGAL2023"
+        },
+        {
+          "k": "胸膜/咯血",
+          "v": "胸膜受累可出现胸痛，咯血可伴发于 IPA。",
+          "quote": "Chest pain with pleural involvement (due to small pulmonary infarcts) and haemoptysis may be associated with the clinical picture of IPA.",
+          "src": "REF-FUNGAL2023"
         }
       ]
     },
@@ -7593,31 +9595,215 @@ window.KG_DATA = {
       "id": "FUNGAL_PN_EXAM",
       "type": "Exam",
       "name": "诊断与评估",
-      "summary": "真菌学检查、影像学、宿主免疫状态评估；必要时组织病理。",
+      "summary": "胸部 CT、半乳甘露聚糖（GM）、真菌培养/病理；GM 连续检测在 BAL 中价值较高，β-D-葡聚糖儿童 cutoff 不清。",
       "attrs": [
         {
-          "k": "评估",
-          "v": "真菌学检查、影像学、宿主免疫状态评估；必要时组织病理。"
+          "k": "影像",
+          "v": "胸部 CT：结节、晕征、空气新月征、空洞。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "真菌学",
+          "v": "GM（血清/BAL）、培养、病理。"
+        },
+        {
+          "k": "PCR",
+          "v": "目前不推荐常规使用。"
+        },
+        {
+          "k": "鉴别",
+          "v": "细菌/病毒肺炎、结核、肿瘤、肺脓肿。"
+        }
+      ],
+      "details": [
+        {
+          "k": "影像",
+          "v": "CT 可见致密、边界清楚的病灶，伴或不伴晕征、空气新月征或空洞。",
+          "quote": "dense, well-circumscribed lesions with or without halo sign, air crescent sign, or cavity",
+          "src": "REF-FUNGAL2023"
+        },
+        {
+          "k": "GM",
+          "v": "连续 GM 检测敏感性/特异性较好，尤其 BAL 标本。",
+          "quote": "Consecutive galactomannan assays have good sensitivity and specificity, especially when performed on broncho-alveolar lavage.",
+          "src": "REF-FUNGAL2023"
+        },
+        {
+          "k": "β-D-葡聚糖",
+          "v": "儿童 cutoff 不明确，不推荐作为常规诊断。",
+          "quote": "β-D-glucan should not be used since cut-off in children is unclear.",
+          "src": "REF-FUNGAL2023"
         }
       ]
     },
     {
-      "id": "FUNGAL_PN_MGMT",
-      "type": "Treatment",
-      "name": "处理与护理",
-      "summary": "按真菌类型和病情选择抗真菌治疗；控制基础病、减少不必要的广谱抗菌药物。",
+      "id": "FUNGAL_PN_NA",
+      "type": "NursingAssessment",
+      "name": "高危识别与病情观察",
+      "summary": "识别长期中性粒细胞减少、移植、激素/免疫抑制治疗患儿；监测体温、呼吸、血氧、咯血和意识。",
       "attrs": [
         {
-          "k": "处理",
-          "v": "按真菌类型和病情选择抗真菌治疗；控制基础病、减少不必要的广谱抗菌药物。"
+          "k": "宿主",
+          "v": "中性粒细胞计数/持续时间、移植、激素剂量。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "感染",
+          "v": "体温曲线、抗生素反应、口腔/皮肤真菌灶。"
+        },
+        {
+          "k": "呼吸",
+          "v": "呼吸频率、SpO₂、胸痛、咯血。"
+        },
+        {
+          "k": "环境",
+          "v": "避免霉变/装修/园艺暴露。"
+        }
+      ],
+      "details": [
+        {
+          "k": "警惕性",
+          "v": "对具有多个危险因素的患者保持高度警惕是关键。",
+          "quote": "Maintaining a high index of suspicion in patients with multiple risk factors is essential.",
+          "src": "REF-FUNGAL2023"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_NM",
+      "type": "NursingMeasure",
+      "name": "保护性护理与用药观察",
+      "summary": "保护性隔离/环境控制；抗真菌药按时输注，监测肝肾功能、视觉/神经和电解质；咯血时保持气道。",
+      "attrs": [
+        {
+          "k": "环境",
+          "v": "避免霉变、装修、园艺；必要时保护性隔离。"
+        },
+        {
+          "k": "用药",
+          "v": "伏立康唑/两性霉素 B 按时输注，监测不良反应。"
+        },
+        {
+          "k": "监测",
+          "v": "肝肾功能、电解质、视觉、神经系统。"
+        },
+        {
+          "k": "咯血",
+          "v": "患侧卧位、保持气道、备血/介入。"
+        }
+      ],
+      "details": [
+        {
+          "k": "早期治疗",
+          "v": "及时治疗对改善预后至关重要，尤其免疫受损儿童。",
+          "quote": "prompt therapy is crucial for a better outcome, especially in the immune-compromised child.",
+          "src": "REF-FUNGAL2023"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_TX",
+      "type": "Treatment",
+      "name": "抗真菌治疗",
+      "summary": ">2 岁首选伏立康唑；年幼或不耐受者用脂质体两性霉素 B；疗程个体化，需监测血药浓度。",
+      "attrs": [
+        {
+          "k": "一线",
+          "v": "伏立康唑（>2 岁），监测血药浓度。"
+        },
+        {
+          "k": "替代",
+          "v": "脂质体两性霉素 B（年幼/不耐受）。"
+        },
+        {
+          "k": "难治",
+          "v": "换类、联合或临床试验药物。"
+        },
+        {
+          "k": "支持",
+          "v": "控制基础病、减少免疫抑制、营养。"
+        }
+      ],
+      "details": [
+        {
+          "k": "首选",
+          "v": ">2 岁儿童 IPA 首选伏立康唑。",
+          "quote": "Voriconazole is the recommended first-line agent for IPA in children older than 2 years of age.",
+          "src": "REF-FUNGAL2023"
+        },
+        {
+          "k": "替代",
+          "v": "年幼或不耐受伏立康唑者首选脂质体两性霉素 B。",
+          "quote": "Liposomal amphotericin B is preferred in younger patients or cases of intolerance to voriconazole.",
+          "src": "REF-FUNGAL2023"
+        },
+        {
+          "k": "疗程",
+          "v": "最佳疗程尚未确定。",
+          "quote": "The optimal duration of therapy has yet to be determined.",
+          "src": "REF-FUNGAL2023"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_C",
+      "type": "Complication",
+      "name": "并发症",
+      "summary": "中枢神经系统播散可达 30%；重症可呼吸衰竭、咯血、脓毒症和高病死率。",
+      "attrs": [
+        {
+          "k": "CNS",
+          "v": "惊厥、意识改变、脑梗死/出血。"
+        },
+        {
+          "k": "肺",
+          "v": "呼吸衰竭、咯血、气胸。"
+        },
+        {
+          "k": "全身",
+          "v": "脓毒症、多器官衰竭。"
+        },
+        {
+          "k": "死亡",
+          "v": "高危宿主病死率高。"
+        }
+      ],
+      "details": [
+        {
+          "k": "播散",
+          "v": "中枢神经系统播散据报道可达 30%。",
+          "quote": "dissemination to the central nervous system is reported in up to 30% of cases.",
+          "src": "REF-FUNGAL2023"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_PR",
+      "type": "Prevention",
+      "name": "预防与随访",
+      "summary": "高危患者环境/药物预防；控制基础病、减少不必要广谱抗菌药物和免疫抑制；出院后继续随访。",
+      "attrs": [
+        {
+          "k": "环境",
+          "v": "避免霉变、装修、园艺、鸟粪等暴露。"
+        },
+        {
+          "k": "药物",
+          "v": "高危患者按医嘱泊沙康唑/伏立康唑/伊曲康唑预防。"
+        },
+        {
+          "k": "基础病",
+          "v": "控制血液肿瘤、移植、免疫缺陷。"
+        },
+        {
+          "k": "随访",
+          "v": "影像和真菌学随访，警惕复发。"
+        }
+      ],
+      "details": [
+        {
+          "k": "预防",
+          "v": "有危险因素的患者环境与药物预防至关重要。",
+          "quote": "Environmental and medical prophylaxis is essential in patients with risk factors",
+          "src": "REF-FUNGAL2023"
         }
       ]
     },
@@ -7626,6 +9812,12 @@ window.KG_DATA = {
       "type": "Disease",
       "name": "肺结核",
       "summary": "儿童肺结核常有结核接触史，表现为慢性咳嗽、发热、盗汗、体重不增；诊断结合免疫学、病原学和影像。",
+      "aliases": [
+        "结核",
+        "儿童结核",
+        "pulmonary TB",
+        "tuberculosis"
+      ],
       "attrs": [
         {
           "k": "英文",
@@ -7634,30 +9826,104 @@ window.KG_DATA = {
         {
           "k": "定位",
           "v": "结核接触史 × 慢性咳嗽/盗汗 × 抗结核治疗"
-        },
-        {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
         }
       ]
     },
     {
       "id": "TB_DEF",
       "type": "Definition",
-      "name": "定义与临床特征",
-      "summary": "结核分枝杆菌引起的肺部慢性感染。",
+      "name": "定义与传播",
+      "summary": "结核分枝杆菌引起的慢性感染，最常累及肺部；通过咳嗽、打喷嚏或吐痰产生的飞沫传播。",
       "attrs": [
         {
+          "k": "病原",
+          "v": "结核分枝杆菌。"
+        },
+        {
+          "k": "传播",
+          "v": "空气飞沫；家庭/密切接触。"
+        },
+        {
+          "k": "儿童",
+          "v": "感染后进展为病态的风险高于成人。"
+        }
+      ],
+      "details": [
+        {
           "k": "定义",
-          "v": "结核分枝杆菌引起的肺部慢性感染。"
+          "v": "结核是由细菌引起的传染病，最常影响肺部。",
+          "quote": "TB is an infectious disease caused by bacteria that most often affects the lungs.",
+          "src": "REF-TB-WHO2026"
         },
         {
-          "k": "临床特征",
-          "v": "慢性咳嗽、低热、盗汗、乏力、体重下降；婴幼儿可表现不典型。"
+          "k": "传播",
+          "v": "通过患者咳嗽、打喷嚏或吐痰产生的飞沫传播。",
+          "quote": "It spreads through the air when people with TB cough, sneeze or spit.",
+          "src": "REF-TB-WHO2026"
+        }
+      ]
+    },
+    {
+      "id": "TB_PATH",
+      "type": "Pathogen",
+      "name": "病原与易感人群",
+      "summary": "结核分枝杆菌；婴幼儿和儿童感染后更易发展为结核病，HIV、营养不良、免疫抑制是危险因素。",
+      "attrs": [
+        {
+          "k": "病原",
+          "v": "结核分枝杆菌。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "高危",
+          "v": "家庭接触、HIV、营养不良、免疫抑制。"
+        },
+        {
+          "k": "肺外",
+          "v": "淋巴结、胸膜、脑膜、骨、播散性。"
+        },
+        {
+          "k": "传染性",
+          "v": "儿童常传染性较低，但需查成人传染源。"
+        }
+      ],
+      "details": [
+        {
+          "k": "儿童风险",
+          "v": "婴幼儿和儿童感染后更容易发展为结核病。",
+          "quote": "Babies and children are at higher risk of developing the disease if they are infected.",
+          "src": "REF-TB-WHO2026"
+        }
+      ]
+    },
+    {
+      "id": "TB_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "慢性咳嗽、低热、盗汗、乏力、体重下降；婴幼儿可表现不典型，甚至无症状。",
+      "attrs": [
+        {
+          "k": "呼吸",
+          "v": "咳嗽 >2 周、咯血、胸痛、呼吸困难。"
+        },
+        {
+          "k": "全身",
+          "v": "低热、盗汗、乏力、体重不增。"
+        },
+        {
+          "k": "婴幼儿",
+          "v": "喂养困难、生长迟缓、不明原因发热。"
+        },
+        {
+          "k": "重症",
+          "v": "脑膜刺激征、呼吸困难、播散性。"
+        }
+      ],
+      "details": [
+        {
+          "k": "常见症状",
+          "v": "持续咳嗽（可咯血）、胸痛、乏力、体重下降、发热、盗汗。",
+          "quote": "Common symptoms of TB are: prolonged cough (sometimes with blood) chest pain weakness fatigue weight loss fever night sweats.",
+          "src": "REF-TB-WHO2026"
         }
       ]
     },
@@ -7665,31 +9931,215 @@ window.KG_DATA = {
       "id": "TB_EXAM",
       "type": "Exam",
       "name": "诊断与评估",
-      "summary": "结核菌素试验/IGRA、病原学检测、胸部影像；评估肺外结核。",
+      "summary": "快速分子检测是首选初筛；Xpert Ultra 可用于疑似儿童结核及粪便标本；IGRA/TST 用于感染判断。",
       "attrs": [
         {
-          "k": "评估",
-          "v": "结核菌素试验/IGRA、病原学检测、胸部影像；评估肺外结核。"
+          "k": "病原",
+          "v": "痰/胃液/粪便 Xpert Ultra、培养。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "免疫",
+          "v": "TST/IGRA/TBST 判断感染，不能单独诊断病态。"
+        },
+        {
+          "k": "影像",
+          "v": "胸片；CT 用于复杂/播散。"
+        },
+        {
+          "k": "确认",
+          "v": "尽可能获得细菌学确认。"
+        }
+      ],
+      "details": [
+        {
+          "k": "快速检测",
+          "v": "WHO 推荐对疑似结核者以快速诊断试验作为初始检测。",
+          "quote": "WHO recommends the use of rapid diagnostic tests as the initial diagnostic tests in all persons with signs and symptoms of TB.",
+          "src": "REF-TB-WHO2026"
+        },
+        {
+          "k": "Xpert Ultra",
+          "v": "Xpert Ultra 被推荐作为疑似儿童结核的初始诊断试验，也可用于粪便标本。",
+          "quote": "The Xpert Ultra assay is now recommended as the initial diagnostic test for TB in children with presumed TB and can also be used on stool samples.",
+          "src": "REF-TB-REVIEW2023"
         }
       ]
     },
     {
-      "id": "TB_MGMT",
-      "type": "Treatment",
-      "name": "处理与护理",
-      "summary": "规范抗结核联合治疗，遵循早期、联合、适量、规律、全程原则；隔离与随访。",
+      "id": "TB_NA",
+      "type": "NursingAssessment",
+      "name": "隔离、营养与服药评估",
+      "summary": "评估传染源、呼吸道隔离、营养状态、体重和服药依从性；观察药物性肝损伤和视神经毒性。",
       "attrs": [
         {
-          "k": "处理",
-          "v": "规范抗结核联合治疗，遵循早期、联合、适量、规律、全程原则；隔离与随访。"
+          "k": "隔离",
+          "v": "呼吸道隔离，通风，佩戴口罩。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "营养",
+          "v": "体重、BMI、喂养困难、营养支持。"
+        },
+        {
+          "k": "用药",
+          "v": "依从性、漏服、药物不良反应。"
+        },
+        {
+          "k": "接触",
+          "v": "家庭/学校接触者筛查。"
+        }
+      ],
+      "details": [
+        {
+          "k": "儿童风险",
+          "v": "婴幼儿和儿童感染后更容易发展为结核病。",
+          "quote": "Babies and children are at higher risk of developing the disease if they are infected.",
+          "src": "REF-TB-WHO2026"
+        }
+      ]
+    },
+    {
+      "id": "TB_NM",
+      "type": "NursingMeasure",
+      "name": "隔离、服药与家庭宣教",
+      "summary": "规范全程服药，不自行停药；咳嗽礼仪、口罩、通风；观察肝毒性、皮疹和视神经症状。",
+      "attrs": [
+        {
+          "k": "服药",
+          "v": "每日规律、全程；可使用 DOT/提醒。"
+        },
+        {
+          "k": "隔离",
+          "v": "通风、口罩、咳嗽礼仪。"
+        },
+        {
+          "k": "不良反应",
+          "v": "恶心、黄疸、皮疹、视力变化。"
+        },
+        {
+          "k": "宣教",
+          "v": "不自行停药，完成全疗程。"
+        }
+      ],
+      "details": [
+        {
+          "k": "咳嗽礼仪",
+          "v": "结核患者咳嗽时避免接触他人、戴口罩、遮掩口鼻并妥善处理痰液。",
+          "quote": "If you have TB, practice good hygiene when coughing, including avoiding contact with other people and wearing a mask, covering your mouth and nose when coughing or sneezing, and disposing of sputum and used tissues properly.",
+          "src": "REF-TB-WHO2026"
+        }
+      ]
+    },
+    {
+      "id": "TB_TX",
+      "type": "Treatment",
+      "name": "抗结核治疗",
+      "summary": "常用异烟肼、利福平、吡嗪酰胺、乙胺丁醇，每日服用 4–6 个月；耐药结核按 WHO 方案调整。",
+      "attrs": [
+        {
+          "k": "敏感结核",
+          "v": "2HRZE/4HR 等，按体重给药。"
+        },
+        {
+          "k": "耐药",
+          "v": "按药敏和 WHO 方案，专科管理。"
+        },
+        {
+          "k": "监测",
+          "v": "肝功能、视力、尿酸、依从性。"
+        },
+        {
+          "k": "随访",
+          "v": "痰菌/影像/体重复评。"
+        }
+      ],
+      "details": [
+        {
+          "k": "常用药物",
+          "v": "常用药物为异烟肼、利福平、吡嗪酰胺、乙胺丁醇。",
+          "quote": "The most common antibiotics used are: rifampicin isoniazid pyrazinamide ethambutol.",
+          "src": "REF-TB-WHO2026"
+        },
+        {
+          "k": "疗程",
+          "v": "需每日服药 4–6 个月，不能自行提前停药。",
+          "quote": "To be effective, medications need to be taken daily for 4–6 months.",
+          "src": "REF-TB-WHO2026"
+        },
+        {
+          "k": "短程方案",
+          "v": "WHO 推荐更短的利福霉素预防方案，以及药物敏感/耐药结核的短程治疗。",
+          "quote": "The WHO now recommends shorter rifamycin-based regimens for TB preventive treatment as well as shorter regimens for the treatment of both drug-susceptible and drug-resistant TB.",
+          "src": "REF-TB-REVIEW2023"
+        }
+      ]
+    },
+    {
+      "id": "TB_C",
+      "type": "Complication",
+      "name": "并发症",
+      "summary": "胸腔积液、淋巴结炎、脑膜炎、播散性结核；不规范治疗可致耐药和死亡。",
+      "attrs": [
+        {
+          "k": "胸膜",
+          "v": "结核性胸膜炎、胸腔积液。"
+        },
+        {
+          "k": "CNS",
+          "v": "结核性脑膜炎。"
+        },
+        {
+          "k": "播散",
+          "v": "粟粒性结核、多器官受累。"
+        },
+        {
+          "k": "耐药",
+          "v": "MDR/XDR-TB，治疗困难。"
+        }
+      ],
+      "details": [
+        {
+          "k": "不治疗风险",
+          "v": "结核病通常用抗生素治疗，不治疗可致命。",
+          "quote": "TB disease is usually treated with antibiotics and can be fatal without treatment.",
+          "src": "REF-TB-WHO2026"
+        }
+      ]
+    },
+    {
+      "id": "TB_PR",
+      "type": "Prevention",
+      "name": "预防与随访",
+      "summary": "BCG 可预防儿童重症结核；高危接触者筛查和结核预防治疗；控制家庭传染源。",
+      "attrs": [
+        {
+          "k": "疫苗",
+          "v": "按国家免疫规划接种 BCG。"
+        },
+        {
+          "k": "筛查",
+          "v": "家庭/学校密切接触者。"
+        },
+        {
+          "k": "TPT",
+          "v": "高危感染者按医嘱完成预防治疗。"
+        },
+        {
+          "k": "感染控制",
+          "v": "通风、口罩、咳嗽礼仪。"
+        }
+      ],
+      "details": [
+        {
+          "k": "BCG",
+          "v": "BCG 可预防结核死亡和儿童重症结核。",
+          "quote": "The vaccine prevents deaths from TB and protects children from serious forms of TB.",
+          "src": "REF-TB-WHO2026"
+        },
+        {
+          "k": "预防治疗",
+          "v": "结核预防治疗可防止感染进展为病态。",
+          "quote": "TB preventive treatment (or TPT) prevents infection from becoming disease.",
+          "src": "REF-TB-WHO2026"
         }
       ]
     },
@@ -7697,7 +10147,12 @@ window.KG_DATA = {
       "id": "D_LUNG_ABSCESS",
       "type": "Disease",
       "name": "肺脓肿",
-      "summary": "肺脓肿是肺组织坏死液化形成的空洞性病变，常继发于细菌性肺炎或吸入；需抗菌治疗和必要的引流。",
+      "summary": "肺脓肿是肺组织坏死液化形成的空洞性病变，常继发于细菌性肺炎或吸入；以抗生素为主，必要时经皮引流或手术。",
+      "aliases": [
+        "肺化脓症",
+        "lung abscess",
+        "肺部脓肿"
+      ],
       "attrs": [
         {
           "k": "英文",
@@ -7706,30 +10161,110 @@ window.KG_DATA = {
         {
           "k": "定位",
           "v": "坏死性感染 × 高热咳嗽 × 影像空洞"
-        },
-        {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
         }
       ]
     },
     {
       "id": "LUNG_ABSCESS_DEF",
       "type": "Definition",
-      "name": "定义与临床特征",
-      "summary": "肺实质坏死液化并由支气管排出的空洞性感染。",
+      "name": "定义与分类",
+      "summary": "肺脓肿是严重的肺部感染导致组织破坏和坏死，形成空洞；按原因分为原发性和继发性。",
       "attrs": [
         {
+          "k": "原发性",
+          "v": "无明确基础病，多由细菌性肺炎/吸入发展。"
+        },
+        {
+          "k": "继发性",
+          "v": "免疫缺陷、血液肿瘤、支气管扩张等基础病。"
+        },
+        {
+          "k": "病理",
+          "v": "肺组织坏死液化，经支气管排出形成空洞。"
+        }
+      ],
+      "details": [
+        {
           "k": "定义",
-          "v": "肺实质坏死液化并由支气管排出的空洞性感染。"
+          "v": "肺脓肿是儿童少见但严重的疾病，由严重肺部感染导致组织破坏和坏死。",
+          "quote": "Pulmonary abscess is a rare but serious condition in pediatric patients, caused by severe pulmonary infection that leads to tissue destruction and necrosis.",
+          "src": "REF-LUNG-ABSCESS2024"
         },
         {
-          "k": "临床特征",
-          "v": "高热、咳嗽、咳脓痰、胸痛；可有中毒症状和呼吸困难。"
+          "k": "分类",
+          "v": "按原因分为原发性和继发性。",
+          "quote": "It can be classified as primary or secondary depending on the cause.",
+          "src": "REF-LUNG-ABSCESS2024"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_PATH",
+      "type": "Pathogen",
+      "name": "常见病原",
+      "summary": "原发性肺脓肿常见肺炎链球菌、金黄色葡萄球菌、革兰阴性杆菌、厌氧菌和真菌；继发性与基础病相关。",
+      "attrs": [
+        {
+          "k": "革兰阳性",
+          "v": "肺炎链球菌、金黄色葡萄球菌。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "革兰阴性",
+          "v": "铜绿假单胞菌、肺炎克雷伯菌。"
+        },
+        {
+          "k": "厌氧菌",
+          "v": "吸入性/口腔来源。"
+        },
+        {
+          "k": "真菌",
+          "v": "免疫受损宿主。"
+        }
+      ],
+      "details": [
+        {
+          "k": "病原谱",
+          "v": "原发肺脓肿可由革兰阳性球菌、革兰阴性杆菌、厌氧菌或真菌引起。",
+          "quote": "Primary lung abscesses may be caused by gram-positive cocci (e.g., Streptococcus pneumoniae and Staphylococcus aureus), gram-negative bacilli (e.g., Pseudomonas aeruginosa and Klebsiella pneumoniae), anaerobic bacteria, or fungi.",
+          "src": "REF-LUNG-ABSCESS2026"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "发热、咳嗽、咳脓痰、呼吸困难、胸痛；可有中毒症状和体重下降。",
+      "attrs": [
+        {
+          "k": "发热",
+          "v": "高热或持续发热，抗菌治疗反应差。"
+        },
+        {
+          "k": "咳嗽",
+          "v": "咳脓痰，可有臭味/血丝。"
+        },
+        {
+          "k": "呼吸",
+          "v": "呼吸增快、胸痛、呼吸困难。"
+        },
+        {
+          "k": "全身",
+          "v": "精神差、拒食、体重下降。"
+        }
+      ],
+      "details": [
+        {
+          "k": "常见症状",
+          "v": "最常见症状为发热（78.8%）、咳嗽（78.8%）和呼吸困难（39.4%）。",
+          "quote": "The most common symptoms were fever (78.8%), cough (78.8%), and dyspnea (39.4%).",
+          "src": "REF-LUNG-ABSCESS2026"
+        },
+        {
+          "k": "体征",
+          "v": "可伴呼吸增快、心动过速、患侧呼吸音减低和湿啰音。",
+          "quote": "Tachypnea, tachycardia, decreased breath sounds on auscultation, and crepitant rales may also accompany the condition.",
+          "src": "REF-LUNG-ABSCESS2026"
         }
       ]
     },
@@ -7737,31 +10272,193 @@ window.KG_DATA = {
       "id": "LUNG_ABSCESS_EXAM",
       "type": "Exam",
       "name": "诊断与评估",
-      "summary": "胸部影像（X 线/CT）、血常规/CRP、病原学；评估脓腔和并发症。",
+      "summary": "胸部 X 线、超声和增强 CT；CT 可区分坏死性肺炎、肺大疱、脓胸和先天畸形，并指导引流。",
       "attrs": [
         {
-          "k": "评估",
-          "v": "胸部影像（X 线/CT）、血常规/CRP、病原学；评估脓腔和并发症。"
+          "k": "实验室",
+          "v": "血常规、CRP、血培养、痰/脓液培养。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "影像",
+          "v": "胸片初筛；超声看周边病灶/积液；CT 确诊和鉴别。"
+        },
+        {
+          "k": "病原",
+          "v": "痰、BAL、脓液、血培养；厌氧菌注意采样。"
+        },
+        {
+          "k": "范围",
+          "v": "评估脓腔大小、位置、是否多房、有无并发症。"
+        }
+      ],
+      "details": [
+        {
+          "k": "影像",
+          "v": "胸部 X 线、超声和 CT 是诊断肺脓肿的影像方法。",
+          "quote": "Chest X-ray, thoracic ultrasonography (USG), and thoracic computed tomography (CT) are used as imaging modalities for diagnosis.",
+          "src": "REF-LUNG-ABSCESS2026"
+        },
+        {
+          "k": "CT 价值",
+          "v": "增强 CT 有助于与坏死性肺炎、肺大疱、脓胸、支气管囊肿和先天畸形鉴别。",
+          "quote": "Contrast-enhanced thoracic CT may be required for a more detailed distinction from necrotizing pneumonia, pneumatocele, empyema, bronchogenic cysts, and congenital malformations",
+          "src": "REF-LUNG-ABSCESS2026"
         }
       ]
     },
     {
-      "id": "LUNG_ABSCESS_MGMT",
-      "type": "Treatment",
-      "name": "处理与护理",
-      "summary": "足量抗菌治疗，必要时经皮或外科引流；营养支持与气道管理。",
+      "id": "LUNG_ABSCESS_NA",
+      "type": "NursingAssessment",
+      "name": "发热、呼吸与营养评估",
+      "summary": "监测体温、呼吸、血氧、痰液性状和胸痛；评估营养、脱水和基础病。",
       "attrs": [
         {
-          "k": "处理",
-          "v": "足量抗菌治疗，必要时经皮或外科引流；营养支持与气道管理。"
+          "k": "体温",
+          "v": "热型、退热效果、感染中毒表现。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "呼吸",
+          "v": "呼吸频率、SpO₂、胸痛、咳嗽。"
+        },
+        {
+          "k": "痰液",
+          "v": "量、颜色、气味、是否带血。"
+        },
+        {
+          "k": "营养",
+          "v": "体重、进食、脱水、基础病。"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_NM",
+      "type": "NursingMeasure",
+      "name": "气道、营养与用药护理",
+      "summary": "指导有效咳嗽/体位引流；保证营养和液体；静脉抗生素按时输注，观察胃肠道和过敏反应。",
+      "attrs": [
+        {
+          "k": "气道",
+          "v": "有效咳嗽、体位引流、雾化按医嘱。"
+        },
+        {
+          "k": "营养",
+          "v": "高蛋白高热量，少量多餐；必要时鼻饲。"
+        },
+        {
+          "k": "用药",
+          "v": "抗生素按时按量，观察腹泻/皮疹/静脉炎。"
+        },
+        {
+          "k": "活动",
+          "v": "退热后逐步活动，避免剧烈咳嗽诱发胸痛。"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_TX",
+      "type": "Treatment",
+      "name": "抗生素与引流",
+      "summary": "以抗生素为主，总疗程 4–6 周（先静脉 2–4 周，后口服）；约 90% 可吸收，失败时经皮引流或手术。",
+      "attrs": [
+        {
+          "k": "经验抗菌",
+          "v": "覆盖肺炎链球菌、金葡菌、革兰阴性菌/厌氧菌。"
+        },
+        {
+          "k": "目标治疗",
+          "v": "按培养/药敏调整，注意 MRSA/铜绿假单胞菌。"
+        },
+        {
+          "k": "引流",
+          "v": "超声/CT 引导经皮引流；VATS/手术按需。"
+        },
+        {
+          "k": "支持",
+          "v": "营养、氧疗、退热、基础病控制。"
+        }
+      ],
+      "details": [
+        {
+          "k": "疗程",
+          "v": "总疗程一般 4–6 周，先 2–4 周静脉，再口服。",
+          "quote": "Treatment is generally completed over a total of 4–6 weeks, beginning with 2–4 weeks of parenteral therapy, followed by outpatient oral antibiotic therapy.",
+          "src": "REF-LUNG-ABSCESS2026"
+        },
+        {
+          "k": "疗效",
+          "v": "约 90% 的肺脓肿可通过全身抗生素治疗吸收。",
+          "quote": "Approximately 90% of lung abscesses resolve with systemic antibiotic treatment.",
+          "src": "REF-LUNG-ABSCESS2026"
+        },
+        {
+          "k": "引流",
+          "v": "内科治疗无效时首选影像引导下经皮脓肿引流；失败再考虑手术。",
+          "quote": "In patients who do not respond to medical therapy, abscess drainage guided by interventional radiology is preferred.",
+          "src": "REF-LUNG-ABSCESS2026"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_C",
+      "type": "Complication",
+      "name": "并发症",
+      "summary": "脓胸、脓气胸、气胸、支气管胸膜瘘、败血症；延误治疗可增加死亡风险。",
+      "attrs": [
+        {
+          "k": "胸膜",
+          "v": "脓胸、脓气胸、支气管胸膜瘘。"
+        },
+        {
+          "k": "肺",
+          "v": "坏死性肺炎、肺不张、气胸。"
+        },
+        {
+          "k": "全身",
+          "v": "败血症、多器官功能障碍。"
+        },
+        {
+          "k": "远期",
+          "v": "肺功能受损、复发。"
+        }
+      ],
+      "details": [
+        {
+          "k": "局部并发症",
+          "v": "未及时治疗可导致脓胸、脓气胸或气胸。",
+          "quote": "If not treated appropriately, a lung abscess can lead to empyema, pyothorax, or pneumothorax.",
+          "src": "REF-LUNG-ABSCESS2026"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_PR",
+      "type": "Prevention",
+      "name": "预防与随访",
+      "summary": "及时治疗肺炎、处理吸入风险、控制基础病；出院后影像随访至空洞缩小/吸收。",
+      "attrs": [
+        {
+          "k": "肺炎",
+          "v": "足疗程抗菌，复查影像。"
+        },
+        {
+          "k": "吸入",
+          "v": "吞咽障碍/反流/意识障碍者防误吸。"
+        },
+        {
+          "k": "基础病",
+          "v": "免疫缺陷、支气管扩张、营养不良。"
+        },
+        {
+          "k": "随访",
+          "v": "影像随访至吸收，评估肺功能。"
+        }
+      ],
+      "details": [
+        {
+          "k": "目标",
+          "v": "早期识别和规范治疗可降低并发症和远期后遗症。",
+          "quote": "Understanding the clinical spectrum and appropriate management of pediatric lung abscess is essential for reducing morbidity and preventing long-term complications.",
+          "src": "REF-LUNG-ABSCESS2026"
         }
       ]
     },
@@ -7770,6 +10467,11 @@ window.KG_DATA = {
       "type": "Disease",
       "name": "气胸",
       "summary": "气胸是气体进入胸膜腔导致肺萎陷；儿童可继发于肺炎、哮喘、异物或机械通气，张力性气胸需紧急处理。",
+      "aliases": [
+        "气胸",
+        "pneumothorax",
+        "自发性气胸"
+      ],
       "attrs": [
         {
           "k": "英文",
@@ -7778,30 +10480,86 @@ window.KG_DATA = {
         {
           "k": "定位",
           "v": "突发呼吸困难 × 胸痛 × 影像确认"
-        },
-        {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
         }
       ]
     },
     {
       "id": "PNEUMOTHORAX_DEF",
       "type": "Definition",
-      "name": "定义与临床特征",
-      "summary": "胸膜腔内积气使肺组织部分或完全萎陷。",
+      "name": "定义与分类",
+      "summary": "气体进入胸膜腔使肺组织部分或完全萎陷；分为自发性、创伤性和医源性，张力性气胸危及生命。",
       "attrs": [
         {
+          "k": "自发性",
+          "v": "原发性（无基础肺病）或继发性（肺炎、哮喘、异物等）。"
+        },
+        {
+          "k": "创伤性",
+          "v": "胸部外伤、肋骨骨折。"
+        },
+        {
+          "k": "医源性",
+          "v": "机械通气、中心静脉置管、胸穿/活检。"
+        },
+        {
+          "k": "张力性",
+          "v": "纵隔移位、循环不稳，需立即减压。"
+        }
+      ],
+      "details": [
+        {
           "k": "定义",
-          "v": "胸膜腔内积气使肺组织部分或完全萎陷。"
+          "v": "自发性气胸是在没有创伤或医源性原因的情况下，气体进入胸膜腔。",
+          "quote": "Spontaneous pneumothorax (SP) occurs when air enters the pleural space in the absence of a traumatic or iatrogenic etiology",
+          "src": "REF-PNEUMOTHORAX2012"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_CAUSE",
+      "type": "Cause",
+      "name": "病因与诱因",
+      "summary": "儿童可继发于肺炎、哮喘、异物、先天性肺病变或机械通气；青少年原发性气胸常与肺尖肺大疱有关。",
+      "attrs": [
+        {
+          "k": "感染",
+          "v": "重症肺炎、肺脓肿、结核。"
         },
         {
-          "k": "临床特征",
-          "v": "突发胸痛、呼吸困难、患侧呼吸音减弱；张力性气胸可有循环不稳。"
+          "k": "气道",
+          "v": "哮喘急性发作、气道异物。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "先天",
+          "v": "先天性肺气道畸形、肺大疱。"
+        },
+        {
+          "k": "医源",
+          "v": "机械通气、中心静脉置管。"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "突发胸痛、呼吸困难、患侧呼吸音减弱；张力性气胸可有发绀、低血压和意识改变。",
+      "attrs": [
+        {
+          "k": "胸痛",
+          "v": "突发、患侧，可放射至肩背。"
+        },
+        {
+          "k": "呼吸",
+          "v": "呼吸困难、呼吸增快、患侧呼吸音减低。"
+        },
+        {
+          "k": "张力性",
+          "v": "发绀、低血压、颈静脉怒张、意识改变。"
+        },
+        {
+          "k": "体征",
+          "v": "患侧叩诊鼓音、语颤减弱、气管移位。"
         }
       ]
     },
@@ -7809,31 +10567,195 @@ window.KG_DATA = {
       "id": "PNEUMOTHORAX_EXAM",
       "type": "Exam",
       "name": "诊断与评估",
-      "summary": "胸部 X 线/床旁超声确认；评估生命体征和张力性气胸。",
+      "summary": "胸部 X 线/床旁超声确认；CT 不常规；评估生命体征、血氧和张力性气胸。",
       "attrs": [
         {
-          "k": "评估",
-          "v": "胸部 X 线/床旁超声确认；评估生命体征和张力性气胸。"
+          "k": "胸片",
+          "v": "立位后前位/侧位，可见胸膜线、肺萎陷。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "超声",
+          "v": "床旁评估肺滑动、肺点，适合急重症。"
+        },
+        {
+          "k": "CT",
+          "v": "复杂/复发/术前评估，不常规。"
+        },
+        {
+          "k": "严重度",
+          "v": "呼吸、循环、血氧、纵隔移位。"
+        }
+      ],
+      "details": [
+        {
+          "k": "影像边界",
+          "v": "没有证据支持常规使用横断面成像。",
+          "quote": "There is no evidence of benefit for cross-sectional imaging.",
+          "src": "REF-PNEUMOTHORAX2023"
         }
       ]
     },
     {
-      "id": "PNEUMOTHORAX_MGMT",
-      "type": "Treatment",
-      "name": "处理与护理",
-      "summary": "少量可观察吸氧；中大量或张力性气胸需穿刺减压/胸腔闭式引流。",
+      "id": "PNEUMOTHORAX_NA",
+      "type": "NursingAssessment",
+      "name": "呼吸循环评估",
+      "summary": "监测呼吸频率、血氧、血压、意识、胸痛和患侧呼吸音；张力性气胸立即报告并准备减压。",
       "attrs": [
         {
-          "k": "处理",
-          "v": "少量可观察吸氧；中大量或张力性气胸需穿刺减压/胸腔闭式引流。"
+          "k": "呼吸",
+          "v": "频率、SpO₂、呼吸困难、发绀。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "循环",
+          "v": "心率、血压、灌注、颈静脉。"
+        },
+        {
+          "k": "胸痛",
+          "v": "部位、程度、是否加重。"
+        },
+        {
+          "k": "预警",
+          "v": "张力性气胸征象立即处理。"
+        }
+      ],
+      "details": [
+        {
+          "k": "处理依据",
+          "v": "初始处理应根据症状决定，可选择观察、抽吸或胸腔置管。",
+          "quote": "Initial management of adolescent and young adult primary spontaneous pneumothorax should be guided by symptoms and can include observation, aspiration, or tube thoracostomy.",
+          "src": "REF-PNEUMOTHORAX2023"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_NM",
+      "type": "NursingMeasure",
+      "name": "氧疗、体位与胸腔引流护理",
+      "summary": "按指征氧疗；保持安静、半卧位；胸腔闭式引流时固定管路、观察水柱波动和漏气。",
+      "attrs": [
+        {
+          "k": "氧疗",
+          "v": "按医嘱给氧，监测 SpO₂。"
+        },
+        {
+          "k": "体位",
+          "v": "半卧位/舒适体位，避免剧烈活动。"
+        },
+        {
+          "k": "引流",
+          "v": "固定、防折曲/脱落，观察水柱、气泡、引流量。"
+        },
+        {
+          "k": "疼痛",
+          "v": "评估胸痛，按医嘱镇痛。"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_TX",
+      "type": "Treatment",
+      "name": "观察、抽吸与手术",
+      "summary": "少量/稳定可观察吸氧；中大量或症状明显行抽吸/胸腔置管；持续漏气 24–48 h 考虑 VATS。",
+      "attrs": [
+        {
+          "k": "观察",
+          "v": "少量、稳定、无症状：吸氧、复查。"
+        },
+        {
+          "k": "抽吸",
+          "v": "症状明显、中等量：针吸/导管抽吸。"
+        },
+        {
+          "k": "置管",
+          "v": "复发/大量/持续漏气：胸腔闭式引流。"
+        },
+        {
+          "k": "手术",
+          "v": "持续漏气、复发、双侧：VATS。"
+        }
+      ],
+      "details": [
+        {
+          "k": "初始处理",
+          "v": "根据症状选择观察、抽吸或胸腔置管。",
+          "quote": "Initial management of adolescent and young adult primary spontaneous pneumothorax should be guided by symptoms and can include observation, aspiration, or tube thoracostomy.",
+          "src": "REF-PNEUMOTHORAX2023"
+        },
+        {
+          "k": "手术时机",
+          "v": "持续漏气者可能在 24–48 h 内从早期手术获益。",
+          "quote": "Patients with ongoing air leak may benefit from early operative intervention within 24-48 h.",
+          "src": "REF-PNEUMOTHORAX2023"
+        },
+        {
+          "k": "手术方式",
+          "v": "可考虑 VATS 肺大疱切除加胸膜固定。",
+          "quote": "A video-assisted thoracoscopic surgery (VATS) approach with stapled blebectomy and pleural procedure should be considered.",
+          "src": "REF-PNEUMOTHORAX2023"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_C",
+      "type": "Complication",
+      "name": "并发症",
+      "summary": "复发、张力性气胸、血胸、脓胸、呼吸衰竭；儿童非手术治疗复发率约 32%，手术约 18%。",
+      "attrs": [
+        {
+          "k": "复发",
+          "v": "非手术约 32%，手术约 18%。"
+        },
+        {
+          "k": "张力性",
+          "v": "循环衰竭，需立即减压。"
+        },
+        {
+          "k": "胸膜",
+          "v": "血胸、脓胸、支气管胸膜瘘。"
+        },
+        {
+          "k": "呼吸",
+          "v": "呼吸衰竭，尤其基础肺病。"
+        }
+      ],
+      "details": [
+        {
+          "k": "复发",
+          "v": "儿童非手术治疗复发率 32%，手术治疗 18%。",
+          "quote": "Recurrence of PSP was significantly higher among children with a nonsurgical management (32%) versus those surgically treated (18%)",
+          "src": "REF-PNEUMOTHORAX2020"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_PR",
+      "type": "Prevention",
+      "name": "预防与随访",
+      "summary": "治疗基础肺病、避免诱发；复发者评估手术；不推荐常规对侧预防性处理。",
+      "attrs": [
+        {
+          "k": "基础病",
+          "v": "控制哮喘、肺炎、异物/先天病变。"
+        },
+        {
+          "k": "活动",
+          "v": "恢复期避免剧烈运动/飞行/潜水，按医嘱。"
+        },
+        {
+          "k": "复发",
+          "v": "复发者评估 VATS/胸膜固定。"
+        },
+        {
+          "k": "随访",
+          "v": "胸片复查，警惕延迟复发。"
+        }
+      ],
+      "details": [
+        {
+          "k": "对侧",
+          "v": "没有证据支持对侧预防性处理。",
+          "quote": "There is no evidence to support prophylactic management of the contralateral side.",
+          "src": "REF-PNEUMOTHORAX2023"
         }
       ]
     },
@@ -7842,6 +10764,11 @@ window.KG_DATA = {
       "type": "Disease",
       "name": "支气管扩张",
       "summary": "支气管扩张表现为慢性湿咳、反复呼吸道感染和气流受限；诊断依赖 HRCT，治疗核心是气道廓清和感染控制。",
+      "aliases": [
+        "支扩",
+        "bronchiectasis",
+        "慢性化脓性肺病"
+      ],
       "attrs": [
         {
           "k": "英文",
@@ -7850,10 +10777,6 @@ window.KG_DATA = {
         {
           "k": "定位",
           "v": "慢性湿咳 × 反复感染 × 气道廓清"
-        },
-        {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
         }
       ]
     },
@@ -7861,19 +10784,91 @@ window.KG_DATA = {
       "id": "BRONCHIECTASIS_DEF",
       "type": "Definition",
       "name": "定义与临床特征",
-      "summary": "支气管壁慢性炎症和破坏导致不可逆扩张。",
+      "summary": "支气管壁慢性炎症和破坏导致不可逆扩张；儿童非囊性纤维化支气管扩张仍常被低估。",
       "attrs": [
         {
           "k": "定义",
-          "v": "支气管壁慢性炎症和破坏导致不可逆扩张。"
+          "v": "支气管不可逆扩张，伴黏液高分泌和反复加重。"
         },
         {
-          "k": "临床特征",
-          "v": "慢性湿咳、大量脓痰、反复感染、运动不耐受；可有杵状指。"
+          "k": "儿童",
+          "v": "非 CF 支气管扩张，常继发于重症肺炎/反复感染。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "早期",
+          "v": "轻度影像改变在儿童期可能可逆，早诊早治重要。"
+        }
+      ],
+      "details": [
+        {
+          "k": "定义",
+          "v": "支气管扩张通常定义为支气管树的不可逆扩张。",
+          "quote": "Bronchiectasis is conventionally defined as irreversible dilatation of the bronchial tree.",
+          "src": "REF-BRONCHIECTASIS-LANCET2018"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_CAUSE",
+      "type": "Cause",
+      "name": "病因与常见病原",
+      "summary": "感染后损伤、先天性气道/免疫缺陷、吸入等；流感嗜血杆菌是最常见的下气道细菌。",
+      "attrs": [
+        {
+          "k": "感染后",
+          "v": "重症腺病毒/流感/肺炎后。"
+        },
+        {
+          "k": "先天",
+          "v": "原发性纤毛运动障碍、CF、免疫缺陷。"
+        },
+        {
+          "k": "吸入",
+          "v": "反复误吸、异物。"
+        },
+        {
+          "k": "病原",
+          "v": "流感嗜血杆菌、肺炎链球菌、铜绿假单胞菌。"
+        }
+      ],
+      "details": [
+        {
+          "k": "常见病原",
+          "v": "流感嗜血杆菌是儿童支气管扩张下气道最常见的细菌病原。",
+          "quote": "H. influenzae is consistently the most common bacterial pathogen isolated from the lower airways of children with bronchiectasis",
+          "src": "REF-BRONCHIECTASIS2024"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "慢性湿咳、大量脓痰、反复感染、运动不耐受；可有杵状指和生长发育落后。",
+      "attrs": [
+        {
+          "k": "咳嗽",
+          "v": "慢性湿咳 >4 周，晨起/体位改变明显。"
+        },
+        {
+          "k": "痰",
+          "v": "脓痰、量多，感染时加重。"
+        },
+        {
+          "k": "全身",
+          "v": "反复发热、乏力、体重不增。"
+        },
+        {
+          "k": "体征",
+          "v": "湿啰音、杵状指、哮鸣音。"
+        }
+      ],
+      "details": [
+        {
+          "k": "疾病特征",
+          "v": "支气管扩张以气道扩张、黏液高分泌和反复加重为特征。",
+          "quote": "Bronchiectasis, characterized by airway dilation, mucus hypersecretion, and recurrent exacerbations",
+          "src": "REF-BRONCHIECTASIS2024"
         }
       ]
     },
@@ -7881,31 +10876,203 @@ window.KG_DATA = {
       "id": "BRONCHIECTASIS_EXAM",
       "type": "Exam",
       "name": "诊断与评估",
-      "summary": "HRCT 是确诊依据；肺功能、痰培养、免疫学评估。",
+      "summary": "HRCT 是确诊依据；肺功能、痰培养、免疫学/纤毛功能评估寻找基础病。",
       "attrs": [
         {
-          "k": "评估",
-          "v": "HRCT 是确诊依据；肺功能、痰培养、免疫学评估。"
+          "k": "HRCT",
+          "v": "确诊依据：支气管扩张、壁增厚、黏液栓。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "肺功能",
+          "v": "阻塞/混合通气障碍，评估严重度。"
+        },
+        {
+          "k": "痰培养",
+          "v": "指导抗菌治疗，注意铜绿假单胞菌。"
+        },
+        {
+          "k": "病因",
+          "v": "免疫球蛋白、纤毛功能、CF 筛查。"
+        }
+      ],
+      "details": [
+        {
+          "k": "早期影像",
+          "v": "轻度支气管扩张在影像上可能在任何年龄通过早期治疗逆转。",
+          "quote": "mild bronchiectasis determined by radiography might be reversible at any age if treated early",
+          "src": "REF-BRONCHIECTASIS-LANCET2018"
         }
       ]
     },
     {
-      "id": "BRONCHIECTASIS_MGMT",
-      "type": "Treatment",
-      "name": "处理与护理",
-      "summary": "气道廓清、祛痰、按指征抗感染；治疗基础病，定期随访。",
+      "id": "BRONCHIECTASIS_NA",
+      "type": "NursingAssessment",
+      "name": "咳嗽、痰液与营养评估",
+      "summary": "记录咳嗽/痰量/痰色、活动耐量、体重和急性加重信号；评估气道廓清执行情况。",
       "attrs": [
         {
-          "k": "处理",
-          "v": "气道廓清、祛痰、按指征抗感染；治疗基础病，定期随访。"
+          "k": "咳嗽",
+          "v": "频率、湿/干、夜间/晨起。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "痰",
+          "v": "量、颜色、气味、是否带血。"
+        },
+        {
+          "k": "加重",
+          "v": "发热、气促、痰量/脓性增加。"
+        },
+        {
+          "k": "营养",
+          "v": "体重、BMI、进食、生长发育。"
+        }
+      ],
+      "details": [
+        {
+          "k": "个体化治疗",
+          "v": "个体化治疗需教授并至少每半年复评一次。",
+          "quote": "individualized therapy must be taught and reviewed at least biannually.",
+          "src": "REF-BRONCHIECTASIS2024"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_NM",
+      "type": "NursingMeasure",
+      "name": "气道廓清与家庭管理",
+      "summary": "个体化气道廓清技术（ACBT、自主引流、体位引流/器械），按年龄选择并每半年复评；雾化/祛痰按医嘱。",
+      "attrs": [
+        {
+          "k": "技术",
+          "v": "ACBT、自主引流、体位引流、振荡排痰。"
+        },
+        {
+          "k": "频次",
+          "v": "每日 1–2 次，加重时增加。"
+        },
+        {
+          "k": "雾化",
+          "v": "高渗盐水/祛痰药按医嘱，注意耐受。"
+        },
+        {
+          "k": "运动",
+          "v": "肺康复/运动训练，改善体能。"
+        }
+      ],
+      "details": [
+        {
+          "k": "气道廓清",
+          "v": "气道廓清技术广泛用于儿童支气管扩张。",
+          "quote": "Airway clearance techniques (ACT) are widely prescribed in young patients with bronchiectasis.",
+          "src": "REF-BRONCHIECTASIS2024"
+        },
+        {
+          "k": "复评",
+          "v": "个体化治疗需教授并至少每半年复评一次。",
+          "quote": "individualized therapy must be taught and reviewed at least biannually.",
+          "src": "REF-BRONCHIECTASIS2024"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_TX",
+      "type": "Treatment",
+      "name": "抗感染与长期管理",
+      "summary": "急性加重按痰培养选择抗生素；长期大环内酯可减少加重但需关注耐药；疫苗、营养和手术按指征。",
+      "attrs": [
+        {
+          "k": "急性加重",
+          "v": "按痰培养选抗生素 10–14 d。"
+        },
+        {
+          "k": "长期",
+          "v": "大环内酯/吸入抗生素按指征，监测耐药。"
+        },
+        {
+          "k": "祛痰",
+          "v": "高渗盐水/甘露醇证据不一；RhDNase 非 CF 禁用。"
+        },
+        {
+          "k": "手术",
+          "v": "局限病变、反复加重、内科失败。"
+        }
+      ],
+      "details": [
+        {
+          "k": "抗生素",
+          "v": "抗生素用于预防加重、清除病原和治疗急性加重，依据培养和症状。",
+          "quote": "Antibiotics play key roles in preventing exacerbations, eradicating pathogens, and managing acute exacerbations, which are guided by culture sensitivities and symptoms.",
+          "src": "REF-BRONCHIECTASIS2024"
+        },
+        {
+          "k": "手术",
+          "v": "手术和肺移植保留给严重、难治且内科治疗失败者。",
+          "quote": "Surgery and lung transplantation are reserved to severe, refractory cases after failure of medical therapies.",
+          "src": "REF-BRONCHIECTASIS2024"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_C",
+      "type": "Complication",
+      "name": "并发症",
+      "summary": "反复加重、肺功能下降、咯血、气胸、呼吸衰竭；儿童生长发育受影响。",
+      "attrs": [
+        {
+          "k": "肺",
+          "v": "肺功能下降、呼吸衰竭。"
+        },
+        {
+          "k": "血管",
+          "v": "咯血，严重者需介入。"
+        },
+        {
+          "k": "胸膜",
+          "v": "气胸、脓胸。"
+        },
+        {
+          "k": "生长",
+          "v": "慢性感染导致生长迟缓。"
+        }
+      ],
+      "details": [
+        {
+          "k": "反复加重",
+          "v": "支气管扩张以气道扩张、黏液高分泌和反复加重为特征。",
+          "quote": "Bronchiectasis, characterized by airway dilation, mucus hypersecretion, and recurrent exacerbations",
+          "src": "REF-BRONCHIECTASIS2024"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_PR",
+      "type": "Prevention",
+      "name": "预防与随访",
+      "summary": "肺炎链球菌/流感疫苗、气道廓清、营养和运动；定期肺功能/痰培养，早期处理加重。",
+      "attrs": [
+        {
+          "k": "疫苗",
+          "v": "肺炎链球菌、流感，按免疫规划。"
+        },
+        {
+          "k": "随访",
+          "v": "每 3–6 个月评估症状、肺功能、痰培养。"
+        },
+        {
+          "k": "家庭",
+          "v": "避免烟雾、空气污染，坚持气道廓清。"
+        },
+        {
+          "k": "加重",
+          "v": "早期识别并治疗急性加重。"
+        }
+      ],
+      "details": [
+        {
+          "k": "疫苗",
+          "v": "肺炎链球菌和流感疫苗对预防感染和并发症至关重要。",
+          "quote": "Vaccinations, including pneumococcal and influenza vaccines, are crucial for preventing infections and complications.",
+          "src": "REF-BRONCHIECTASIS2024"
         }
       ]
     },
@@ -7914,6 +11081,11 @@ window.KG_DATA = {
       "type": "Disease",
       "name": "迁延性细菌性支气管炎",
       "summary": "迁延性细菌性支气管炎以持续超过 4 周的湿咳为主要表现，常见病原为流感嗜血杆菌、肺炎链球菌等；需与哮喘、支气管扩张鉴别。",
+      "aliases": [
+        "PBB",
+        "迁延性细菌性支气管炎",
+        "protracted bacterial bronchitis"
+      ],
       "attrs": [
         {
           "k": "英文",
@@ -7922,10 +11094,6 @@ window.KG_DATA = {
         {
           "k": "定位",
           "v": ">4 周湿咳 × 抗菌治疗有效 × 避免误诊哮喘"
-        },
-        {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
         }
       ]
     },
@@ -7933,19 +11101,91 @@ window.KG_DATA = {
       "id": "PBB_DEF",
       "type": "Definition",
       "name": "定义与临床特征",
-      "summary": "持续 >4 周的慢性湿咳，抗菌治疗后可缓解的临床综合征。",
+      "summary": "持续 >4 周的慢性湿咳，常见于学龄前儿童，无其他特异性病因，规范抗生素治疗后可缓解。",
       "attrs": [
         {
+          "k": "年龄",
+          "v": "学龄前儿童多见。"
+        },
+        {
+          "k": "核心",
+          "v": "持续 >4 周湿咳，无其他特异性病因。"
+        },
+        {
+          "k": "病程",
+          "v": "抗菌治疗后可缓解，易反复。"
+        }
+      ],
+      "details": [
+        {
           "k": "定义",
-          "v": "持续 >4 周的慢性湿咳，抗菌治疗后可缓解的临床综合征。"
+          "v": "PBB 是学龄前儿童慢性湿咳的常见原因，通常 2 周规范口服抗生素后缓解。",
+          "quote": "Protracted bacterial bronchitis (PBB) is a common cause of chronic wet cough in preschool children with no symptoms or signs of other specific causes, and resolution usually follows a 2-week course of an appropriate oral antibiotic.",
+          "src": "REF-PBB2020"
+        }
+      ]
+    },
+    {
+      "id": "PBB_PATH",
+      "type": "Pathogen",
+      "name": "常见病原",
+      "summary": "流感嗜血杆菌、肺炎链球菌、卡他莫拉菌是最常见下气道细菌；病毒作用尚不明确。",
+      "attrs": [
+        {
+          "k": "流感嗜血杆菌",
+          "v": "最常见，与复发/支气管扩张风险相关。"
         },
         {
-          "k": "临床特征",
-          "v": "持续湿咳、咳痰，通常无高热；反复发作可影响睡眠和活动。"
+          "k": "肺炎链球菌",
+          "v": "常见共定植/感染。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "卡他莫拉菌",
+          "v": "学龄前儿童常见。"
+        },
+        {
+          "k": "病毒",
+          "v": "作用不确定，可能参与诱发。"
+        }
+      ],
+      "details": [
+        {
+          "k": "病原",
+          "v": "BAL 常见流感嗜血杆菌、肺炎链球菌和卡他莫拉菌。",
+          "quote": "The most common bacteria found in the bronchoalveolar lavage (BAL) of subjects with PBB include Haemophilus influenzae, Streptococcus pneumoniae, and Moraxella catarrhalis.",
+          "src": "REF-PBB2020"
+        }
+      ]
+    },
+    {
+      "id": "PBB_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "持续湿咳、咳痰，通常无高热；反复发作影响睡眠和活动；出现杵状指、咯血、生长落后需排查其他病。",
+      "attrs": [
+        {
+          "k": "咳嗽",
+          "v": "湿咳 >4 周，晨起/活动后明显。"
+        },
+        {
+          "k": "痰",
+          "v": "白/黄脓痰，量不定。"
+        },
+        {
+          "k": "全身",
+          "v": "通常无高热，精神食欲可。"
+        },
+        {
+          "k": "警示",
+          "v": "杵状指、咯血、生长落后、反复肺炎。"
+        }
+      ],
+      "details": [
+        {
+          "k": "慢性咳嗽",
+          "v": "慢性咳嗽定义为每日咳嗽持续超过 4 周。",
+          "quote": "Chronic cough is defined as a daily cough that persists longer than 4 weeks.",
+          "src": "REF-PBB2020"
         }
       ]
     },
@@ -7953,31 +11193,195 @@ window.KG_DATA = {
       "id": "PBB_EXAM",
       "type": "Exam",
       "name": "诊断与评估",
-      "summary": "临床诊断为主，结合病史、体检和必要时影像/病原学；排除其他慢性咳嗽病因。",
+      "summary": "以临床诊断为主，通常不需常规仪器检查；咳嗽持续/有特异性指针时做支气管镜、CT、免疫评估。",
       "attrs": [
         {
-          "k": "评估",
-          "v": "临床诊断为主，结合病史、体检和必要时影像/病原学；排除其他慢性咳嗽病因。"
+          "k": "病史",
+          "v": "湿咳 >4 周、反复发作、抗生素反应。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "体检",
+          "v": "湿啰音/哮鸣音，杵状指，生长。"
+        },
+        {
+          "k": "检查",
+          "v": "胸片按需；特异性指针做 CT/支气管镜/免疫。"
+        },
+        {
+          "k": "鉴别",
+          "v": "哮喘、支气管扩张、异物、结核、UACS。"
+        }
+      ],
+      "details": [
+        {
+          "k": "临床诊断",
+          "v": "诊断主要靠临床，通常不需要仪器检查。",
+          "quote": "The diagnosis is mainly clinical; generally, no instrumental examinations are necessary.",
+          "src": "REF-PBB2020"
+        },
+        {
+          "k": "进一步检查",
+          "v": "存在特异性咳嗽指针（如杵状指）时应进一步检查。",
+          "quote": "further investigations (eg, flexible bronchoscopy, chest CT scans, immunity tests) should be undertaken when specific cough pointers (eg, digital clubbing) are present.",
+          "src": "REF-PBB2017"
         }
       ]
     },
     {
-      "id": "PBB_MGMT",
-      "type": "Treatment",
-      "name": "处理与护理",
-      "summary": "按指征选择抗菌药物（常用阿莫西林克拉维酸），配合气道廓清；反复发作需进一步评估。",
+      "id": "PBB_NA",
+      "type": "NursingAssessment",
+      "name": "咳嗽、痰液与依从性评估",
+      "summary": "记录咳嗽频率/湿干、痰量/颜色、夜间影响、抗生素疗程和依从性；评估吸入技术和环境暴露。",
       "attrs": [
         {
-          "k": "处理",
-          "v": "按指征选择抗菌药物（常用阿莫西林克拉维酸），配合气道廓清；反复发作需进一步评估。"
+          "k": "咳嗽",
+          "v": "湿/干、昼夜、运动/冷空气诱发。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "痰",
+          "v": "量、颜色、是否易咳出。"
+        },
+        {
+          "k": "用药",
+          "v": "抗生素疗程、漏服、胃肠道反应。"
+        },
+        {
+          "k": "环境",
+          "v": "烟雾、过敏原、托幼机构感染。"
+        }
+      ]
+    },
+    {
+      "id": "PBB_NM",
+      "type": "NursingMeasure",
+      "name": "气道廓清与用药护理",
+      "summary": "指导有效咳嗽、拍背/体位引流；按医嘱足疗程抗生素，不因咳嗽好转自行停药；避免误诊为哮喘。",
+      "attrs": [
+        {
+          "k": "排痰",
+          "v": "有效咳嗽、拍背、体位引流、雾化按医嘱。"
+        },
+        {
+          "k": "抗生素",
+          "v": "足疗程，观察腹泻/皮疹；不自行停药。"
+        },
+        {
+          "k": "环境",
+          "v": "避免烟雾/空气污染，保持通风。"
+        },
+        {
+          "k": "复评",
+          "v": "2–4 周复评咳嗽和痰液。"
+        }
+      ],
+      "details": [
+        {
+          "k": "首选抗生素",
+          "v": "阿莫西林克拉维酸是最常用的一线抗生素，疗程常需超过 2 周。",
+          "quote": "Amoxicillin-clavulanate acid is the most commonly used antibiotic, as first-line, prolonged therapy (longer than 2 weeks) is sometimes required to cough resolution.",
+          "src": "REF-PBB2020"
+        }
+      ]
+    },
+    {
+      "id": "PBB_TX",
+      "type": "Treatment",
+      "name": "抗菌治疗与复评",
+      "summary": "规范口服抗生素（常用阿莫西林克拉维酸）2 周，必要时延长；4 周无改善需进一步查因。",
+      "attrs": [
+        {
+          "k": "一线",
+          "v": "阿莫西林克拉维酸，按体重，2 周。"
+        },
+        {
+          "k": "延长",
+          "v": "必要时延长疗程，评估依从性。"
+        },
+        {
+          "k": "无效",
+          "v": "4 周无改善：CT/支气管镜/免疫/纤毛。"
+        },
+        {
+          "k": "避免",
+          "v": "不按哮喘长期吸入激素而漏诊 PBB。"
+        }
+      ],
+      "details": [
+        {
+          "k": "证据",
+          "v": "≤14 岁慢性湿咳儿童，规范抗生素可提高咳嗽缓解率。",
+          "quote": "high-quality evidence in children aged ≤ 14 years with chronic (> 4 weeks' duration) wet/productive cough that using appropriate antibiotics improves cough resolution",
+          "src": "REF-PBB2017"
+        },
+        {
+          "k": "复评",
+          "v": "抗生素治疗 4 周仍无改善，应考虑进一步检查潜在疾病。",
+          "quote": "When the wet cough does not improve following 4 weeks of antibiotic treatment, there is moderate-quality evidence that further investigations should be considered to look for an underlying disease.",
+          "src": "REF-PBB2017"
+        }
+      ]
+    },
+    {
+      "id": "PBB_C",
+      "type": "Complication",
+      "name": "并发症与远期风险",
+      "summary": "反复 PBB 和流感嗜血杆菌感染是支气管扩张的危险因素；长期咳嗽影响睡眠、学习和生长。",
+      "attrs": [
+        {
+          "k": "支扩",
+          "v": "反复发作/流感嗜血杆菌感染需警惕。"
+        },
+        {
+          "k": "睡眠",
+          "v": "夜间咳嗽影响睡眠。"
+        },
+        {
+          "k": "学习",
+          "v": "缺课、注意力下降。"
+        },
+        {
+          "k": "生长",
+          "v": "长期食欲下降/消耗。"
+        }
+      ],
+      "details": [
+        {
+          "k": "支扩风险",
+          "v": "反复 PBB（>3 次/年）和下气道流感嗜血杆菌感染是支气管扩张的重要危险因素。",
+          "quote": "recurrent PBB (>3 episodes/years) and the presence of H. influenzae infection in the lower airways seem to be significant risk factors to develop bronchiectasis.",
+          "src": "REF-PBB2020"
+        }
+      ]
+    },
+    {
+      "id": "PBB_PR",
+      "type": "Prevention",
+      "name": "预防与随访",
+      "summary": "避免烟雾/感染、按免疫规划接种；规范治疗首次发作，反复发作需查基础病并随访肺功能/影像。",
+      "attrs": [
+        {
+          "k": "疫苗",
+          "v": "肺炎链球菌、流感、百日咳按免疫规划。"
+        },
+        {
+          "k": "环境",
+          "v": "无烟环境、通风、避免托幼交叉感染。"
+        },
+        {
+          "k": "随访",
+          "v": "反复发作查 CT/肺功能/免疫。"
+        },
+        {
+          "k": "宣教",
+          "v": "认识湿咳，不滥用止咳药。"
+        }
+      ],
+      "details": [
+        {
+          "k": "随访指征",
+          "v": "湿咳在延长抗生素治疗后仍不改善，应寻找潜在疾病。",
+          "quote": "When the wet cough does not improve despite prolonged antibiotic treatment, an underlying disease should be considered.",
+          "src": "REF-PBB2020"
         }
       ]
     },
@@ -7986,6 +11390,11 @@ window.KG_DATA = {
       "type": "Disease",
       "name": "气道异物",
       "summary": "气道异物多见于 3 岁以下儿童，常有呛咳史；可表现为突发咳嗽、喘息、单侧呼吸音减弱，属急症。",
+      "aliases": [
+        "气道异物",
+        "foreign body aspiration",
+        "支气管异物"
+      ],
       "attrs": [
         {
           "k": "英文",
@@ -7994,30 +11403,108 @@ window.KG_DATA = {
         {
           "k": "定位",
           "v": "突发呛咳 × 单侧喘鸣 × 支气管镜"
-        },
-        {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
         }
       ]
     },
     {
       "id": "FOREIGN_BODY_DEF",
       "type": "Definition",
-      "name": "定义与临床特征",
-      "summary": "异物进入喉、气管或支气管造成部分或完全阻塞。",
+      "name": "定义与高危年龄",
+      "summary": "异物进入喉、气管或支气管造成部分或完全阻塞；3 岁以下最常见，属危及生命的急症。",
       "attrs": [
         {
-          "k": "定义",
-          "v": "异物进入喉、气管或支气管造成部分或完全阻塞。"
+          "k": "年龄",
+          "v": "6 月龄–3 岁最高危。"
         },
         {
-          "k": "临床特征",
-          "v": "突发呛咳、喘息、呼吸困难、单侧呼吸音减弱；完全阻塞可迅速窒息。"
+          "k": "物品",
+          "v": "坚果、瓜子、骨头、小玩具、磁力珠、纽扣电池。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "部位",
+          "v": "喉、气管、左右主支气管。"
+        }
+      ],
+      "details": [
+        {
+          "k": "高危年龄",
+          "v": "异物吸入与吞入最常见于 3 岁以下儿童。",
+          "quote": "Aspiration and ingestion of a foreign body is most frequently seen in children younger than 3 years.",
+          "src": "REF-FOREIGN-BODY2023"
+        },
+        {
+          "k": "急症属性",
+          "v": "气道异物始终是危及生命的急症，需要快速识别和处理。",
+          "quote": "Foreign body aspiration is always a life-threatening, urgent state demanding quick recognition and treatment to avoid potentially lethal complications.",
+          "src": "REF-FOREIGN-BODY2023"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_CAUSE",
+      "type": "Cause",
+      "name": "高危因素",
+      "summary": "幼儿用口探索、咀嚼不充分、进食时哭闹/跑跳；成人喂食坚果/瓜子等高风险食物。",
+      "attrs": [
+        {
+          "k": "年龄",
+          "v": "3 岁以下口含物品探索。"
+        },
+        {
+          "k": "进食",
+          "v": "边吃边玩、哭闹、跑跳。"
+        },
+        {
+          "k": "食物",
+          "v": "花生、瓜子、坚果、果冻、带骨鱼/鸡。"
+        },
+        {
+          "k": "物品",
+          "v": "小零件、磁力珠、纽扣电池。"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "突发呛咳、喘息、呼吸困难、单侧呼吸音减弱；完全阻塞可迅速窒息。",
+      "attrs": [
+        {
+          "k": "呛咳",
+          "v": "进食/玩耍时突发剧烈咳嗽。"
+        },
+        {
+          "k": "呼吸",
+          "v": "喘息、吸气性喉鸣、呼吸困难。"
+        },
+        {
+          "k": "完全阻塞",
+          "v": "不能说话/咳嗽、发绀、意识丧失。"
+        },
+        {
+          "k": "延迟",
+          "v": "反复肺炎、肺不张、同一部位感染。"
+        }
+      ],
+      "details": [
+        {
+          "k": "症状谱",
+          "v": "症状可从咳嗽、喘鸣、呼吸困难、发绀到呼吸停止，取决于梗阻部位。",
+          "quote": "Symptoms of aspiration can range from coughing, stridor, dyspnea, cyanosis, whizzing to respiratory arrest, depending on the part of airway that is obstructed.",
+          "src": "REF-FOREIGN-BODY2023"
+        },
+        {
+          "k": "完全阻塞",
+          "v": "完全气道阻塞表现为突发呼吸窘迫、不能说话或咳嗽。",
+          "quote": "Complete airway obstruction can be recognized as the onset of sudden respiratory distress associated with inability to speak or cough",
+          "src": "REF-FOREIGN-BODY2023"
+        },
+        {
+          "k": "支气管异物",
+          "v": "支气管异物症状可很轻，常表现为单侧喘鸣和呼吸音减低。",
+          "quote": "Bronchial foreign bodies may produce minimal symptoms; unilateral whizzing and decreasing breath sound unilaterally are usually seen",
+          "src": "REF-FOREIGN-BODY2023"
         }
       ]
     },
@@ -8025,31 +11512,201 @@ window.KG_DATA = {
       "id": "FOREIGN_BODY_EXAM",
       "type": "Exam",
       "name": "诊断与评估",
-      "summary": "详细询问呛咳史、体格检查、胸部影像；必要时急诊支气管镜。",
+      "summary": "详细询问呛咳史、体格检查、胸片/透视；胸片可正常，不能排除异物；必要时支气管镜。",
       "attrs": [
         {
-          "k": "评估",
-          "v": "详细询问呛咳史、体格检查、胸部影像；必要时急诊支气管镜。"
+          "k": "病史",
+          "v": "呛咳史、进食/玩耍场景、异物种类。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "体检",
+          "v": "单侧喘鸣/呼吸音减低、三凹征、发绀。"
+        },
+        {
+          "k": "影像",
+          "v": "胸片/透视；CT 按需；不因胸片正常排除。"
+        },
+        {
+          "k": "镜检",
+          "v": "疑似即支气管镜，兼具诊断和治疗。"
+        }
+      ],
+      "details": [
+        {
+          "k": "胸片",
+          "v": "胸片是首选影像，可帮助确认但不能排除异物。",
+          "quote": "the first diagnostic procedure is chest radiography which can help confirm the diagnosis but not rule it out as a possibility.",
+          "src": "REF-FOREIGN-BODY2023"
+        },
+        {
+          "k": "正常胸片",
+          "v": "约 50% 气管异物、25% 支气管异物胸片可正常。",
+          "quote": "scans are normal in about 50% of tracheal inhalation cases, and in 25% of bronchial inhalation",
+          "src": "REF-FOREIGN-BODY2023"
         }
       ]
     },
     {
-      "id": "FOREIGN_BODY_MGMT",
-      "type": "Treatment",
-      "name": "处理与护理",
-      "summary": "保持气道、避免盲目抠挖；尽快支气管镜取出；窒息时按急救流程处理。",
+      "id": "FOREIGN_BODY_NA",
+      "type": "NursingAssessment",
+      "name": "气道与呼吸评估",
+      "summary": "立即评估气道是否完全阻塞、呼吸做功、血氧和意识；详细记录呛咳史和异物信息。",
       "attrs": [
         {
-          "k": "处理",
-          "v": "保持气道、避免盲目抠挖；尽快支气管镜取出；窒息时按急救流程处理。"
+          "k": "气道",
+          "v": "能否说话/咳嗽、有无吸气性喉鸣。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "呼吸",
+          "v": "频率、三凹征、发绀、SpO₂。"
+        },
+        {
+          "k": "意识",
+          "v": "烦躁、嗜睡、意识丧失。"
+        },
+        {
+          "k": "病史",
+          "v": "异物种类、时间、进食情况。"
+        }
+      ],
+      "details": [
+        {
+          "k": "识别",
+          "v": "基层人员应识别异物吸入导致的呼吸衰竭征象并给予初始处理。",
+          "quote": "Primary care providers should be trained to recognize signs and symptoms of respiratory failure caused by foreign body aspiration, and to give proper initial care",
+          "src": "REF-FOREIGN-BODY2023"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_NM",
+      "type": "NursingMeasure",
+      "name": "急救配合与术前护理",
+      "summary": "完全阻塞按儿科基础生命支持流程；不完全阻塞保持安静、氧疗、禁食，准备支气管镜。",
+      "attrs": [
+        {
+          "k": "完全阻塞",
+          "v": "1 岁以上海姆立克/腹部冲击；婴儿拍背压胸。"
+        },
+        {
+          "k": "不完全阻塞",
+          "v": "不要盲目抠挖，保持安静、氧疗。"
+        },
+        {
+          "k": "禁食",
+          "v": "按急诊手术准备，记录最后进食时间。"
+        },
+        {
+          "k": "配合",
+          "v": "安抚家长，准备支气管镜/麻醉。"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_TX",
+      "type": "Treatment",
+      "name": "支气管镜取出",
+      "summary": "疑似或确诊气道异物均应支气管镜；高度怀疑用硬质支气管镜；无法取出时手术。",
+      "attrs": [
+        {
+          "k": "硬镜",
+          "v": "高度怀疑/复杂异物首选，全身麻醉。"
+        },
+        {
+          "k": "软镜",
+          "v": "部分病例诊断/取出，按条件。"
+        },
+        {
+          "k": "手术",
+          "v": "内镜失败/穿孔/大出血时开胸。"
+        },
+        {
+          "k": "术后",
+          "v": "观察气道水肿、感染、气胸。"
+        }
+      ],
+      "details": [
+        {
+          "k": "镜检",
+          "v": "指南建议任何疑似或确诊气道异物均行支气管镜。",
+          "quote": "Guidelines recommend performing bronchoscopy in any suspected or confirmed foreign body aspiration",
+          "src": "REF-FOREIGN-BODY2023"
+        },
+        {
+          "k": "手术边界",
+          "v": "支气管镜无法取出者需气管切开或开胸/肺切除，开胸率低于 1%–2.5%。",
+          "quote": "Foreign bodies that cannot be removed by bronchoscopy require tracheostomy or open thoracotomy and bronchotomy or lung resection. Thoracotomy has been reported to be necessary in less than 1% to 2.5% of cases",
+          "src": "REF-FOREIGN-BODY2023"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_C",
+      "type": "Complication",
+      "name": "并发症",
+      "summary": "肺炎、肺不张、肺脓肿、气胸、窒息；延迟诊断增加并发症风险。",
+      "attrs": [
+        {
+          "k": "肺",
+          "v": "肺炎、肺不张、肺脓肿。"
+        },
+        {
+          "k": "胸膜",
+          "v": "气胸、纵隔气肿。"
+        },
+        {
+          "k": "气道",
+          "v": "喉水肿、支气管痉挛、窒息。"
+        },
+        {
+          "k": "远期",
+          "v": "反复感染、支气管扩张。"
+        }
+      ],
+      "details": [
+        {
+          "k": "延迟诊断",
+          "v": "约 15% 延迟诊断者发生肺炎、肺不张和脓肿等并发症。",
+          "quote": "in 15% of aspirated foreign bodies that were diagnosed later on, develop complications such as pneumonia, atelectasis and abscesses",
+          "src": "REF-FOREIGN-BODY2023"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_PR",
+      "type": "Prevention",
+      "name": "预防与宣教",
+      "summary": "3 岁以下避免坚果/瓜子/果冻、小零件、磁力珠和纽扣电池；进食时不跑跳/哭闹；家长学习急救。",
+      "attrs": [
+        {
+          "k": "食物",
+          "v": "坚果、瓜子、果冻、带骨肉；切小块。"
+        },
+        {
+          "k": "物品",
+          "v": "小零件、磁力珠、纽扣电池远离幼儿。"
+        },
+        {
+          "k": "进食",
+          "v": "坐定进食，不跑跳/哭闹/逗笑。"
+        },
+        {
+          "k": "急救",
+          "v": "家长/教师学习儿科基础生命支持。"
+        }
+      ],
+      "details": [
+        {
+          "k": "预防优先",
+          "v": "预防异物吸入和吞入仍是最好的治疗。",
+          "quote": "prevention of foreign body aspiration and ingestion is still the best therapy.",
+          "src": "REF-FOREIGN-BODY2023"
+        },
+        {
+          "k": "高风险食物",
+          "v": "3 岁以下不应食用爆米花、花生、坚果、生果蔬等高风险食物。",
+          "quote": "children below three years of age should not consume high-risk food such as popcorn, peanuts or other nuts, raw fruits and vegetables",
+          "src": "REF-FOREIGN-BODY2023"
         }
       ]
     },
@@ -8058,6 +11715,11 @@ window.KG_DATA = {
       "type": "Disease",
       "name": "百日咳",
       "summary": "百日咳由百日咳鲍特菌引起，表现为阵发性痉挛性咳嗽、鸡鸣样回声和咳后呕吐；婴儿可表现呼吸暂停。",
+      "aliases": [
+        "百日咳",
+        "pertussis",
+        "whooping cough"
+      ],
       "attrs": [
         {
           "k": "英文",
@@ -8066,30 +11728,116 @@ window.KG_DATA = {
         {
           "k": "定位",
           "v": "阵发性痉挛性咳嗽 × 鸡鸣样回声 × 大环内酯类"
-        },
-        {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
         }
       ]
     },
     {
       "id": "PERTUSSIS_DEF",
       "type": "Definition",
-      "name": "定义与临床特征",
-      "summary": "百日咳鲍特菌引起的急性呼吸道传染病。",
+      "name": "定义与病程",
+      "summary": "百日咳鲍特菌引起的高传染性呼吸道感染，典型病程分卡他期、痉咳期和恢复期，持续约 6–12 周。",
       "attrs": [
         {
+          "k": "病原",
+          "v": "百日咳鲍特菌。"
+        },
+        {
+          "k": "传染",
+          "v": "飞沫传播，卡他期传染性最强。"
+        },
+        {
+          "k": "病程",
+          "v": "约 6–12 周，咳嗽可持续更久。"
+        }
+      ],
+      "details": [
+        {
           "k": "定义",
-          "v": "百日咳鲍特菌引起的急性呼吸道传染病。"
+          "v": "百日咳是百日咳鲍特菌引起的高传染性呼吸道疾病。",
+          "quote": "Pertussis, also known as whooping cough, is a highly transmissible respiratory disease caused by Bordetella pertussis (B. pertussis).",
+          "src": "REF-PERTUSSIS2024"
         },
         {
-          "k": "临床特征",
-          "v": "阵发性痉挛性咳嗽、鸡鸣样回声、咳后呕吐；婴儿可呼吸暂停、发绀。"
+          "k": "三期",
+          "v": "典型病程分卡他期（1–2 周）、痉咳期（2–6 周）和恢复期。",
+          "quote": "The typical disease progresses through three distinct clinical stages: the catarrhal phase (1–2 weeks), the paroxysmal phase (2–6 weeks), and the convalescent phase.",
+          "src": "REF-PERTUSSIS2024"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_PATH",
+      "type": "Pathogen",
+      "name": "病原与流行病学",
+      "summary": "百日咳鲍特菌；近年国内外报告增加，学龄儿童/成人成为婴儿感染的重要传染源，国内大环内酯耐药常见。",
+      "attrs": [
+        {
+          "k": "病原",
+          "v": "百日咳鲍特菌。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "传染源",
+          "v": "学龄儿童/成人轻症/无症状者。"
+        },
+        {
+          "k": "高危",
+          "v": "≤3 月龄、未接种、早产/低体重。"
+        },
+        {
+          "k": "耐药",
+          "v": "国内 ERBP 常见，影响经验治疗。"
+        }
+      ],
+      "details": [
+        {
+          "k": "耐药",
+          "v": "国内婴儿百日咳报告增加，致病株对大环内酯类耐药常见。",
+          "quote": "近十年来,国内婴儿百日咳报告病例数明显上升,且致病株对大环内酯类药物耐药常见",
+          "src": "REF-CAP2024"
+        },
+        {
+          "k": "年龄变化",
+          "v": "疾病负担从婴儿向学龄儿童和成人转移，后者成为婴儿的主要传染源。",
+          "quote": "The burden of pertussis has also changed from infants to school children and adults, and these age groups have consequently become the main source of infection for vulnerable population including infants and newborns.",
+          "src": "REF-PERTUSSIS2024"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "阵发性痉挛性咳嗽、鸡鸣样回声、咳后呕吐；婴儿可仅表现为呼吸暂停、发绀、心动过缓。",
+      "attrs": [
+        {
+          "k": "咳嗽",
+          "v": "阵发、成串、夜间加重，咳后呕吐。"
+        },
+        {
+          "k": "回声",
+          "v": "吸气末鸡鸣样 whoop。"
+        },
+        {
+          "k": "婴儿",
+          "v": "呼吸暂停、发绀、喂养困难。"
+        },
+        {
+          "k": "并发症",
+          "v": "肺炎、气胸、脑病、肺动脉高压。"
+        }
+      ],
+      "details": [
+        {
+          "k": "痉咳期",
+          "v": "痉咳期表现为成串、剧烈咳嗽，吸气末出现高调鸡鸣样回声。",
+          "quote": "During the paroxysmal phase, individuals typically experience prolonged, repeated, or violent coughing episodes characterized by a high-pitched \"whoop\" sound as they finally inhale at the end of a coughing fit.",
+          "src": "REF-PERTUSSIS2024"
+        },
+        {
+          "k": "婴儿",
+          "v": "婴儿反复呼吸暂停、 choking、发绀或心动过缓需警惕。",
+          "quote": "Infants experiencing recurrent episodes of apnea, choking, cyanosis, or bradycardia, unexplained by any other reasons.",
+          "src": "REF-PERTUSSIS2024"
         }
       ]
     },
@@ -8097,31 +11845,233 @@ window.KG_DATA = {
       "id": "PERTUSSIS_EXAM",
       "type": "Exam",
       "name": "诊断与评估",
-      "summary": "病原学核酸检测/培养、血常规；结合流行病学史和临床。",
+      "summary": "鼻咽拭子 qPCR/培养、PT-IgG 抗体、血常规；白细胞和淋巴细胞明显升高支持诊断。",
       "attrs": [
         {
-          "k": "评估",
-          "v": "病原学核酸检测/培养、血常规；结合流行病学史和临床。"
+          "k": "病原",
+          "v": "鼻咽拭子 qPCR/培养；早期阳性率高。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "血清",
+          "v": "PT-IgG，病程 >1 月/回顾诊断。"
+        },
+        {
+          "k": "血常规",
+          "v": "白细胞/淋巴细胞升高，CRP 多正常。"
+        },
+        {
+          "k": "重症",
+          "v": "血气、胸片、超声/心功能。"
+        }
+      ],
+      "details": [
+        {
+          "k": "qPCR",
+          "v": "荧光定量 PCR 常用于检测百日咳鲍特菌核酸。",
+          "quote": "The fluorescent quantitative polymerase chain reaction (qPCR) method is frequently used to detect nucleic acids in B. pertussis in clinical settings.",
+          "src": "REF-PERTUSSIS2024"
+        },
+        {
+          "k": "培养",
+          "v": "鼻咽拭子培养可分离百日咳鲍特菌。",
+          "quote": "B. pertussis can be isolated from respiratory excretions, usually nasopharyngeal swabs, through culture techniques.",
+          "src": "REF-PERTUSSIS2024"
+        },
+        {
+          "k": "血常规",
+          "v": "卡他期末/痉咳期白细胞常 20–50×10⁹/L，以淋巴细胞为主。",
+          "quote": "Peripheral blood white blood cell (WBC) count increased markedly, usually 20–50 × 109/L, at the end of the catarrhal period and during the spasmodic paroxysmal coughing phase.",
+          "src": "REF-PERTUSSIS2024"
         }
       ]
     },
     {
-      "id": "PERTUSSIS_MGMT",
-      "type": "Treatment",
-      "name": "处理与护理",
-      "summary": "大环内酯类抗菌治疗；支持治疗、氧疗和隔离；按免疫规划接种疫苗。",
+      "id": "PERTUSSIS_NA",
+      "type": "NursingAssessment",
+      "name": "痉咳、氧合与高危评估",
+      "summary": "监测痉咳频率/发绀/呼吸暂停、血氧、喂养和体重；识别≤3 月龄、未接种、早产等重症高危。",
       "attrs": [
         {
-          "k": "处理",
-          "v": "大环内酯类抗菌治疗；支持治疗、氧疗和隔离；按免疫规划接种疫苗。"
+          "k": "呼吸",
+          "v": "痉咳、发绀、呼吸暂停、SpO₂。"
         },
         {
-          "k": "证据状态",
-          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+          "k": "喂养",
+          "v": "咳后呕吐、奶量、体重。"
+        },
+        {
+          "k": "高危",
+          "v": "年龄、免疫史、早产、心肺基础病。"
+        },
+        {
+          "k": "并发症",
+          "v": "发热、肺部体征、意识、循环。"
+        }
+      ],
+      "details": [
+        {
+          "k": "重症高危",
+          "v": "重症高危包括 ≤3 月龄、未接种/未完成基础免疫、早产/低出生体重、先心病、白细胞>20×10⁹/L、呼吸暂停/发绀、混合感染。",
+          "quote": "The high-risk cases for severe pertussis in children include the following: (1) infants aged three months or younger; (2) absence of vaccination or incomplete primary immunization with pertussis-containing vaccines; (3) premature birth, newborns with low birth weight, or those with an Apgar score below 8; (4) presence of underlying conditions, including severe congenital heart disease; (5) peripheral blood leukocyte count exceeding 20 × 109/L and lymphocyte count exceeding 10 × 109/L; (6) manifestation of apnea or cyanosis following the onset of symptoms; and (7) coexistence of mixed infection or concurrent pneumonia.",
+          "src": "REF-PERTUSSIS2024"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_NM",
+      "type": "NursingMeasure",
+      "name": "隔离、氧疗与喂养护理",
+      "summary": "呼吸道隔离至有效抗菌 5 天或痉咳 21 天；低氧及时氧疗；婴儿可鼻饲防误吸，痉咳时侧卧/头偏。",
+      "attrs": [
+        {
+          "k": "隔离",
+          "v": "呼吸道隔离，戴口罩，通风。"
+        },
+        {
+          "k": "痉咳",
+          "v": "侧卧/头偏，清理口鼻分泌物，防误吸。"
+        },
+        {
+          "k": "氧疗",
+          "v": "低氧给氧，监测 SpO₂。"
+        },
+        {
+          "k": "喂养",
+          "v": "少量多次；呛咳明显鼻饲，记录体重。"
+        }
+      ],
+      "details": [
+        {
+          "k": "隔离",
+          "v": "确诊百日咳应严格呼吸道隔离，防止传播。",
+          "quote": "Patients diagnosed with pertussis should be strictly isolated in compliance with respiratory infectious disease protocols to prevent the spread of the disease.",
+          "src": "REF-PERTUSSIS2024"
+        },
+        {
+          "k": "氧疗",
+          "v": "低氧应及时氧疗，保证氧合。",
+          "quote": "In cases with hypoxia, oxygen therapy should be promptly administered to ensure adequate oxygenation.",
+          "src": "REF-PERTUSSIS2024"
+        },
+        {
+          "k": "鼻饲",
+          "v": "婴儿可鼻饲以防止误吸和吸入性肺炎。",
+          "quote": "Nasal feeding may be employed to prevent aspiration and minimize the risk of aspiration pneumonia in infants.",
+          "src": "REF-PERTUSSIS2024"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_TX",
+      "type": "Treatment",
+      "name": "抗菌治疗与重症支持",
+      "summary": "敏感株可用大环内酯；>2 月龄国内首选口服 TMP-SMX；<2 月龄/重症/磺胺过敏用哌拉西林或头孢哌酮舒巴坦。",
+      "attrs": [
+        {
+          "k": "TMP-SMX",
+          "v": ">2 月龄，14 d；监测肾损伤/皮疹/G-6-PD。"
+        },
+        {
+          "k": "大环内酯",
+          "v": "敏感株；阿奇霉素/红霉素/克拉霉素。"
+        },
+        {
+          "k": "重症",
+          "v": "哌拉西林/头孢哌酮舒巴坦；氧疗/机械通气。"
+        },
+        {
+          "k": "支持",
+          "v": "营养、补液、吸痰、ECMO 按需。"
+        }
+      ],
+      "details": [
+        {
+          "k": "首选",
+          "v": "红霉素敏感株可用大环内酯；>2 月龄口服 TMP-SMX 为初始选择。",
+          "quote": "Macrolides can still be used to treat confirmed erythromycin-sensitive B. pertussis (ESBP) infections, whereas oral trimethoprim–sulfamethoxazole therapy is the initial treatment option for children older than two months.",
+          "src": "REF-PERTUSSIS2024"
+        },
+        {
+          "k": "婴儿/重症",
+          "v": "<2 月龄、重症或磺胺过敏者静脉用哌拉西林或头孢哌酮舒巴坦。",
+          "quote": "For infants younger than two months, severe patients, or those exhibiting a high degree of sulfonamide allergy, intravenous administration of piperacillin or cefoperazone–sulbactam is advised.",
+          "src": "REF-PERTUSSIS2024"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_C",
+      "type": "Complication",
+      "name": "并发症",
+      "summary": "肺炎最常见；婴儿可呼吸暂停、窒息、肺不张、气胸、肺动脉高压、脑病甚至死亡。",
+      "attrs": [
+        {
+          "k": "肺",
+          "v": "肺炎、肺不张、气胸。"
+        },
+        {
+          "k": "婴儿",
+          "v": "呼吸暂停、窒息、喂养困难。"
+        },
+        {
+          "k": "重症",
+          "v": "肺动脉高压、呼吸衰竭、脑病。"
+        },
+        {
+          "k": "死亡",
+          "v": "小婴儿高风险，需早期识别。"
+        }
+      ],
+      "details": [
+        {
+          "k": "肺炎",
+          "v": "肺炎是最常见并发症，尤其 <6 月龄婴儿。",
+          "quote": "Pneumonia is the most prevalent complication and is often triggered by various bacteria",
+          "src": "REF-PERTUSSIS2024"
+        },
+        {
+          "k": "其他",
+          "v": "可发生肺不张、气胸、纵隔/皮下气肿；重症可脑病、肺动脉高压、呼吸衰竭。",
+          "quote": "In some children, it may lead to the development of atelectasis, pneumothorax, mediastinal emphysema, subcutaneous emphysema",
+          "src": "REF-PERTUSSIS2024"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_PR",
+      "type": "Prevention",
+      "name": "预防与随访",
+      "summary": "按免疫规划接种 DTaP（3、4、5、18 月龄）；高危接触者药物预防；孕妇/家庭成员加强接种。",
+      "attrs": [
+        {
+          "k": "儿童",
+          "v": "3/4/5/18 月龄 DTaP，按免疫规划。"
+        },
+        {
+          "k": "家庭",
+          "v": "孕妇/照护者加强接种，减少婴儿暴露。"
+        },
+        {
+          "k": "暴露后",
+          "v": "高危接触者按医嘱药物预防。"
+        },
+        {
+          "k": "隔离",
+          "v": "有效抗菌 5 d 或痉咳 21 d 后评估。"
+        }
+      ],
+      "details": [
+        {
+          "k": "DTaP",
+          "v": "国内程序为 3、4、5、18 月龄共 4 剂 DTaP。",
+          "quote": "According to the national immunization schedule, children are required to receive four doses of the DTaP vaccine at 3, 4, 5, and 18 months of age.",
+          "src": "REF-PERTUSSIS2024"
+        },
+        {
+          "k": "加强",
+          "v": "疫苗保护力逐年下降，流行区建议对易感者加强接种。",
+          "quote": "booster vaccination with the pertussis vaccine is suggested to strengthen immunity for all vulnerable individuals in areas where pertussis is epidemic.",
+          "src": "REF-PERTUSSIS2024"
         }
       ]
     }
@@ -9695,15 +13645,51 @@ window.KG_DATA = {
     },
     {
       "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_CAUSE",
+      "type": "CAUSED_BY",
+      "label": "病因"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
       "target": "LARYNGOMALACIA_EXAM",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
     {
       "source": "D_LARYNGOMALACIA",
-      "target": "LARYNGOMALACIA_MGMT",
+      "target": "LARYNGOMALACIA_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_TX",
       "type": "TREATED_BY",
       "label": "治疗"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
     },
     {
       "source": "D_VIRAL_PN",
@@ -9713,15 +13699,51 @@ window.KG_DATA = {
     },
     {
       "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_PATH",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_VIRAL_PN",
       "target": "VIRAL_PN_EXAM",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
     {
       "source": "D_VIRAL_PN",
-      "target": "VIRAL_PN_MGMT",
+      "target": "VIRAL_PN_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_TX",
       "type": "TREATED_BY",
       "label": "治疗"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
     },
     {
       "source": "D_BACTERIAL_PN",
@@ -9731,15 +13753,51 @@ window.KG_DATA = {
     },
     {
       "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_PATH",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
       "target": "BACTERIAL_PN_EXAM",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
     {
       "source": "D_BACTERIAL_PN",
-      "target": "BACTERIAL_PN_MGMT",
+      "target": "BACTERIAL_PN_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_TX",
       "type": "TREATED_BY",
       "label": "治疗"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
     },
     {
       "source": "D_ATYPICAL_PN",
@@ -9749,15 +13807,51 @@ window.KG_DATA = {
     },
     {
       "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_PATH",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
       "target": "ATYPICAL_PN_EXAM",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
     {
       "source": "D_ATYPICAL_PN",
-      "target": "ATYPICAL_PN_MGMT",
+      "target": "ATYPICAL_PN_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_TX",
       "type": "TREATED_BY",
       "label": "治疗"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
     },
     {
       "source": "D_FUNGAL_PN",
@@ -9767,15 +13861,51 @@ window.KG_DATA = {
     },
     {
       "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_PATH",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_FUNGAL_PN",
       "target": "FUNGAL_PN_EXAM",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
     {
       "source": "D_FUNGAL_PN",
-      "target": "FUNGAL_PN_MGMT",
+      "target": "FUNGAL_PN_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_TX",
       "type": "TREATED_BY",
       "label": "治疗"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
     },
     {
       "source": "D_TB",
@@ -9785,15 +13915,51 @@ window.KG_DATA = {
     },
     {
       "source": "D_TB",
+      "target": "TB_PATH",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_TB",
+      "target": "TB_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_TB",
       "target": "TB_EXAM",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
     {
       "source": "D_TB",
-      "target": "TB_MGMT",
+      "target": "TB_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_TB",
+      "target": "TB_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_TB",
+      "target": "TB_TX",
       "type": "TREATED_BY",
       "label": "治疗"
+    },
+    {
+      "source": "D_TB",
+      "target": "TB_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_TB",
+      "target": "TB_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
     },
     {
       "source": "D_LUNG_ABSCESS",
@@ -9803,15 +13969,51 @@ window.KG_DATA = {
     },
     {
       "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_PATH",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
       "target": "LUNG_ABSCESS_EXAM",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
     {
       "source": "D_LUNG_ABSCESS",
-      "target": "LUNG_ABSCESS_MGMT",
+      "target": "LUNG_ABSCESS_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_TX",
       "type": "TREATED_BY",
       "label": "治疗"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
     },
     {
       "source": "D_PNEUMOTHORAX",
@@ -9821,15 +14023,51 @@ window.KG_DATA = {
     },
     {
       "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_CAUSE",
+      "type": "CAUSED_BY",
+      "label": "病因"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
       "target": "PNEUMOTHORAX_EXAM",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
     {
       "source": "D_PNEUMOTHORAX",
-      "target": "PNEUMOTHORAX_MGMT",
+      "target": "PNEUMOTHORAX_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_TX",
       "type": "TREATED_BY",
       "label": "治疗"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
     },
     {
       "source": "D_BRONCHIECTASIS",
@@ -9839,15 +14077,51 @@ window.KG_DATA = {
     },
     {
       "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_CAUSE",
+      "type": "CAUSED_BY",
+      "label": "病因"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
       "target": "BRONCHIECTASIS_EXAM",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
     {
       "source": "D_BRONCHIECTASIS",
-      "target": "BRONCHIECTASIS_MGMT",
+      "target": "BRONCHIECTASIS_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_TX",
       "type": "TREATED_BY",
       "label": "治疗"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
     },
     {
       "source": "D_PBB",
@@ -9857,15 +14131,51 @@ window.KG_DATA = {
     },
     {
       "source": "D_PBB",
+      "target": "PBB_PATH",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_PBB",
+      "target": "PBB_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_PBB",
       "target": "PBB_EXAM",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
     {
       "source": "D_PBB",
-      "target": "PBB_MGMT",
+      "target": "PBB_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_PBB",
+      "target": "PBB_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_PBB",
+      "target": "PBB_TX",
       "type": "TREATED_BY",
       "label": "治疗"
+    },
+    {
+      "source": "D_PBB",
+      "target": "PBB_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_PBB",
+      "target": "PBB_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
     },
     {
       "source": "D_FOREIGN_BODY",
@@ -9875,15 +14185,51 @@ window.KG_DATA = {
     },
     {
       "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_CAUSE",
+      "type": "CAUSED_BY",
+      "label": "病因"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
       "target": "FOREIGN_BODY_EXAM",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
     {
       "source": "D_FOREIGN_BODY",
-      "target": "FOREIGN_BODY_MGMT",
+      "target": "FOREIGN_BODY_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_TX",
       "type": "TREATED_BY",
       "label": "治疗"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
     },
     {
       "source": "D_PERTUSSIS",
@@ -9893,15 +14239,51 @@ window.KG_DATA = {
     },
     {
       "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_PATH",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_PERTUSSIS",
       "target": "PERTUSSIS_EXAM",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
     {
       "source": "D_PERTUSSIS",
-      "target": "PERTUSSIS_MGMT",
+      "target": "PERTUSSIS_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_TX",
       "type": "TREATED_BY",
       "label": "治疗"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
     },
     {
       "source": "D_CAP",
@@ -11232,6 +15614,630 @@ window.KG_DATA = {
     {
       "source": "SDB_C_COGNITIVE",
       "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGOMALACIA_DEF",
+      "target": "REF-LARYNGO2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGOMALACIA_CAUSE",
+      "target": "REF-LARYNGO2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGOMALACIA_S",
+      "target": "REF-LARYNGO2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGOMALACIA_EXAM",
+      "target": "REF-LARYNGO2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGOMALACIA_NA",
+      "target": "REF-LARYNGO2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGOMALACIA_NM",
+      "target": "REF-LARYNGO2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGOMALACIA_TX",
+      "target": "REF-LARYNGO2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGOMALACIA_C",
+      "target": "REF-LARYNGO2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGOMALACIA_PR",
+      "target": "REF-LARYNGO2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "VIRAL_PN_DEF",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "VIRAL_PN_PATH",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "VIRAL_PN_S",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "VIRAL_PN_EXAM",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "VIRAL_PN_NA",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "VIRAL_PN_NM",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "VIRAL_PN_TX",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "VIRAL_PN_C",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "VIRAL_PN_PR",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BACTERIAL_PN_DEF",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BACTERIAL_PN_PATH",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BACTERIAL_PN_S",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BACTERIAL_PN_EXAM",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BACTERIAL_PN_NA",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BACTERIAL_PN_NM",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BACTERIAL_PN_TX",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BACTERIAL_PN_C",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BACTERIAL_PN_PR",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ATYPICAL_PN_DEF",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ATYPICAL_PN_PATH",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ATYPICAL_PN_S",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ATYPICAL_PN_EXAM",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ATYPICAL_PN_NA",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ATYPICAL_PN_NM",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ATYPICAL_PN_TX",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ATYPICAL_PN_C",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ATYPICAL_PN_PR",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FUNGAL_PN_DEF",
+      "target": "REF-FUNGAL2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FUNGAL_PN_PATH",
+      "target": "REF-FUNGAL2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FUNGAL_PN_S",
+      "target": "REF-FUNGAL2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FUNGAL_PN_EXAM",
+      "target": "REF-FUNGAL2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FUNGAL_PN_NA",
+      "target": "REF-FUNGAL2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FUNGAL_PN_NM",
+      "target": "REF-FUNGAL2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FUNGAL_PN_TX",
+      "target": "REF-FUNGAL2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FUNGAL_PN_C",
+      "target": "REF-FUNGAL2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FUNGAL_PN_PR",
+      "target": "REF-FUNGAL2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "TB_DEF",
+      "target": "REF-TB-WHO2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "TB_PATH",
+      "target": "REF-TB-WHO2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "TB_S",
+      "target": "REF-TB-WHO2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "TB_EXAM",
+      "target": "REF-TB-WHO2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "TB_EXAM",
+      "target": "REF-TB-REVIEW2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "TB_NA",
+      "target": "REF-TB-WHO2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "TB_NM",
+      "target": "REF-TB-WHO2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "TB_TX",
+      "target": "REF-TB-WHO2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "TB_TX",
+      "target": "REF-TB-REVIEW2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "TB_C",
+      "target": "REF-TB-WHO2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "TB_PR",
+      "target": "REF-TB-WHO2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LUNG_ABSCESS_DEF",
+      "target": "REF-LUNG-ABSCESS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LUNG_ABSCESS_PATH",
+      "target": "REF-LUNG-ABSCESS2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LUNG_ABSCESS_S",
+      "target": "REF-LUNG-ABSCESS2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LUNG_ABSCESS_EXAM",
+      "target": "REF-LUNG-ABSCESS2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LUNG_ABSCESS_TX",
+      "target": "REF-LUNG-ABSCESS2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LUNG_ABSCESS_C",
+      "target": "REF-LUNG-ABSCESS2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LUNG_ABSCESS_PR",
+      "target": "REF-LUNG-ABSCESS2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PNEUMOTHORAX_DEF",
+      "target": "REF-PNEUMOTHORAX2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PNEUMOTHORAX_EXAM",
+      "target": "REF-PNEUMOTHORAX2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PNEUMOTHORAX_NA",
+      "target": "REF-PNEUMOTHORAX2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PNEUMOTHORAX_TX",
+      "target": "REF-PNEUMOTHORAX2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PNEUMOTHORAX_C",
+      "target": "REF-PNEUMOTHORAX2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PNEUMOTHORAX_PR",
+      "target": "REF-PNEUMOTHORAX2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRONCHIECTASIS_DEF",
+      "target": "REF-BRONCHIECTASIS-LANCET2018",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRONCHIECTASIS_CAUSE",
+      "target": "REF-BRONCHIECTASIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRONCHIECTASIS_S",
+      "target": "REF-BRONCHIECTASIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRONCHIECTASIS_EXAM",
+      "target": "REF-BRONCHIECTASIS-LANCET2018",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRONCHIECTASIS_NA",
+      "target": "REF-BRONCHIECTASIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRONCHIECTASIS_NM",
+      "target": "REF-BRONCHIECTASIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRONCHIECTASIS_TX",
+      "target": "REF-BRONCHIECTASIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRONCHIECTASIS_C",
+      "target": "REF-BRONCHIECTASIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRONCHIECTASIS_PR",
+      "target": "REF-BRONCHIECTASIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PBB_DEF",
+      "target": "REF-PBB2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PBB_PATH",
+      "target": "REF-PBB2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PBB_S",
+      "target": "REF-PBB2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PBB_EXAM",
+      "target": "REF-PBB2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PBB_EXAM",
+      "target": "REF-PBB2017",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PBB_NM",
+      "target": "REF-PBB2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PBB_TX",
+      "target": "REF-PBB2017",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PBB_C",
+      "target": "REF-PBB2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PBB_PR",
+      "target": "REF-PBB2020",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FOREIGN_BODY_DEF",
+      "target": "REF-FOREIGN-BODY2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FOREIGN_BODY_S",
+      "target": "REF-FOREIGN-BODY2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FOREIGN_BODY_EXAM",
+      "target": "REF-FOREIGN-BODY2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FOREIGN_BODY_NA",
+      "target": "REF-FOREIGN-BODY2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FOREIGN_BODY_TX",
+      "target": "REF-FOREIGN-BODY2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FOREIGN_BODY_C",
+      "target": "REF-FOREIGN-BODY2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "FOREIGN_BODY_PR",
+      "target": "REF-FOREIGN-BODY2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PERTUSSIS_DEF",
+      "target": "REF-PERTUSSIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PERTUSSIS_PATH",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PERTUSSIS_PATH",
+      "target": "REF-PERTUSSIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PERTUSSIS_S",
+      "target": "REF-PERTUSSIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PERTUSSIS_EXAM",
+      "target": "REF-PERTUSSIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PERTUSSIS_NA",
+      "target": "REF-PERTUSSIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PERTUSSIS_NM",
+      "target": "REF-PERTUSSIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PERTUSSIS_TX",
+      "target": "REF-PERTUSSIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PERTUSSIS_C",
+      "target": "REF-PERTUSSIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "PERTUSSIS_PR",
+      "target": "REF-PERTUSSIS2024",
       "type": "SUPPORTED_BY",
       "label": "依据"
     }
