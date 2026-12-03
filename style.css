@@ -752,6 +752,7 @@ body.sheet-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
     box-shadow:0 4px 10px rgba(20,92,82,.18);
   }
   .mobile-bar #catToggle{flex:1.2;color:var(--teal)}
+  .mobile-bar button.active{background:var(--mint);border-color:#bcdccc;color:var(--teal);font-weight:700}
   .mobile-bar #catToggle b{font-weight:700}
   .cat-pop{
     position:fixed;left:10px;right:10px;
@@ -780,7 +781,11 @@ body.sheet-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 /* 底部工具栏与分类弹层仅手机端出现 */
 @media (min-width:801px){ .mobile-bar,.cat-pop{display:none} }
 
-/* 节点详情里的「展开同类节点」主按钮（手机端） */
+.sheet-scroll-hint{
+  font-size:10.5px;color:#8a9d93;text-align:center;padding:5px 0 7px;
+  border-bottom:1px dashed #e3ece7;margin:2px 0 8px;
+}
+/* 节点详情里的「展开同类节点」主按钮（手机端） *//* 节点详情里的「展开同类节点」主按钮（手机端） */
 @media (max-width:1080px){
   .expand-near{
     display:flex;align-items:center;justify-content:center;gap:8px;

@@ -858,6 +858,7 @@
     html += '<span class="node-type" style="background:' + hexA(t.color, .12) + ';color:' + t.color + '"><i style="background:' + t.color + '"></i>' + esc(t.label) + '节点</span>';
     html += '<button class="icon-btn" id="inspectorClose" title="关闭">×</button>';
     html += '</div>';
+    if (sheetMobile()) html += '<div class="sheet-scroll-hint">上下滑动查看完整内容</div>';
     html += '<div class="crumb">知识图谱 / ' + esc(t.label) + ' / <b>' + esc(n.name) + '</b></div>';
     html += '<h2>' + esc(n.name) + '</h2>';
     if (n.aliases && n.aliases.length) {
@@ -1387,6 +1388,7 @@
     });
     updateCatLabel();
     renderCatPop();
+    updateMobileAllButton();
   }
 
   /* ---------- 手机底部：分类弹层 ---------- */
@@ -1417,6 +1419,7 @@
     if (window.innerWidth <= 800) focusMobileFilter();
     updateCatLabel();
     renderCatPop();
+    updateMobileAllButton();
   }
   function renderCatPop() {
     var pop = document.getElementById("catPop");
@@ -1463,6 +1466,20 @@
     });
     document.addEventListener("click", function (ev) {
       if (!ev.target.closest("#catPop") && !ev.target.closest("#catToggle")) closeCatPop();
+    });
+  }
+
+  var mobileAllBtn = document.getElementById("mobileAllNodes");
+  if (mobileAllBtn) {
+    mobileAllBtn.addEventListener("click", function () {
+      var next = !(activeFilter === "ALL" && expandedAll && !egoSet);
+      activeFilter = "ALL";
+      egoSet = null; egoLabel = null;
+      setExpandedAll(next);
+      renderFilters();
+      updateViewAllButton();
+      updateMobileAllButton();
+      highlightSidebar();
     });
   }
 
@@ -1558,6 +1575,14 @@
     b.classList.toggle("active", expandedAll);
   }
 
+  function updateMobileAllButton() {
+    var b = document.getElementById("mobileAllNodes");
+    if (!b) return;
+    var allView = activeFilter === "ALL" && expandedAll && !egoSet;
+    b.textContent = allView ? "核心节点" : "全部节点";
+    b.classList.toggle("active", allView);
+  }
+
   function loadDisease(id) {
     var d = diseaseById(id) || diseaseById("D_CAP");
     if (!d) return;
@@ -1577,6 +1602,7 @@
     activeFilter = "ALL";
     expandedAll = false;
     updateViewAllButton();
+    updateMobileAllButton();
     egoSet = null;
     egoLabel = null;
     currentTab = "overview";
@@ -1713,7 +1739,8 @@
   var modalBody = document.getElementById("modalBody");
 
   function openPathModal() {
-    var html = '<div class="modal-head"><div><h3>学习路径</h3><p>五个阶段只引用图内节点，不复制正文；点任意节点可直接跳到图谱中的对应位置。</p></div><button class="icon-btn" data-close="1">×</button></div>';
+    var stageCount = DATA.paths.length;
+    var html = '<div class="modal-head"><div><h3>学习路径</h3><p>共 ' + stageCount + ' 个阶段，只引用图内节点，不复制正文；点任意节点可直接跳到图谱中的对应位置。</p></div><button class="icon-btn" data-close="1">×</button></div>';
     html += '<div class="path-list">';
     DATA.paths.forEach(function (p) {
       html += '<div class="path-stage"><div class="stage">' + esc(p.stage) + '<small>' + esc(p.note) + '</small></div><div class="path-nodes">';
@@ -1790,6 +1817,7 @@
   }
 
   function showModal(html) {
+    if (sheetMobile()) html = '<div class="sheet-scroll-hint">上下滑动查看完整内容</div>' + html;
     modalBody.innerHTML = html;
     modalMask.classList.add("open");
     if (sheetMobile()) {
@@ -1840,6 +1868,7 @@
     expandedAll = !expandedAll;
     activeFilter = "ALL";
     updateViewAllButton();
+    updateMobileAllButton();
     renderFilters(); updateGraphSelection(); applyFilterLayout(); highlightSidebar();
     if (layoutMobile) setMobileView();
   });

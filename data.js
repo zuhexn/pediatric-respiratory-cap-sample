@@ -6,8 +6,8 @@ window.KG_DATA = {
     "topicKey": "pediatric-respiratory-atlas",
     "topicName": "儿科呼吸循证图谱",
     "subtitle": "疾病 × 护理 × 指南",
-    "generatedAt": "2026-12-02",
-    "version": "v0.3 客户大类版"
+    "generatedAt": "2026-12-03",
+    "version": "v0.3 20 病种版"
   },
   "nodeTypes": [
     {
@@ -166,6 +166,11 @@ window.KG_DATA = {
       "key": "CATEGORY_ITEM",
       "label": "包含",
       "desc": "知识大类 → 具体节点"
+    },
+    {
+      "key": "DEFINED_BY",
+      "label": "定义",
+      "desc": "疾病 → 定义与临床特征"
     }
   ],
   "diseases": [
@@ -310,6 +315,10 @@ window.KG_DATA = {
         "P_CP",
         "P_BP",
         "CAP_C_HIGH_RISK",
+        "CAP_M_MUCOLYTIC",
+        "CAP_M_BRONCHODILATOR",
+        "CAP_M_STEROID",
+        "CAP_M_ANTIHISTAMINE",
         "CAT_CAP_DIAGNOSIS",
         "CAT_CAP_DEF",
         "CAT_CAP_PATHOGEN",
@@ -331,7 +340,8 @@ window.KG_DATA = {
         "REF-IDSA-FIBRIN",
         "REF-IDSA-TUBE",
         "REF-IDSA-US",
-        "REF-NEB2012"
+        "REF-NEB2012",
+        "REF-NICE-NG120"
       ]
     },
     {
@@ -344,9 +354,7 @@ window.KG_DATA = {
         "Pathogen": "URI_P_VIRUS",
         "SymptomSign": "URI_S_FEVER",
         "NursingAssessment": "URI_NA_SYMPTOM",
-        "NursingMeasure": "URI_NM_FEVER",
         "Treatment": "URI_T_SYMPTOM",
-        "Drug": "URI_M_PARA",
         "Prevention": "URI_PR_HYGIENE"
       },
       "path": [
@@ -361,7 +369,7 @@ window.KG_DATA = {
         },
         {
           "stage": "② 理解疾病",
-          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_URI",
             "URI_P_VIRUS",
@@ -375,7 +383,6 @@ window.KG_DATA = {
             "URI_NA_SYMPTOM",
             "URI_NA_COURSE",
             "URI_NM_GENERAL",
-            "URI_NM_FEVER",
             "URI_NM_HYGIENE",
             "URI_NM_NUTRITION",
             "URI_NM_NASAL"
@@ -386,7 +393,6 @@ window.KG_DATA = {
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
             "URI_T_SYMPTOM",
-            "URI_M_PARA",
             "URI_M_IBU"
           ]
         },
@@ -410,10 +416,8 @@ window.KG_DATA = {
         "URI_NA_SYMPTOM",
         "URI_NA_COURSE",
         "URI_NM_GENERAL",
-        "URI_NM_FEVER",
         "URI_NM_HYGIENE",
         "URI_T_SYMPTOM",
-        "URI_M_PARA",
         "URI_M_IBU",
         "URI_NM_NUTRITION",
         "URI_NM_NASAL",
@@ -433,10 +437,7 @@ window.KG_DATA = {
       "core": {
         "Pathogen": "BRON_P_MICROBE",
         "SymptomSign": "BRON_S_COUGH",
-        "NursingAssessment": "BRON_NA_RESP",
         "NursingMeasure": "BRON_NM_NEB",
-        "Treatment": "BRON_T_NEB",
-        "Drug": "BRON_M_AMBROXOL",
         "Prevention": "BRON_PR_HYGIENE"
       },
       "path": [
@@ -451,7 +452,7 @@ window.KG_DATA = {
         },
         {
           "stage": "② 理解疾病",
-          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_BRON",
             "BRON_P_MICROBE"
@@ -461,7 +462,6 @@ window.KG_DATA = {
           "stage": "③ 护理评估与措施",
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
-            "BRON_NA_RESP",
             "BRON_NA_SPUTUM",
             "BRON_NA_COURSE",
             "BRON_NM_NEB",
@@ -471,10 +471,7 @@ window.KG_DATA = {
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
-          "nodes": [
-            "BRON_T_NEB",
-            "BRON_M_AMBROXOL"
-          ]
+          "nodes": []
         },
         {
           "stage": "⑤ 并发症、预防与随访",
@@ -490,13 +487,10 @@ window.KG_DATA = {
         "BRON_S_COUGH",
         "BRON_S_SPUTUM",
         "BRON_S_WHEEZE",
-        "BRON_NA_RESP",
         "BRON_NA_SPUTUM",
         "BRON_NA_COURSE",
         "BRON_NM_NEB",
         "BRON_NM_SELFCARE",
-        "BRON_T_NEB",
-        "BRON_M_AMBROXOL",
         "BRON_PR_HYGIENE",
         "REF-ANTIPY",
         "REF-NEB-STEROID2014",
@@ -534,7 +528,7 @@ window.KG_DATA = {
         },
         {
           "stage": "② 理解疾病",
-          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_BCH",
             "BCH_P_RSV"
@@ -605,7 +599,6 @@ window.KG_DATA = {
         "NursingAssessment": "ASTH_NA_INHALER",
         "NursingMeasure": "ASTH_NM_INHALER",
         "Treatment": "ASTH_T_ICS",
-        "Drug": "ASTH_M_SALBUTAMOL",
         "Complication": "ASTH_C_EXACERBATION"
       },
       "path": [
@@ -621,7 +614,7 @@ window.KG_DATA = {
         },
         {
           "stage": "② 理解疾病",
-          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_ASTHMA",
             "ASTH_C_TRIGGER",
@@ -654,7 +647,6 @@ window.KG_DATA = {
             "ASTH_T_OCS",
             "ASTH_T_O2",
             "ASTH_M_BUDESONIDE",
-            "ASTH_M_SALBUTAMOL",
             "ASTH_M_MONTELUKAST"
           ]
         },
@@ -689,7 +681,6 @@ window.KG_DATA = {
         "ASTH_T_OCS",
         "ASTH_T_O2",
         "ASTH_M_BUDESONIDE",
-        "ASTH_M_SALBUTAMOL",
         "ASTH_T_LTRA",
         "ASTH_M_MONTELUKAST",
         "ASTH_C_EXACERBATION",
@@ -735,7 +726,7 @@ window.KG_DATA = {
         },
         {
           "stage": "② 理解疾病",
-          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_CC",
             "CC_C_UACS",
@@ -823,7 +814,7 @@ window.KG_DATA = {
         },
         {
           "stage": "② 理解疾病",
-          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_BO",
             "BO_P_ADENOVIRUS",
@@ -911,7 +902,7 @@ window.KG_DATA = {
         },
         {
           "stage": "② 理解疾病",
-          "note": "把症状收拢到疾病，再看病因/诱因与关键检查。",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_SDB",
             "SDB_C_UPPER_AIRWAY",
@@ -975,6 +966,438 @@ window.KG_DATA = {
         "SDB_PR_MONITOR",
         "SDB_C_COGNITIVE",
         "REF-BTS-SDB2023"
+      ]
+    },
+    {
+      "id": "D_LARYNGOMALACIA",
+      "name": "喉软化",
+      "en": "Laryngomalacia",
+      "tagline": "先天性喉软骨软化 × 吸气性喉鸣 × 喂养与体位",
+      "summary": "婴幼儿最常见的先天性喉鸣原因；多在出生后数周出现吸气性喉鸣，俯卧或哭闹时加重，多数可自行缓解。",
+      "core": {
+        "Definition": "LARYNGOMALACIA_DEF",
+        "Exam": "LARYNGOMALACIA_EXAM",
+        "Treatment": "LARYNGOMALACIA_MGMT"
+      },
+      "path": [
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_LARYNGOMALACIA",
+            "LARYNGOMALACIA_DEF",
+            "LARYNGOMALACIA_EXAM"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "LARYNGOMALACIA_MGMT"
+          ]
+        }
+      ],
+      "members": [
+        "D_LARYNGOMALACIA",
+        "LARYNGOMALACIA_DEF",
+        "LARYNGOMALACIA_EXAM",
+        "LARYNGOMALACIA_MGMT"
+      ]
+    },
+    {
+      "id": "D_VIRAL_PN",
+      "name": "病毒性肺炎",
+      "en": "Viral pneumonia",
+      "tagline": "病毒病原 × 喘息/咳嗽 × 支持治疗",
+      "summary": "病毒是儿童肺炎的常见病原，年幼儿以 RSV、流感、腺病毒、鼻病毒等为主；以对症支持为主，部分病毒有特异性抗病毒治疗。",
+      "core": {
+        "Definition": "VIRAL_PN_DEF",
+        "Exam": "VIRAL_PN_EXAM",
+        "Treatment": "VIRAL_PN_MGMT"
+      },
+      "path": [
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_VIRAL_PN",
+            "VIRAL_PN_DEF",
+            "VIRAL_PN_EXAM"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "VIRAL_PN_MGMT"
+          ]
+        }
+      ],
+      "members": [
+        "D_VIRAL_PN",
+        "VIRAL_PN_DEF",
+        "VIRAL_PN_EXAM",
+        "VIRAL_PN_MGMT"
+      ]
+    },
+    {
+      "id": "D_BACTERIAL_PN",
+      "name": "细菌性肺炎",
+      "en": "Bacterial pneumonia",
+      "tagline": "细菌病原 × 高热/局灶体征 × 抗菌治疗",
+      "summary": "肺炎链球菌、金黄色葡萄球菌、流感嗜血杆菌等是儿童细菌性肺炎的常见病原；按年龄、病情和耐药风险选择抗菌药物。",
+      "core": {
+        "Definition": "BACTERIAL_PN_DEF",
+        "Exam": "BACTERIAL_PN_EXAM",
+        "Treatment": "BACTERIAL_PN_MGMT"
+      },
+      "path": [
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_BACTERIAL_PN",
+            "BACTERIAL_PN_DEF",
+            "BACTERIAL_PN_EXAM"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "BACTERIAL_PN_MGMT"
+          ]
+        }
+      ],
+      "members": [
+        "D_BACTERIAL_PN",
+        "BACTERIAL_PN_DEF",
+        "BACTERIAL_PN_EXAM",
+        "BACTERIAL_PN_MGMT"
+      ]
+    },
+    {
+      "id": "D_ATYPICAL_PN",
+      "name": "支原体/衣原体肺炎",
+      "en": "Mycoplasma/Chlamydia pneumonia",
+      "tagline": "学龄期 × 干咳突出 × 大环内酯类",
+      "summary": "肺炎支原体和肺炎衣原体是学龄儿童肺炎的重要病原；咳嗽常较突出，肺部体征与影像可不完全平行。",
+      "core": {
+        "Definition": "ATYPICAL_PN_DEF",
+        "Exam": "ATYPICAL_PN_EXAM",
+        "Treatment": "ATYPICAL_PN_MGMT"
+      },
+      "path": [
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_ATYPICAL_PN",
+            "ATYPICAL_PN_DEF",
+            "ATYPICAL_PN_EXAM"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "ATYPICAL_PN_MGMT"
+          ]
+        }
+      ],
+      "members": [
+        "D_ATYPICAL_PN",
+        "ATYPICAL_PN_DEF",
+        "ATYPICAL_PN_EXAM",
+        "ATYPICAL_PN_MGMT"
+      ]
+    },
+    {
+      "id": "D_FUNGAL_PN",
+      "name": "真菌性肺炎",
+      "en": "Fungal pneumonia",
+      "tagline": "免疫受损 × 持续发热 × 影像结节/空洞",
+      "summary": "真菌性肺炎多见于免疫功能受损、长期广谱抗菌药物或留置导管患儿；诊断需结合宿主因素、影像和真菌学证据。",
+      "core": {
+        "Definition": "FUNGAL_PN_DEF",
+        "Exam": "FUNGAL_PN_EXAM",
+        "Treatment": "FUNGAL_PN_MGMT"
+      },
+      "path": [
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_FUNGAL_PN",
+            "FUNGAL_PN_DEF",
+            "FUNGAL_PN_EXAM"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "FUNGAL_PN_MGMT"
+          ]
+        }
+      ],
+      "members": [
+        "D_FUNGAL_PN",
+        "FUNGAL_PN_DEF",
+        "FUNGAL_PN_EXAM",
+        "FUNGAL_PN_MGMT"
+      ]
+    },
+    {
+      "id": "D_TB",
+      "name": "肺结核",
+      "en": "Pulmonary tuberculosis",
+      "tagline": "结核接触史 × 慢性咳嗽/盗汗 × 抗结核治疗",
+      "summary": "儿童肺结核常有结核接触史，表现为慢性咳嗽、发热、盗汗、体重不增；诊断结合免疫学、病原学和影像。",
+      "core": {
+        "Definition": "TB_DEF",
+        "Exam": "TB_EXAM",
+        "Treatment": "TB_MGMT"
+      },
+      "path": [
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_TB",
+            "TB_DEF",
+            "TB_EXAM"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "TB_MGMT"
+          ]
+        }
+      ],
+      "members": [
+        "D_TB",
+        "TB_DEF",
+        "TB_EXAM",
+        "TB_MGMT"
+      ]
+    },
+    {
+      "id": "D_LUNG_ABSCESS",
+      "name": "肺脓肿",
+      "en": "Lung abscess",
+      "tagline": "坏死性感染 × 高热咳嗽 × 影像空洞",
+      "summary": "肺脓肿是肺组织坏死液化形成的空洞性病变，常继发于细菌性肺炎或吸入；需抗菌治疗和必要的引流。",
+      "core": {
+        "Definition": "LUNG_ABSCESS_DEF",
+        "Exam": "LUNG_ABSCESS_EXAM",
+        "Treatment": "LUNG_ABSCESS_MGMT"
+      },
+      "path": [
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_LUNG_ABSCESS",
+            "LUNG_ABSCESS_DEF",
+            "LUNG_ABSCESS_EXAM"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "LUNG_ABSCESS_MGMT"
+          ]
+        }
+      ],
+      "members": [
+        "D_LUNG_ABSCESS",
+        "LUNG_ABSCESS_DEF",
+        "LUNG_ABSCESS_EXAM",
+        "LUNG_ABSCESS_MGMT"
+      ]
+    },
+    {
+      "id": "D_PNEUMOTHORAX",
+      "name": "气胸",
+      "en": "Pneumothorax",
+      "tagline": "突发呼吸困难 × 胸痛 × 影像确认",
+      "summary": "气胸是气体进入胸膜腔导致肺萎陷；儿童可继发于肺炎、哮喘、异物或机械通气，张力性气胸需紧急处理。",
+      "core": {
+        "Definition": "PNEUMOTHORAX_DEF",
+        "Exam": "PNEUMOTHORAX_EXAM",
+        "Treatment": "PNEUMOTHORAX_MGMT"
+      },
+      "path": [
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_PNEUMOTHORAX",
+            "PNEUMOTHORAX_DEF",
+            "PNEUMOTHORAX_EXAM"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "PNEUMOTHORAX_MGMT"
+          ]
+        }
+      ],
+      "members": [
+        "D_PNEUMOTHORAX",
+        "PNEUMOTHORAX_DEF",
+        "PNEUMOTHORAX_EXAM",
+        "PNEUMOTHORAX_MGMT"
+      ]
+    },
+    {
+      "id": "D_BRONCHIECTASIS",
+      "name": "支气管扩张",
+      "en": "Bronchiectasis",
+      "tagline": "慢性湿咳 × 反复感染 × 气道廓清",
+      "summary": "支气管扩张表现为慢性湿咳、反复呼吸道感染和气流受限；诊断依赖 HRCT，治疗核心是气道廓清和感染控制。",
+      "core": {
+        "Definition": "BRONCHIECTASIS_DEF",
+        "Exam": "BRONCHIECTASIS_EXAM",
+        "Treatment": "BRONCHIECTASIS_MGMT"
+      },
+      "path": [
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_BRONCHIECTASIS",
+            "BRONCHIECTASIS_DEF",
+            "BRONCHIECTASIS_EXAM"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "BRONCHIECTASIS_MGMT"
+          ]
+        }
+      ],
+      "members": [
+        "D_BRONCHIECTASIS",
+        "BRONCHIECTASIS_DEF",
+        "BRONCHIECTASIS_EXAM",
+        "BRONCHIECTASIS_MGMT"
+      ]
+    },
+    {
+      "id": "D_PBB",
+      "name": "迁延性细菌性支气管炎",
+      "en": "Protracted bacterial bronchitis",
+      "tagline": ">4 周湿咳 × 抗菌治疗有效 × 避免误诊哮喘",
+      "summary": "迁延性细菌性支气管炎以持续超过 4 周的湿咳为主要表现，常见病原为流感嗜血杆菌、肺炎链球菌等；需与哮喘、支气管扩张鉴别。",
+      "core": {
+        "Definition": "PBB_DEF",
+        "Exam": "PBB_EXAM",
+        "Treatment": "PBB_MGMT"
+      },
+      "path": [
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_PBB",
+            "PBB_DEF",
+            "PBB_EXAM"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "PBB_MGMT"
+          ]
+        }
+      ],
+      "members": [
+        "D_PBB",
+        "PBB_DEF",
+        "PBB_EXAM",
+        "PBB_MGMT"
+      ]
+    },
+    {
+      "id": "D_FOREIGN_BODY",
+      "name": "气道异物",
+      "en": "Airway foreign body",
+      "tagline": "突发呛咳 × 单侧喘鸣 × 支气管镜",
+      "summary": "气道异物多见于 3 岁以下儿童，常有呛咳史；可表现为突发咳嗽、喘息、单侧呼吸音减弱，属急症。",
+      "core": {
+        "Definition": "FOREIGN_BODY_DEF",
+        "Exam": "FOREIGN_BODY_EXAM",
+        "Treatment": "FOREIGN_BODY_MGMT"
+      },
+      "path": [
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_FOREIGN_BODY",
+            "FOREIGN_BODY_DEF",
+            "FOREIGN_BODY_EXAM"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "FOREIGN_BODY_MGMT"
+          ]
+        }
+      ],
+      "members": [
+        "D_FOREIGN_BODY",
+        "FOREIGN_BODY_DEF",
+        "FOREIGN_BODY_EXAM",
+        "FOREIGN_BODY_MGMT"
+      ]
+    },
+    {
+      "id": "D_PERTUSSIS",
+      "name": "百日咳",
+      "en": "Pertussis",
+      "tagline": "阵发性痉挛性咳嗽 × 鸡鸣样回声 × 大环内酯类",
+      "summary": "百日咳由百日咳鲍特菌引起，表现为阵发性痉挛性咳嗽、鸡鸣样回声和咳后呕吐；婴儿可表现呼吸暂停。",
+      "core": {
+        "Definition": "PERTUSSIS_DEF",
+        "Exam": "PERTUSSIS_EXAM",
+        "Treatment": "PERTUSSIS_MGMT"
+      },
+      "path": [
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_PERTUSSIS",
+            "PERTUSSIS_DEF",
+            "PERTUSSIS_EXAM"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "PERTUSSIS_MGMT"
+          ]
+        }
+      ],
+      "members": [
+        "D_PERTUSSIS",
+        "PERTUSSIS_DEF",
+        "PERTUSSIS_EXAM",
+        "PERTUSSIS_MGMT"
       ]
     }
   ],
@@ -2283,6 +2706,13 @@ window.KG_DATA = {
           "page": 5
         },
         {
+          "k": "评估字段",
+          "v": "病情评估包括一般反应、拒食或脱水征、意识障碍、呼吸频率、发绀、呼吸困难、氧饱和度、肺浸润范围、胸腔积液、肺外并发症。",
+          "quote": "评估项目 一般反应 拒食或脱水征 意识障碍 呼吸频率 发绀 呼吸困难 氧饱和度 肺浸润范围 胸腔积液 肺外并发症",
+          "src": "REF-CAP2024",
+          "page": 6
+        },
+        {
           "k": "ICU 指征",
           "v": "吸入氧浓度≥0.60 且 SaO2≤0.92，或休克/意识障碍等，满足任一项应考虑重症监护。",
           "quote": "入住重症监护病房的指征（≥1项）：（1）吸入氧浓度≥0.60，SaO2≤0.92（海平面）或0.90（高原）；（2）休克和（或）意识障碍",
@@ -2592,6 +3022,79 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "CAP_M_MUCOLYTIC",
+      "type": "Drug",
+      "name": "止咳化痰药",
+      "summary": "咳嗽咯痰可酌情祛痰；儿童不常规使用镇咳药，痰多时更应避免盲目镇咳。",
+      "details": [
+        {
+          "k": "祛痰治疗",
+          "v": "发热、咳嗽咯痰患儿可酌情给予退热、祛痰治疗。",
+          "quote": "对于发热、咳嗽咯痰患儿，可酌情给予退热、祛痰治疗",
+          "src": "REF-CAP2024",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "CAP_M_BRONCHODILATOR",
+      "type": "Drug",
+      "name": "止咳平喘药",
+      "summary": "喘息时推荐雾化吸入沙丁胺醇或特布他林联合异丙托溴铵。",
+      "details": [
+        {
+          "k": "喘息雾化",
+          "v": "喘息时推荐雾化吸入沙丁胺醇或特布他林联合异丙托溴铵（B）。",
+          "quote": "喘息时推荐雾化吸入沙丁胺醇或特布他林联合异丙托溴铵（B）",
+          "src": "REF-CAP2024",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "id": "CAP_M_STEROID",
+      "type": "Drug",
+      "name": "糖皮质激素",
+      "summary": "不推荐常规使用；喘憋明显、中毒症状明显的重症肺炎、大量胸腔渗出等可酌情短疗程使用。",
+      "details": [
+        {
+          "k": "不推荐常规",
+          "v": "不推荐常规使用糖皮质激素。",
+          "quote": "不推荐常规使用糖皮质激素",
+          "src": "REF-CAP2024",
+          "page": 7
+        },
+        {
+          "k": "短疗程指征",
+          "v": "喘憋明显伴分泌物增多、中毒症状明显的重症肺炎、胸腔短期大量渗出、高热持续不退伴过强炎性反应可酌情短疗程（3~5 d）使用。",
+          "quote": "下列情况可酌情短疗程（3~5 d）使用：喘憋明显伴呼吸道分泌物增多者；中毒症状明显的重症肺炎，如合并中毒性脑病、休克、脓毒症者、急性呼吸窘迫综合征者；胸腔短期有大量渗出者；肺炎高热持续不退伴过强炎性反应者",
+          "src": "REF-CAP2024",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "CAP_M_ANTIHISTAMINE",
+      "type": "Drug",
+      "name": "抗组胺药",
+      "summary": "不作为肺炎常规用药；合并过敏性鼻炎/哮喘时按相应疾病处理，急性咳嗽不推荐用抗组胺药缓解。",
+      "attrs": [
+        {
+          "k": "使用边界",
+          "v": "CAP 2024 未推荐常规使用；仅在合并过敏性疾病时按相应指南处理。"
+        }
+      ],
+      "details": [
+        {
+          "k": "急性咳嗽不推荐",
+          "v": "抗组胺药、减充血剂和含可待因的镇咳药对咳嗽症状无帮助。",
+          "quote": "antihistamines, decongestants and codeine-containing cough medicines do not help cough symptoms",
+          "src": "REF-NICE-NG120",
+          "page": 9
+        }
+      ]
+    },
+    {
       "id": "CAT_CAP_DIAGNOSIS",
       "type": "Category",
       "name": "诊断",
@@ -2698,6 +3201,10 @@ window.KG_DATA = {
           "v": "对乙酰氨基酚或布洛芬退热。"
         },
         {
+          "k": "扩展",
+          "v": "止咳化痰、平喘、糖皮质激素、抗组胺药按指征使用。"
+        },
+        {
           "k": "注意",
           "v": "喹诺酮类 <18 岁避免；四环素类 <8 岁慎用；重症静脉给药。"
         }
@@ -2742,6 +3249,10 @@ window.KG_DATA = {
         {
           "k": "住院指征",
           "v": "重症肺炎、存在危险因素的轻症肺炎、家庭不能提供观察监护。"
+        },
+        {
+          "k": "评估字段",
+          "v": "意识反应/意识障碍、发热时间、进食/脱水、呼吸频率、发绀、呼吸困难、血氧饱和度、肺部浸润范围、胸腔积液、并发症。"
         },
         {
           "k": "监测",
@@ -3537,6 +4048,16 @@ window.KG_DATA = {
         "普通感冒",
         "acute URI"
       ],
+      "attrs": [
+        {
+          "k": "临床类型",
+          "v": "普通感冒、急性咽炎、扁桃体炎、喉炎。"
+        },
+        {
+          "k": "分层提示",
+          "v": "按主要受累部位和体征区分；扁桃体炎需注意链球菌感染与并发症。"
+        }
+      ],
       "details": [
         {
           "k": "常见病原",
@@ -3788,35 +4309,6 @@ window.KG_DATA = {
       ]
     },
     {
-      "id": "URI_NM_FEVER",
-      "type": "NursingMeasure",
-      "name": "发热护理",
-      "summary": "按体重给药、避免多种退热药叠加，观察精神反应与补水情况。",
-      "details": [
-        {
-          "k": "给药原则",
-          "v": "避免同时服用多种解热镇痛药，可按年龄体重计算药量。",
-          "quote": "应避免同时服用多种解热镇痛药，可采用交替给药的方式退热，增加退热疗效",
-          "src": "REF-ANTIPY",
-          "page": 5
-        },
-        {
-          "k": "疗程限制",
-          "v": "退热药避免长期应用，疗程不应超过 1 周。",
-          "quote": "小儿应避免长期应用此类药物，疗程不应> 1周",
-          "src": "REF-ANTIPY",
-          "page": 4
-        },
-        {
-          "k": "复方感冒药叠加",
-          "v": "含退热成分的复方感冒制剂与退热药联用可致超量。",
-          "quote": "含退热成分的复方感冒制剂与退热药联用",
-          "src": "REF-URI2013",
-          "page": 2
-        }
-      ]
-    },
-    {
       "id": "URI_NM_HYGIENE",
       "type": "NursingMeasure",
       "name": "手卫生与呼吸道隔离",
@@ -3864,28 +4356,6 @@ window.KG_DATA = {
           "quote": "普通感冒具有一定自限性，症状较轻无需药物治疗，症状明显影响日常生活则需服药，以对症治疗为主",
           "src": "REF-URI2013",
           "page": 2
-        }
-      ]
-    },
-    {
-      "id": "URI_M_PARA",
-      "type": "Drug",
-      "name": "对乙酰氨基酚",
-      "summary": "儿童常用退热药；常规口服 10–15 mg/kg，每 4–6 小时 1 次，疗程不超过 5 天。",
-      "details": [
-        {
-          "k": "常规剂量",
-          "v": "口服每次 10–15 mg/kg，每 4–6 小时 1 次；3–12 岁每 24 小时不超过 5 次，疗程不超过 5 天。",
-          "quote": "儿童常规剂量：口服给药，每次10～15 mg/kg，或每日1.5 g/m2，每4～6 h 1次。3～12 岁小儿每24 h 不超过5 次，疗程不超过5 d。",
-          "src": "REF-ANTIPY",
-          "page": 4
-        },
-        {
-          "k": "避免叠加",
-          "v": "应避免同时服用多种解热镇痛药。",
-          "quote": "应避免同时服用多种解热镇痛药",
-          "src": "REF-ANTIPY",
-          "page": 5
         }
       ]
     },
@@ -4144,28 +4614,6 @@ window.KG_DATA = {
       ]
     },
     {
-      "id": "BRON_NA_RESP",
-      "type": "NursingAssessment",
-      "name": "咳嗽与痰液评估",
-      "summary": "先区分咳嗽性质与痰的性状，再选择祛痰药，避免盲目镇咳。",
-      "details": [
-        {
-          "k": "评估先行",
-          "v": "宜先查明咳嗽、咳痰原因，区别咳嗽性质和痰的性状，有针对性地选择祛痰药。",
-          "quote": "宜先查明咳嗽、咳痰的原因，区别咳嗽性质和痰的性状，有针对性地选择祛痰药",
-          "src": "REF-ANTIPY",
-          "page": 2
-        },
-        {
-          "k": "镇咳边界",
-          "v": "儿童一般应少用镇咳药，多痰或肺淤血时禁用。",
-          "quote": "儿童一般应少用镇咳药",
-          "src": "REF-ANTIPY",
-          "page": 3
-        }
-      ]
-    },
-    {
       "id": "BRON_NA_SPUTUM",
       "type": "NursingAssessment",
       "name": "痰液性状与排痰能力",
@@ -4190,7 +4638,7 @@ window.KG_DATA = {
     {
       "id": "BRON_NA_COURSE",
       "type": "NursingAssessment",
-      "name": "咳嗽病程与就医信号",
+      "name": "病程与就医信号",
       "summary": "急性咳嗽通常持续 3–4 周；护理评估要交代自然病程，并识别症状迅速加重、迁延不愈或全身状况恶化等就医信号。",
       "details": [
         {
@@ -4212,7 +4660,7 @@ window.KG_DATA = {
     {
       "id": "BRON_NM_NEB",
       "type": "NursingMeasure",
-      "name": "雾化吸入护理",
+      "name": "雾化吸入",
       "summary": "雾化前评估、体位与装置选择，雾化后拍背排痰并观察反应。",
       "details": [
         {
@@ -4285,57 +4733,6 @@ window.KG_DATA = {
           "quote": "antihistamines, decongestants and codeine-containing cough medicines do not help cough symptoms",
           "src": "REF-NICE-NG120",
           "page": 9
-        }
-      ]
-    },
-    {
-      "id": "BRON_T_NEB",
-      "type": "Treatment",
-      "name": "雾化吸入治疗",
-      "summary": "部分国内共识用于痰液黏稠的辅助排痰；NICE NG120 不推荐对急性咳嗽常规使用支气管舒张剂/激素/祛痰药，需按病情与本地实践选择。",
-      "details": [
-        {
-          "k": "适应证",
-          "v": "雾化吸入袪痰药物有利于痰液排出。",
-          "quote": "雾化吸入袪痰药物有利于痰液排出",
-          "src": "REF-NEB2012",
-          "page": 2
-        },
-        {
-          "k": "不推荐常规使用",
-          "v": "NICE 不推荐对急性咳嗽常规使用支气管舒张剂、激素或祛痰药，除非合并哮喘等气道疾病。",
-          "quote": "Do not offer the following treatments to people for an acute cough",
-          "src": "REF-NICE-NG120",
-          "page": 6
-        }
-      ]
-    },
-    {
-      "id": "BRON_M_AMBROXOL",
-      "type": "Drug",
-      "name": "氨溴索",
-      "summary": "国内共识用于痰液黏稠；NICE NG120 不推荐常规使用黏液溶解剂，需结合病情与本地实践。",
-      "details": [
-        {
-          "k": "作用",
-          "v": "氨溴索可稀释痰液并促进排痰。",
-          "quote": "可使痰中的黏多糖纤维断裂从而稀释痰液，并通过抑制糖蛋白合成而降低痰黏度",
-          "src": "REF-ANTIPY",
-          "page": 2
-        },
-        {
-          "k": "药物相互作用",
-          "v": "氨溴索可提高阿莫西林、红霉素等在肺部的分布浓度。",
-          "quote": "氨溴索可增强阿莫西林及阿莫西林克拉维酸、红霉素等药物在肺部的分布浓度",
-          "src": "REF-ANTIPY",
-          "page": 2
-        },
-        {
-          "k": "NICE 观点",
-          "v": "NICE 不推荐常规使用黏液溶解剂治疗急性咳嗽。",
-          "quote": "Do not offer a mucolytic (for example acetylcysteine or carbocisteine) to treat an acute cough associated with an upper respiratory tract infection or acute bronchitis.",
-          "src": "REF-NICE-NG120",
-          "page": 6
         }
       ]
     },
@@ -5311,28 +5708,6 @@ window.KG_DATA = {
           "quote": "可用0.5 ~ 1 mg/d 作为起始治疗剂量",
           "src": "REF-NEB-STEROID2014",
           "page": 6
-        }
-      ]
-    },
-    {
-      "id": "ASTH_M_SALBUTAMOL",
-      "type": "Drug",
-      "name": "沙丁胺醇",
-      "summary": "速效 β2 受体激动剂，5 分钟内起效，维持 4–6 小时，是急性发作首选。",
-      "details": [
-        {
-          "k": "起效与地位",
-          "v": "沙丁胺醇 5 分钟内起效，维持 4–6 小时，是哮喘/喘息急性发作首选。",
-          "quote": "沙丁胺醇松弛气道平滑肌作用强，通常在5 min内起效，疗效可维持4 ~ 6 h，是哮喘/喘息急性发作的首选药物",
-          "src": "REF-NEB2012",
-          "page": 1
-        },
-        {
-          "k": "雾化剂量",
-          "v": "每次沙丁胺醇 2.5–5 mg 或特布他林 5–10 mg。",
-          "quote": "每次沙丁胺醇2.5～5mg或特布他林5～10mg",
-          "src": "REF-ASTHMA-SEVERE2004",
-          "page": 2
         }
       ]
     },
@@ -6885,6 +7260,870 @@ window.KG_DATA = {
           "page": 13
         }
       ]
+    },
+    {
+      "id": "D_LARYNGOMALACIA",
+      "type": "Disease",
+      "name": "喉软化",
+      "summary": "婴幼儿最常见的先天性喉鸣原因；多在出生后数周出现吸气性喉鸣，俯卧或哭闹时加重，多数可自行缓解。",
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Laryngomalacia"
+        },
+        {
+          "k": "定位",
+          "v": "先天性喉软骨软化 × 吸气性喉鸣 × 喂养与体位"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "喉部软骨支撑不足导致吸气时声门上结构塌陷，产生吸气性喉鸣。",
+      "attrs": [
+        {
+          "k": "定义",
+          "v": "喉部软骨支撑不足导致吸气时声门上结构塌陷，产生吸气性喉鸣。"
+        },
+        {
+          "k": "临床特征",
+          "v": "吸气性喉鸣、喂养困难、体重增长慢；严重时呼吸困难、发绀。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "以病史和体格检查为主；必要时纤维喉镜确认声门上塌陷。",
+      "attrs": [
+        {
+          "k": "评估",
+          "v": "以病史和体格检查为主；必要时纤维喉镜确认声门上塌陷。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_MGMT",
+      "type": "Treatment",
+      "name": "处理与护理",
+      "summary": "轻症体位与喂养管理，监测体重和呼吸；重症或生长受阻时转耳鼻喉评估手术。",
+      "attrs": [
+        {
+          "k": "处理",
+          "v": "轻症体位与喂养管理，监测体重和呼吸；重症或生长受阻时转耳鼻喉评估手术。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "D_VIRAL_PN",
+      "type": "Disease",
+      "name": "病毒性肺炎",
+      "summary": "病毒是儿童肺炎的常见病原，年幼儿以 RSV、流感、腺病毒、鼻病毒等为主；以对症支持为主，部分病毒有特异性抗病毒治疗。",
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Viral pneumonia"
+        },
+        {
+          "k": "定位",
+          "v": "病毒病原 × 喘息/咳嗽 × 支持治疗"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "病毒侵犯肺实质/肺间质引起的肺炎，常见于婴幼儿。",
+      "attrs": [
+        {
+          "k": "定义",
+          "v": "病毒侵犯肺实质/肺间质引起的肺炎，常见于婴幼儿。"
+        },
+        {
+          "k": "临床特征",
+          "v": "发热、咳嗽、呼吸增快、喘息；重症可有呼吸困难和低氧。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "血常规、CRP、病原学检测、胸部影像；按病情评估严重度。",
+      "attrs": [
+        {
+          "k": "评估",
+          "v": "血常规、CRP、病原学检测、胸部影像；按病情评估严重度。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_MGMT",
+      "type": "Treatment",
+      "name": "处理与护理",
+      "summary": "氧疗、补液、退热等支持治疗；流感等按指征抗病毒；不常规使用抗菌药物。",
+      "attrs": [
+        {
+          "k": "处理",
+          "v": "氧疗、补液、退热等支持治疗；流感等按指征抗病毒；不常规使用抗菌药物。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "D_BACTERIAL_PN",
+      "type": "Disease",
+      "name": "细菌性肺炎",
+      "summary": "肺炎链球菌、金黄色葡萄球菌、流感嗜血杆菌等是儿童细菌性肺炎的常见病原；按年龄、病情和耐药风险选择抗菌药物。",
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Bacterial pneumonia"
+        },
+        {
+          "k": "定位",
+          "v": "细菌病原 × 高热/局灶体征 × 抗菌治疗"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "细菌感染引起的肺实质炎症，可伴胸腔积液、脓胸等并发症。",
+      "attrs": [
+        {
+          "k": "定义",
+          "v": "细菌感染引起的肺实质炎症，可伴胸腔积液、脓胸等并发症。"
+        },
+        {
+          "k": "临床特征",
+          "v": "高热、咳嗽、呼吸增快、胸壁凹陷、局灶湿啰音；重症可出现中毒症状。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "血常规、CRP、血培养/病原学、胸部影像；评估住院与重症指征。",
+      "attrs": [
+        {
+          "k": "评估",
+          "v": "血常规、CRP、血培养/病原学、胸部影像；评估住院与重症指征。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_MGMT",
+      "type": "Treatment",
+      "name": "处理与护理",
+      "summary": "按指南经验性抗菌治疗，必要时调整；氧疗、补液、退热和并发症处理。",
+      "attrs": [
+        {
+          "k": "处理",
+          "v": "按指南经验性抗菌治疗，必要时调整；氧疗、补液、退热和并发症处理。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "D_ATYPICAL_PN",
+      "type": "Disease",
+      "name": "支原体/衣原体肺炎",
+      "summary": "肺炎支原体和肺炎衣原体是学龄儿童肺炎的重要病原；咳嗽常较突出，肺部体征与影像可不完全平行。",
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Mycoplasma/Chlamydia pneumonia"
+        },
+        {
+          "k": "定位",
+          "v": "学龄期 × 干咳突出 × 大环内酯类"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "由肺炎支原体或肺炎衣原体引起的非典型肺炎。",
+      "attrs": [
+        {
+          "k": "定义",
+          "v": "由肺炎支原体或肺炎衣原体引起的非典型肺炎。"
+        },
+        {
+          "k": "临床特征",
+          "v": "发热、阵发性干咳、咽痛、头痛；肺部体征可不明显。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "病原学检测（核酸/抗体）、血常规、胸部影像；注意与其他病原鉴别。",
+      "attrs": [
+        {
+          "k": "评估",
+          "v": "病原学检测（核酸/抗体）、血常规、胸部影像；注意与其他病原鉴别。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_MGMT",
+      "type": "Treatment",
+      "name": "处理与护理",
+      "summary": "大环内酯类为首选；按病情选择口服或静脉，配合对症和护理。",
+      "attrs": [
+        {
+          "k": "处理",
+          "v": "大环内酯类为首选；按病情选择口服或静脉，配合对症和护理。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "D_FUNGAL_PN",
+      "type": "Disease",
+      "name": "真菌性肺炎",
+      "summary": "真菌性肺炎多见于免疫功能受损、长期广谱抗菌药物或留置导管患儿；诊断需结合宿主因素、影像和真菌学证据。",
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Fungal pneumonia"
+        },
+        {
+          "k": "定位",
+          "v": "免疫受损 × 持续发热 × 影像结节/空洞"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "条件致病真菌引起的肺部感染，常见于免疫抑制宿主。",
+      "attrs": [
+        {
+          "k": "定义",
+          "v": "条件致病真菌引起的肺部感染，常见于免疫抑制宿主。"
+        },
+        {
+          "k": "临床特征",
+          "v": "持续发热、咳嗽、呼吸困难；可有结节、空洞或晕征等影像表现。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "真菌学检查、影像学、宿主免疫状态评估；必要时组织病理。",
+      "attrs": [
+        {
+          "k": "评估",
+          "v": "真菌学检查、影像学、宿主免疫状态评估；必要时组织病理。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_MGMT",
+      "type": "Treatment",
+      "name": "处理与护理",
+      "summary": "按真菌类型和病情选择抗真菌治疗；控制基础病、减少不必要的广谱抗菌药物。",
+      "attrs": [
+        {
+          "k": "处理",
+          "v": "按真菌类型和病情选择抗真菌治疗；控制基础病、减少不必要的广谱抗菌药物。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "D_TB",
+      "type": "Disease",
+      "name": "肺结核",
+      "summary": "儿童肺结核常有结核接触史，表现为慢性咳嗽、发热、盗汗、体重不增；诊断结合免疫学、病原学和影像。",
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Pulmonary tuberculosis"
+        },
+        {
+          "k": "定位",
+          "v": "结核接触史 × 慢性咳嗽/盗汗 × 抗结核治疗"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "TB_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "结核分枝杆菌引起的肺部慢性感染。",
+      "attrs": [
+        {
+          "k": "定义",
+          "v": "结核分枝杆菌引起的肺部慢性感染。"
+        },
+        {
+          "k": "临床特征",
+          "v": "慢性咳嗽、低热、盗汗、乏力、体重下降；婴幼儿可表现不典型。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "TB_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "结核菌素试验/IGRA、病原学检测、胸部影像；评估肺外结核。",
+      "attrs": [
+        {
+          "k": "评估",
+          "v": "结核菌素试验/IGRA、病原学检测、胸部影像；评估肺外结核。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "TB_MGMT",
+      "type": "Treatment",
+      "name": "处理与护理",
+      "summary": "规范抗结核联合治疗，遵循早期、联合、适量、规律、全程原则；隔离与随访。",
+      "attrs": [
+        {
+          "k": "处理",
+          "v": "规范抗结核联合治疗，遵循早期、联合、适量、规律、全程原则；隔离与随访。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "D_LUNG_ABSCESS",
+      "type": "Disease",
+      "name": "肺脓肿",
+      "summary": "肺脓肿是肺组织坏死液化形成的空洞性病变，常继发于细菌性肺炎或吸入；需抗菌治疗和必要的引流。",
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Lung abscess"
+        },
+        {
+          "k": "定位",
+          "v": "坏死性感染 × 高热咳嗽 × 影像空洞"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "肺实质坏死液化并由支气管排出的空洞性感染。",
+      "attrs": [
+        {
+          "k": "定义",
+          "v": "肺实质坏死液化并由支气管排出的空洞性感染。"
+        },
+        {
+          "k": "临床特征",
+          "v": "高热、咳嗽、咳脓痰、胸痛；可有中毒症状和呼吸困难。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "胸部影像（X 线/CT）、血常规/CRP、病原学；评估脓腔和并发症。",
+      "attrs": [
+        {
+          "k": "评估",
+          "v": "胸部影像（X 线/CT）、血常规/CRP、病原学；评估脓腔和并发症。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_MGMT",
+      "type": "Treatment",
+      "name": "处理与护理",
+      "summary": "足量抗菌治疗，必要时经皮或外科引流；营养支持与气道管理。",
+      "attrs": [
+        {
+          "k": "处理",
+          "v": "足量抗菌治疗，必要时经皮或外科引流；营养支持与气道管理。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "D_PNEUMOTHORAX",
+      "type": "Disease",
+      "name": "气胸",
+      "summary": "气胸是气体进入胸膜腔导致肺萎陷；儿童可继发于肺炎、哮喘、异物或机械通气，张力性气胸需紧急处理。",
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Pneumothorax"
+        },
+        {
+          "k": "定位",
+          "v": "突发呼吸困难 × 胸痛 × 影像确认"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "胸膜腔内积气使肺组织部分或完全萎陷。",
+      "attrs": [
+        {
+          "k": "定义",
+          "v": "胸膜腔内积气使肺组织部分或完全萎陷。"
+        },
+        {
+          "k": "临床特征",
+          "v": "突发胸痛、呼吸困难、患侧呼吸音减弱；张力性气胸可有循环不稳。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "胸部 X 线/床旁超声确认；评估生命体征和张力性气胸。",
+      "attrs": [
+        {
+          "k": "评估",
+          "v": "胸部 X 线/床旁超声确认；评估生命体征和张力性气胸。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_MGMT",
+      "type": "Treatment",
+      "name": "处理与护理",
+      "summary": "少量可观察吸氧；中大量或张力性气胸需穿刺减压/胸腔闭式引流。",
+      "attrs": [
+        {
+          "k": "处理",
+          "v": "少量可观察吸氧；中大量或张力性气胸需穿刺减压/胸腔闭式引流。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "D_BRONCHIECTASIS",
+      "type": "Disease",
+      "name": "支气管扩张",
+      "summary": "支气管扩张表现为慢性湿咳、反复呼吸道感染和气流受限；诊断依赖 HRCT，治疗核心是气道廓清和感染控制。",
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Bronchiectasis"
+        },
+        {
+          "k": "定位",
+          "v": "慢性湿咳 × 反复感染 × 气道廓清"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "支气管壁慢性炎症和破坏导致不可逆扩张。",
+      "attrs": [
+        {
+          "k": "定义",
+          "v": "支气管壁慢性炎症和破坏导致不可逆扩张。"
+        },
+        {
+          "k": "临床特征",
+          "v": "慢性湿咳、大量脓痰、反复感染、运动不耐受；可有杵状指。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "HRCT 是确诊依据；肺功能、痰培养、免疫学评估。",
+      "attrs": [
+        {
+          "k": "评估",
+          "v": "HRCT 是确诊依据；肺功能、痰培养、免疫学评估。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_MGMT",
+      "type": "Treatment",
+      "name": "处理与护理",
+      "summary": "气道廓清、祛痰、按指征抗感染；治疗基础病，定期随访。",
+      "attrs": [
+        {
+          "k": "处理",
+          "v": "气道廓清、祛痰、按指征抗感染；治疗基础病，定期随访。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "D_PBB",
+      "type": "Disease",
+      "name": "迁延性细菌性支气管炎",
+      "summary": "迁延性细菌性支气管炎以持续超过 4 周的湿咳为主要表现，常见病原为流感嗜血杆菌、肺炎链球菌等；需与哮喘、支气管扩张鉴别。",
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Protracted bacterial bronchitis"
+        },
+        {
+          "k": "定位",
+          "v": ">4 周湿咳 × 抗菌治疗有效 × 避免误诊哮喘"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "PBB_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "持续 >4 周的慢性湿咳，抗菌治疗后可缓解的临床综合征。",
+      "attrs": [
+        {
+          "k": "定义",
+          "v": "持续 >4 周的慢性湿咳，抗菌治疗后可缓解的临床综合征。"
+        },
+        {
+          "k": "临床特征",
+          "v": "持续湿咳、咳痰，通常无高热；反复发作可影响睡眠和活动。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "PBB_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "临床诊断为主，结合病史、体检和必要时影像/病原学；排除其他慢性咳嗽病因。",
+      "attrs": [
+        {
+          "k": "评估",
+          "v": "临床诊断为主，结合病史、体检和必要时影像/病原学；排除其他慢性咳嗽病因。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "PBB_MGMT",
+      "type": "Treatment",
+      "name": "处理与护理",
+      "summary": "按指征选择抗菌药物（常用阿莫西林克拉维酸），配合气道廓清；反复发作需进一步评估。",
+      "attrs": [
+        {
+          "k": "处理",
+          "v": "按指征选择抗菌药物（常用阿莫西林克拉维酸），配合气道廓清；反复发作需进一步评估。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "D_FOREIGN_BODY",
+      "type": "Disease",
+      "name": "气道异物",
+      "summary": "气道异物多见于 3 岁以下儿童，常有呛咳史；可表现为突发咳嗽、喘息、单侧呼吸音减弱，属急症。",
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Airway foreign body"
+        },
+        {
+          "k": "定位",
+          "v": "突发呛咳 × 单侧喘鸣 × 支气管镜"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "异物进入喉、气管或支气管造成部分或完全阻塞。",
+      "attrs": [
+        {
+          "k": "定义",
+          "v": "异物进入喉、气管或支气管造成部分或完全阻塞。"
+        },
+        {
+          "k": "临床特征",
+          "v": "突发呛咳、喘息、呼吸困难、单侧呼吸音减弱；完全阻塞可迅速窒息。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "详细询问呛咳史、体格检查、胸部影像；必要时急诊支气管镜。",
+      "attrs": [
+        {
+          "k": "评估",
+          "v": "详细询问呛咳史、体格检查、胸部影像；必要时急诊支气管镜。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_MGMT",
+      "type": "Treatment",
+      "name": "处理与护理",
+      "summary": "保持气道、避免盲目抠挖；尽快支气管镜取出；窒息时按急救流程处理。",
+      "attrs": [
+        {
+          "k": "处理",
+          "v": "保持气道、避免盲目抠挖；尽快支气管镜取出；窒息时按急救流程处理。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "D_PERTUSSIS",
+      "type": "Disease",
+      "name": "百日咳",
+      "summary": "百日咳由百日咳鲍特菌引起，表现为阵发性痉挛性咳嗽、鸡鸣样回声和咳后呕吐；婴儿可表现呼吸暂停。",
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Pertussis"
+        },
+        {
+          "k": "定位",
+          "v": "阵发性痉挛性咳嗽 × 鸡鸣样回声 × 大环内酯类"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "百日咳鲍特菌引起的急性呼吸道传染病。",
+      "attrs": [
+        {
+          "k": "定义",
+          "v": "百日咳鲍特菌引起的急性呼吸道传染病。"
+        },
+        {
+          "k": "临床特征",
+          "v": "阵发性痉挛性咳嗽、鸡鸣样回声、咳后呕吐；婴儿可呼吸暂停、发绀。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "病原学核酸检测/培养、血常规；结合流行病学史和临床。",
+      "attrs": [
+        {
+          "k": "评估",
+          "v": "病原学核酸检测/培养、血常规；结合流行病学史和临床。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_MGMT",
+      "type": "Treatment",
+      "name": "处理与护理",
+      "summary": "大环内酯类抗菌治疗；支持治疗、氧疗和隔离；按免疫规划接种疫苗。",
+      "attrs": [
+        {
+          "k": "处理",
+          "v": "大环内酯类抗菌治疗；支持治疗、氧疗和隔离；按免疫规划接种疫苗。"
+        },
+        {
+          "k": "证据状态",
+          "v": "结构框架；指南/教材原文待补，未作为临床决策依据。"
+        }
+      ]
     }
   ],
   "edges": [
@@ -7537,6 +8776,30 @@ window.KG_DATA = {
       "label": "包含"
     },
     {
+      "source": "CAT_CAP_DRUG",
+      "target": "CAP_M_MUCOLYTIC",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DRUG",
+      "target": "CAP_M_BRONCHODILATOR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DRUG",
+      "target": "CAP_M_STEROID",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DRUG",
+      "target": "CAP_M_ANTIHISTAMINE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
       "source": "D_CAP",
       "target": "CAT_CAP_NURSING",
       "type": "HAS_CATEGORY",
@@ -7742,12 +9005,6 @@ window.KG_DATA = {
     },
     {
       "source": "D_URI",
-      "target": "URI_NM_FEVER",
-      "type": "NURSED_BY",
-      "label": "护理"
-    },
-    {
-      "source": "D_URI",
       "target": "URI_NM_HYGIENE",
       "type": "NURSED_BY",
       "label": "护理"
@@ -7784,12 +9041,6 @@ window.KG_DATA = {
     },
     {
       "source": "URI_T_SYMPTOM",
-      "target": "URI_M_PARA",
-      "type": "USES",
-      "label": "使用"
-    },
-    {
-      "source": "URI_T_SYMPTOM",
       "target": "URI_M_IBU",
       "type": "USES",
       "label": "使用"
@@ -7820,12 +9071,6 @@ window.KG_DATA = {
     },
     {
       "source": "D_BRON",
-      "target": "BRON_NA_RESP",
-      "type": "ASSESSED_BY",
-      "label": "评估"
-    },
-    {
-      "source": "D_BRON",
       "target": "BRON_NA_COURSE",
       "type": "ASSESSED_BY",
       "label": "评估"
@@ -7850,21 +9095,9 @@ window.KG_DATA = {
     },
     {
       "source": "D_BRON",
-      "target": "BRON_T_NEB",
-      "type": "TREATED_BY",
-      "label": "治疗"
-    },
-    {
-      "source": "D_BRON",
       "target": "BRON_PR_HYGIENE",
       "type": "PREVENTED_BY",
       "label": "预防"
-    },
-    {
-      "source": "BRON_T_NEB",
-      "target": "BRON_M_AMBROXOL",
-      "type": "USES",
-      "label": "使用"
     },
     {
       "source": "D_BCH",
@@ -8121,12 +9354,6 @@ window.KG_DATA = {
     {
       "source": "ASTH_T_ICS",
       "target": "ASTH_M_BUDESONIDE",
-      "type": "USES",
-      "label": "使用"
-    },
-    {
-      "source": "ASTH_T_SABA",
-      "target": "ASTH_M_SALBUTAMOL",
       "type": "USES",
       "label": "使用"
     },
@@ -8461,6 +9688,222 @@ window.KG_DATA = {
       "label": "预防"
     },
     {
+      "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_MGMT",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_MGMT",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_MGMT",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_MGMT",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_MGMT",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_TB",
+      "target": "TB_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_TB",
+      "target": "TB_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_TB",
+      "target": "TB_MGMT",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_MGMT",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_MGMT",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_MGMT",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_PBB",
+      "target": "PBB_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_PBB",
+      "target": "PBB_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_PBB",
+      "target": "PBB_MGMT",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_MGMT",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_MGMT",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
       "source": "D_CAP",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
@@ -8695,6 +10138,30 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "CAP_M_MUCOLYTIC",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CAP_M_BRONCHODILATOR",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CAP_M_STEROID",
+      "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CAP_M_ANTIHISTAMINE",
+      "target": "REF-NICE-NG120",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "CAP_DEFINITION",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
@@ -8791,18 +10258,6 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
-      "source": "URI_NM_FEVER",
-      "target": "REF-ANTIPY",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "URI_NM_FEVER",
-      "target": "REF-URI2013",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
       "source": "URI_NM_HYGIENE",
       "target": "REF-RRTI2008",
       "type": "SUPPORTED_BY",
@@ -8823,12 +10278,6 @@ window.KG_DATA = {
     {
       "source": "URI_T_SYMPTOM",
       "target": "REF-URI2013",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "URI_M_PARA",
-      "target": "REF-ANTIPY",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -8929,12 +10378,6 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
-      "source": "BRON_NA_RESP",
-      "target": "REF-ANTIPY",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
       "source": "BRON_NA_SPUTUM",
       "target": "REF-NEB2012",
       "type": "SUPPORTED_BY",
@@ -8960,30 +10403,6 @@ window.KG_DATA = {
     },
     {
       "source": "BRON_NM_SELFCARE",
-      "target": "REF-NICE-NG120",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "BRON_T_NEB",
-      "target": "REF-NEB2012",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "BRON_T_NEB",
-      "target": "REF-NICE-NG120",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "BRON_M_AMBROXOL",
-      "target": "REF-ANTIPY",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "BRON_M_AMBROXOL",
       "target": "REF-NICE-NG120",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -9357,18 +10776,6 @@ window.KG_DATA = {
     {
       "source": "ASTH_M_BUDESONIDE",
       "target": "REF-NEB-STEROID2014",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "ASTH_M_SALBUTAMOL",
-      "target": "REF-NEB2012",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "ASTH_M_SALBUTAMOL",
-      "target": "REF-ASTHMA-SEVERE2004",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
