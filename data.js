@@ -1210,6 +1210,7 @@ window.KG_DATA = {
         "LARYNGITIS_NA2",
         "LARYNGITIS_NM2",
         "LARYNGITIS_TX2",
+        "REF-CROUP-COCHRANE2023",
         "REF-CROUP2014",
         "REF-CROUP2018",
         "REF-CROUP2026"
@@ -1798,6 +1799,7 @@ window.KG_DATA = {
         "BRONCHIECTASIS_NM2",
         "BRONCHIECTASIS_TX2",
         "REF-BRONCHIECTASIS-LANCET2018",
+        "REF-BRONCHIECTASIS2021",
         "REF-BRONCHIECTASIS2024"
       ]
     },
@@ -9594,6 +9596,12 @@ window.KG_DATA = {
           "v": "标准单次口服地塞米松 0.6 mg/kg，最大 12 mg。",
           "quote": "A single oral dose of dexamethasone (0.6 mg/kg, maximum 12 mg) is standard.",
           "src": "REF-CROUP2026"
+        },
+        {
+          "k": "激素证据",
+          "v": "与安慰剂相比，激素在 2 小时后可降低喉炎评分。",
+          "quote": "glucocorticoids may result in greater reductions in croup score after two hours",
+          "src": "REF-CROUP-COCHRANE2023"
         }
       ]
     },
@@ -12674,6 +12682,12 @@ window.KG_DATA = {
           "v": "抗生素用于预防加重、清除病原和治疗急性加重，依据培养和症状。",
           "quote": "Antibiotics play key roles in preventing exacerbations, eradicating pathogens, and managing acute exacerbations, which are guided by culture sensitivities and symptoms.",
           "src": "REF-BRONCHIECTASIS2024"
+        },
+        {
+          "k": "指南范围",
+          "v": "ERS 2021 指南覆盖定义、诊断、急性加重抗菌治疗、病原清除、长期抗生素、气道廓清与监测。",
+          "quote": "This guideline addresses the definition, diagnostic approach and antibiotic treatment of exacerbations, pathogen eradication, long-term antibiotic therapy, asthma-type therapies (inhaled corticosteroids and bronchodilators), mucoactive drugs, airway clearance",
+          "src": "REF-BRONCHIECTASIS2021"
         },
         {
           "k": "手术",
@@ -18345,6 +18359,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "LARYNGITIS_TX",
+      "target": "REF-CROUP-COCHRANE2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "LARYNGITIS_C",
       "target": "REF-CROUP2014",
       "type": "SUPPORTED_BY",
@@ -18701,6 +18721,12 @@ window.KG_DATA = {
     {
       "source": "BRONCHIECTASIS_TX",
       "target": "REF-BRONCHIECTASIS2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRONCHIECTASIS_TX",
+      "target": "REF-BRONCHIECTASIS2021",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
