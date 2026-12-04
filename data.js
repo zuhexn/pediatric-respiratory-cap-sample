@@ -392,8 +392,7 @@ window.KG_DATA = {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "URI_T_SYMPTOM",
-            "URI_M_IBU"
+            "URI_T_SYMPTOM"
           ]
         },
         {
@@ -418,7 +417,6 @@ window.KG_DATA = {
         "URI_NM_GENERAL",
         "URI_NM_HYGIENE",
         "URI_T_SYMPTOM",
-        "URI_M_IBU",
         "URI_NM_NUTRITION",
         "URI_NM_NASAL",
         "URI_PR_HYGIENE",
@@ -646,7 +644,6 @@ window.KG_DATA = {
             "ASTH_T_SABA",
             "ASTH_T_OCS",
             "ASTH_T_O2",
-            "ASTH_M_BUDESONIDE",
             "ASTH_M_MONTELUKAST"
           ]
         },
@@ -680,7 +677,6 @@ window.KG_DATA = {
         "ASTH_T_SABA",
         "ASTH_T_OCS",
         "ASTH_T_O2",
-        "ASTH_M_BUDESONIDE",
         "ASTH_T_LTRA",
         "ASTH_M_MONTELUKAST",
         "ASTH_C_EXACERBATION",
@@ -990,7 +986,8 @@ window.KG_DATA = {
           "stage": "① 识别症状",
           "note": "先看这个疾病最典型的表现与危险信号。",
           "nodes": [
-            "LARYNGOMALACIA_S"
+            "LARYNGOMALACIA_S",
+            "LARYNGOMALACIA_S2"
           ]
         },
         {
@@ -1000,7 +997,8 @@ window.KG_DATA = {
             "D_LARYNGOMALACIA",
             "LARYNGOMALACIA_DEF",
             "LARYNGOMALACIA_CAUSE",
-            "LARYNGOMALACIA_EXAM"
+            "LARYNGOMALACIA_EXAM",
+            "LARYNGOMALACIA_EXAM2"
           ]
         },
         {
@@ -1008,14 +1006,17 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "LARYNGOMALACIA_NA",
-            "LARYNGOMALACIA_NM"
+            "LARYNGOMALACIA_NA2",
+            "LARYNGOMALACIA_NM",
+            "LARYNGOMALACIA_NM2"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "LARYNGOMALACIA_TX"
+            "LARYNGOMALACIA_TX",
+            "LARYNGOMALACIA_TX2"
           ]
         },
         {
@@ -1038,6 +1039,11 @@ window.KG_DATA = {
         "LARYNGOMALACIA_TX",
         "LARYNGOMALACIA_C",
         "LARYNGOMALACIA_PR",
+        "LARYNGOMALACIA_S2",
+        "LARYNGOMALACIA_EXAM2",
+        "LARYNGOMALACIA_NA2",
+        "LARYNGOMALACIA_NM2",
+        "LARYNGOMALACIA_TX2",
         "REF-LARYNGO2020"
       ]
     },
@@ -1063,7 +1069,8 @@ window.KG_DATA = {
           "stage": "① 识别症状",
           "note": "先看这个疾病最典型的表现与危险信号。",
           "nodes": [
-            "VIRAL_PN_S"
+            "VIRAL_PN_S",
+            "VIRAL_PN_S2"
           ]
         },
         {
@@ -1073,7 +1080,8 @@ window.KG_DATA = {
             "D_VIRAL_PN",
             "VIRAL_PN_DEF",
             "VIRAL_PN_PATH",
-            "VIRAL_PN_EXAM"
+            "VIRAL_PN_EXAM",
+            "VIRAL_PN_EXAM2"
           ]
         },
         {
@@ -1081,14 +1089,17 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "VIRAL_PN_NA",
-            "VIRAL_PN_NM"
+            "VIRAL_PN_NA2",
+            "VIRAL_PN_NM",
+            "VIRAL_PN_NM2"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "VIRAL_PN_TX"
+            "VIRAL_PN_TX",
+            "VIRAL_PN_TX2"
           ]
         },
         {
@@ -1111,7 +1122,97 @@ window.KG_DATA = {
         "VIRAL_PN_TX",
         "VIRAL_PN_C",
         "VIRAL_PN_PR",
+        "VIRAL_PN_S2",
+        "VIRAL_PN_EXAM2",
+        "VIRAL_PN_NA2",
+        "VIRAL_PN_NM2",
+        "VIRAL_PN_TX2",
         "REF-CAP2024"
+      ]
+    },
+    {
+      "id": "D_LARYNGITIS",
+      "name": "急性喉炎",
+      "en": "Croup / Acute laryngitis",
+      "tagline": "犬吠样咳嗽 × 声嘶/喉鸣 × 激素与雾化",
+      "summary": "急性喉炎是儿童常见的上气道梗阻性疾病，多由病毒引起；典型表现为犬吠样咳嗽、声音嘶哑和吸气性喉鸣，重者出现呼吸困难。",
+      "core": {
+        "Definition": "LARYNGITIS_DEF",
+        "Pathogen": "LARYNGITIS_PATH",
+        "SymptomSign": "LARYNGITIS_S",
+        "Exam": "LARYNGITIS_EXAM",
+        "NursingAssessment": "LARYNGITIS_NA",
+        "NursingMeasure": "LARYNGITIS_NM",
+        "Treatment": "LARYNGITIS_TX",
+        "Complication": "LARYNGITIS_C",
+        "Prevention": "LARYNGITIS_PR"
+      },
+      "path": [
+        {
+          "stage": "① 识别症状",
+          "note": "先看这个疾病最典型的表现与危险信号。",
+          "nodes": [
+            "LARYNGITIS_S",
+            "LARYNGITIS_S2"
+          ]
+        },
+        {
+          "stage": "② 理解疾病",
+          "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
+          "nodes": [
+            "D_LARYNGITIS",
+            "LARYNGITIS_DEF",
+            "LARYNGITIS_PATH",
+            "LARYNGITIS_EXAM",
+            "LARYNGITIS_EXAM2"
+          ]
+        },
+        {
+          "stage": "③ 护理评估与措施",
+          "note": "把观察落到可记录的评估维度，再对应护理措施。",
+          "nodes": [
+            "LARYNGITIS_NA",
+            "LARYNGITIS_NA2",
+            "LARYNGITIS_NM",
+            "LARYNGITIS_NM2"
+          ]
+        },
+        {
+          "stage": "④ 治疗与用药",
+          "note": "治疗、药物与对应护理措施一起看。",
+          "nodes": [
+            "LARYNGITIS_TX",
+            "LARYNGITIS_TX2"
+          ]
+        },
+        {
+          "stage": "⑤ 并发症、预防与随访",
+          "note": "回到并发症、预防宣教与复诊节点。",
+          "nodes": [
+            "LARYNGITIS_C",
+            "LARYNGITIS_PR"
+          ]
+        }
+      ],
+      "members": [
+        "D_LARYNGITIS",
+        "LARYNGITIS_DEF",
+        "LARYNGITIS_PATH",
+        "LARYNGITIS_S",
+        "LARYNGITIS_EXAM",
+        "LARYNGITIS_NA",
+        "LARYNGITIS_NM",
+        "LARYNGITIS_TX",
+        "LARYNGITIS_C",
+        "LARYNGITIS_PR",
+        "LARYNGITIS_S2",
+        "LARYNGITIS_EXAM2",
+        "LARYNGITIS_NA2",
+        "LARYNGITIS_NM2",
+        "LARYNGITIS_TX2",
+        "REF-CROUP2014",
+        "REF-CROUP2018",
+        "REF-CROUP2026"
       ]
     },
     {
@@ -1136,7 +1237,8 @@ window.KG_DATA = {
           "stage": "① 识别症状",
           "note": "先看这个疾病最典型的表现与危险信号。",
           "nodes": [
-            "BACTERIAL_PN_S"
+            "BACTERIAL_PN_S",
+            "BACTERIAL_PN_S2"
           ]
         },
         {
@@ -1146,7 +1248,8 @@ window.KG_DATA = {
             "D_BACTERIAL_PN",
             "BACTERIAL_PN_DEF",
             "BACTERIAL_PN_PATH",
-            "BACTERIAL_PN_EXAM"
+            "BACTERIAL_PN_EXAM",
+            "BACTERIAL_PN_EXAM2"
           ]
         },
         {
@@ -1154,14 +1257,17 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "BACTERIAL_PN_NA",
-            "BACTERIAL_PN_NM"
+            "BACTERIAL_PN_NA2",
+            "BACTERIAL_PN_NM",
+            "BACTERIAL_PN_NM2"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "BACTERIAL_PN_TX"
+            "BACTERIAL_PN_TX",
+            "BACTERIAL_PN_TX2"
           ]
         },
         {
@@ -1184,6 +1290,11 @@ window.KG_DATA = {
         "BACTERIAL_PN_TX",
         "BACTERIAL_PN_C",
         "BACTERIAL_PN_PR",
+        "BACTERIAL_PN_S2",
+        "BACTERIAL_PN_EXAM2",
+        "BACTERIAL_PN_NA2",
+        "BACTERIAL_PN_NM2",
+        "BACTERIAL_PN_TX2",
         "REF-CAP2024"
       ]
     },
@@ -1209,7 +1320,8 @@ window.KG_DATA = {
           "stage": "① 识别症状",
           "note": "先看这个疾病最典型的表现与危险信号。",
           "nodes": [
-            "ATYPICAL_PN_S"
+            "ATYPICAL_PN_S",
+            "ATYPICAL_PN_S2"
           ]
         },
         {
@@ -1219,7 +1331,8 @@ window.KG_DATA = {
             "D_ATYPICAL_PN",
             "ATYPICAL_PN_DEF",
             "ATYPICAL_PN_PATH",
-            "ATYPICAL_PN_EXAM"
+            "ATYPICAL_PN_EXAM",
+            "ATYPICAL_PN_EXAM2"
           ]
         },
         {
@@ -1227,14 +1340,17 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "ATYPICAL_PN_NA",
-            "ATYPICAL_PN_NM"
+            "ATYPICAL_PN_NA2",
+            "ATYPICAL_PN_NM",
+            "ATYPICAL_PN_NM2"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "ATYPICAL_PN_TX"
+            "ATYPICAL_PN_TX",
+            "ATYPICAL_PN_TX2"
           ]
         },
         {
@@ -1257,6 +1373,11 @@ window.KG_DATA = {
         "ATYPICAL_PN_TX",
         "ATYPICAL_PN_C",
         "ATYPICAL_PN_PR",
+        "ATYPICAL_PN_S2",
+        "ATYPICAL_PN_EXAM2",
+        "ATYPICAL_PN_NA2",
+        "ATYPICAL_PN_NM2",
+        "ATYPICAL_PN_TX2",
         "REF-CAP2024"
       ]
     },
@@ -1282,7 +1403,8 @@ window.KG_DATA = {
           "stage": "① 识别症状",
           "note": "先看这个疾病最典型的表现与危险信号。",
           "nodes": [
-            "FUNGAL_PN_S"
+            "FUNGAL_PN_S",
+            "FUNGAL_PN_S2"
           ]
         },
         {
@@ -1292,7 +1414,8 @@ window.KG_DATA = {
             "D_FUNGAL_PN",
             "FUNGAL_PN_DEF",
             "FUNGAL_PN_PATH",
-            "FUNGAL_PN_EXAM"
+            "FUNGAL_PN_EXAM",
+            "FUNGAL_PN_EXAM2"
           ]
         },
         {
@@ -1300,14 +1423,17 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "FUNGAL_PN_NA",
-            "FUNGAL_PN_NM"
+            "FUNGAL_PN_NA2",
+            "FUNGAL_PN_NM",
+            "FUNGAL_PN_NM2"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "FUNGAL_PN_TX"
+            "FUNGAL_PN_TX",
+            "FUNGAL_PN_TX2"
           ]
         },
         {
@@ -1330,6 +1456,11 @@ window.KG_DATA = {
         "FUNGAL_PN_TX",
         "FUNGAL_PN_C",
         "FUNGAL_PN_PR",
+        "FUNGAL_PN_S2",
+        "FUNGAL_PN_EXAM2",
+        "FUNGAL_PN_NA2",
+        "FUNGAL_PN_NM2",
+        "FUNGAL_PN_TX2",
         "REF-FUNGAL2023"
       ]
     },
@@ -1355,7 +1486,8 @@ window.KG_DATA = {
           "stage": "① 识别症状",
           "note": "先看这个疾病最典型的表现与危险信号。",
           "nodes": [
-            "TB_S"
+            "TB_S",
+            "TB_S2"
           ]
         },
         {
@@ -1365,7 +1497,8 @@ window.KG_DATA = {
             "D_TB",
             "TB_DEF",
             "TB_PATH",
-            "TB_EXAM"
+            "TB_EXAM",
+            "TB_EXAM2"
           ]
         },
         {
@@ -1373,14 +1506,17 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "TB_NA",
-            "TB_NM"
+            "TB_NA2",
+            "TB_NM",
+            "TB_NM2"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "TB_TX"
+            "TB_TX",
+            "TB_TX2"
           ]
         },
         {
@@ -1403,6 +1539,11 @@ window.KG_DATA = {
         "TB_TX",
         "TB_C",
         "TB_PR",
+        "TB_S2",
+        "TB_EXAM2",
+        "TB_NA2",
+        "TB_NM2",
+        "TB_TX2",
         "REF-TB-REVIEW2023",
         "REF-TB-WHO2026"
       ]
@@ -1429,7 +1570,8 @@ window.KG_DATA = {
           "stage": "① 识别症状",
           "note": "先看这个疾病最典型的表现与危险信号。",
           "nodes": [
-            "LUNG_ABSCESS_S"
+            "LUNG_ABSCESS_S",
+            "LUNG_ABSCESS_S2"
           ]
         },
         {
@@ -1439,7 +1581,8 @@ window.KG_DATA = {
             "D_LUNG_ABSCESS",
             "LUNG_ABSCESS_DEF",
             "LUNG_ABSCESS_PATH",
-            "LUNG_ABSCESS_EXAM"
+            "LUNG_ABSCESS_EXAM",
+            "LUNG_ABSCESS_EXAM2"
           ]
         },
         {
@@ -1447,14 +1590,17 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "LUNG_ABSCESS_NA",
-            "LUNG_ABSCESS_NM"
+            "LUNG_ABSCESS_NA2",
+            "LUNG_ABSCESS_NM",
+            "LUNG_ABSCESS_NM2"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "LUNG_ABSCESS_TX"
+            "LUNG_ABSCESS_TX",
+            "LUNG_ABSCESS_TX2"
           ]
         },
         {
@@ -1477,6 +1623,11 @@ window.KG_DATA = {
         "LUNG_ABSCESS_TX",
         "LUNG_ABSCESS_C",
         "LUNG_ABSCESS_PR",
+        "LUNG_ABSCESS_S2",
+        "LUNG_ABSCESS_EXAM2",
+        "LUNG_ABSCESS_NA2",
+        "LUNG_ABSCESS_NM2",
+        "LUNG_ABSCESS_TX2",
         "REF-LUNG-ABSCESS2024",
         "REF-LUNG-ABSCESS2026"
       ]
@@ -1503,7 +1654,8 @@ window.KG_DATA = {
           "stage": "① 识别症状",
           "note": "先看这个疾病最典型的表现与危险信号。",
           "nodes": [
-            "PNEUMOTHORAX_S"
+            "PNEUMOTHORAX_S",
+            "PNEUMOTHORAX_S2"
           ]
         },
         {
@@ -1513,7 +1665,8 @@ window.KG_DATA = {
             "D_PNEUMOTHORAX",
             "PNEUMOTHORAX_DEF",
             "PNEUMOTHORAX_CAUSE",
-            "PNEUMOTHORAX_EXAM"
+            "PNEUMOTHORAX_EXAM",
+            "PNEUMOTHORAX_EXAM2"
           ]
         },
         {
@@ -1521,14 +1674,17 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "PNEUMOTHORAX_NA",
-            "PNEUMOTHORAX_NM"
+            "PNEUMOTHORAX_NA2",
+            "PNEUMOTHORAX_NM",
+            "PNEUMOTHORAX_NM2"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "PNEUMOTHORAX_TX"
+            "PNEUMOTHORAX_TX",
+            "PNEUMOTHORAX_TX2"
           ]
         },
         {
@@ -1551,6 +1707,11 @@ window.KG_DATA = {
         "PNEUMOTHORAX_TX",
         "PNEUMOTHORAX_C",
         "PNEUMOTHORAX_PR",
+        "PNEUMOTHORAX_S2",
+        "PNEUMOTHORAX_EXAM2",
+        "PNEUMOTHORAX_NA2",
+        "PNEUMOTHORAX_NM2",
+        "PNEUMOTHORAX_TX2",
         "REF-PNEUMOTHORAX2012",
         "REF-PNEUMOTHORAX2020",
         "REF-PNEUMOTHORAX2023"
@@ -1578,7 +1739,8 @@ window.KG_DATA = {
           "stage": "① 识别症状",
           "note": "先看这个疾病最典型的表现与危险信号。",
           "nodes": [
-            "BRONCHIECTASIS_S"
+            "BRONCHIECTASIS_S",
+            "BRONCHIECTASIS_S2"
           ]
         },
         {
@@ -1588,7 +1750,8 @@ window.KG_DATA = {
             "D_BRONCHIECTASIS",
             "BRONCHIECTASIS_DEF",
             "BRONCHIECTASIS_CAUSE",
-            "BRONCHIECTASIS_EXAM"
+            "BRONCHIECTASIS_EXAM",
+            "BRONCHIECTASIS_EXAM2"
           ]
         },
         {
@@ -1596,14 +1759,17 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "BRONCHIECTASIS_NA",
-            "BRONCHIECTASIS_NM"
+            "BRONCHIECTASIS_NA2",
+            "BRONCHIECTASIS_NM",
+            "BRONCHIECTASIS_NM2"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "BRONCHIECTASIS_TX"
+            "BRONCHIECTASIS_TX",
+            "BRONCHIECTASIS_TX2"
           ]
         },
         {
@@ -1626,6 +1792,11 @@ window.KG_DATA = {
         "BRONCHIECTASIS_TX",
         "BRONCHIECTASIS_C",
         "BRONCHIECTASIS_PR",
+        "BRONCHIECTASIS_S2",
+        "BRONCHIECTASIS_EXAM2",
+        "BRONCHIECTASIS_NA2",
+        "BRONCHIECTASIS_NM2",
+        "BRONCHIECTASIS_TX2",
         "REF-BRONCHIECTASIS-LANCET2018",
         "REF-BRONCHIECTASIS2024"
       ]
@@ -1652,7 +1823,8 @@ window.KG_DATA = {
           "stage": "① 识别症状",
           "note": "先看这个疾病最典型的表现与危险信号。",
           "nodes": [
-            "PBB_S"
+            "PBB_S",
+            "PBB_S2"
           ]
         },
         {
@@ -1662,7 +1834,8 @@ window.KG_DATA = {
             "D_PBB",
             "PBB_DEF",
             "PBB_PATH",
-            "PBB_EXAM"
+            "PBB_EXAM",
+            "PBB_EXAM2"
           ]
         },
         {
@@ -1670,14 +1843,17 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "PBB_NA",
-            "PBB_NM"
+            "PBB_NA2",
+            "PBB_NM",
+            "PBB_NM2"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "PBB_TX"
+            "PBB_TX",
+            "PBB_TX2"
           ]
         },
         {
@@ -1700,6 +1876,11 @@ window.KG_DATA = {
         "PBB_TX",
         "PBB_C",
         "PBB_PR",
+        "PBB_S2",
+        "PBB_EXAM2",
+        "PBB_NA2",
+        "PBB_NM2",
+        "PBB_TX2",
         "REF-PBB2017",
         "REF-PBB2020"
       ]
@@ -1726,7 +1907,8 @@ window.KG_DATA = {
           "stage": "① 识别症状",
           "note": "先看这个疾病最典型的表现与危险信号。",
           "nodes": [
-            "FOREIGN_BODY_S"
+            "FOREIGN_BODY_S",
+            "FOREIGN_BODY_S2"
           ]
         },
         {
@@ -1736,7 +1918,8 @@ window.KG_DATA = {
             "D_FOREIGN_BODY",
             "FOREIGN_BODY_DEF",
             "FOREIGN_BODY_CAUSE",
-            "FOREIGN_BODY_EXAM"
+            "FOREIGN_BODY_EXAM",
+            "FOREIGN_BODY_EXAM2"
           ]
         },
         {
@@ -1744,14 +1927,17 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "FOREIGN_BODY_NA",
-            "FOREIGN_BODY_NM"
+            "FOREIGN_BODY_NA2",
+            "FOREIGN_BODY_NM",
+            "FOREIGN_BODY_NM2"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "FOREIGN_BODY_TX"
+            "FOREIGN_BODY_TX",
+            "FOREIGN_BODY_TX2"
           ]
         },
         {
@@ -1774,6 +1960,11 @@ window.KG_DATA = {
         "FOREIGN_BODY_TX",
         "FOREIGN_BODY_C",
         "FOREIGN_BODY_PR",
+        "FOREIGN_BODY_S2",
+        "FOREIGN_BODY_EXAM2",
+        "FOREIGN_BODY_NA2",
+        "FOREIGN_BODY_NM2",
+        "FOREIGN_BODY_TX2",
         "REF-FOREIGN-BODY2023"
       ]
     },
@@ -1799,7 +1990,8 @@ window.KG_DATA = {
           "stage": "① 识别症状",
           "note": "先看这个疾病最典型的表现与危险信号。",
           "nodes": [
-            "PERTUSSIS_S"
+            "PERTUSSIS_S",
+            "PERTUSSIS_S2"
           ]
         },
         {
@@ -1809,7 +2001,8 @@ window.KG_DATA = {
             "D_PERTUSSIS",
             "PERTUSSIS_DEF",
             "PERTUSSIS_PATH",
-            "PERTUSSIS_EXAM"
+            "PERTUSSIS_EXAM",
+            "PERTUSSIS_EXAM2"
           ]
         },
         {
@@ -1817,14 +2010,17 @@ window.KG_DATA = {
           "note": "把观察落到可记录的评估维度，再对应护理措施。",
           "nodes": [
             "PERTUSSIS_NA",
-            "PERTUSSIS_NM"
+            "PERTUSSIS_NA2",
+            "PERTUSSIS_NM",
+            "PERTUSSIS_NM2"
           ]
         },
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
           "nodes": [
-            "PERTUSSIS_TX"
+            "PERTUSSIS_TX",
+            "PERTUSSIS_TX2"
           ]
         },
         {
@@ -1847,6 +2043,11 @@ window.KG_DATA = {
         "PERTUSSIS_TX",
         "PERTUSSIS_C",
         "PERTUSSIS_PR",
+        "PERTUSSIS_S2",
+        "PERTUSSIS_EXAM2",
+        "PERTUSSIS_NA2",
+        "PERTUSSIS_NM2",
+        "PERTUSSIS_TX2",
         "REF-CAP2024",
         "REF-PERTUSSIS2024"
       ]
@@ -4910,6 +5111,119 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "REF-CROUP2018",
+      "type": "Reference",
+      "name": "Croup: Diagnosis and Management（2018）",
+      "summary": "2018 年 American Family Physician 儿童喉炎诊断与处理综述，含典型表现、检查边界、地塞米松与雾化肾上腺素。",
+      "aliases": [
+        "喉炎 2018",
+        "croup 2018"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "American Family Physician · 2018"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "综述",
+          "title": "Croup: Diagnosis and Management（2018）",
+          "journal": "American Family Physician",
+          "year": 2018
+        }
+      ]
+    },
+    {
+      "id": "REF-CROUP2014",
+      "type": "Reference",
+      "name": "Croup（BMJ Clinical Evidence 2014）",
+      "summary": "2014 年 BMJ Clinical Evidence 喉炎综述，含定义、病原、病程、鉴别与治疗证据。",
+      "aliases": [
+        "喉炎 2014",
+        "croup clinical evidence"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "BMJ Clinical Evidence · 2014"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "系统综述",
+          "title": "Croup（BMJ Clinical Evidence 2014）",
+          "journal": "BMJ Clinical Evidence",
+          "year": 2014
+        }
+      ]
+    },
+    {
+      "id": "REF-CROUP2026",
+      "type": "Reference",
+      "name": "Croup: Rapid Evidence Review（2026）",
+      "summary": "2026 年 American Family Physician 儿童喉炎快速循证综述，含典型表现、鉴别、地塞米松与雾化肾上腺素、复发评估。",
+      "aliases": [
+        "喉炎 2026",
+        "croup 2026",
+        "急性喉炎"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "American Family Physician · 2026"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "综述",
+          "title": "Croup: Rapid Evidence Review（2026）",
+          "journal": "American Family Physician",
+          "year": 2026
+        }
+      ]
+    },
+    {
+      "id": "REF-CROUP-COCHRANE2023",
+      "type": "Reference",
+      "name": "Glucocorticoids for croup in children（Cochrane 2023）",
+      "summary": "2023 年 Cochrane 系统综述，评估儿童喉炎使用糖皮质激素对症状评分、住院和复诊的影响。",
+      "aliases": [
+        "喉炎激素 2023",
+        "croup steroid"
+      ],
+      "attrs": [
+        {
+          "k": "发布",
+          "v": "Cochrane Database of Systematic Reviews · 2023"
+        },
+        {
+          "k": "性质",
+          "v": "指南 / 共识"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "系统综述",
+          "title": "Glucocorticoids for croup in children（Cochrane 2023）",
+          "journal": "Cochrane Database of Systematic Reviews",
+          "year": 2023
+        }
+      ]
+    },
+    {
       "id": "REF-PERTUSSIS2024",
       "type": "Reference",
       "name": "Expert consensus for pertussis in children: new concepts in diagnosis and treatment",
@@ -5255,28 +5569,6 @@ window.KG_DATA = {
           "quote": "普通感冒具有一定自限性，症状较轻无需药物治疗，症状明显影响日常生活则需服药，以对症治疗为主",
           "src": "REF-URI2013",
           "page": 2
-        }
-      ]
-    },
-    {
-      "id": "URI_M_IBU",
-      "type": "Drug",
-      "name": "布洛芬",
-      "summary": "儿童常用退热药；推荐 5–10 mg/kg，每 6–8 小时 1 次，6 个月以上可用。",
-      "details": [
-        {
-          "k": "常规剂量",
-          "v": "推荐剂量 5–10 mg/kg，每 6–8 小时 1 次；美国允许 6 个月以上儿童使用。",
-          "quote": "布洛芬的推荐剂量为5～10 mg/ kg ，6～8 h 1 次。美国允许6 个月以上儿童使用",
-          "src": "REF-ANTIPY",
-          "page": 4
-        },
-        {
-          "k": "交替给药",
-          "v": "必要时可采用交替给药的方式退热。",
-          "quote": "可采用交替给药的方式退热",
-          "src": "REF-ANTIPY",
-          "page": 5
         }
       ]
     },
@@ -6585,28 +6877,6 @@ window.KG_DATA = {
           "quote": "controlled low flow oxygen therapy using pulse oximetry to maintain saturation at 93–95%",
           "src": "REF-GINA2026",
           "page": 186
-        }
-      ]
-    },
-    {
-      "id": "ASTH_M_BUDESONIDE",
-      "type": "Drug",
-      "name": "布地奈德",
-      "summary": "雾化吸入糖皮质激素，可用于儿童哮喘控制与急性发作辅助治疗。",
-      "details": [
-        {
-          "k": "雾化 ICS",
-          "v": "布地奈德混悬液是可用于儿童雾化吸入的 ICS。",
-          "quote": "目前国内已有布地奈德混悬液和丙酸倍氯米松混悬液可以用于儿童雾化吸入。",
-          "src": "REF-NEB-STEROID2014",
-          "page": 3
-        },
-        {
-          "k": "雾化起始剂量",
-          "v": "长期控制可用布地奈德混悬液 0.5–1 mg/d 起始。",
-          "quote": "可用0.5 ~ 1 mg/d 作为起始治疗剂量",
-          "src": "REF-NEB-STEROID2014",
-          "page": 6
         }
       ]
     },
@@ -8502,6 +8772,126 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "LARYNGOMALACIA_S2",
+      "type": "SymptomSign",
+      "name": "迟发型与合并畸形",
+      "summary": "迟发型喉软化可在大龄儿童出现睡眠/运动后喉鸣；合并先心、神经疾病或气道畸形时症状更重。",
+      "attrs": [
+        {
+          "k": "迟发型",
+          "v": "大龄儿童睡眠/运动后吸气性喉鸣、呛咳。"
+        },
+        {
+          "k": "合并症",
+          "v": "先心、神经疾病、颅面畸形、气道畸形。"
+        },
+        {
+          "k": "睡眠",
+          "v": "打鼾、呼吸暂停、张口呼吸。"
+        },
+        {
+          "k": "预警",
+          "v": "生长停滞、反复肺炎、肺动脉高压。"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_EXAM2",
+      "type": "Exam",
+      "name": "分度与合并症评估",
+      "summary": "按轻/中/重度分级，结合喉镜、吞咽、睡眠、pH 和心脏/气道评估制定方案。",
+      "attrs": [
+        {
+          "k": "分度",
+          "v": "轻：安静无症状；中：进食/活动时喉鸣；重：安静喉鸣+三凹征。"
+        },
+        {
+          "k": "睡眠",
+          "v": "PSG 评估 OSA/低氧。"
+        },
+        {
+          "k": "反流",
+          "v": "24 h pH/喉咽反流评估。"
+        },
+        {
+          "k": "心肺",
+          "v": "心脏彩超、气道 CT 评估合并畸形。"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_NA2",
+      "type": "NursingAssessment",
+      "name": "家庭照护能力评估",
+      "summary": "评估家长能否识别呼吸窘迫、执行体位喂养和反流管理，以及随访距离。",
+      "attrs": [
+        {
+          "k": "识别",
+          "v": "家长能否看出三凹征、发绀、呼吸暂停。"
+        },
+        {
+          "k": "喂养",
+          "v": "能否立位喂奶、少量多次、拍嗝。"
+        },
+        {
+          "k": "依从",
+          "v": "反流用药、复诊和夜间观察。"
+        },
+        {
+          "k": "支持",
+          "v": "远程指导/出院宣教。"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_NM2",
+      "type": "NursingMeasure",
+      "name": "术后与鼻饲护理",
+      "summary": "术后重点气道、出血/水肿、鼻饲和吞咽训练；拔管/拔鼻饲前逐步试饮。",
+      "attrs": [
+        {
+          "k": "气道",
+          "v": "氧合、喉鸣、呼吸做功、出血。"
+        },
+        {
+          "k": "鼻饲",
+          "v": "固定、回抽残余奶、防误吸。"
+        },
+        {
+          "k": "吞咽",
+          "v": "先清水，再奶，无呛咳后拔管。"
+        },
+        {
+          "k": "随访",
+          "v": "1/3/6 个月复查喉镜和生长。"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGOMALACIA_TX2",
+      "type": "Treatment",
+      "name": "CPAP 与手术失败处理",
+      "summary": "中重度梗阻或不适合手术可 CPAP；术后症状持续需评估声门上狭窄、多水平气道阻塞。",
+      "attrs": [
+        {
+          "k": "CPAP",
+          "v": "中重度 OSA/梗阻、暂不宜手术。"
+        },
+        {
+          "k": "失败",
+          "v": "喉鸣/呼吸困难持续，复查喉镜。"
+        },
+        {
+          "k": "再手术",
+          "v": "会厌抬举不良、喉入口阻塞、狭窄。"
+        },
+        {
+          "k": "气管切开",
+          "v": "多水平气道阻塞/严重合并症。"
+        }
+      ]
+    },
+    {
       "id": "D_VIRAL_PN",
       "type": "Disease",
       "name": "病毒性肺炎",
@@ -8831,6 +9221,567 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "VIRAL_PN_S2",
+      "type": "SymptomSign",
+      "name": "特殊人群与重症信号",
+      "summary": "≤6 月龄、早产、先心/免疫缺陷患儿更易重症；呼吸暂停、拒食、发绀是危险信号。",
+      "attrs": [
+        {
+          "k": "小婴儿",
+          "v": "呼吸暂停、喂养困难、低体温。"
+        },
+        {
+          "k": "基础病",
+          "v": "先心、支气管肺发育不良、免疫缺陷。"
+        },
+        {
+          "k": "呼吸",
+          "v": "三凹征、呻吟、发绀、SpO₂ 下降。"
+        },
+        {
+          "k": "全身",
+          "v": "嗜睡、拒食、尿量减少。"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_EXAM2",
+      "type": "Exam",
+      "name": "影像与严重度评估",
+      "summary": "胸片按指征，CT 不常规；血气、血氧和呼吸频率用于分层。",
+      "attrs": [
+        {
+          "k": "影像",
+          "v": "胸片看浸润/积液；CT 用于并发症。"
+        },
+        {
+          "k": "血气",
+          "v": "重症/呼吸窘迫时评估。"
+        },
+        {
+          "k": "血氧",
+          "v": "SpO₂ 持续监测。"
+        },
+        {
+          "k": "随访",
+          "v": "48–72 h 无改善复评。"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_NA2",
+      "type": "NursingAssessment",
+      "name": "家庭隔离与照护评估",
+      "summary": "评估家庭能否隔离、观察呼吸和保证液体摄入，避免交叉感染。",
+      "attrs": [
+        {
+          "k": "隔离",
+          "v": "单独房间/通风、口罩、手卫生。"
+        },
+        {
+          "k": "观察",
+          "v": "呼吸、喂养、精神、尿量。"
+        },
+        {
+          "k": "照护",
+          "v": "能否按时复诊/识别重症。"
+        },
+        {
+          "k": "暴露",
+          "v": "家庭成员呼吸道症状。"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_NM2",
+      "type": "NursingMeasure",
+      "name": "家庭氧疗与复诊宣教",
+      "summary": "低氧患儿按医嘱家庭氧疗；指导复诊信号和避免烟雾/感染。",
+      "attrs": [
+        {
+          "k": "氧疗",
+          "v": "流量、时段、设备清洁、血氧记录。"
+        },
+        {
+          "k": "复诊",
+          "v": "呼吸增快、发绀、拒食、精神差。"
+        },
+        {
+          "k": "环境",
+          "v": "无烟、通风、避免交叉感染。"
+        },
+        {
+          "k": "营养",
+          "v": "少量多次，保证液体。"
+        }
+      ]
+    },
+    {
+      "id": "VIRAL_PN_TX2",
+      "type": "Treatment",
+      "name": "流感与重症支持",
+      "summary": "流感肺炎尽早抗病毒；重症给予氧疗/呼吸支持，不因病毒诊断滥用抗菌药物。",
+      "attrs": [
+        {
+          "k": "流感",
+          "v": "神经氨酸酶抑制剂/玛巴洛沙韦按指征。"
+        },
+        {
+          "k": "重症",
+          "v": "氧疗、无创/有创通气、循环支持。"
+        },
+        {
+          "k": "抗菌",
+          "v": "仅合并细菌/MP 感染时。"
+        },
+        {
+          "k": "随访",
+          "v": "重症出院后复评肺功能/影像。"
+        }
+      ]
+    },
+    {
+      "id": "D_LARYNGITIS",
+      "type": "Disease",
+      "name": "急性喉炎",
+      "summary": "急性喉炎是儿童常见的上气道梗阻性疾病，多由病毒引起；典型表现为犬吠样咳嗽、声音嘶哑和吸气性喉鸣，重者出现呼吸困难。",
+      "aliases": [
+        "喉炎",
+        "急性喉炎",
+        "croup",
+        "laryngitis",
+        "犬吠样咳嗽"
+      ],
+      "attrs": [
+        {
+          "k": "英文",
+          "v": "Croup / Acute laryngitis"
+        },
+        {
+          "k": "定位",
+          "v": "犬吠样咳嗽 × 声嘶/喉鸣 × 激素与雾化"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_DEF",
+      "type": "Definition",
+      "name": "定义与临床特征",
+      "summary": "喉、气管、支气管黏膜肿胀导致上气道梗阻，典型表现为犬吠样咳嗽、声嘶和吸气性喉鸣。",
+      "attrs": [
+        {
+          "k": "年龄",
+          "v": "6 月龄–3 岁最常见。"
+        },
+        {
+          "k": "部位",
+          "v": "声门下区肿胀为主。"
+        },
+        {
+          "k": "典型三联",
+          "v": "犬吠样咳嗽、声嘶、吸气性喉鸣。"
+        }
+      ],
+      "details": [
+        {
+          "k": "定义",
+          "v": "喉炎是上气道梗阻的表现，由喉、气管和支气管肿胀引起，导致吸气性喉鸣和犬吠样咳嗽。",
+          "quote": "Croup is a manifestation of upper airway obstruction resulting from swelling of the larynx, trachea, and bronchi, leading to inspiratory stridor and a barking cough.",
+          "src": "REF-CROUP2018"
+        },
+        {
+          "k": "高发年龄",
+          "v": "6 月龄–3 岁常见，约占儿童 3%。",
+          "quote": "Croup is a common respiratory illness affecting 3% of children six months to three years of age.",
+          "src": "REF-CROUP2018"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_PATH",
+      "type": "Pathogen",
+      "name": "病原",
+      "summary": "以病毒为主，副流感病毒最常见；也可由 RSV、流感、腺病毒等引起。",
+      "attrs": [
+        {
+          "k": "副流感",
+          "v": "最常见，秋季高发。"
+        },
+        {
+          "k": "其他病毒",
+          "v": "RSV、流感、腺病毒、鼻病毒。"
+        },
+        {
+          "k": "细菌",
+          "v": "细菌性气管炎/会厌炎需鉴别，病情更重。"
+        }
+      ],
+      "details": [
+        {
+          "k": "病原",
+          "v": "约 75% 的感染由副流感病毒引起。",
+          "quote": "75% of infections are caused by parainfluenza virus.",
+          "src": "REF-CROUP2014"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_S",
+      "type": "SymptomSign",
+      "name": "症状与危险信号",
+      "summary": "犬吠样咳嗽、声嘶、吸气性喉鸣，常有低热；安静时喉鸣、三凹征、发绀提示重症。",
+      "attrs": [
+        {
+          "k": "咳嗽",
+          "v": "犬吠样/空空样，夜间加重。"
+        },
+        {
+          "k": "声音",
+          "v": "声嘶，哭闹后加重。"
+        },
+        {
+          "k": "呼吸",
+          "v": "吸气性喉鸣、三凹征、鼻翼扇动。"
+        },
+        {
+          "k": "重症",
+          "v": "安静时喉鸣、发绀、意识改变、呼吸衰竭。"
+        }
+      ],
+      "details": [
+        {
+          "k": "典型表现",
+          "v": "声门下结构炎症导致上气道梗阻，出现犬吠样咳嗽、声嘶和吸气性喉鸣。",
+          "quote": "Inflammation of the subglottic structures results in obstruction of the upper airway, causing the characteristic barking cough, hoarseness, and inspiratory stridor.",
+          "src": "REF-CROUP2026"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_EXAM",
+      "type": "Exam",
+      "name": "诊断与评估",
+      "summary": "以临床表现诊断；实验室和影像非常规，怀疑其他诊断时才做；评估气道梗阻严重度。",
+      "attrs": [
+        {
+          "k": "诊断",
+          "v": "病史+体检为主，不需常规化验。"
+        },
+        {
+          "k": "严重度",
+          "v": "安静时喉鸣、三凹征、发绀、意识、SpO₂。"
+        },
+        {
+          "k": "鉴别",
+          "v": "会厌炎、细菌性气管炎、异物、咽后脓肿。"
+        },
+        {
+          "k": "影像",
+          "v": "颈部侧位/正位按需；喉镜仅必要时。"
+        }
+      ],
+      "details": [
+        {
+          "k": "检查边界",
+          "v": "实验室检查很少需要；病毒培养/抗原对管理影响小，不常规推荐。",
+          "quote": "Laboratory studies are seldom needed for diagnosis of croup. Viral cultures and rapid antigen testing have minimal impact on management and are not routinely recommended.",
+          "src": "REF-CROUP2018"
+        },
+        {
+          "k": "影像/喉镜",
+          "v": "影像和喉镜保留给怀疑其他诊断的患儿。",
+          "quote": "Radiography and laryngoscopy should be reserved for patients in whom alternative diagnoses are suspected.",
+          "src": "REF-CROUP2018"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_NA",
+      "type": "NursingAssessment",
+      "name": "呼吸与气道评估",
+      "summary": "保持安静，评估喉鸣、三凹征、发绀、呼吸频率、血氧和喂养；避免哭闹加重梗阻。",
+      "attrs": [
+        {
+          "k": "呼吸",
+          "v": "呼吸频率、三凹征、鼻翼扇动、喉鸣。"
+        },
+        {
+          "k": "氧合",
+          "v": "SpO₂，发绀，烦躁/嗜睡。"
+        },
+        {
+          "k": "喂养",
+          "v": "能否喝水/进食，流涎提示其他诊断。"
+        },
+        {
+          "k": "环境",
+          "v": "减少哭闹、保持安静、家长陪伴。"
+        }
+      ],
+      "details": [
+        {
+          "k": "重症信号",
+          "v": "严重上气道梗阻可导致呼吸衰竭和心跳骤停。",
+          "quote": "severe upper airway obstruction can, rarely, lead to respiratory failure and arrest.",
+          "src": "REF-CROUP2014"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_NM",
+      "type": "NursingMeasure",
+      "name": "气道护理与雾化配合",
+      "summary": "保持安静和舒适体位；按医嘱雾化肾上腺素/激素；氧疗；避免压舌板刺激和哭闹。",
+      "attrs": [
+        {
+          "k": "体位",
+          "v": "坐位/舒适体位，家长怀抱，避免平卧哭闹。"
+        },
+        {
+          "k": "雾化",
+          "v": "按医嘱雾化肾上腺素；观察心率、震颤。"
+        },
+        {
+          "k": "氧疗",
+          "v": "低氧时给氧，避免激惹。"
+        },
+        {
+          "k": "禁忌",
+          "v": "不强行压舌/窥喉，避免加重梗阻。"
+        }
+      ],
+      "details": [
+        {
+          "k": "雾化",
+          "v": "中重度喉炎加用雾化肾上腺素可改善症状、缩短住院。",
+          "quote": "In patients with moderate to severe croup, the addition of nebulized epinephrine improves symptoms and reduces length of hospitalization.",
+          "src": "REF-CROUP2018"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_TX",
+      "type": "Treatment",
+      "name": "激素与雾化治疗",
+      "summary": "所有严重度均可单次地塞米松 0.6 mg/kg（最大 12 mg）；中重度加雾化肾上腺素。",
+      "attrs": [
+        {
+          "k": "轻症",
+          "v": "单次地塞米松，门诊观察。"
+        },
+        {
+          "k": "中重度",
+          "v": "地塞米松 + 雾化肾上腺素。"
+        },
+        {
+          "k": "备选",
+          "v": "泼尼松龙/布地奈德雾化按医嘱。"
+        },
+        {
+          "k": "观察",
+          "v": "雾化后 1–2 h 复评，警惕反弹。"
+        }
+      ],
+      "details": [
+        {
+          "k": "激素",
+          "v": "单次口服/肌注/静脉地塞米松可改善症状、减少复诊和住院。",
+          "quote": "Randomized controlled trials have demonstrated that a single dose of oral, intramuscular, or intravenous dexamethasone improves symptoms and reduces return visits and length of hospitalization in children with croup of any severity.",
+          "src": "REF-CROUP2018"
+        },
+        {
+          "k": "剂量",
+          "v": "标准单次口服地塞米松 0.6 mg/kg，最大 12 mg。",
+          "quote": "A single oral dose of dexamethasone (0.6 mg/kg, maximum 12 mg) is standard.",
+          "src": "REF-CROUP2026"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_C",
+      "type": "Complication",
+      "name": "并发症与鉴别",
+      "summary": "重症可呼吸衰竭/骤停；需警惕会厌炎、细菌性气管炎、咽后脓肿和气道异物。",
+      "attrs": [
+        {
+          "k": "气道",
+          "v": "呼吸衰竭、骤停。"
+        },
+        {
+          "k": "鉴别",
+          "v": "会厌炎、细菌性气管炎、咽后/扁桃体脓肿。"
+        },
+        {
+          "k": "异物",
+          "v": "突发呛咳、单侧喘鸣需排除。"
+        },
+        {
+          "k": "复发",
+          "v": "反复喉炎需查解剖/基础病。"
+        }
+      ],
+      "details": [
+        {
+          "k": "呼吸衰竭",
+          "v": "严重上气道梗阻可导致呼吸衰竭和骤停。",
+          "quote": "severe upper airway obstruction can, rarely, lead to respiratory failure and arrest.",
+          "src": "REF-CROUP2014"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_PR",
+      "type": "Prevention",
+      "name": "预防与随访",
+      "summary": "手卫生、避免呼吸道感染接触；反复发作需评估气道解剖或基础病。",
+      "attrs": [
+        {
+          "k": "感染",
+          "v": "手卫生、通风、避免接触呼吸道感染者。"
+        },
+        {
+          "k": "疫苗",
+          "v": "流感等按免疫规划。"
+        },
+        {
+          "k": "复发",
+          "v": "反复发作查喉镜/气道影像/免疫。"
+        },
+        {
+          "k": "宣教",
+          "v": "识别安静时喉鸣、发绀、呼吸困难。"
+        }
+      ],
+      "details": [
+        {
+          "k": "复发评估",
+          "v": "反复喉炎应评估解剖异常或基础疾病。",
+          "quote": "Recurrent episodes of croup should prompt evaluation for an underlying anatomic abnormality or medical condition.",
+          "src": "REF-CROUP2026"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_S2",
+      "type": "SymptomSign",
+      "name": "重症与鉴别信号",
+      "summary": "安静时喉鸣、三凹征、发绀、流涎/吞咽困难提示重症或会厌炎。",
+      "attrs": [
+        {
+          "k": "安静喉鸣",
+          "v": "提示重度梗阻。"
+        },
+        {
+          "k": "流涎",
+          "v": "吞咽困难/会厌炎。"
+        },
+        {
+          "k": "中毒",
+          "v": "高热、精神差、颈抵抗。"
+        },
+        {
+          "k": "发绀",
+          "v": "低氧/呼吸衰竭。"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_EXAM2",
+      "type": "Exam",
+      "name": "严重度与复发评估",
+      "summary": "按安静时喉鸣/三凹征/发绀分层；反复发作查解剖/基础病。",
+      "attrs": [
+        {
+          "k": "轻度",
+          "v": "无安静喉鸣/三凹征。"
+        },
+        {
+          "k": "中度",
+          "v": "安静喉鸣/轻度三凹征。"
+        },
+        {
+          "k": "重度",
+          "v": "发绀/意识改变/衰竭。"
+        },
+        {
+          "k": "复发",
+          "v": "查喉镜/气道/免疫。"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_NA2",
+      "type": "NursingAssessment",
+      "name": "家庭与转运评估",
+      "summary": "保持安静，评估家长安抚能力、转运距离和呼吸循环。",
+      "attrs": [
+        {
+          "k": "安静",
+          "v": "家长陪伴、避免哭闹。"
+        },
+        {
+          "k": "转运",
+          "v": "就近/有儿科急诊能力。"
+        },
+        {
+          "k": "呼吸",
+          "v": "喉鸣、三凹征、SpO₂。"
+        },
+        {
+          "k": "喂养",
+          "v": "能否进水/进食。"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_NM2",
+      "type": "NursingMeasure",
+      "name": "雾化后观察",
+      "summary": "雾化肾上腺素后 1–2 h 复评，警惕症状反弹和心率增快。",
+      "attrs": [
+        {
+          "k": "复评",
+          "v": "1–2 h 喉鸣/三凹征。"
+        },
+        {
+          "k": "反弹",
+          "v": "雾化后症状再加重。"
+        },
+        {
+          "k": "心率",
+          "v": "心动过速/震颤。"
+        },
+        {
+          "k": "留观",
+          "v": "中重度留观/住院。"
+        }
+      ]
+    },
+    {
+      "id": "LARYNGITIS_TX2",
+      "type": "Treatment",
+      "name": "重症与复发处理",
+      "summary": "中重度雾化肾上腺素+激素；重症气道支持；反复查因。",
+      "attrs": [
+        {
+          "k": "雾化",
+          "v": "肾上腺素，按医嘱。"
+        },
+        {
+          "k": "激素",
+          "v": "地塞米松/泼尼松龙。"
+        },
+        {
+          "k": "气道",
+          "v": "氧疗、必要时插管。"
+        },
+        {
+          "k": "复发",
+          "v": "喉镜/气道评估。"
+        }
+      ]
+    },
+    {
       "id": "D_BACTERIAL_PN",
       "type": "Disease",
       "name": "细菌性肺炎",
@@ -9138,6 +10089,126 @@ window.KG_DATA = {
           "v": "保持社交距离、正确佩戴口罩、手卫生、居室通风。",
           "quote": "保持社交距离,正确佩戴口罩,避免儿童在无有效防护的情况下与呼吸道感染者接触",
           "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_S2",
+      "type": "SymptomSign",
+      "name": "婴幼儿不典型表现",
+      "summary": "<5 岁可无高热/局灶体征，表现为精神差、拒食、腹痛或呼吸增快。",
+      "attrs": [
+        {
+          "k": "不典型",
+          "v": "低热/无热、腹胀、腹痛。"
+        },
+        {
+          "k": "精神",
+          "v": "嗜睡、烦躁、反应差。"
+        },
+        {
+          "k": "呼吸",
+          "v": "呼吸增快、呻吟、三凹征。"
+        },
+        {
+          "k": "预警",
+          "v": "发绀、休克、意识改变。"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_EXAM2",
+      "type": "Exam",
+      "name": "病原与并发症评估",
+      "summary": "血培养、胸腔积液/脓液培养和超声/CT 用于重症或并发症。",
+      "attrs": [
+        {
+          "k": "病原",
+          "v": "血培养、痰/BAL、胸腔积液。"
+        },
+        {
+          "k": "影像",
+          "v": "胸片；超声看积液；CT 看脓肿/坏死。"
+        },
+        {
+          "k": "实验室",
+          "v": "CRP/PCT、血气、电解质。"
+        },
+        {
+          "k": "并发症",
+          "v": "脓胸、肺脓肿、坏死性肺炎。"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_NA2",
+      "type": "NursingAssessment",
+      "name": "家庭与依从性评估",
+      "summary": "评估服药、复诊、基础病和家庭观察能力，避免疗程不足。",
+      "attrs": [
+        {
+          "k": "服药",
+          "v": "能否按时按量完成疗程。"
+        },
+        {
+          "k": "复诊",
+          "v": "48–72 h 复评安排。"
+        },
+        {
+          "k": "基础病",
+          "v": "先心、营养不良、免疫缺陷。"
+        },
+        {
+          "k": "观察",
+          "v": "发热、呼吸、精神、进食。"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_NM2",
+      "type": "NursingMeasure",
+      "name": "出院宣教与复诊",
+      "summary": "出院前确认疗程、复诊时间和并发症警示；指导疫苗和营养。",
+      "attrs": [
+        {
+          "k": "疗程",
+          "v": "不自行停药，按医嘱完成。"
+        },
+        {
+          "k": "复诊",
+          "v": "持续发热/呼吸困难/胸痛。"
+        },
+        {
+          "k": "疫苗",
+          "v": "肺炎链球菌、Hib、流感。"
+        },
+        {
+          "k": "营养",
+          "v": "恢复期蛋白/能量。"
+        }
+      ]
+    },
+    {
+      "id": "BACTERIAL_PN_TX2",
+      "type": "Treatment",
+      "name": "耐药与重症升级",
+      "summary": "重症/耐药风险按当地指南升级，覆盖 SP/SA/革兰阴性菌，必要时联合。",
+      "attrs": [
+        {
+          "k": "重症",
+          "v": "静脉 β-内酰胺类，按药敏调整。"
+        },
+        {
+          "k": "SA",
+          "v": "苯唑西林/氯唑西林；MRSA 用万古/利奈唑胺。"
+        },
+        {
+          "k": "耐药",
+          "v": "结合药敏和当地耐药谱。"
+        },
+        {
+          "k": "疗程",
+          "v": "并发症/脓胸需更长疗程。"
         }
       ]
     },
@@ -9462,6 +10533,126 @@ window.KG_DATA = {
           "v": "保持社交距离、正确佩戴口罩、手卫生、居室通风。",
           "quote": "保持社交距离,正确佩戴口罩,避免儿童在无有效防护的情况下与呼吸道感染者接触",
           "src": "REF-CAP2024"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_S2",
+      "type": "SymptomSign",
+      "name": "肺外表现",
+      "summary": "MP 感染可出现皮疹、心肌损伤、脑炎、溶血等肺外表现。",
+      "attrs": [
+        {
+          "k": "皮肤",
+          "v": "斑丘疹、Stevens-Johnson。"
+        },
+        {
+          "k": "心脏",
+          "v": "心肌损伤、心律失常。"
+        },
+        {
+          "k": "神经",
+          "v": "头痛、脑炎、脑病。"
+        },
+        {
+          "k": "血液",
+          "v": "溶血、血小板减少。"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_EXAM2",
+      "type": "Exam",
+      "name": "耐药与重症评估",
+      "summary": "重症/耐药风险查核酸、耐药基因、影像和肺功能随访。",
+      "attrs": [
+        {
+          "k": "核酸",
+          "v": "咽拭子/痰 MP-DNA。"
+        },
+        {
+          "k": "耐药",
+          "v": "大环内酯耐药基因/药敏。"
+        },
+        {
+          "k": "影像",
+          "v": "实变、胸腔积液、坏死。"
+        },
+        {
+          "k": "随访",
+          "v": "肺功能/影像。"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_NA2",
+      "type": "NursingAssessment",
+      "name": "家庭用药与随访",
+      "summary": "评估大环内酯疗程、胃肠道反应、复诊和肺外症状。",
+      "attrs": [
+        {
+          "k": "用药",
+          "v": "剂量/疗程/漏服。"
+        },
+        {
+          "k": "胃肠",
+          "v": "恶心、腹痛、呕吐。"
+        },
+        {
+          "k": "肺外",
+          "v": "皮疹、心悸、头痛。"
+        },
+        {
+          "k": "复诊",
+          "v": "咳嗽持续/发热复诊。"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_NM2",
+      "type": "NursingMeasure",
+      "name": "用药宣教与观察",
+      "summary": "大环内酯按时给药，观察胃肠道和 QT 风险；不自行停药。",
+      "attrs": [
+        {
+          "k": "服药",
+          "v": "按体重、按疗程。"
+        },
+        {
+          "k": "观察",
+          "v": "呕吐、腹泻、心悸。"
+        },
+        {
+          "k": "饮食",
+          "v": "按医嘱空腹/随餐。"
+        },
+        {
+          "k": "复诊",
+          "v": "症状无改善/加重。"
+        }
+      ]
+    },
+    {
+      "id": "ATYPICAL_PN_TX2",
+      "type": "Treatment",
+      "name": "耐药与重症处理",
+      "summary": "耐药/重症由专科评估替代或联合方案；不常规使用喹诺酮/四环素。",
+      "attrs": [
+        {
+          "k": "耐药",
+          "v": "结合耐药基因/药敏，专科调整。"
+        },
+        {
+          "k": "重症",
+          "v": "静脉治疗、氧疗、并发症处理。"
+        },
+        {
+          "k": "联合",
+          "v": "合并细菌感染时联合 β-内酰胺类。"
+        },
+        {
+          "k": "随访",
+          "v": "肺功能/影像复查。"
         }
       ]
     },
@@ -9808,6 +10999,126 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "FUNGAL_PN_S2",
+      "type": "SymptomSign",
+      "name": "咯血与播散信号",
+      "summary": "咯血、胸痛提示血管侵犯；意识改变/抽搐提示 CNS 播散。",
+      "attrs": [
+        {
+          "k": "咯血",
+          "v": "量、颜色、是否持续。"
+        },
+        {
+          "k": "胸膜",
+          "v": "胸痛、胸腔积液。"
+        },
+        {
+          "k": "CNS",
+          "v": "头痛、抽搐、意识改变。"
+        },
+        {
+          "k": "全身",
+          "v": "持续发热、低氧、循环。"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_EXAM2",
+      "type": "Exam",
+      "name": "真菌学随访",
+      "summary": "GM、真菌培养/病理和 CT 需重复评估；PCR 不常规。",
+      "attrs": [
+        {
+          "k": "GM",
+          "v": "血清/BAL 连续检测。"
+        },
+        {
+          "k": "培养",
+          "v": "痰/BAL/组织。"
+        },
+        {
+          "k": "CT",
+          "v": "结节、晕征、新月征、空洞。"
+        },
+        {
+          "k": "随访",
+          "v": "治疗中影像/标志物复查。"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_NA2",
+      "type": "NursingAssessment",
+      "name": "环境与保护性护理",
+      "summary": "评估霉变/装修/园艺暴露，必要时保护性隔离和口罩。",
+      "attrs": [
+        {
+          "k": "环境",
+          "v": "霉变、装修、园艺、鸟粪。"
+        },
+        {
+          "k": "隔离",
+          "v": "保护性隔离/正压房按医嘱。"
+        },
+        {
+          "k": "口罩",
+          "v": "外出/医院环境。"
+        },
+        {
+          "k": "基础病",
+          "v": "中性粒细胞/免疫抑制。"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_NM2",
+      "type": "NursingMeasure",
+      "name": "抗真菌药护理",
+      "summary": "伏立康唑/两性霉素 B 按时输注，监测肝肾、电解质、视觉和神经症状。",
+      "attrs": [
+        {
+          "k": "输注",
+          "v": "按浓度/时间，避光/冲管按医嘱。"
+        },
+        {
+          "k": "监测",
+          "v": "肝肾功能、电解质、视力。"
+        },
+        {
+          "k": "不良反应",
+          "v": "皮疹、视觉异常、肾损伤。"
+        },
+        {
+          "k": "宣教",
+          "v": "不自行停药，按时复查。"
+        }
+      ]
+    },
+    {
+      "id": "FUNGAL_PN_TX2",
+      "type": "Treatment",
+      "name": "难治与补救方案",
+      "summary": "难治/不耐受时换类、联合或手术；疗程个体化。",
+      "attrs": [
+        {
+          "k": "一线",
+          "v": "伏立康唑（>2 岁）。"
+        },
+        {
+          "k": "替代",
+          "v": "脂质体两性霉素 B。"
+        },
+        {
+          "k": "难治",
+          "v": "换类/联合/临床试验。"
+        },
+        {
+          "k": "手术",
+          "v": "局限病灶/大咯血按需。"
+        }
+      ]
+    },
+    {
       "id": "D_TB",
       "type": "Disease",
       "name": "肺结核",
@@ -10144,6 +11455,126 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "TB_S2",
+      "type": "SymptomSign",
+      "name": "肺外与婴幼儿不典型",
+      "summary": "儿童结核可表现为淋巴结、胸膜、脑膜、骨关节或播散性；婴幼儿可仅喂养困难/生长迟缓。",
+      "attrs": [
+        {
+          "k": "淋巴结",
+          "v": "颈部无痛性肿大。"
+        },
+        {
+          "k": "脑膜",
+          "v": "头痛、呕吐、颈抵抗、意识改变。"
+        },
+        {
+          "k": "骨",
+          "v": "跛行、背痛、关节肿胀。"
+        },
+        {
+          "k": "婴幼儿",
+          "v": "喂养困难、体重不增、低热。"
+        }
+      ]
+    },
+    {
+      "id": "TB_EXAM2",
+      "type": "Exam",
+      "name": "耐药与接触者筛查",
+      "summary": "药敏、Xpert Ultra、TST/IGRA 和家庭/学校接触者筛查。",
+      "attrs": [
+        {
+          "k": "药敏",
+          "v": "利福平/异烟肼耐药。"
+        },
+        {
+          "k": "分子",
+          "v": "Xpert Ultra；粪便标本。"
+        },
+        {
+          "k": "免疫",
+          "v": "TST/IGRA/TBST。"
+        },
+        {
+          "k": "接触",
+          "v": "家庭、学校、托幼。"
+        }
+      ]
+    },
+    {
+      "id": "TB_NA2",
+      "type": "NursingAssessment",
+      "name": "家庭服药督导",
+      "summary": "评估 DOT/提醒、漏服、药物不良反应和家庭传染源。",
+      "attrs": [
+        {
+          "k": "督导",
+          "v": "DOT/家长监督/提醒。"
+        },
+        {
+          "k": "漏服",
+          "v": "记录、补服规则。"
+        },
+        {
+          "k": "不良反应",
+          "v": "肝毒性、皮疹、视神经。"
+        },
+        {
+          "k": "传染源",
+          "v": "家庭成人筛查。"
+        }
+      ]
+    },
+    {
+      "id": "TB_NM2",
+      "type": "NursingMeasure",
+      "name": "隔离、营养与宣教",
+      "summary": "通风、口罩、咳嗽礼仪；营养支持；完成全疗程。",
+      "attrs": [
+        {
+          "k": "隔离",
+          "v": "通风、口罩、分室。"
+        },
+        {
+          "k": "营养",
+          "v": "高蛋白高热量，体重监测。"
+        },
+        {
+          "k": "宣教",
+          "v": "不自行停药，按时复诊。"
+        },
+        {
+          "k": "接触",
+          "v": "咳嗽礼仪、痰液处理。"
+        }
+      ]
+    },
+    {
+      "id": "TB_TX2",
+      "type": "Treatment",
+      "name": "耐药与短程方案",
+      "summary": "敏感结核 4–6 个月；耐药/短程方案按 WHO/专科，不能自行减药。",
+      "attrs": [
+        {
+          "k": "敏感",
+          "v": "2HRZE/4HR 等。"
+        },
+        {
+          "k": "耐药",
+          "v": "MDR/XDR 按药敏/WHO。"
+        },
+        {
+          "k": "短程",
+          "v": "符合条件者用短程方案。"
+        },
+        {
+          "k": "随访",
+          "v": "痰菌/影像/体重。"
+        }
+      ]
+    },
+    {
       "id": "D_LUNG_ABSCESS",
       "type": "Disease",
       "name": "肺脓肿",
@@ -10463,6 +11894,126 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "LUNG_ABSCESS_S2",
+      "type": "SymptomSign",
+      "name": "并发症危险信号",
+      "summary": "持续高热、咯血、胸痛、呼吸困难提示脓胸/脓气胸/大咯血。",
+      "attrs": [
+        {
+          "k": "高热",
+          "v": "抗菌治疗无效/反复。"
+        },
+        {
+          "k": "咯血",
+          "v": "量、颜色、是否窒息。"
+        },
+        {
+          "k": "胸痛",
+          "v": "胸膜受累/脓胸。"
+        },
+        {
+          "k": "呼吸",
+          "v": "呼吸困难、低氧。"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_EXAM2",
+      "type": "Exam",
+      "name": "病原与引流评估",
+      "summary": "痰/BAL/脓液培养、超声/CT 评估脓腔和可引流性。",
+      "attrs": [
+        {
+          "k": "病原",
+          "v": "痰、BAL、脓液、血培养。"
+        },
+        {
+          "k": "影像",
+          "v": "CT 看脓腔/多房/并发症。"
+        },
+        {
+          "k": "超声",
+          "v": "周边病灶/积液/引流定位。"
+        },
+        {
+          "k": "引流",
+          "v": "评估经皮引流路径。"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_NA2",
+      "type": "NursingAssessment",
+      "name": "营养与基础病评估",
+      "summary": "肺脓肿消耗大，评估体重、进食、免疫和基础病。",
+      "attrs": [
+        {
+          "k": "营养",
+          "v": "体重、BMI、进食量。"
+        },
+        {
+          "k": "基础病",
+          "v": "免疫缺陷、血液肿瘤、支扩。"
+        },
+        {
+          "k": "脱水",
+          "v": "尿量、口腔、电解质。"
+        },
+        {
+          "k": "活动",
+          "v": "耐力、呼吸困难。"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_NM2",
+      "type": "NursingMeasure",
+      "name": "引流管与术后护理",
+      "summary": "固定引流管、观察引流量/性状/漏气；术后气道、出血和感染监测。",
+      "attrs": [
+        {
+          "k": "固定",
+          "v": "防折曲/脱落，标记刻度。"
+        },
+        {
+          "k": "观察",
+          "v": "引流量、颜色、气味、气泡。"
+        },
+        {
+          "k": "术后",
+          "v": "气道、出血、疼痛、发热。"
+        },
+        {
+          "k": "宣教",
+          "v": "带管活动/淋浴限制。"
+        }
+      ]
+    },
+    {
+      "id": "LUNG_ABSCESS_TX2",
+      "type": "Treatment",
+      "name": "引流与手术边界",
+      "summary": "抗生素失败/大脓腔/并发症行经皮引流；失败再 VATS/手术。",
+      "attrs": [
+        {
+          "k": "经皮",
+          "v": "影像引导下猪尾导管。"
+        },
+        {
+          "k": "手术",
+          "v": "VATS/肺切除，按病灶。"
+        },
+        {
+          "k": "疗程",
+          "v": "4–6 周，按反应调整。"
+        },
+        {
+          "k": "支持",
+          "v": "营养、氧疗、基础病。"
+        }
+      ]
+    },
+    {
       "id": "D_PNEUMOTHORAX",
       "type": "Disease",
       "name": "气胸",
@@ -10756,6 +12307,126 @@ window.KG_DATA = {
           "v": "没有证据支持对侧预防性处理。",
           "quote": "There is no evidence to support prophylactic management of the contralateral side.",
           "src": "REF-PNEUMOTHORAX2023"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_S2",
+      "type": "SymptomSign",
+      "name": "张力性气胸识别",
+      "summary": "突发呼吸困难、低血压、颈静脉怒张、气管移位提示张力性气胸。",
+      "attrs": [
+        {
+          "k": "循环",
+          "v": "低血压、心动过速、灌注差。"
+        },
+        {
+          "k": "呼吸",
+          "v": "严重呼吸困难、发绀。"
+        },
+        {
+          "k": "体征",
+          "v": "气管移位、患侧呼吸音消失。"
+        },
+        {
+          "k": "处理",
+          "v": "立即减压，不能等待影像。"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_EXAM2",
+      "type": "Exam",
+      "name": "复发与基础病评估",
+      "summary": "复发/双侧/基础肺病需 CT 和专科评估；不常规横断面成像。",
+      "attrs": [
+        {
+          "k": "复发",
+          "v": "同侧/对侧复发。"
+        },
+        {
+          "k": "基础病",
+          "v": "哮喘、肺炎、异物、先天病变。"
+        },
+        {
+          "k": "CT",
+          "v": "复杂/术前评估。"
+        },
+        {
+          "k": "随访",
+          "v": "胸片复查。"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_NA2",
+      "type": "NursingAssessment",
+      "name": "院前与急诊评估",
+      "summary": "院前保持气道/氧疗，评估呼吸循环，快速转运。",
+      "attrs": [
+        {
+          "k": "气道",
+          "v": "呼吸、SpO₂、能否说话。"
+        },
+        {
+          "k": "循环",
+          "v": "血压、心率、意识。"
+        },
+        {
+          "k": "转运",
+          "v": "半卧位、氧疗、监护。"
+        },
+        {
+          "k": "禁忌",
+          "v": "疑似张力性不延迟减压。"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_NM2",
+      "type": "NursingMeasure",
+      "name": "胸腔引流护理",
+      "summary": "固定管路、观察水柱/气泡/引流量，防感染和复张性肺水肿。",
+      "attrs": [
+        {
+          "k": "固定",
+          "v": "防折曲/脱落，长度适宜。"
+        },
+        {
+          "k": "观察",
+          "v": "水柱波动、气泡、引流量。"
+        },
+        {
+          "k": "感染",
+          "v": "无菌操作、换药。"
+        },
+        {
+          "k": "复张",
+          "v": "咳嗽/呼吸困难/低氧。"
+        }
+      ]
+    },
+    {
+      "id": "PNEUMOTHORAX_TX2",
+      "type": "Treatment",
+      "name": "复发、双侧与手术",
+      "summary": "复发/持续漏气/双侧考虑 VATS 胸膜固定；不常规对侧预防。",
+      "attrs": [
+        {
+          "k": "VATS",
+          "v": "肺大疱切除+胸膜固定。"
+        },
+        {
+          "k": "双侧",
+          "v": "专科评估。"
+        },
+        {
+          "k": "对侧",
+          "v": "不推荐常规预防。"
+        },
+        {
+          "k": "随访",
+          "v": "复发教育/影像。"
         }
       ]
     },
@@ -11077,6 +12748,126 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "BRONCHIECTASIS_S2",
+      "type": "SymptomSign",
+      "name": "急性加重识别",
+      "summary": "痰量/脓性增加、发热、气促、咯血提示急性加重。",
+      "attrs": [
+        {
+          "k": "痰",
+          "v": "量、颜色、气味变化。"
+        },
+        {
+          "k": "呼吸",
+          "v": "气促、咳嗽加重、低氧。"
+        },
+        {
+          "k": "全身",
+          "v": "发热、乏力、食欲下降。"
+        },
+        {
+          "k": "咯血",
+          "v": "量/频率，警惕大咯血。"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_EXAM2",
+      "type": "Exam",
+      "name": "病因与随访检查",
+      "summary": "痰培养、肺功能、免疫/纤毛功能评估；HRCT 确诊。",
+      "attrs": [
+        {
+          "k": "痰",
+          "v": "细菌/真菌培养。"
+        },
+        {
+          "k": "肺功能",
+          "v": "阻塞/混合障碍。"
+        },
+        {
+          "k": "病因",
+          "v": "免疫球蛋白、纤毛、CF。"
+        },
+        {
+          "k": "影像",
+          "v": "HRCT 随访按需。"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_NA2",
+      "type": "NursingAssessment",
+      "name": "家庭气道廓清依从性",
+      "summary": "评估 ACT 技术、频次、设备、家长执行和学校配合。",
+      "attrs": [
+        {
+          "k": "技术",
+          "v": "ACBT/自主引流/器械。"
+        },
+        {
+          "k": "频次",
+          "v": "每日 1–2 次，加重时增加。"
+        },
+        {
+          "k": "执行",
+          "v": "家长/患儿掌握程度。"
+        },
+        {
+          "k": "学校",
+          "v": "在校排痰/用药安排。"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_NM2",
+      "type": "NursingMeasure",
+      "name": "急性加重家庭计划",
+      "summary": "加重时增加 ACT、按医嘱抗生素、复诊；记录痰和呼吸。",
+      "attrs": [
+        {
+          "k": "ACT",
+          "v": "增加频次/调整技术。"
+        },
+        {
+          "k": "抗生素",
+          "v": "按医嘱/痰培养。"
+        },
+        {
+          "k": "复诊",
+          "v": "发热/气促/咯血。"
+        },
+        {
+          "k": "记录",
+          "v": "痰量/颜色、体温、SpO₂。"
+        }
+      ]
+    },
+    {
+      "id": "BRONCHIECTASIS_TX2",
+      "type": "Treatment",
+      "name": "长期与手术边界",
+      "summary": "长期大环内酯/吸入抗生素按指征；手术仅局限病变/难治。",
+      "attrs": [
+        {
+          "k": "长期",
+          "v": "大环内酯/吸入抗生素。"
+        },
+        {
+          "k": "耐药",
+          "v": "监测耐药和听力/心脏。"
+        },
+        {
+          "k": "手术",
+          "v": "局限病变、反复加重。"
+        },
+        {
+          "k": "移植",
+          "v": "终末期。"
+        }
+      ]
+    },
+    {
       "id": "D_PBB",
       "type": "Disease",
       "name": "迁延性细菌性支气管炎",
@@ -11382,6 +13173,126 @@ window.KG_DATA = {
           "v": "湿咳在延长抗生素治疗后仍不改善，应寻找潜在疾病。",
           "quote": "When the wet cough does not improve despite prolonged antibiotic treatment, an underlying disease should be considered.",
           "src": "REF-PBB2020"
+        }
+      ]
+    },
+    {
+      "id": "PBB_S2",
+      "type": "SymptomSign",
+      "name": "反复与支扩警示",
+      "summary": ">3 次/年、杵状指、咯血、生长落后提示需排查支气管扩张。",
+      "attrs": [
+        {
+          "k": "反复",
+          "v": "每年 >3 次湿咳。"
+        },
+        {
+          "k": "体征",
+          "v": "杵状指、湿啰音、哮鸣。"
+        },
+        {
+          "k": "咯血",
+          "v": "需影像/支气管镜。"
+        },
+        {
+          "k": "生长",
+          "v": "体重/身高落后。"
+        }
+      ]
+    },
+    {
+      "id": "PBB_EXAM2",
+      "type": "Exam",
+      "name": "鉴别检查",
+      "summary": "特异性指针做 CT、支气管镜、免疫/纤毛评估；不常规全套。",
+      "attrs": [
+        {
+          "k": "CT",
+          "v": "反复/指征阳性。"
+        },
+        {
+          "k": "支气管镜",
+          "v": "异物/结构/病原。"
+        },
+        {
+          "k": "免疫",
+          "v": "反复感染。"
+        },
+        {
+          "k": "纤毛",
+          "v": "反复/家族史。"
+        }
+      ]
+    },
+    {
+      "id": "PBB_NA2",
+      "type": "NursingAssessment",
+      "name": "吸入与环境评估",
+      "summary": "评估烟雾、过敏原、托幼交叉感染和吸入技术。",
+      "attrs": [
+        {
+          "k": "烟雾",
+          "v": "家庭/车内吸烟。"
+        },
+        {
+          "k": "过敏",
+          "v": "尘螨、宠物、霉菌。"
+        },
+        {
+          "k": "托幼",
+          "v": "交叉感染。"
+        },
+        {
+          "k": "吸入",
+          "v": "若用雾化/吸入装置，技术是否正确。"
+        }
+      ]
+    },
+    {
+      "id": "PBB_NM2",
+      "type": "NursingMeasure",
+      "name": "家庭排痰与复诊",
+      "summary": "拍背/体位引流、有效咳嗽；2–4 周复诊评估咳嗽。",
+      "attrs": [
+        {
+          "k": "排痰",
+          "v": "拍背、体位、有效咳嗽。"
+        },
+        {
+          "k": "复诊",
+          "v": "2–4 周复评。"
+        },
+        {
+          "k": "环境",
+          "v": "无烟、通风。"
+        },
+        {
+          "k": "用药",
+          "v": "足疗程抗生素。"
+        }
+      ]
+    },
+    {
+      "id": "PBB_TX2",
+      "type": "Treatment",
+      "name": "复发与延长疗程",
+      "summary": "复发/无效延长抗生素并查因；反复 PBB 评估支扩风险。",
+      "attrs": [
+        {
+          "k": "延长",
+          "v": "2–4 周，按反应。"
+        },
+        {
+          "k": "无效",
+          "v": "CT/支气管镜/免疫。"
+        },
+        {
+          "k": "复发",
+          "v": ">3 次/年查支扩。"
+        },
+        {
+          "k": "避免",
+          "v": "不长期按哮喘治疗而漏诊。"
         }
       ]
     },
@@ -11707,6 +13618,126 @@ window.KG_DATA = {
           "v": "3 岁以下不应食用爆米花、花生、坚果、生果蔬等高风险食物。",
           "quote": "children below three years of age should not consume high-risk food such as popcorn, peanuts or other nuts, raw fruits and vegetables",
           "src": "REF-FOREIGN-BODY2023"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_S2",
+      "type": "SymptomSign",
+      "name": "延迟诊断表现",
+      "summary": "反复肺炎、同一部位感染、持续喘鸣/肺不张提示陈旧异物。",
+      "attrs": [
+        {
+          "k": "反复",
+          "v": "同一肺叶/段肺炎。"
+        },
+        {
+          "k": "喘鸣",
+          "v": "单侧、持续。"
+        },
+        {
+          "k": "肺不张",
+          "v": "影像/体征。"
+        },
+        {
+          "k": "病史",
+          "v": "呛咳史可能被遗忘。"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_EXAM2",
+      "type": "Exam",
+      "name": "影像与镜检选择",
+      "summary": "胸片正常不能排除；CT/透视按需；高度怀疑直接硬镜。",
+      "attrs": [
+        {
+          "k": "胸片",
+          "v": "可正常，不能排除。"
+        },
+        {
+          "k": "透视",
+          "v": "双相/吸气呼气相。"
+        },
+        {
+          "k": "CT",
+          "v": "复杂/延迟病例。"
+        },
+        {
+          "k": "镜检",
+          "v": "疑似即支气管镜。"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_NA2",
+      "type": "NursingAssessment",
+      "name": "院前与转运评估",
+      "summary": "评估气道完全/不完全阻塞、呼吸循环，准备转运和禁食。",
+      "attrs": [
+        {
+          "k": "气道",
+          "v": "能否说话/咳嗽。"
+        },
+        {
+          "k": "呼吸",
+          "v": "三凹征、发绀、SpO₂。"
+        },
+        {
+          "k": "循环",
+          "v": "心率、意识。"
+        },
+        {
+          "k": "转运",
+          "v": "氧疗、监护、禁食。"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_NM2",
+      "type": "NursingMeasure",
+      "name": "术后观察与宣教",
+      "summary": "术后观察喉水肿、感染、气胸；宣教高风险食物/物品。",
+      "attrs": [
+        {
+          "k": "气道",
+          "v": "喉鸣、呼吸困难、低氧。"
+        },
+        {
+          "k": "感染",
+          "v": "发热、肺部体征。"
+        },
+        {
+          "k": "气胸",
+          "v": "胸痛、呼吸音减低。"
+        },
+        {
+          "k": "预防",
+          "v": "坚果/小零件/纽扣电池。"
+        }
+      ]
+    },
+    {
+      "id": "FOREIGN_BODY_TX2",
+      "type": "Treatment",
+      "name": "复杂异物与手术",
+      "summary": "硬镜为主；失败/穿孔/大出血手术；ECMO 仅极端病例。",
+      "attrs": [
+        {
+          "k": "硬镜",
+          "v": "高度怀疑/复杂异物。"
+        },
+        {
+          "k": "软镜",
+          "v": "部分病例。"
+        },
+        {
+          "k": "手术",
+          "v": "内镜失败/并发症。"
+        },
+        {
+          "k": "ECMO",
+          "v": "极端低氧/稳定后取出。"
         }
       ]
     },
@@ -12072,6 +14103,126 @@ window.KG_DATA = {
           "v": "疫苗保护力逐年下降，流行区建议对易感者加强接种。",
           "quote": "booster vaccination with the pertussis vaccine is suggested to strengthen immunity for all vulnerable individuals in areas where pertussis is epidemic.",
           "src": "REF-PERTUSSIS2024"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_S2",
+      "type": "SymptomSign",
+      "name": "不典型与婴儿表现",
+      "summary": "学龄儿童/成人可仅慢性咳嗽；婴儿可仅呼吸暂停/发绀。",
+      "attrs": [
+        {
+          "k": "学龄",
+          "v": "轻症/慢性咳嗽，易漏诊。"
+        },
+        {
+          "k": "婴儿",
+          "v": "呼吸暂停、发绀、喂养困难。"
+        },
+        {
+          "k": "痉咳",
+          "v": "夜间、咳后呕吐。"
+        },
+        {
+          "k": "预警",
+          "v": "发绀、窒息、意识改变。"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_EXAM2",
+      "type": "Exam",
+      "name": "重症与耐药评估",
+      "summary": "白细胞/淋巴细胞、血气、胸片和耐药基因用于重症/耐药判断。",
+      "attrs": [
+        {
+          "k": "血象",
+          "v": "WBC/淋巴细胞明显升高。"
+        },
+        {
+          "k": "血气",
+          "v": "低氧/呼吸衰竭。"
+        },
+        {
+          "k": "胸片",
+          "v": "肺炎/肺不张/气胸。"
+        },
+        {
+          "k": "耐药",
+          "v": "ERBP 基因/药敏。"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_NA2",
+      "type": "NursingAssessment",
+      "name": "家庭与隔离评估",
+      "summary": "评估免疫史、家庭接触者、隔离条件和照护能力。",
+      "attrs": [
+        {
+          "k": "免疫",
+          "v": "DTaP 剂次/时间。"
+        },
+        {
+          "k": "接触",
+          "v": "家庭/学校/托幼。"
+        },
+        {
+          "k": "隔离",
+          "v": "单间/通风/口罩。"
+        },
+        {
+          "k": "照护",
+          "v": "能否观察呼吸暂停。"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_NM2",
+      "type": "NursingMeasure",
+      "name": "痉咳急救与家庭宣教",
+      "summary": "痉咳时侧卧/头偏、吸痰、氧疗；家庭识别呼吸暂停和就医信号。",
+      "attrs": [
+        {
+          "k": "体位",
+          "v": "侧卧/头偏，防误吸。"
+        },
+        {
+          "k": "吸引",
+          "v": "口鼻分泌物，动作轻柔。"
+        },
+        {
+          "k": "氧疗",
+          "v": "低氧给氧。"
+        },
+        {
+          "k": "宣教",
+          "v": "疫苗、隔离、就医信号。"
+        }
+      ]
+    },
+    {
+      "id": "PERTUSSIS_TX2",
+      "type": "Treatment",
+      "name": "耐药、重症与暴露后",
+      "summary": "耐药/重症按共识选 TMP-SMX/哌拉西林等；高危接触者药物预防。",
+      "attrs": [
+        {
+          "k": "耐药",
+          "v": "TMP-SMX/哌拉西林/头孢哌酮舒巴坦。"
+        },
+        {
+          "k": "重症",
+          "v": "氧疗/通气/ECMO 按需。"
+        },
+        {
+          "k": "暴露后",
+          "v": "高危接触者预防。"
+        },
+        {
+          "k": "隔离",
+          "v": "有效抗菌 5 d 或痉咳 21 d。"
         }
       ]
     }
@@ -12990,12 +15141,6 @@ window.KG_DATA = {
       "label": "预防"
     },
     {
-      "source": "URI_T_SYMPTOM",
-      "target": "URI_M_IBU",
-      "type": "USES",
-      "label": "使用"
-    },
-    {
       "source": "D_BRON",
       "target": "BRON_P_MICROBE",
       "type": "CAUSED_BY",
@@ -13300,12 +15445,6 @@ window.KG_DATA = {
       "target": "ASTH_PR_VACCINE",
       "type": "PREVENTED_BY",
       "label": "预防"
-    },
-    {
-      "source": "ASTH_T_ICS",
-      "target": "ASTH_M_BUDESONIDE",
-      "type": "USES",
-      "label": "使用"
     },
     {
       "source": "ASTH_T_LTRA",
@@ -13657,7 +15796,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
       "target": "LARYNGOMALACIA_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_EXAM2",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
@@ -13669,13 +15820,31 @@ window.KG_DATA = {
     },
     {
       "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
       "target": "LARYNGOMALACIA_NM",
       "type": "NURSED_BY",
       "label": "护理"
     },
     {
       "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
       "target": "LARYNGOMALACIA_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "LARYNGOMALACIA_TX2",
       "type": "TREATED_BY",
       "label": "治疗"
     },
@@ -13711,7 +15880,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_VIRAL_PN",
       "target": "VIRAL_PN_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_EXAM2",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
@@ -13723,13 +15904,31 @@ window.KG_DATA = {
     },
     {
       "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_VIRAL_PN",
       "target": "VIRAL_PN_NM",
       "type": "NURSED_BY",
       "label": "护理"
     },
     {
       "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_VIRAL_PN",
       "target": "VIRAL_PN_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "VIRAL_PN_TX2",
       "type": "TREATED_BY",
       "label": "治疗"
     },
@@ -13742,6 +15941,90 @@ window.KG_DATA = {
     {
       "source": "D_VIRAL_PN",
       "target": "VIRAL_PN_PR",
+      "type": "PREVENTED_BY",
+      "label": "预防"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_PATH",
+      "type": "CAUSED_BY",
+      "label": "常见病原"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_S",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_EXAM2",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_NA",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_NM",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_TX2",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "LARYNGITIS_PR",
       "type": "PREVENTED_BY",
       "label": "预防"
     },
@@ -13765,7 +16048,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
       "target": "BACTERIAL_PN_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_EXAM2",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
@@ -13777,13 +16072,31 @@ window.KG_DATA = {
     },
     {
       "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
       "target": "BACTERIAL_PN_NM",
       "type": "NURSED_BY",
       "label": "护理"
     },
     {
       "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
       "target": "BACTERIAL_PN_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "BACTERIAL_PN_TX2",
       "type": "TREATED_BY",
       "label": "治疗"
     },
@@ -13819,7 +16132,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
       "target": "ATYPICAL_PN_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_EXAM2",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
@@ -13831,13 +16156,31 @@ window.KG_DATA = {
     },
     {
       "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
       "target": "ATYPICAL_PN_NM",
       "type": "NURSED_BY",
       "label": "护理"
     },
     {
       "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
       "target": "ATYPICAL_PN_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "ATYPICAL_PN_TX2",
       "type": "TREATED_BY",
       "label": "治疗"
     },
@@ -13873,7 +16216,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_FUNGAL_PN",
       "target": "FUNGAL_PN_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_EXAM2",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
@@ -13885,13 +16240,31 @@ window.KG_DATA = {
     },
     {
       "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_FUNGAL_PN",
       "target": "FUNGAL_PN_NM",
       "type": "NURSED_BY",
       "label": "护理"
     },
     {
       "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_FUNGAL_PN",
       "target": "FUNGAL_PN_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "FUNGAL_PN_TX2",
       "type": "TREATED_BY",
       "label": "治疗"
     },
@@ -13927,7 +16300,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_TB",
+      "target": "TB_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_TB",
       "target": "TB_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_TB",
+      "target": "TB_EXAM2",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
@@ -13939,13 +16324,31 @@ window.KG_DATA = {
     },
     {
       "source": "D_TB",
+      "target": "TB_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_TB",
       "target": "TB_NM",
       "type": "NURSED_BY",
       "label": "护理"
     },
     {
       "source": "D_TB",
+      "target": "TB_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_TB",
       "target": "TB_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_TB",
+      "target": "TB_TX2",
       "type": "TREATED_BY",
       "label": "治疗"
     },
@@ -13981,7 +16384,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
       "target": "LUNG_ABSCESS_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_EXAM2",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
@@ -13993,13 +16408,31 @@ window.KG_DATA = {
     },
     {
       "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
       "target": "LUNG_ABSCESS_NM",
       "type": "NURSED_BY",
       "label": "护理"
     },
     {
       "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
       "target": "LUNG_ABSCESS_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "LUNG_ABSCESS_TX2",
       "type": "TREATED_BY",
       "label": "治疗"
     },
@@ -14035,7 +16468,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
       "target": "PNEUMOTHORAX_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_EXAM2",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
@@ -14047,13 +16492,31 @@ window.KG_DATA = {
     },
     {
       "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
       "target": "PNEUMOTHORAX_NM",
       "type": "NURSED_BY",
       "label": "护理"
     },
     {
       "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
       "target": "PNEUMOTHORAX_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "PNEUMOTHORAX_TX2",
       "type": "TREATED_BY",
       "label": "治疗"
     },
@@ -14089,7 +16552,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
       "target": "BRONCHIECTASIS_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_EXAM2",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
@@ -14101,13 +16576,31 @@ window.KG_DATA = {
     },
     {
       "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
       "target": "BRONCHIECTASIS_NM",
       "type": "NURSED_BY",
       "label": "护理"
     },
     {
       "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
       "target": "BRONCHIECTASIS_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "BRONCHIECTASIS_TX2",
       "type": "TREATED_BY",
       "label": "治疗"
     },
@@ -14143,7 +16636,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_PBB",
+      "target": "PBB_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_PBB",
       "target": "PBB_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_PBB",
+      "target": "PBB_EXAM2",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
@@ -14155,13 +16660,31 @@ window.KG_DATA = {
     },
     {
       "source": "D_PBB",
+      "target": "PBB_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_PBB",
       "target": "PBB_NM",
       "type": "NURSED_BY",
       "label": "护理"
     },
     {
       "source": "D_PBB",
+      "target": "PBB_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_PBB",
       "target": "PBB_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_PBB",
+      "target": "PBB_TX2",
       "type": "TREATED_BY",
       "label": "治疗"
     },
@@ -14197,7 +16720,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
       "target": "FOREIGN_BODY_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_EXAM2",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
@@ -14209,13 +16744,31 @@ window.KG_DATA = {
     },
     {
       "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
       "target": "FOREIGN_BODY_NM",
       "type": "NURSED_BY",
       "label": "护理"
     },
     {
       "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
       "target": "FOREIGN_BODY_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "FOREIGN_BODY_TX2",
       "type": "TREATED_BY",
       "label": "治疗"
     },
@@ -14251,7 +16804,19 @@ window.KG_DATA = {
     },
     {
       "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_S2",
+      "type": "PRESENTS",
+      "label": "表现为"
+    },
+    {
+      "source": "D_PERTUSSIS",
       "target": "PERTUSSIS_EXAM",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_EXAM2",
       "type": "DIAGNOSED_BY",
       "label": "诊断依据"
     },
@@ -14263,13 +16828,31 @@ window.KG_DATA = {
     },
     {
       "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_NA2",
+      "type": "ASSESSED_BY",
+      "label": "评估"
+    },
+    {
+      "source": "D_PERTUSSIS",
       "target": "PERTUSSIS_NM",
       "type": "NURSED_BY",
       "label": "护理"
     },
     {
       "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_NM2",
+      "type": "NURSED_BY",
+      "label": "护理"
+    },
+    {
+      "source": "D_PERTUSSIS",
       "target": "PERTUSSIS_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "PERTUSSIS_TX2",
       "type": "TREATED_BY",
       "label": "治疗"
     },
@@ -14660,12 +17243,6 @@ window.KG_DATA = {
     {
       "source": "URI_T_SYMPTOM",
       "target": "REF-URI2013",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "URI_M_IBU",
-      "target": "REF-ANTIPY",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -15152,12 +17729,6 @@ window.KG_DATA = {
     {
       "source": "ASTH_T_O2",
       "target": "REF-GINA2026",
-      "type": "SUPPORTED_BY",
-      "label": "依据"
-    },
-    {
-      "source": "ASTH_M_BUDESONIDE",
-      "target": "REF-NEB-STEROID2014",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -15722,6 +18293,66 @@ window.KG_DATA = {
     {
       "source": "VIRAL_PN_PR",
       "target": "REF-CAP2024",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGITIS_DEF",
+      "target": "REF-CROUP2018",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGITIS_PATH",
+      "target": "REF-CROUP2014",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGITIS_S",
+      "target": "REF-CROUP2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGITIS_EXAM",
+      "target": "REF-CROUP2018",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGITIS_NA",
+      "target": "REF-CROUP2014",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGITIS_NM",
+      "target": "REF-CROUP2018",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGITIS_TX",
+      "target": "REF-CROUP2018",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGITIS_TX",
+      "target": "REF-CROUP2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGITIS_C",
+      "target": "REF-CROUP2014",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "LARYNGITIS_PR",
+      "target": "REF-CROUP2026",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
