@@ -190,6 +190,8 @@ window.KG_DATA = {
         "key": "G1",
         "label": "上呼吸道与气道梗阻",
         "short": "上呼吸道 · 气道梗阻",
+        "style": "HubG1",
+        "kind": "上呼吸道与气道梗阻",
         "diseases": [
           "D_URI",
           "D_LARYNGITIS",
@@ -202,6 +204,8 @@ window.KG_DATA = {
         "key": "G2",
         "label": "急性下呼吸道感染",
         "short": "急性下呼吸道感染",
+        "style": "HubG2",
+        "kind": "急性下呼吸道感染",
         "diseases": [
           "D_CAP",
           "D_BRON",
@@ -216,6 +220,8 @@ window.KG_DATA = {
         "key": "G3",
         "label": "慢性气道疾病",
         "short": "慢性气道疾病",
+        "style": "HubG3",
+        "kind": "慢性气道疾病",
         "diseases": [
           "D_ASTHMA",
           "D_CC",
@@ -228,6 +234,8 @@ window.KG_DATA = {
         "key": "G4",
         "label": "特殊病原与肺炎并发症",
         "short": "特殊病原 · 并发症",
+        "style": "HubG4",
+        "kind": "特殊病原与肺炎并发症",
         "diseases": [
           "D_TB",
           "D_FUNGAL_PN",
@@ -236,7 +244,76 @@ window.KG_DATA = {
         ]
       }
     ],
+    "kinds": [
+      {
+        "key": "PATHOGEN",
+        "label": "共同病原"
+      },
+      {
+        "key": "SIGN",
+        "label": "共同表现与机制"
+      },
+      {
+        "key": "CARE",
+        "label": "共同护理主线"
+      },
+      {
+        "key": "CHECK",
+        "label": "共同检查与治疗"
+      },
+      {
+        "key": "COMP",
+        "label": "共同并发症与演变"
+      },
+      {
+        "key": "RISK",
+        "label": "共同高危人群"
+      }
+    ],
     "nodes": [
+      {
+        "id": "PAN_ROOT",
+        "type": "GroupCore",
+        "name": "儿科呼吸疾病谱",
+        "summary": "4 条临床主线 · 21 个病种 · 20 个跨病种共同点",
+        "styleType": "CoreRoot",
+        "attrs": [
+          {
+            "k": "怎么读",
+            "v": "根节点是整棵图谱；往下一层是 4 条临床主线（核心分支），再往下是每个主线下的病种。"
+          },
+          {
+            "k": "底部横带",
+            "v": "共同点按类别排在最下方，虚线连到它覆盖的病种——横线就是病种之间的关联。"
+          },
+          {
+            "k": "特异点",
+            "v": "每个病种卡片下方的分组色对应它所属的主线；点开病种看它自己的特异点。"
+          }
+        ]
+      },
+      {
+        "id": "PAN_G1",
+        "type": "GroupCore",
+        "name": "上呼吸道与气道梗阻",
+        "summary": "5 个病种：急性上呼吸道感染、急性喉炎、喉软化、气道异物、儿童睡眠呼吸障碍（SDB）",
+        "styleType": "HubG1",
+        "group": "G1",
+        "attrs": [
+          {
+            "k": "病种数",
+            "v": "5 个"
+          },
+          {
+            "k": "包含",
+            "v": "急性上呼吸道感染、急性喉炎、喉软化、气道异物、儿童睡眠呼吸障碍（SDB）"
+          },
+          {
+            "k": "共同点",
+            "v": "上气道梗阻、呼吸道病毒谱重叠、咳嗽、家庭照护与就医信号、影像与内镜、慢性咳嗽（>4 周）、气道异物与单侧喘鸣、雾化吸入"
+          }
+        ]
+      },
       {
         "id": "PAN_D_URI",
         "type": "Disease",
@@ -289,7 +366,7 @@ window.KG_DATA = {
         "goto": "D_URI",
         "caption": "上呼吸道 · 气道梗阻",
         "group": "G1",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG1",
         "attrs": [
           {
             "k": "英文",
@@ -298,6 +375,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "症状观察 × 退热 × 交叉感染预防"
+          },
+          {
+            "k": "所属主线",
+            "v": "上呼吸道与气道梗阻"
           },
           {
             "k": "特异点",
@@ -317,7 +398,7 @@ window.KG_DATA = {
         "goto": "D_LARYNGITIS",
         "caption": "上呼吸道 · 气道梗阻",
         "group": "G1",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG1",
         "attrs": [
           {
             "k": "英文",
@@ -326,6 +407,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "犬吠样咳嗽 × 声嘶/喉鸣 × 激素与雾化"
+          },
+          {
+            "k": "所属主线",
+            "v": "上呼吸道与气道梗阻"
           },
           {
             "k": "特异点",
@@ -345,7 +430,7 @@ window.KG_DATA = {
         "goto": "D_LARYNGOMALACIA",
         "caption": "上呼吸道 · 气道梗阻",
         "group": "G1",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG1",
         "attrs": [
           {
             "k": "英文",
@@ -354,6 +439,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "先天性喉软骨软化 × 吸气性喉鸣 × 喂养与体位"
+          },
+          {
+            "k": "所属主线",
+            "v": "上呼吸道与气道梗阻"
           },
           {
             "k": "特异点",
@@ -373,7 +462,7 @@ window.KG_DATA = {
         "goto": "D_FOREIGN_BODY",
         "caption": "上呼吸道 · 气道梗阻",
         "group": "G1",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG1",
         "attrs": [
           {
             "k": "英文",
@@ -382,6 +471,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "突发呛咳 × 单侧喘鸣 × 支气管镜"
+          },
+          {
+            "k": "所属主线",
+            "v": "上呼吸道与气道梗阻"
           },
           {
             "k": "特异点",
@@ -424,7 +517,7 @@ window.KG_DATA = {
         "goto": "D_SDB",
         "caption": "上呼吸道 · 气道梗阻",
         "group": "G1",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG1",
         "attrs": [
           {
             "k": "英文",
@@ -435,12 +528,38 @@ window.KG_DATA = {
             "v": "打鼾 × 脉氧/PSG × 长期监测"
           },
           {
+            "k": "所属主线",
+            "v": "上呼吸道与气道梗阻"
+          },
+          {
             "k": "特异点",
             "v": "打鼾 + 上气道梗阻；长期可造成认知与行为损害，评估从问卷到多导睡眠监测逐级进行。"
           },
           {
             "k": "共同点",
             "v": "与 1 个病种共享：上气道梗阻"
+          }
+        ]
+      },
+      {
+        "id": "PAN_G2",
+        "type": "GroupCore",
+        "name": "急性下呼吸道感染",
+        "summary": "7 个病种：社区获得性肺炎、急性支气管炎、毛细支气管炎、病毒性肺炎、细菌性肺炎、支原体/衣原体肺炎、百日咳",
+        "styleType": "HubG2",
+        "group": "G2",
+        "attrs": [
+          {
+            "k": "病种数",
+            "v": "7 个"
+          },
+          {
+            "k": "包含",
+            "v": "社区获得性肺炎、急性支气管炎、毛细支气管炎、病毒性肺炎、细菌性肺炎、支原体/衣原体肺炎、百日咳"
+          },
+          {
+            "k": "共同点",
+            "v": "免疫低下与基础病高危、呼吸道合胞病毒（RSV）、呼吸道病毒谱重叠、咳嗽、喘息、家庭照护与就医信号、影像与内镜、慢性咳嗽（>4 周）、抗菌药物与耐药边界、气道异物与单侧喘鸣、氧疗与呼吸支持、百日咳鲍特菌、肺炎支原体（MP）、肺炎链球菌、脓胸 / 脓气胸 / 肺脓肿、腺病毒、营养与喂养、雾化吸入"
           }
         ]
       },
@@ -533,7 +652,7 @@ window.KG_DATA = {
         "goto": "D_CAP",
         "caption": "急性下呼吸道感染",
         "group": "G2",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG2",
         "attrs": [
           {
             "k": "英文",
@@ -542,6 +661,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "疾病 × 护理 × 指南"
+          },
+          {
+            "k": "所属主线",
+            "v": "急性下呼吸道感染"
           },
           {
             "k": "特异点",
@@ -598,7 +721,7 @@ window.KG_DATA = {
         "goto": "D_BRON",
         "caption": "急性下呼吸道感染",
         "group": "G2",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG2",
         "attrs": [
           {
             "k": "英文",
@@ -607,6 +730,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "咳嗽咳痰 × 雾化排痰 × 镇咳边界"
+          },
+          {
+            "k": "所属主线",
+            "v": "急性下呼吸道感染"
           },
           {
             "k": "特异点",
@@ -649,7 +776,7 @@ window.KG_DATA = {
         "goto": "D_BCH",
         "caption": "急性下呼吸道感染",
         "group": "G2",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG2",
         "attrs": [
           {
             "k": "英文",
@@ -658,6 +785,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "病毒性 × 自限性 × 家庭安全信息"
+          },
+          {
+            "k": "所属主线",
+            "v": "急性下呼吸道感染"
           },
           {
             "k": "特异点",
@@ -677,7 +808,7 @@ window.KG_DATA = {
         "goto": "D_VIRAL_PN",
         "caption": "急性下呼吸道感染",
         "group": "G2",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG2",
         "attrs": [
           {
             "k": "英文",
@@ -686,6 +817,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "病毒病原 × 喘息/咳嗽 × 支持治疗"
+          },
+          {
+            "k": "所属主线",
+            "v": "急性下呼吸道感染"
           },
           {
             "k": "特异点",
@@ -705,7 +840,7 @@ window.KG_DATA = {
         "goto": "D_BACTERIAL_PN",
         "caption": "急性下呼吸道感染",
         "group": "G2",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG2",
         "attrs": [
           {
             "k": "英文",
@@ -714,6 +849,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "细菌病原 × 高热/局灶体征 × 抗菌治疗"
+          },
+          {
+            "k": "所属主线",
+            "v": "急性下呼吸道感染"
           },
           {
             "k": "特异点",
@@ -733,7 +872,7 @@ window.KG_DATA = {
         "goto": "D_ATYPICAL_PN",
         "caption": "急性下呼吸道感染",
         "group": "G2",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG2",
         "attrs": [
           {
             "k": "英文",
@@ -742,6 +881,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "学龄期 × 干咳突出 × 大环内酯类"
+          },
+          {
+            "k": "所属主线",
+            "v": "急性下呼吸道感染"
           },
           {
             "k": "特异点",
@@ -761,7 +904,7 @@ window.KG_DATA = {
         "goto": "D_PERTUSSIS",
         "caption": "急性下呼吸道感染",
         "group": "G2",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG2",
         "attrs": [
           {
             "k": "英文",
@@ -772,12 +915,38 @@ window.KG_DATA = {
             "v": "阵发性痉挛性咳嗽 × 鸡鸣样回声 × 大环内酯类"
           },
           {
+            "k": "所属主线",
+            "v": "急性下呼吸道感染"
+          },
+          {
             "k": "特异点",
             "v": "阵发性痉咳伴鸡鸣样回声；婴儿可仅表现为呼吸暂停与发绀，国内大环内酯耐药常见。"
           },
           {
             "k": "共同点",
             "v": "与 6 个病种共享：百日咳鲍特菌、慢性咳嗽（>4 周）、氧疗与呼吸支持、家庭照护与就医信号、抗菌药物与耐药边界、营养与喂养"
+          }
+        ]
+      },
+      {
+        "id": "PAN_G3",
+        "type": "GroupCore",
+        "name": "慢性气道疾病",
+        "summary": "5 个病种：支气管哮喘、慢性咳嗽、闭塞性细支气管炎（BO）、迁延性细菌性支气管炎、支气管扩张",
+        "styleType": "HubG3",
+        "group": "G3",
+        "attrs": [
+          {
+            "k": "病种数",
+            "v": "5 个"
+          },
+          {
+            "k": "包含",
+            "v": "支气管哮喘、慢性咳嗽、闭塞性细支气管炎（BO）、迁延性细菌性支气管炎、支气管扩张"
+          },
+          {
+            "k": "共同点",
+            "v": "咳嗽、喘息、家庭照护与就医信号、影像与内镜、慢性咳嗽（>4 周）、抗菌药物与耐药边界、气道异物与单侧喘鸣、氧疗与呼吸支持、腺病毒、营养与喂养、迁延性支气管炎 → 支气管扩张、雾化吸入"
           }
         ]
       },
@@ -833,7 +1002,7 @@ window.KG_DATA = {
         "goto": "D_ASTHMA",
         "caption": "慢性气道疾病",
         "group": "G3",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG3",
         "attrs": [
           {
             "k": "英文",
@@ -842,6 +1011,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "长期控制 × 急性发作 × 患者教育"
+          },
+          {
+            "k": "所属主线",
+            "v": "慢性气道疾病"
           },
           {
             "k": "特异点",
@@ -886,7 +1059,7 @@ window.KG_DATA = {
         "goto": "D_CC",
         "caption": "慢性气道疾病",
         "group": "G3",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG3",
         "attrs": [
           {
             "k": "英文",
@@ -895,6 +1068,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "4 周分界 × 病因导向 × 再评估"
+          },
+          {
+            "k": "所属主线",
+            "v": "慢性气道疾病"
           },
           {
             "k": "特异点",
@@ -948,7 +1125,7 @@ window.KG_DATA = {
         "goto": "D_BO",
         "caption": "慢性气道疾病",
         "group": "G3",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG3",
         "attrs": [
           {
             "k": "英文",
@@ -957,6 +1134,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "感染后损伤 × 慢性气流受限 × 长期随访"
+          },
+          {
+            "k": "所属主线",
+            "v": "慢性气道疾病"
           },
           {
             "k": "特异点",
@@ -976,7 +1157,7 @@ window.KG_DATA = {
         "goto": "D_PBB",
         "caption": "慢性气道疾病",
         "group": "G3",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG3",
         "attrs": [
           {
             "k": "英文",
@@ -985,6 +1166,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": ">4 周湿咳 × 抗菌治疗有效 × 避免误诊哮喘"
+          },
+          {
+            "k": "所属主线",
+            "v": "慢性气道疾病"
           },
           {
             "k": "特异点",
@@ -1004,7 +1189,7 @@ window.KG_DATA = {
         "goto": "D_BRONCHIECTASIS",
         "caption": "慢性气道疾病",
         "group": "G3",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG3",
         "attrs": [
           {
             "k": "英文",
@@ -1013,6 +1198,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "慢性湿咳 × 反复感染 × 气道廓清"
+          },
+          {
+            "k": "所属主线",
+            "v": "慢性气道疾病"
           },
           {
             "k": "特异点",
@@ -1025,6 +1214,28 @@ window.KG_DATA = {
         ]
       },
       {
+        "id": "PAN_G4",
+        "type": "GroupCore",
+        "name": "特殊病原与肺炎并发症",
+        "summary": "4 个病种：肺结核、真菌性肺炎、肺脓肿、气胸",
+        "styleType": "HubG4",
+        "group": "G4",
+        "attrs": [
+          {
+            "k": "病种数",
+            "v": "4 个"
+          },
+          {
+            "k": "包含",
+            "v": "肺结核、真菌性肺炎、肺脓肿、气胸"
+          },
+          {
+            "k": "共同点",
+            "v": "免疫低下与基础病高危、影像与内镜、慢性咳嗽（>4 周）、抗菌药物与耐药边界、氧疗与呼吸支持、肺炎链球菌、脓胸 / 脓气胸 / 肺脓肿、营养与喂养"
+          }
+        ]
+      },
+      {
         "id": "PAN_D_TB",
         "type": "Disease",
         "name": "肺结核",
@@ -1032,7 +1243,7 @@ window.KG_DATA = {
         "goto": "D_TB",
         "caption": "特殊病原 · 并发症",
         "group": "G4",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG4",
         "attrs": [
           {
             "k": "英文",
@@ -1041,6 +1252,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "结核接触史 × 慢性咳嗽/盗汗 × 抗结核治疗"
+          },
+          {
+            "k": "所属主线",
+            "v": "特殊病原与肺炎并发症"
           },
           {
             "k": "特异点",
@@ -1060,7 +1275,7 @@ window.KG_DATA = {
         "goto": "D_FUNGAL_PN",
         "caption": "特殊病原 · 并发症",
         "group": "G4",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG4",
         "attrs": [
           {
             "k": "英文",
@@ -1069,6 +1284,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "免疫受损 × 持续发热 × 影像结节/空洞"
+          },
+          {
+            "k": "所属主线",
+            "v": "特殊病原与肺炎并发症"
           },
           {
             "k": "特异点",
@@ -1088,7 +1307,7 @@ window.KG_DATA = {
         "goto": "D_LUNG_ABSCESS",
         "caption": "特殊病原 · 并发症",
         "group": "G4",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG4",
         "attrs": [
           {
             "k": "英文",
@@ -1097,6 +1316,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "坏死性感染 × 高热咳嗽 × 影像空洞"
+          },
+          {
+            "k": "所属主线",
+            "v": "特殊病原与肺炎并发症"
           },
           {
             "k": "特异点",
@@ -1116,7 +1339,7 @@ window.KG_DATA = {
         "goto": "D_PNEUMOTHORAX",
         "caption": "特殊病原 · 并发症",
         "group": "G4",
-        "styleType": "DiseaseHub",
+        "styleType": "HubG4",
         "attrs": [
           {
             "k": "英文",
@@ -1125,6 +1348,10 @@ window.KG_DATA = {
           {
             "k": "定位",
             "v": "突发呼吸困难 × 胸痛 × 影像确认"
+          },
+          {
+            "k": "所属主线",
+            "v": "特殊病原与肺炎并发症"
           },
           {
             "k": "特异点",
@@ -1164,6 +1391,7 @@ window.KG_DATA = {
             "page": 194
           }
         ],
+        "kind": "PATHOGEN",
         "attrs": [
           {
             "k": "社区获得性肺炎",
@@ -1205,6 +1433,7 @@ window.KG_DATA = {
             "src": "REF-LUNG-ABSCESS2026"
           }
         ],
+        "kind": "PATHOGEN",
         "attrs": [
           {
             "k": "社区获得性肺炎",
@@ -1240,6 +1469,7 @@ window.KG_DATA = {
             "src": "REF-CAP2024"
           }
         ],
+        "kind": "PATHOGEN",
         "attrs": [
           {
             "k": "社区获得性肺炎",
@@ -1273,6 +1503,7 @@ window.KG_DATA = {
             "verified": "page"
           }
         ],
+        "kind": "PATHOGEN",
         "attrs": [
           {
             "k": "社区获得性肺炎",
@@ -1304,6 +1535,7 @@ window.KG_DATA = {
             "src": "REF-CAP2024"
           }
         ],
+        "kind": "PATHOGEN",
         "attrs": [
           {
             "k": "社区获得性肺炎",
@@ -1341,6 +1573,7 @@ window.KG_DATA = {
             "src": "REF-CROUP2014"
           }
         ],
+        "kind": "PATHOGEN",
         "attrs": [
           {
             "k": "急性上呼吸道感染",
@@ -1389,6 +1622,7 @@ window.KG_DATA = {
             "page": 6
           }
         ],
+        "kind": "SIGN",
         "attrs": [
           {
             "k": "社区获得性肺炎",
@@ -1444,6 +1678,7 @@ window.KG_DATA = {
             "page": 3
           }
         ],
+        "kind": "SIGN",
         "attrs": [
           {
             "k": "急性支气管炎",
@@ -1489,6 +1724,7 @@ window.KG_DATA = {
             "src": "REF-CROUP2018"
           }
         ],
+        "kind": "SIGN",
         "attrs": [
           {
             "k": "喉软化",
@@ -1542,6 +1778,7 @@ window.KG_DATA = {
             "src": "REF-FOREIGN-BODY2023"
           }
         ],
+        "kind": "SIGN",
         "attrs": [
           {
             "k": "慢性咳嗽",
@@ -1592,6 +1829,7 @@ window.KG_DATA = {
             "src": "REF-BRONCHIECTASIS2024"
           }
         ],
+        "kind": "COMP",
         "attrs": [
           {
             "k": "迁延性细菌性支气管炎",
@@ -1629,6 +1867,7 @@ window.KG_DATA = {
             "src": "REF-LUNG-ABSCESS2026"
           }
         ],
+        "kind": "COMP",
         "attrs": [
           {
             "k": "社区获得性肺炎",
@@ -1682,6 +1921,7 @@ window.KG_DATA = {
             "src": "REF-PERTUSSIS2024"
           }
         ],
+        "kind": "CARE",
         "attrs": [
           {
             "k": "社区获得性肺炎",
@@ -1747,6 +1987,7 @@ window.KG_DATA = {
             "page": 6
           }
         ],
+        "kind": "CARE",
         "attrs": [
           {
             "k": "急性支气管炎",
@@ -1797,6 +2038,7 @@ window.KG_DATA = {
             "page": 37
           }
         ],
+        "kind": "CARE",
         "attrs": [
           {
             "k": "社区获得性肺炎",
@@ -1860,6 +2102,7 @@ window.KG_DATA = {
             "src": "REF-TB-WHO2026"
           }
         ],
+        "kind": "CHECK",
         "attrs": [
           {
             "k": "社区获得性肺炎",
@@ -1932,6 +2175,7 @@ window.KG_DATA = {
             "src": "REF-TB-REVIEW2023"
           }
         ],
+        "kind": "CHECK",
         "attrs": [
           {
             "k": "社区获得性肺炎",
@@ -1987,6 +2231,7 @@ window.KG_DATA = {
             "page": 5
           }
         ],
+        "kind": "RISK",
         "attrs": [
           {
             "k": "真菌性肺炎",
@@ -2034,6 +2279,7 @@ window.KG_DATA = {
             "src": "REF-PERTUSSIS2024"
           }
         ],
+        "kind": "CARE",
         "attrs": [
           {
             "k": "毛细支气管炎",
@@ -2083,6 +2329,7 @@ window.KG_DATA = {
             "page": 2
           }
         ],
+        "kind": "SIGN",
         "attrs": [
           {
             "k": "气道异物",
@@ -2100,6 +2347,156 @@ window.KG_DATA = {
       }
     ],
     "edges": [
+      {
+        "source": "PAN_ROOT",
+        "target": "PAN_G1",
+        "type": "TREE",
+        "label": "主线"
+      },
+      {
+        "source": "PAN_G1",
+        "target": "PAN_D_URI",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G1",
+        "target": "PAN_D_LARYNGITIS",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G1",
+        "target": "PAN_D_LARYNGOMALACIA",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G1",
+        "target": "PAN_D_FOREIGN_BODY",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G1",
+        "target": "PAN_D_SDB",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_ROOT",
+        "target": "PAN_G2",
+        "type": "TREE",
+        "label": "主线"
+      },
+      {
+        "source": "PAN_G2",
+        "target": "PAN_D_CAP",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G2",
+        "target": "PAN_D_BRON",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G2",
+        "target": "PAN_D_BCH",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G2",
+        "target": "PAN_D_VIRAL_PN",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G2",
+        "target": "PAN_D_BACTERIAL_PN",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G2",
+        "target": "PAN_D_ATYPICAL_PN",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G2",
+        "target": "PAN_D_PERTUSSIS",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_ROOT",
+        "target": "PAN_G3",
+        "type": "TREE",
+        "label": "主线"
+      },
+      {
+        "source": "PAN_G3",
+        "target": "PAN_D_ASTHMA",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G3",
+        "target": "PAN_D_CC",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G3",
+        "target": "PAN_D_BO",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G3",
+        "target": "PAN_D_PBB",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G3",
+        "target": "PAN_D_BRONCHIECTASIS",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_ROOT",
+        "target": "PAN_G4",
+        "type": "TREE",
+        "label": "主线"
+      },
+      {
+        "source": "PAN_G4",
+        "target": "PAN_D_TB",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G4",
+        "target": "PAN_D_FUNGAL_PN",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G4",
+        "target": "PAN_D_LUNG_ABSCESS",
+        "type": "TREE",
+        "label": "病种"
+      },
+      {
+        "source": "PAN_G4",
+        "target": "PAN_D_PNEUMOTHORAX",
+        "type": "TREE",
+        "label": "病种"
+      },
       {
         "source": "SC_RSV",
         "target": "PAN_D_CAP",

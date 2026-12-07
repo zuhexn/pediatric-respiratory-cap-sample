@@ -867,3 +867,10 @@ body.pano .graph-legend span:not(.only-pano){display:none}
 body.pano #viewAllNodes{display:none}
 /* 全病谱：缩放按钮挪到右下，避免压住右上角的病种卡片 */
 body.pano .graph-tools{top:auto;bottom:14px;right:16px}
+/* 全景：图例挪到左上角，别压住底部横带的第一格 */
+body.pano .graph-legend{left:16px;bottom:auto;top:14px}
+
+/* 全病谱：层级线（核心 → 主线 → 病种）用实线，跨病种关联用虚线 */
+.edge.tree{stroke:#9db8ad;stroke-width:1.6;stroke-dasharray:none}
+.edge.tree.hot{stroke:#145c52;stroke-width:2;stroke-dasharray:none;opacity:.9}
+.edge.common{stroke:#c3d3e6;stroke-width:1.1;stroke-dasharray:4 4}

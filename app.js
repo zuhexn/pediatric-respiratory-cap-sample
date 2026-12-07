@@ -48,7 +48,16 @@
     Anatomy:           { fill: "#fdf1e8", stroke: "#e0b98e", text: "#8a5a2b", sub: "#b08a60", rx: 13, w: 128, h: 40 },
     Category:          { fill: "#f4fbf8", stroke: "#145c52", text: "#145c52", sub: "#5f8f84", rx: 13, w: 128, h: 40 },
     DiseaseHub:        { fill: "#145c52", stroke: "#145c52", text: "#f4fbf7", sub: "#b9dfd0", rx: 12, w: 102, h: 36 },
-    SharedConcept:     { fill: "#eef3fa", stroke: "#3a6ea5", text: "#2b5480", sub: "#6d8db0", rx: 9, w: 98, h: 28 },
+    SharedConcept:     { fill: "#eef3fa", stroke: "#3a6ea5", text: "#2b5480", sub: "#6d8db0", rx: 9, w: 92, h: 28 },
+    CoreRoot:          { fill: "#145c52", stroke: "#0f453e", text: "#f4fbf7", sub: "#b9dfd0", rx: 14, w: 250, h: 46 },
+    CoreG1:            { fill: "#3f7d8c", stroke: "#2e5c68", text: "#f3fafb", sub: "#cfe4e8", rx: 12, w: 152, h: 42 },
+    CoreG2:            { fill: "#b5573c", stroke: "#8a4029", text: "#fdf4f1", sub: "#f4d9d0", rx: 12, w: 152, h: 42 },
+    CoreG3:            { fill: "#6b5b95", stroke: "#4d3f70", text: "#f6f3fb", sub: "#ded6ee", rx: 12, w: 152, h: 42 },
+    CoreG4:            { fill: "#8a6a2f", stroke: "#6b5222", text: "#fbf6ec", sub: "#ecdfc2", rx: 12, w: 152, h: 42 },
+    HubG1:             { fill: "#e8f2f4", stroke: "#3f7d8c", text: "#2b5c68", sub: "#6b929c", rx: 11, w: 112, h: 36 },
+    HubG2:             { fill: "#fbeee9", stroke: "#b5573c", text: "#8a4029", sub: "#c2836f", rx: 11, w: 112, h: 36 },
+    HubG3:             { fill: "#f0edf7", stroke: "#6b5b95", text: "#4d3f70", sub: "#8a7fb0", rx: 11, w: 112, h: 36 },
+    HubG4:             { fill: "#f7f1e3", stroke: "#8a6a2f", text: "#6b5222", sub: "#a98f61", rx: 11, w: 112, h: 36 },
     Reference:         { fill: "#f3f7f9", stroke: "#c4d6e1", text: "#5d7c90", sub: "#93aab8", rx: 8,  w: 190, h: 48 }
   };
 
@@ -342,7 +351,7 @@
    * 概念 → 病种的边把共享的病原、症状、护理主线与并发症连起来。
    */
   var PAN_W = 960, PAN_H = 560;
-  var PAN_GROUP_LABELS = [];
+  var PAN_FLOOR_LABELS = [];
 
   function panoramaAspect() {
     var card = document.querySelector(".graph-card");
@@ -354,118 +363,53 @@
 
   function computePanoramaLayout() {
     var pos = {};
-    // 画布按图区实际像素来定：1:1 显示，21 个病种与共同点才既装得下又看得清。
-    var card = document.querySelector(".graph-card");
-    PAN_W = Math.round(card ? card.getBoundingClientRect().width : 960);
-    PAN_H = Math.round(card ? card.getBoundingClientRect().height : 560);
-    var cx = PAN_W / 2, cy = PAN_H / 2;
-    var hubOf = {};
-    DATA.nodes.forEach(function (n) { if (n.type === "Disease" && n.goto) hubOf[n.goto] = n.id; });
+    // 画布按图区实际像素来定：1:1 显示，核心点与分支才既装得下又看得清。
+    var stage = document.querySelector(".graph-stage");
+    PAN_W = Math.round(stage ? stage.getBoundingClientRect().width : 960);
+    PAN_H = Math.round(stage ? stage.getBoundingClientRect().height : 560);
     var groups = (PAN && PAN.groups) || [];
+    var kinds = (PAN && PAN.kinds) || [];
+    var margin = 34;
+    var colW = (PAN_W - 2 * margin) / Math.max(1, groups.length);
+    PAN_FLOOR_LABELS = [];
 
-    // 病种沿画布外圈排开：先算每个分组的病种数，再按弧长把外圈分成四段。
-    var ordered = [];
-    groups.forEach(function (g) {
-      g.diseases.forEach(function (did) { if (hubOf[did]) ordered.push({ did: did, group: g }); });
-    });
-    var margin = Math.max(56, Math.round(PAN_W * 0.062));
-    var W = PAN_W - 2 * margin, H = PAN_H - 2 * margin;
-    var per = 2 * (W + H);
-    function ringPoint(t) {
-      var s = ((t % 1) + 1) % 1 * per;
-      if (s < W) return { x: margin + s, y: margin };
-      s -= W;
-      if (s < H) return { x: PAN_W - margin, y: margin + s };
-      s -= H;
-      if (s < W) return { x: PAN_W - margin - s, y: PAN_H - margin };
-      s -= W;
-      return { x: margin, y: PAN_H - margin - s };
-    }
-    // 分组各占一段外圈，段内病种按弧长均匀排。
-    var total = ordered.length || 1;
-    var cursor = 0;
-    PAN_GROUP_LABELS = [];
-    groups.forEach(function (g) {
-      var list = g.diseases.filter(function (did) { return hubOf[did]; });
-      if (!list.length) return;
-      list.forEach(function (did, i) {
-        var t = (cursor + (i + 0.5) / list.length) / total;
-        var p = ringPoint(t);
-        pos[hubOf[did]] = { x: p.x, y: p.y, fixed: false, ax: p.x, ay: p.y };
+    function put(id, x, y) { pos[id] = { x: x, y: y, fixed: true, ax: x, ay: y }; }
+
+    // ④ 共同点横带先定高：按类别分行，保证最后一行落在画布内。
+    var rowPitch = Math.min(33, Math.max(24, Math.floor((PAN_H - 44) / (kinds.length + 2))));
+    var bandTop = PAN_H - 26 - (kinds.length - 1) * rowPitch;
+
+    // ① 核心：一个根节点，说明整张图谱是什么。
+    put("PAN_ROOT", PAN_W / 2, Math.round(PAN_H * 0.04));
+
+    // ② 核心分支：4 条临床主线，各自一根柱子。
+    // ③ 分支：每个主线下面纵向排它的病种。
+    var yCore = Math.round(PAN_H * 0.125);
+    var yDisease = Math.round(PAN_H * 0.195);
+    var maxN = 0;
+    groups.forEach(function (g) { maxN = Math.max(maxN, g.diseases.length); });
+    var pitch = Math.max(30, Math.min(46, Math.round((bandTop - 34 - yDisease) / Math.max(1, maxN - 1))));
+    groups.forEach(function (g, gi) {
+      var cx = margin + colW * (gi + 0.5);
+      put("PAN_" + g.key, cx, yCore);
+      g.diseases.forEach(function (did, di) {
+        put("PAN_" + did, cx, yDisease + di * pitch);
       });
-      // 分组标签落在这一段外圈的内侧，卡片上就不必再压一行小字。
-      var mid = ringPoint((cursor + list.length / 2) / total);
-      var inward = { x: cx - mid.x, y: cy - mid.y };
-      var len = Math.sqrt(inward.x * inward.x + inward.y * inward.y) || 1;
-      PAN_GROUP_LABELS.push({
-        label: g.label,
-        x: mid.x + inward.x / len * 44,
-        y: mid.y + inward.y / len * 44
+    });
+
+    // ④ 共同点横带：按类别分行列出，作为横跨各分支的关联层。
+    var labelX = 100, startX = 160;
+    var concepts = DATA.nodes.filter(function (n) { return n.type === "SharedConcept"; });
+    kinds.forEach(function (kind, ki) {
+      var list = concepts.filter(function (n) { return n.kind === kind.key; });
+      var y = bandTop + ki * rowPitch;
+      PAN_FLOOR_LABELS.push({ label: kind.label, x: labelX, y: y, align: "end" });
+      var step = list.length ? Math.max(98, Math.min(148, (PAN_W - 60 - startX) / list.length)) : 98;
+      list.forEach(function (n, i) {
+        put(n.id, startX + i * step, y);
       });
-      cursor += list.length;
     });
 
-    // 共同点概念：先放在其成员病种的重心附近（向中心收拢），再靠碰撞松弛分开。
-    var members = {};
-    DATA.edges.forEach(function (e) {
-      if (e.type !== "COMMON") return;
-      (members[e.source] = members[e.source] || []).push(e.target);
-    });
-    DATA.nodes.forEach(function (n) {
-      if (n.type !== "SharedConcept") return;
-      var ms = (members[n.id] || []).filter(function (id) { return pos[id]; });
-      var sx = 0, sy = 0;
-      ms.forEach(function (id) { sx += pos[id].x; sy += pos[id].y; });
-      var x = ms.length ? cx + (sx / ms.length - cx) * 0.62 : cx;
-      var y = ms.length ? cy + (sy / ms.length - cy) * 0.62 : cy;
-      pos[n.id] = { x: x, y: y, fixed: false, ax: x, ay: y };
-    });
-
-    // 碰撞松弛：前半程向锚点回归，后半程只做分离，避免锚点本身重叠时压不下去。
-    var ids = Object.keys(pos);
-    function half(id) {
-      var st = styleOf(nodeById[id]);
-      return { w: st.w / 2 + 14, h: st.h / 2 + 10 };
-    }
-    function clampNode(id) {
-      var p = pos[id];
-      var h = half(id);
-      p.x = Math.max(h.w + 8, Math.min(PAN_W - h.w - 8, p.x));
-      p.y = Math.max(h.h + 8, Math.min(PAN_H - h.h - 8, p.y));
-    }
-    function separate() {
-      for (var i = 0; i < ids.length; i++) {
-        for (var j = i + 1; j < ids.length; j++) {
-          var a = pos[ids[i]], b = pos[ids[j]];
-          var ha = half(ids[i]), hb = half(ids[j]);
-          var dx = b.x - a.x, dy = b.y - a.y;
-          var ox = ha.w + hb.w - Math.abs(dx);
-          var oy = ha.h + hb.h - Math.abs(dy);
-          if (ox > 0 && oy > 0) {
-            if (ox < oy) {
-              var px = ox * Math.sign(dx || 1) * 0.5;
-              a.x -= px; b.x += px;
-            } else {
-              var py = oy * Math.sign(dy || 1) * 0.5;
-              a.y -= py; b.y += py;
-            }
-          }
-        }
-      }
-    }
-    ids.forEach(clampNode);
-    for (var iter = 0; iter < 900; iter++) {
-      separate();
-      if (iter < 500) {
-        ids.forEach(function (id) {
-          var p = pos[id];
-          p.x += (p.ax - p.x) * 0.010;
-          p.y += (p.ay - p.y) * 0.010;
-        });
-      }
-      ids.forEach(clampNode);
-    }
-    for (var it2 = 0; it2 < 600; it2++) { separate(); ids.forEach(clampNode); }
     return pos;
   }
 
@@ -628,6 +572,7 @@
   function edgeClass(e) {
     if (e.type === "SUPPORTED_BY") return "edge guide";
     if (e.type === "COMMON") return "edge common";
+    if (e.type === "TREE") return "edge tree";
     if (e.type === "NURSED_BY" || e.type === "ASSESSED_BY") return "edge care";
     return "edge";
   }
@@ -684,10 +629,10 @@
     if (!g) return;
     g.innerHTML = "";
     if (!panoramaMode) return;
-    PAN_GROUP_LABELS.forEach(function (gl) {
+    PAN_FLOOR_LABELS.forEach(function (gl) {
       var t = el("text", {
-        "class": "group-label", x: gl.x, y: gl.y, "text-anchor": "middle",
-        fill: "#5c7a70", "font-size": 9.4, "font-weight": 600,
+        "class": "group-label", x: gl.x, y: gl.y, "text-anchor": gl.align || "middle",
+        fill: "#5c7a70", "font-size": gl.align === "end" ? 9.2 : 9.4, "font-weight": 600,
         stroke: "#fbfdfc", "stroke-width": 3, "paint-order": "stroke", "stroke-linejoin": "round"
       });
       t.textContent = gl.label;
@@ -793,12 +738,13 @@
       DATA.nodes.forEach(function (n) { if (n.type === "SharedConcept") visible[n.id] = true; });
       return visible;
     }
-    // 分组筛选：显示该组病种，以及与这些病种相连的共同点。
+    // 分组筛选：显示该主线节点、它下面的病种，以及与这些病种相连的共同点。
     var group = (PAN.groups || []).filter(function (g) { return g.key === activeFilter; })[0];
     if (!group) return visible;
     var hubs = {};
-    group.diseases.forEach(function (did) {
-      DATA.nodes.forEach(function (n) { if (n.type === "Disease" && n.goto === did) hubs[n.id] = true; });
+    DATA.nodes.forEach(function (n) {
+      if (n.id === "PAN_" + group.key) hubs[n.id] = true;
+      if (n.type === "Disease" && n.goto && group.diseases.indexOf(n.goto) !== -1) hubs[n.id] = true;
     });
     Object.keys(hubs).forEach(function (id) { visible[id] = true; });
     DATA.edges.forEach(function (e) {
@@ -876,6 +822,7 @@
     if (m === lastLayoutMobile) return;
     lastLayoutMobile = m;
     layoutMobile = m;
+    if (panoramaMode) { rebuildLayout(); renderGroupLabels(); }
     POS = m ? POS_TALL : POS_WIDE;
     snapshotHome();
     applyFilterLayout();
@@ -1902,7 +1849,7 @@
     var title = document.getElementById("diseaseTitle");
     if (title) title.textContent = "全病谱图谱 · 21 病种一张图";
     var intro = document.getElementById("diseaseIntro");
-    if (intro) intro.textContent = "21 个病种按临床分组排在四周，中间是跨病种的共同点：共同病原、共同表现、共享的护理主线与并发症。点病种看它的特异点，点共同点看逐字引文。";
+    if (intro) intro.textContent = "一棵核心 + 分支的图谱：最上面是核心，往下分 4 条临床主线，主线下面挂着各自的病种；最下面的横带是共同点，虚线连到它覆盖的病种。点病种看它的特异点，点共同点看逐字引文。";
     var pick = document.getElementById("diseasePickName");
     if (pick) pick.textContent = "全病谱图谱";
     document.title = "儿科呼吸循证图谱 · 全病谱图谱";
@@ -1957,6 +1904,7 @@
   function panoramaIntro() {
     var hubs = DATA.nodes.filter(function (n) { return n.type === "Disease"; }).length;
     var shared = DATA.nodes.filter(function (n) { return n.type === "SharedConcept"; }).length;
+    var cores = DATA.nodes.filter(function (n) { return n.type === "GroupCore"; }).length;
     var srcs = {};
     DATA.nodes.forEach(function (n) {
       (n.details || []).forEach(function (d) { srcs[d.src] = true; });
@@ -1967,10 +1915,10 @@
     html += '<div class="stats">';
     html += '<div class="stat"><strong>' + hubs + '</strong><span>病种</span></div>';
     html += '<div class="stat"><strong>' + shared + '</strong><span>共同点</span></div>';
-    html += '<div class="stat"><strong>' + Object.keys(srcs).length + '</strong><span>文献来源</span></div>';
+    html += '<div class="stat"><strong>' + cores + '</strong><span>临床主线</span></div>';
     html += '</div>';
-    html += '<p class="summary">病种卡片上写的是<b>特异点</b>，中间蓝框是<b>共同点</b>——跨病种共享的病原、症状、护理主线、检查与并发症。点病种看它和谁共享，点共同点看逐字引文。</p>';
-    html += '<div class="block"><div class="block-title">四个临床分组 <span>点开只看这一片</span></div><div class="relation-list">';
+    html += '<p class="summary">这是一棵<b>核心 + 分支</b>的图谱：最上面是核心，往下分 4 条<b>临床主线</b>，每条主线下面是它管的<b>病种分支</b>；最下面的横带是<b>共同点</b>——跨病种共享的病原、表现、护理主线、检查与并发症，虚线连到它覆盖的病种。点病种看它的<b>特异点</b>，点共同点看逐字引文。</p>';
+    html += '<div class="block"><div class="block-title">四条临床主线 <span>点开只看这一支</span></div><div class="relation-list">';
     (PAN.groups || []).forEach(function (g) {
       html += '<div class="relation" data-pgroup="' + g.key + '"><span class="rel">' + g.label + '</span><b>' + g.diseases.length + ' 个病种</b><span class="arrow">›</span></div>';
     });
@@ -2007,17 +1955,18 @@
     egoSet = null; egoLabel = null;
     currentTab = "overview";
     setCore({});
-    rebuildLayout();
+    // 顺序要紧：先改标题、筛选这些会撑高图区的内容，再按最终尺寸排全景。
     updateHeaderPanorama();
     document.querySelectorAll("button[data-nav]").forEach(function (x) {
       x.classList.toggle("active", x.getAttribute("data-nav") === "panorama");
     });
-    renderGraph();
     renderPanoramaFilters();
     renderPanoramaSidebar();
     renderDiseaseList();
     renderStats();
     renderMobile();
+    rebuildLayout();
+    renderGraph();
     updatePanoramaSelection();
     renderInspector();
     applyFilterLayout();
@@ -2302,6 +2251,7 @@
     if (panoramaMode) {
       var hubs = DATA.nodes.filter(function (n) { return n.type === "Disease"; }).length;
       var shared = DATA.nodes.filter(function (n) { return n.type === "SharedConcept"; }).length;
+      var cores = DATA.nodes.filter(function (n) { return n.type === "GroupCore"; }).length;
       var srcs = {};
       DATA.nodes.forEach(function (n) {
         (n.details || []).forEach(function (d) { srcs[d.src] = true; });
@@ -2309,10 +2259,11 @@
       document.getElementById("statNodes").textContent = hubs;
       document.getElementById("statEdges").textContent = shared;
       document.getElementById("statRefs").textContent = Object.keys(srcs).length;
-      document.getElementById("statSupport").textContent = DATA.edges.length;
+      var commonEdges = DATA.edges.filter(function (e) { return e.type === "COMMON"; }).length;
+      document.getElementById("statSupport").textContent = commonEdges;
       setStatLabels("个病种", "个共同点", "篇文献来源", "条跨病种关联");
-      setStatScope("21 个病种 + 20 个共同点，按临床分组排在同一张图上");
-      setTips("点病种看特异点与它共享的共同点", "点共同点看跨病种引文；可按分组只看一片");
+      setStatScope("核心 → 4 条临床主线 → 21 个病种；底部横带为跨病种共同点");
+      setTips("核心 → 临床主线 → 病种分支；底部横带是共同点", "点主线只看这一支；点病种看特异点，点共同点看引文");
       return;
     }
     function isContentNode(n) { return n && n.type !== "Reference" && n.type !== "Category"; }
