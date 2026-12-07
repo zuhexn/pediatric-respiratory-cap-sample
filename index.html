@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>儿科呼吸循证图谱 · 21 病种教学版</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261203-17">
-<link rel="stylesheet" href="style.css?v=20261203-17">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261207-18">
+<link rel="stylesheet" href="style.css?v=20261207-18">
 </head>
 <body data-mview="graph">
 <div class="app">
@@ -28,7 +28,8 @@
     </div>
 
     <nav class="topnav" aria-label="主导航">
-      <button class="active" data-nav="graph">知识图谱</button>
+      <button data-nav="graph">知识图谱</button>
+      <button data-nav="panorama">疾病全景</button>
       <button data-nav="path">学习路径</button>
       <button data-nav="refs">指南库</button>
       <button data-nav="nursing">护理要点</button>
@@ -62,20 +63,20 @@
       <div class="side-rule"></div>
       <div class="side-label">使用提示</div>
       <div class="tips">
-        <p>点节点看要点；点大类展开子节点</p>
-        <p>筛选只保留中心与所选类目</p>
+        <p id="tip1">点节点看要点；点大类展开子节点</p>
+        <p id="tip2">筛选只保留中心与所选类目</p>
         <p>滚轮缩放 · 拖拽移动</p>
       </div>
 
       <div class="source-card">
         <div class="k">Evidence Base</div>
         <strong>21 个病种 · 护理双主线<br>指南 / 共识 / 综述 + 逐字引文</strong>
-        <p>44 篇指南 / 共识 / 综述 · 373 个知识节点</p>
+        <p>44 篇指南 / 共识 / 综述 · 386 个知识节点</p>
         <div class="source-bars">
           <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
         </div>
       </div>
-      <div class="version">DATA v0.3 · 21 病种 · 2026-12-04</div>
+      <div class="version">DATA v0.4 · 21 病种 · 2026-12-07</div>
     </aside>
 
     <section class="canvas">
@@ -116,6 +117,7 @@
             </defs>
             <g id="gEdges"></g>
             <g id="gNodes"></g>
+            <g id="gGroupLabels"></g>
             <g id="gLabels"></g>
           </svg>
 
@@ -127,20 +129,23 @@
             <span><i style="background:#e8f4ee;border:1.5px solid #86baa7"></i>护理</span>
             <span><i style="background:#fbf4e4;border:1.5px solid #d3b478"></i>治疗药物</span>
             <span><b></b>当前节点关系</span>
+            <span class="only-pano"><i style="background:#145c52;border:1.5px solid #145c52"></i>病种</span>
+            <span class="only-pano"><i style="background:#eef3fa;border:1.5px solid #3a6ea5"></i>共同点</span>
+            <span class="only-pano"><b style="background:#3a6ea5"></b>跨病种关联</span>
           </div>
         </div>
 
         <div class="graph-foot">
-          <span><strong id="statNodes">0</strong> 个知识节点</span>
+          <span><strong id="statNodes">0</strong> <em id="statNodesLabel">个知识节点</em></span>
           <span class="sep"></span>
-          <span><strong id="statEdges">0</strong> 条内容关系</span>
+          <span><strong id="statEdges">0</strong> <em id="statEdgesLabel">条内容关系</em></span>
           <span class="sep"></span>
-          <span><strong id="statRefs">0</strong> 个文献来源</span>
+          <span><strong id="statRefs">0</strong> <em id="statRefsLabel">个文献来源</em></span>
           <span class="sep"></span>
-          <span><strong id="statSupport">0</strong> 条依据边</span>
+          <span><strong id="statSupport">0</strong> <em id="statSupportLabel">条依据边</em></span>
           <span class="m-hint">双指缩放 · 拖动查看</span>
           <div class="right">
-            <span>数据口径</span><b>节点 = 知识实体 + 文献（不含大类）</b>
+            <span>数据口径</span><b id="statScope">节点 = 知识实体 + 文献（不含大类）</b>
           </div>
         </div>
       </div>
@@ -153,7 +158,7 @@
 
   <footer class="statusbar">
     <span class="live"></span>
-    <span>儿科呼吸知识图谱 · v0.3</span>
+    <span>儿科呼吸知识图谱 · v0.4</span>
     <span class="mid">引文已回原页核对 · 医学内容待逐条审核</span>
     <span class="right">中华医学会儿科学分会 · GINA · BTS · NICE · IDSA/PIDS</span>
   </footer>
@@ -173,7 +178,7 @@
   <div class="modal" id="modalBody"></div>
 </div>
 
-<script src="data.js?v=20261203-17"></script>
-<script src="app.js?v=20261203-17"></script>
+<script src="data.js?v=20261207-18"></script>
+<script src="app.js?v=20261207-18"></script>
 </body>
 </html>

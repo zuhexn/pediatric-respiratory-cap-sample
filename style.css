@@ -848,3 +848,22 @@ body.sheet-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 .quick-read ul{margin:0;padding-left:16px}
 .quick-read li{margin:4px 0;font-size:10.2px;line-height:1.65;color:#40584e}
 .quick-read li b{color:#145c52;font-weight:600}
+
+/* ── 全病谱图谱（客户端电脑版） ─────────────────────────
+   21 个病种按临床分组排在四周，中间是跨病种共同点。 */
+.graph-foot em{font-style:normal}
+.edge.common{stroke:#bccfe4;stroke-width:1.15;stroke-dasharray:5 4}
+.edge.common.hot{
+  stroke:#3a6ea5;stroke-width:2;stroke-dasharray:none;opacity:.9;
+  filter:drop-shadow(0 2px 4px rgba(58,110,165,.18));
+}
+.node.dim{opacity:.5}
+@media (max-width:1080px){
+  .topnav button[data-nav="panorama"]{display:none}
+}
+.only-pano{display:none}
+body.pano .only-pano{display:flex}
+body.pano .graph-legend span:not(.only-pano){display:none}
+body.pano #viewAllNodes{display:none}
+/* 全病谱：缩放按钮挪到右下，避免压住右上角的病种卡片 */
+body.pano .graph-tools{top:auto;bottom:14px;right:16px}

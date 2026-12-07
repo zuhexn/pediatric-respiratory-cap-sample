@@ -6,8 +6,8 @@ window.KG_DATA = {
     "topicKey": "pediatric-respiratory-atlas",
     "topicName": "儿科呼吸循证图谱",
     "subtitle": "疾病 × 护理 × 指南",
-    "generatedAt": "2026-12-03",
-    "version": "v0.3 20 病种版"
+    "generatedAt": "2026-12-07",
+    "version": "v0.4 21 病种版"
   },
   "nodeTypes": [
     {
@@ -99,6 +99,12 @@ window.KG_DATA = {
       "label": "解剖",
       "color": "#8a5a2b",
       "desc": "呼吸系统解剖特点"
+    },
+    {
+      "key": "SharedConcept",
+      "label": "共同点",
+      "color": "#3a6ea5",
+      "desc": "跨病种共同概念"
     }
   ],
   "relationTypes": [
@@ -171,8 +177,2477 @@ window.KG_DATA = {
       "key": "DEFINED_BY",
       "label": "定义",
       "desc": "疾病 → 定义与临床特征"
+    },
+    {
+      "key": "COMMON",
+      "label": "共同点",
+      "desc": "跨病种关联"
     }
   ],
+  "panorama": {
+    "groups": [
+      {
+        "key": "G1",
+        "label": "上呼吸道与气道梗阻",
+        "short": "上呼吸道 · 气道梗阻",
+        "diseases": [
+          "D_URI",
+          "D_LARYNGITIS",
+          "D_LARYNGOMALACIA",
+          "D_FOREIGN_BODY",
+          "D_SDB"
+        ]
+      },
+      {
+        "key": "G2",
+        "label": "急性下呼吸道感染",
+        "short": "急性下呼吸道感染",
+        "diseases": [
+          "D_CAP",
+          "D_BRON",
+          "D_BCH",
+          "D_VIRAL_PN",
+          "D_BACTERIAL_PN",
+          "D_ATYPICAL_PN",
+          "D_PERTUSSIS"
+        ]
+      },
+      {
+        "key": "G3",
+        "label": "慢性气道疾病",
+        "short": "慢性气道疾病",
+        "diseases": [
+          "D_ASTHMA",
+          "D_CC",
+          "D_BO",
+          "D_PBB",
+          "D_BRONCHIECTASIS"
+        ]
+      },
+      {
+        "key": "G4",
+        "label": "特殊病原与肺炎并发症",
+        "short": "特殊病原 · 并发症",
+        "diseases": [
+          "D_TB",
+          "D_FUNGAL_PN",
+          "D_LUNG_ABSCESS",
+          "D_PNEUMOTHORAX"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "id": "PAN_D_URI",
+        "type": "Disease",
+        "name": "急性上呼吸道感染",
+        "summary": "从鼻塞流涕、发热、咳嗽出发，区分病毒性上感与需要就医的信号，落实退热、补液与手卫生。",
+        "details": [
+          {
+            "k": "常见病原",
+            "v": "以病毒为主，不应常规使用抗菌药物。",
+            "quote": "由于大部分上呼吸道感染系病毒感染，故不应滥用抗菌药物",
+            "src": "REF-RRTI2008",
+            "page": 1
+          },
+          {
+            "k": "照护重点",
+            "v": "护理恰当、营养与卫生习惯、预防交叉感染是反复上呼吸道感染处理原则的一部分。",
+            "quote": "养成良好的卫生习惯、预防交叉感染",
+            "src": "REF-RRTI2008",
+            "page": 1
+          },
+          {
+            "k": "反复感染定义",
+            "v": "反复呼吸道感染指 1 年内上、下呼吸道感染次数频繁，超出正常范围。",
+            "quote": "反复呼吸道感染指1年以内发生上、下呼吸道感染的次数频繁，超出正常范围。",
+            "src": "REF-RRTI2008",
+            "page": 1
+          },
+          {
+            "k": "定义",
+            "v": "普通感冒即急性鼻咽炎，是上呼吸道感染最常见类型。",
+            "quote": "普通感冒即急性鼻咽炎，是上呼吸道感染",
+            "src": "REF-URI2013",
+            "page": 1
+          },
+          {
+            "k": "诱因",
+            "v": "营养不良、贫血、维生素 AD 缺乏、疲劳、着凉、拥挤和空气污染等是诱因。",
+            "quote": "营养不良、贫血、维生素AD 缺乏、过度疲劳、着凉或缺乏锻炼、居住环境拥挤、大气污染等均是普通感冒的诱因。",
+            "src": "REF-URI2013",
+            "page": 1
+          },
+          {
+            "k": "急性咳嗽病程",
+            "v": "急性咳嗽通常自限，3–4 周内好转，多为病毒性上呼吸道感染。",
+            "quote": "is usually self-limiting and gets better within 3 to 4 weeks without antibiotics",
+            "src": "REF-NICE-NG120",
+            "page": 5
+          }
+        ],
+        "goto": "D_URI",
+        "caption": "上呼吸道 · 气道梗阻",
+        "group": "G1",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Acute upper respiratory infection"
+          },
+          {
+            "k": "定位",
+            "v": "症状观察 × 退热 × 交叉感染预防"
+          },
+          {
+            "k": "特异点",
+            "v": "儿童最常见的上呼吸道感染；自限性病程 7～10 天，可并发鼻窦炎、中耳炎与肺炎。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 3 个病种共享：呼吸道病毒谱重叠、咳嗽、家庭照护与就医信号"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_LARYNGITIS",
+        "type": "Disease",
+        "name": "急性喉炎",
+        "summary": "急性喉炎是儿童常见的上气道梗阻性疾病，多由病毒引起；典型表现为犬吠样咳嗽、声音嘶哑和吸气性喉鸣，重者出现呼吸困难。",
+        "goto": "D_LARYNGITIS",
+        "caption": "上呼吸道 · 气道梗阻",
+        "group": "G1",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Croup / Acute laryngitis"
+          },
+          {
+            "k": "定位",
+            "v": "犬吠样咳嗽 × 声嘶/喉鸣 × 激素与雾化"
+          },
+          {
+            "k": "特异点",
+            "v": "声门下水肿造成吸气性喉鸣与犬吠样咳嗽；约 75% 由副流感病毒引起。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 3 个病种共享：呼吸道病毒谱重叠、上气道梗阻、雾化吸入"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_LARYNGOMALACIA",
+        "type": "Disease",
+        "name": "喉软化",
+        "summary": "婴幼儿最常见的先天性喉鸣原因；多在出生后数周出现吸气性喉鸣，俯卧或哭闹时加重，多数可自行缓解。重点看呼吸做功、喂养和体重。",
+        "goto": "D_LARYNGOMALACIA",
+        "caption": "上呼吸道 · 气道梗阻",
+        "group": "G1",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Laryngomalacia"
+          },
+          {
+            "k": "定位",
+            "v": "先天性喉软骨软化 × 吸气性喉鸣 × 喂养与体位"
+          },
+          {
+            "k": "特异点",
+            "v": "吸气期声门上软组织塌陷的先天畸形；Narcy 征阳性为直接诊断依据，多数 2 岁左右自愈。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 2 个病种共享：上气道梗阻、家庭照护与就医信号"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_FOREIGN_BODY",
+        "type": "Disease",
+        "name": "气道异物",
+        "summary": "气道异物多见于 3 岁以下儿童，常有呛咳史；可表现为突发咳嗽、喘息、单侧呼吸音减弱，属急症。",
+        "goto": "D_FOREIGN_BODY",
+        "caption": "上呼吸道 · 气道梗阻",
+        "group": "G1",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Airway foreign body"
+          },
+          {
+            "k": "定位",
+            "v": "突发呛咳 × 单侧喘鸣 × 支气管镜"
+          },
+          {
+            "k": "特异点",
+            "v": "3 岁以下高发；约 50% 气管异物胸片正常，需支气管镜确诊，急性完全阻塞是急症。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 4 个病种共享：上气道梗阻、慢性咳嗽（>4 周）、影像与内镜、气道异物与单侧喘鸣"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_SDB",
+        "type": "Disease",
+        "name": "儿童睡眠呼吸障碍（SDB）",
+        "summary": "从打鼾、呼吸暂停、日间嗜睡与行为问题识别 SDB，掌握问卷、脉氧、PSG 与 CPAP/手术路径。",
+        "details": [
+          {
+            "k": "定义",
+            "v": "无合并症儿童的 SDB 与打鼾和上气道阻塞有关，通常称为 OSA。",
+            "quote": "sleep-disordered breathing (SDB) in children without comorbidities is related to snoring and upper airway obstruction and commonly referred to as obstructive sleep apnoea (OSA).",
+            "src": "REF-BTS-SDB2023",
+            "page": 8
+          },
+          {
+            "k": "影响范围",
+            "v": "SDB 影响 2%–11% 儿童，可导致睡眠破坏、教育与认知损害、行为问题。",
+            "quote": "This guideline will focus on SDB, which affects between 2% and 11% of children, and causes a range of problems for children, including sleep disruption, educational and cognitive impairment, behavioural problems",
+            "src": "REF-BTS-SDB2023",
+            "page": 13
+          },
+          {
+            "k": "复杂类型",
+            "v": "有基础疾病的儿童可能有更复杂的呼吸异常，常为多因素。",
+            "quote": "More complex findings that are found in children",
+            "src": "REF-BTS-SDB2023",
+            "page": 13
+          }
+        ],
+        "goto": "D_SDB",
+        "caption": "上呼吸道 · 气道梗阻",
+        "group": "G1",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Sleep-disordered breathing"
+          },
+          {
+            "k": "定位",
+            "v": "打鼾 × 脉氧/PSG × 长期监测"
+          },
+          {
+            "k": "特异点",
+            "v": "打鼾 + 上气道梗阻；长期可造成认知与行为损害，评估从问卷到多导睡眠监测逐级进行。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 1 个病种共享：上气道梗阻"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_CAP",
+        "type": "Disease",
+        "name": "社区获得性肺炎",
+        "summary": "从症状识别到病原判断，从护理评估到治疗用药，每一条要点都能落到指南原文与逐字引文。",
+        "details": [
+          {
+            "k": "疾病负担",
+            "v": "肺炎是儿童常见呼吸系统疾病，也是全球 5 岁以下儿童感染性疾病发病和死亡的主要原因。",
+            "quote": "肺炎是儿童常见呼吸系统疾病，是全球5岁以下儿童感染性疾病发病和死亡的主要原因。",
+            "src": "REF-CAP2024",
+            "page": 2
+          },
+          {
+            "k": "年龄提示病原",
+            "v": "年龄可以很好地提示儿童肺炎的可能病原。",
+            "quote": "年龄可以很好地提示儿童肺炎可能病原",
+            "src": "REF-CAP2024",
+            "page": 2
+          },
+          {
+            "k": "年龄相关病原",
+            "v": "年幼儿肺炎 50% 以上由病毒引起，大龄儿童常由肺炎支原体或细菌感染所致。",
+            "quote": "年幼儿肺炎50%以上由病毒引起；大龄儿童常由MP或细菌感染所致",
+            "src": "REF-CAP2024",
+            "page": 2
+          },
+          {
+            "k": "定义",
+            "v": "原本健康的儿童在医院外获得的感染性肺炎。",
+            "quote": "社区获得性肺炎(community acquired pneumonia，CAP)是指原本健康的儿童在医院外获得的感染性肺炎",
+            "src": "REF-CAP2007A"
+          },
+          {
+            "k": "范围边界",
+            "v": "不涉及吸入性、过敏性、尿毒症性等非感染性肺炎。",
+            "quote": "本指南不涉及吸入性、过敏性、尿毒症性等非感染性肺炎",
+            "src": "REF-CAP2007A"
+          },
+          {
+            "k": "典型临床画像",
+            "v": "常有发热、咳嗽、呼吸增快、呼吸困难、胸壁吸气性凹陷、肺部湿性啰音和管状呼吸音，并有胸部 X 线异常。",
+            "quote": "CAP是肺实质和(或)肺间质部位的急性感染，引起机体不同程度缺氧和感染中毒症状，通常有发热、咳嗽、呼吸增快、呼吸困难、胸壁吸气性凹陷、肺部湿性啰音和管状呼吸音等呼吸道征象，并有胸部X线的异常改变",
+            "src": "REF-CAP2007A"
+          },
+          {
+            "k": "门诊与转诊",
+            "v": "轻度 CAP 可在门诊/家中治疗，但须定期访视；治疗 48h 无效或病情恶化必须及时转诊。",
+            "quote": "轻度CAP可以在门诊/家中治疗，由社区/乡镇医疗中心管理，但须定期访视，治疗48h无效或出现病情恶化征象者必须及时转诊治疗",
+            "src": "REF-CAP2007B"
+          },
+          {
+            "k": "住院指征",
+            "v": "关键指征是低氧血症。",
+            "quote": "收住院的关键指征是低氧血症",
+            "src": "REF-CAP2007A"
+          },
+          {
+            "k": "随访宣教",
+            "v": "治疗后要随访并进行健康宣教。",
+            "quote": "治疗后随访，并进行健康宣教",
+            "src": "REF-CAP2024",
+            "page": 7
+          },
+          {
+            "k": "首位死因",
+            "v": "肺炎是 5 岁以下儿童感染性疾病首位死亡原因。",
+            "quote": "是5岁以下儿童感染性疾病首位死亡原因",
+            "src": "REF-CAP2024",
+            "page": 2
+          },
+          {
+            "k": "轻症门诊",
+            "v": "轻症肺炎可以在门诊或家中治疗，由社区或乡镇医疗中心管理。",
+            "quote": "轻症肺炎可以在门诊或家中治疗，由社区或乡镇医疗中心管理",
+            "src": "REF-CAP2024",
+            "page": 5
+          },
+          {
+            "k": "发病率",
+            "v": "我国 5 岁以下儿童肺炎城市发病率为 65.8/千人年。",
+            "quote": "我国儿童肺炎城市发病率5岁以下为65.8/千人年",
+            "src": "REF-CAP2024",
+            "page": 2
+          }
+        ],
+        "goto": "D_CAP",
+        "caption": "急性下呼吸道感染",
+        "group": "G2",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Community-acquired pneumonia"
+          },
+          {
+            "k": "定位",
+            "v": "疾病 × 护理 × 指南"
+          },
+          {
+            "k": "特异点",
+            "v": "院外获得的感染性肺炎；年幼儿以病毒为主，5 岁以上肺炎支原体比例升高，重症危险因素集中在 <2 月龄与基础病。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 14 个病种共享：呼吸道合胞病毒（RSV）、肺炎链球菌、肺炎支原体（MP）、腺病毒、百日咳鲍特菌、呼吸道病毒谱重叠、咳嗽、脓胸 / 脓气胸 / 肺脓肿、氧疗与呼吸支持、雾化吸入、家庭照护与就医信号、抗菌药物与耐药边界、影像与内镜、免疫低下与基础病高危"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_BRON",
+        "type": "Disease",
+        "name": "急性支气管炎",
+        "summary": "以咳嗽、咳痰为主线，先评估痰液性状再选择祛痰/雾化，避免不恰当镇咳。",
+        "details": [
+          {
+            "k": "常见诱因",
+            "v": "多由反复上呼吸道感染治疗不当、病情向下蔓延所致，多与致病微生物有关。",
+            "quote": "多由于反复上呼吸道感染治疗不当，使病情向下蔓延所致。大多也是致病微生物引起",
+            "src": "REF-RRTI2008",
+            "page": 2
+          },
+          {
+            "k": "临床线索",
+            "v": "伴喘息或咳痰的急性支气管炎是雾化治疗讨论的常见情形。",
+            "quote": "伴喘息的急性支气管炎/肺炎",
+            "src": "REF-NEB2012",
+            "page": 3
+          },
+          {
+            "k": "鉴别诊断",
+            "v": "反复气管支气管炎需与哮喘、喘息性支气管炎、复发性痉挛性喉炎等鉴别。",
+            "quote": "注意与支气管哮喘、喘息性支气管炎、复发性痉挛性喉炎等鉴别",
+            "src": "REF-RRTI2008",
+            "page": 2
+          },
+          {
+            "k": "定义与病原",
+            "v": "急性支气管炎是下呼吸道感染，通常为病毒性，也可为细菌性。",
+            "quote": "can also be caused by acute bronchitis, a lower respiratory tract infection, which is usually a viral infection but can be bacterial",
+            "src": "REF-NICE-NG120",
+            "page": 5
+          },
+          {
+            "k": "抗生素边界",
+            "v": "对无全身严重表现或高危因素者，不常规使用抗生素。",
+            "quote": "Do not routinely offer an antibiotic to treat an acute cough associated with acute bronchitis",
+            "src": "REF-NICE-NG120",
+            "page": 7
+          }
+        ],
+        "goto": "D_BRON",
+        "caption": "急性下呼吸道感染",
+        "group": "G2",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Acute bronchitis"
+          },
+          {
+            "k": "定位",
+            "v": "咳嗽咳痰 × 雾化排痰 × 镇咳边界"
+          },
+          {
+            "k": "特异点",
+            "v": "咳嗽与咳痰最长可持续 3 周；抗菌药物不改善整体病情，用药重点是「不做什么」。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 5 个病种共享：咳嗽、喘息、雾化吸入、抗菌药物与耐药边界、气道异物与单侧喘鸣"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_BCH",
+        "type": "Disease",
+        "name": "毛细支气管炎",
+        "summary": "识别呼吸费力、喂养困难与呼吸暂停，落实支持治疗、家庭安全信息与烟雾回避。",
+        "details": [
+          {
+            "k": "病原与抗生素边界",
+            "v": "毛细支气管炎由病毒感染引起，不应使用抗生素治疗。",
+            "quote": "Bronchiolitis is caused by a viral infection so antibiotics should not be used as treatment.",
+            "src": "REF-NICE-QS122",
+            "page": 4
+          },
+          {
+            "k": "自然病程",
+            "v": "多数患儿 5 天内呼吸与喂养好转，咳嗽可能持续约 3 周或更久。",
+            "quote": "In most children, bronchiolitis is mild and their breathing and feeding will get better within 5 days, though their cough may take longer to go (usually around 3 weeks, but sometimes it can be longer).",
+            "src": "REF-NICE-QS122",
+            "page": 11
+          },
+          {
+            "k": "季节与负担",
+            "v": "毛细支气管炎多见于冬季；约 1/3 儿童在 1 岁内发生，2%–3% 需住院。",
+            "quote": "Bronchiolitis is most common in the winter months. Approximately 1 in 3 children will develop bronchiolitis in the first year of life and 2% to 3% of them will require hospitalisation.",
+            "src": "REF-NICE-QS122",
+            "page": 13
+          }
+        ],
+        "goto": "D_BCH",
+        "caption": "急性下呼吸道感染",
+        "group": "G2",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Bronchiolitis"
+          },
+          {
+            "k": "定位",
+            "v": "病毒性 × 自限性 × 家庭安全信息"
+          },
+          {
+            "k": "特异点",
+            "v": "婴幼儿病毒性下呼吸道感染，80% 以上由 RSV 引起；喘息、喂养困难与呼吸暂停是核心观察点。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 7 个病种共享：呼吸道合胞病毒（RSV）、咳嗽、喘息、氧疗与呼吸支持、雾化吸入、家庭照护与就医信号、营养与喂养"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_VIRAL_PN",
+        "type": "Disease",
+        "name": "病毒性肺炎",
+        "summary": "病毒是儿童肺炎的常见病原，年幼儿以 RSV、流感、腺病毒、鼻病毒等为主；以对症支持为主，单纯病毒性肺炎不常规使用抗菌药物。",
+        "goto": "D_VIRAL_PN",
+        "caption": "急性下呼吸道感染",
+        "group": "G2",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Viral pneumonia"
+          },
+          {
+            "k": "定位",
+            "v": "病毒病原 × 喘息/咳嗽 × 支持治疗"
+          },
+          {
+            "k": "特异点",
+            "v": "病毒性下呼吸道感染；年幼儿肺炎 50% 以上由病毒引起，流感病毒与 RSV 最常见。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 3 个病种共享：呼吸道合胞病毒（RSV）、呼吸道病毒谱重叠、氧疗与呼吸支持"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_BACTERIAL_PN",
+        "type": "Disease",
+        "name": "细菌性肺炎",
+        "summary": "肺炎链球菌、金黄色葡萄球菌、流感嗜血杆菌等是儿童细菌性肺炎的常见病原；感染中毒症状较重，按年龄、病情和耐药风险选择抗菌药物。",
+        "goto": "D_BACTERIAL_PN",
+        "caption": "急性下呼吸道感染",
+        "group": "G2",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Bacterial pneumonia"
+          },
+          {
+            "k": "定位",
+            "v": "细菌病原 × 高热/局灶体征 × 抗菌治疗"
+          },
+          {
+            "k": "特异点",
+            "v": "各年龄段细菌性肺炎；肺炎链球菌是新生儿期以后最重要的细菌病原。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 4 个病种共享：肺炎链球菌、脓胸 / 脓气胸 / 肺脓肿、抗菌药物与耐药边界、免疫低下与基础病高危"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_ATYPICAL_PN",
+        "type": "Disease",
+        "name": "支原体/衣原体肺炎",
+        "summary": "肺炎支原体和肺炎衣原体是学龄儿童肺炎的重要病原；咳嗽常较突出，肺部体征与影像可不完全平行。",
+        "goto": "D_ATYPICAL_PN",
+        "caption": "急性下呼吸道感染",
+        "group": "G2",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Mycoplasma/Chlamydia pneumonia"
+          },
+          {
+            "k": "定位",
+            "v": "学龄期 × 干咳突出 × 大环内酯类"
+          },
+          {
+            "k": "特异点",
+            "v": "肺炎支原体与肺炎衣原体；MP 检出率 8%~60% 且对大环内酯类耐药率高。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 2 个病种共享：肺炎支原体（MP）、抗菌药物与耐药边界"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_PERTUSSIS",
+        "type": "Disease",
+        "name": "百日咳",
+        "summary": "百日咳由百日咳鲍特菌引起，表现为阵发性痉挛性咳嗽、鸡鸣样回声和咳后呕吐；婴儿可表现呼吸暂停。",
+        "goto": "D_PERTUSSIS",
+        "caption": "急性下呼吸道感染",
+        "group": "G2",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Pertussis"
+          },
+          {
+            "k": "定位",
+            "v": "阵发性痉挛性咳嗽 × 鸡鸣样回声 × 大环内酯类"
+          },
+          {
+            "k": "特异点",
+            "v": "阵发性痉咳伴鸡鸣样回声；婴儿可仅表现为呼吸暂停与发绀，国内大环内酯耐药常见。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 6 个病种共享：百日咳鲍特菌、慢性咳嗽（>4 周）、氧疗与呼吸支持、家庭照护与就医信号、抗菌药物与耐药边界、营养与喂养"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_ASTHMA",
+        "type": "Disease",
+        "name": "支气管哮喘",
+        "summary": "从喘息、咳嗽、气促识别哮喘，抓住肺功能、吸入技术、行动计划与 ICS 四条主线。",
+        "details": [
+          {
+            "k": "2025 定义",
+            "v": "哮喘是以慢性气道炎症和气道高反应性为特征的异质性疾病，以反复发作的喘息、咳嗽、气促、胸闷为主要表现，常在夜间或凌晨发作或加剧。",
+            "quote": "哮喘是以慢性气道炎症和气道高反应性（airway hyperresponsiveness，AHR）为特征的异质性疾病，以反复发作的喘息、咳嗽、气促、胸闷为主要临床表现，常在夜间和（或）凌晨发作或加剧。",
+            "src": "REF-ASTHMA2025",
+            "page": 2
+          },
+          {
+            "k": "控制现状",
+            "v": "我国儿童哮喘总体控制水平尚不理想，20% 以上患儿未达到良好控制。",
+            "quote": "我国儿童哮喘的总体控制水平尚不理想，20%以上的哮喘患儿未达到良好控制",
+            "src": "REF-ASTHMA2025",
+            "page": 1
+          },
+          {
+            "k": "定义（中文常规）",
+            "v": "哮喘是多种细胞和细胞组分参与的气道慢性炎症性疾患。",
+            "quote": "支气管哮喘是由多种细胞(如嗜酸性粒细胞、肥大细胞、T淋巴细胞、中性粒细胞及气道上皮细胞等)和细胞组分共同参与的气道慢性炎症性疾患。",
+            "src": "REF-ASTHMA2004",
+            "page": 1
+          },
+          {
+            "k": "定义（GINA）",
+            "v": "哮喘是一种异质性疾病，通常以慢性气道炎症为特征。",
+            "quote": "Asthma is a heterogeneous disease, usually characterized by chronic airway inflammation.",
+            "src": "REF-GINA2026",
+            "page": 26
+          },
+          {
+            "k": "流行病学",
+            "v": "哮喘是儿童期最常见的慢性呼吸道疾病之一。",
+            "quote": "支气管哮喘是儿童时期最常见的呼吸道慢性疾病之一。",
+            "src": "REF-ASTHMA2004",
+            "page": 1
+          },
+          {
+            "k": "特应质识别",
+            "v": "特应质可通过皮肤点刺或特异性 IgE 识别，但不是所有哮喘都有。",
+            "quote": "Atopic status can be identified by skin prick testing or by measuring the level of specific immunoglobulin E (sIgE) in serum.",
+            "src": "REF-GINA2026",
+            "page": 35
+          }
+        ],
+        "goto": "D_ASTHMA",
+        "caption": "慢性气道疾病",
+        "group": "G3",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Asthma"
+          },
+          {
+            "k": "定位",
+            "v": "长期控制 × 急性发作 × 患者教育"
+          },
+          {
+            "k": "特异点",
+            "v": "慢性气道炎症 + 可逆气流受限；夜间与清晨发作加重，长期管理以吸入治疗与自我管理为核心。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 6 个病种共享：咳嗽、喘息、慢性咳嗽（>4 周）、氧疗与呼吸支持、雾化吸入、家庭照护与就医信号"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_CC",
+        "type": "Disease",
+        "name": "慢性咳嗽",
+        "summary": "以 4 周为界，按年龄与伴随症状寻找上气道咳嗽综合征、咳嗽变异性哮喘、感染后咳嗽和胃食管反流。",
+        "details": [
+          {
+            "k": "定义",
+            "v": "咳嗽症状持续超过 4 周称为慢性咳嗽。",
+            "quote": "咳嗽症状持续>4周称为慢性咳嗽。",
+            "src": "REF-CC2008",
+            "page": 1,
+            "verified": "page"
+          },
+          {
+            "k": "诊断路径",
+            "v": "先做系统评估、病史询问和体格检查，再按年龄考虑常见病因。",
+            "quote": "需要仔细的系统评估、详尽的病史询问和体格检查",
+            "src": "REF-CC2008",
+            "page": 1,
+            "verified": "page"
+          },
+          {
+            "k": "年龄差异",
+            "v": "儿童慢性咳嗽的病因与成人不尽相同，不同年龄病因也有差别。",
+            "quote": "儿童慢性咳嗽的病因与成人不尽相同，而不同年龄儿童慢性咳嗽的原因也有差别",
+            "src": "REF-CC2008",
+            "page": 1
+          }
+        ],
+        "goto": "D_CC",
+        "caption": "慢性气道疾病",
+        "group": "G3",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Chronic cough"
+          },
+          {
+            "k": "定位",
+            "v": "4 周分界 × 病因导向 × 再评估"
+          },
+          {
+            "k": "特异点",
+            "v": "以 4 周为界线的病因排查病；常见于上气道咳嗽综合征、咳嗽变异性哮喘、感染后咳嗽与胃食管反流。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 4 个病种共享：咳嗽、慢性咳嗽（>4 周）、影像与内镜、气道异物与单侧喘鸣"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_BO",
+        "type": "Disease",
+        "name": "闭塞性细支气管炎（BO）",
+        "summary": "感染后持续咳嗽、喘息、运动不耐受，抓住 HRCT 马赛克灌注、不可逆阻塞与氧疗/理疗/随访。",
+        "details": [
+          {
+            "k": "定义",
+            "v": "BO 是细支气管炎性损伤所致的慢性气流受限综合征。",
+            "quote": "闭塞性细支气管炎（bronchiolitis obliterans，BO）是一种细支气管炎性损伤所致的慢性气流受限综合征。",
+            "src": "REF-BO2012",
+            "page": 1,
+            "verified": "page"
+          },
+          {
+            "k": "临床画像",
+            "v": "多数表现为持续咳嗽、喘息、呼吸急促、呼吸困难，运动耐受力差。",
+            "quote": "多数表现为持续的咳嗽、喘息、呼吸急促、呼吸困难，运动耐受力差。",
+            "src": "REF-BO2012",
+            "page": 1,
+            "verified": "page"
+          },
+          {
+            "k": "病理概念",
+            "v": "BO 是病理学概念：炎症和免疫反应损伤细支气管上皮及上皮下组织，导致纤维化和管腔闭塞。",
+            "quote": "BO是一个病理学的概念，由于炎症和免疫反应损伤细支气管上皮以及上皮下组织",
+            "src": "REF-BO2012",
+            "page": 1,
+            "verified": "page"
+          },
+          {
+            "k": "预后",
+            "v": "BO 预后不确定，可能与病因和病情进展速度相关。",
+            "quote": "BO的预后不确定，可能与BO的病因和病情发展的速度相关。",
+            "src": "REF-BO2012",
+            "page": 3,
+            "verified": "page"
+          }
+        ],
+        "goto": "D_BO",
+        "caption": "慢性气道疾病",
+        "group": "G3",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Bronchiolitis obliterans"
+          },
+          {
+            "k": "定位",
+            "v": "感染后损伤 × 慢性气流受限 × 长期随访"
+          },
+          {
+            "k": "特异点",
+            "v": "细支气管损伤后的慢性气流受限；HRCT 马赛克灌注征 + 肺功能不可逆阻塞 + 6 周以上病程。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 5 个病种共享：腺病毒、喘息、氧疗与呼吸支持、影像与内镜、营养与喂养"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_PBB",
+        "type": "Disease",
+        "name": "迁延性细菌性支气管炎",
+        "summary": "迁延性细菌性支气管炎以持续超过 4 周的湿咳为主要表现，常见病原为流感嗜血杆菌、肺炎链球菌等；需与哮喘、支气管扩张鉴别。",
+        "goto": "D_PBB",
+        "caption": "慢性气道疾病",
+        "group": "G3",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Protracted bacterial bronchitis"
+          },
+          {
+            "k": "定位",
+            "v": ">4 周湿咳 × 抗菌治疗有效 × 避免误诊哮喘"
+          },
+          {
+            "k": "特异点",
+            "v": "学龄前儿童的慢性湿咳（>4 周）；规范抗生素 2 周可缓解，是支气管扩张的前哨。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 4 个病种共享：慢性咳嗽（>4 周）、迁延性支气管炎 → 支气管扩张、家庭照护与就医信号、抗菌药物与耐药边界"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_BRONCHIECTASIS",
+        "type": "Disease",
+        "name": "支气管扩张",
+        "summary": "支气管扩张表现为慢性湿咳、反复呼吸道感染和气流受限；诊断依赖 HRCT，治疗核心是气道廓清和感染控制。",
+        "goto": "D_BRONCHIECTASIS",
+        "caption": "慢性气道疾病",
+        "group": "G3",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Bronchiectasis"
+          },
+          {
+            "k": "定位",
+            "v": "慢性湿咳 × 反复感染 × 气道廓清"
+          },
+          {
+            "k": "特异点",
+            "v": "支气管不可逆扩张；流感嗜血杆菌最常见，需要长期气道廓清与感染控制。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 4 个病种共享：慢性咳嗽（>4 周）、迁延性支气管炎 → 支气管扩张、抗菌药物与耐药边界、影像与内镜"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_TB",
+        "type": "Disease",
+        "name": "肺结核",
+        "summary": "儿童肺结核常有结核接触史，表现为慢性咳嗽、发热、盗汗、体重不增；诊断结合免疫学、病原学和影像。",
+        "goto": "D_TB",
+        "caption": "特殊病原 · 并发症",
+        "group": "G4",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Pulmonary tuberculosis"
+          },
+          {
+            "k": "定位",
+            "v": "结核接触史 × 慢性咳嗽/盗汗 × 抗结核治疗"
+          },
+          {
+            "k": "特异点",
+            "v": "结核分枝杆菌感染；儿童更易进展为结核病，疗程 4~6 个月，服药依从性决定疗效。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 4 个病种共享：慢性咳嗽（>4 周）、抗菌药物与耐药边界、影像与内镜、营养与喂养"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_FUNGAL_PN",
+        "type": "Disease",
+        "name": "真菌性肺炎",
+        "summary": "真菌性肺炎多见于免疫功能受损、长期广谱抗菌药物或留置导管患儿；以侵袭性肺曲霉病为代表，诊断需结合宿主因素、影像和真菌学证据。",
+        "goto": "D_FUNGAL_PN",
+        "caption": "特殊病原 · 并发症",
+        "group": "G4",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Fungal pneumonia"
+          },
+          {
+            "k": "定位",
+            "v": "免疫受损 × 持续发热 × 影像结节/空洞"
+          },
+          {
+            "k": "特异点",
+            "v": "多见于免疫受损或结构性肺病儿童；抗真菌治疗与保护性护理是主线。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 1 个病种共享：免疫低下与基础病高危"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_LUNG_ABSCESS",
+        "type": "Disease",
+        "name": "肺脓肿",
+        "summary": "肺脓肿是肺组织坏死液化形成的空洞性病变，常继发于细菌性肺炎或吸入；以抗生素为主，必要时经皮引流或手术。",
+        "goto": "D_LUNG_ABSCESS",
+        "caption": "特殊病原 · 并发症",
+        "group": "G4",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Lung abscess"
+          },
+          {
+            "k": "定位",
+            "v": "坏死性感染 × 高热咳嗽 × 影像空洞"
+          },
+          {
+            "k": "特异点",
+            "v": "肺脓腔形成；约 90% 可经系统抗感染吸收，失败者需影像引导下引流。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 6 个病种共享：肺炎链球菌、脓胸 / 脓气胸 / 肺脓肿、抗菌药物与耐药边界、影像与内镜、免疫低下与基础病高危、营养与喂养"
+          }
+        ]
+      },
+      {
+        "id": "PAN_D_PNEUMOTHORAX",
+        "type": "Disease",
+        "name": "气胸",
+        "summary": "气胸是气体进入胸膜腔导致肺萎陷；儿童可继发于肺炎、哮喘、异物或机械通气，张力性气胸需紧急处理。",
+        "goto": "D_PNEUMOTHORAX",
+        "caption": "特殊病原 · 并发症",
+        "group": "G4",
+        "styleType": "DiseaseHub",
+        "attrs": [
+          {
+            "k": "英文",
+            "v": "Pneumothorax"
+          },
+          {
+            "k": "定位",
+            "v": "突发呼吸困难 × 胸痛 × 影像确认"
+          },
+          {
+            "k": "特异点",
+            "v": "胸膜腔积气；原发性多见于瘦高青春期男孩，非手术治疗复发率明显高于手术后。"
+          },
+          {
+            "k": "共同点",
+            "v": "与 3 个病种共享：脓胸 / 脓气胸 / 肺脓肿、氧疗与呼吸支持、影像与内镜"
+          }
+        ]
+      },
+      {
+        "id": "SC_RSV",
+        "type": "SharedConcept",
+        "name": "呼吸道合胞病毒（RSV）",
+        "summary": "RSV 是婴幼儿下呼吸道感染的首位病原，把社区获得性肺炎、毛细支气管炎与病毒性肺炎连在一起。",
+        "details": [
+          {
+            "k": "好发年龄",
+            "v": "≤3 岁，尤其≤6 月龄。",
+            "quote": "≤3岁，尤其≤6月龄",
+            "src": "REF-CAP2024",
+            "page": 3
+          },
+          {
+            "k": "病原占比",
+            "v": "毛细支气管炎 80% 以上由呼吸道合胞病毒感染所致。",
+            "quote": "毛细支气管炎80%以上由呼吸道合胞病毒感染所致",
+            "src": "REF-NEB2012",
+            "page": 2
+          },
+          {
+            "k": "RSV 与下呼吸道",
+            "v": "RSV 感染可导致婴幼儿下呼吸道疾病，包括毛细支气管炎。",
+            "quote": "Respiratory syncytial virus (RSV) infection causes lower respiratory tract disease in infants, including bronchiolitis",
+            "src": "REF-GINA2026",
+            "page": 194
+          }
+        ],
+        "attrs": [
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同病原"
+          },
+          {
+            "k": "毛细支气管炎",
+            "v": "共同病原"
+          },
+          {
+            "k": "病毒性肺炎",
+            "v": "共同病原"
+          }
+        ]
+      },
+      {
+        "id": "SC_SP",
+        "type": "SharedConcept",
+        "name": "肺炎链球菌",
+        "summary": "新生儿期以后各年龄段儿童肺炎最重要的细菌病原，贯穿 CAP、细菌性肺炎与肺脓肿。",
+        "details": [
+          {
+            "k": "最重要细菌病原",
+            "v": "肺炎链球菌是新生儿期以后各年龄段儿童肺炎最重要的细菌病原。",
+            "quote": "是新生儿期以后各个年龄段儿童肺炎最重要的细菌病原。",
+            "src": "REF-CAP2024",
+            "page": 2
+          },
+          {
+            "k": "首位病原",
+            "v": "肺炎链球菌是新生儿期以后各年龄段儿童肺炎最重要的细菌病原。",
+            "quote": "肺炎链球菌是新生儿期以后各个年龄段儿童肺炎最重要的细菌病原",
+            "src": "REF-CAP2024"
+          },
+          {
+            "k": "病原谱",
+            "v": "原发肺脓肿可由革兰阳性球菌、革兰阴性杆菌、厌氧菌或真菌引起。",
+            "quote": "Primary lung abscesses may be caused by gram-positive cocci (e.g., Streptococcus pneumoniae and Staphylococcus aureus), gram-negative bacilli (e.g., Pseudomonas aeruginosa and Klebsiella pneumoniae), anaerobic bacteria, or fungi.",
+            "src": "REF-LUNG-ABSCESS2026"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同病原"
+          },
+          {
+            "k": "细菌性肺炎",
+            "v": "共同病原"
+          },
+          {
+            "k": "肺脓肿",
+            "v": "共同病原"
+          }
+        ]
+      },
+      {
+        "id": "SC_MP",
+        "type": "SharedConcept",
+        "name": "肺炎支原体（MP）",
+        "summary": "学龄期肺炎的重要非典型病原，与 CAP 的经验治疗选择直接相关。",
+        "details": [
+          {
+            "k": "主要病原",
+            "v": "肺炎支原体是我国主要的肺炎病原之一，检出率 8%~60%。",
+            "quote": "MP是我国主要的肺炎病原之一，检出率8%~60%",
+            "src": "REF-CAP2024",
+            "page": 2
+          },
+          {
+            "k": "MP 地位",
+            "v": "MP 是我国主要肺炎病原之一，检出率 8%–60%，对大环内酯类耐药率高。",
+            "quote": "MP 是我国主要的肺炎病原之一,检出率8%~60%,对大环内酯类抗菌药物耐药率高",
+            "src": "REF-CAP2024"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同病原"
+          },
+          {
+            "k": "支原体/衣原体肺炎",
+            "v": "共同病原"
+          }
+        ]
+      },
+      {
+        "id": "SC_ADV",
+        "type": "SharedConcept",
+        "name": "腺病毒",
+        "summary": "CAP 的重要病毒病原，也是感染后闭塞性细支气管炎最常见的病原。",
+        "details": [
+          {
+            "k": "临床特征",
+            "v": "起病急，持续高热、咳嗽、喘息；肺部细湿啰音和（或）喘鸣音，重者呼吸困难。",
+            "quote": "起病急，持续高热、咳嗽、喘息，肺部有细湿啰音和（或）喘鸣音，重者出现呼吸困难",
+            "src": "REF-CAP2024",
+            "page": 3
+          },
+          {
+            "k": "首位病因",
+            "v": "感染是儿童 BO 首位发病因素，PBO 最常见病原是腺病毒。",
+            "quote": "感染是儿童BO的首位发病因素。PBO最常见的病原是腺病毒。",
+            "src": "REF-BO2012",
+            "page": 1,
+            "verified": "page"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同病原"
+          },
+          {
+            "k": "闭塞性细支气管炎（BO）",
+            "v": "共同病原"
+          }
+        ]
+      },
+      {
+        "id": "SC_BP",
+        "type": "SharedConcept",
+        "name": "百日咳鲍特菌",
+        "summary": "CAP 与百日咳共同的病原；国内致病株对大环内酯类耐药常见。",
+        "details": [
+          {
+            "k": "流行与耐药",
+            "v": "国内婴儿百日咳报告病例数明显上升，致病株对大环内酯类药物耐药常见。",
+            "quote": "国内婴儿百日咳报告病例数明显上升，且致病株对大环内酯类药物耐药常见",
+            "src": "REF-CAP2024",
+            "page": 2
+          },
+          {
+            "k": "耐药",
+            "v": "国内婴儿百日咳报告增加，致病株对大环内酯类耐药常见。",
+            "quote": "近十年来,国内婴儿百日咳报告病例数明显上升,且致病株对大环内酯类药物耐药常见",
+            "src": "REF-CAP2024"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同病原"
+          },
+          {
+            "k": "百日咳",
+            "v": "共同病原"
+          }
+        ]
+      },
+      {
+        "id": "SC_VIRUS",
+        "type": "SharedConcept",
+        "name": "呼吸道病毒谱重叠",
+        "summary": "鼻病毒、流感/副流感病毒、腺病毒等在上呼吸道感染、下呼吸道感染与喉炎之间重叠出现。",
+        "details": [
+          {
+            "k": "病毒谱",
+            "v": "鼻病毒最常见（30%–50%），其次为冠状病毒、RSV、副流感病毒、腺病毒等。",
+            "quote": "病毒的病原学地位突出，其中以鼻病毒最常见（30%～50%）",
+            "src": "REF-URI2013",
+            "page": 1
+          },
+          {
+            "k": "住院比例",
+            "v": "住院肺炎患儿中病毒感染比例可达 46.9%–73%。",
+            "quote": "在住院肺炎患儿中,病毒感染比例可达46.9%~73%",
+            "src": "REF-CAP2024"
+          },
+          {
+            "k": "病原",
+            "v": "约 75% 的感染由副流感病毒引起。",
+            "quote": "75% of infections are caused by parainfluenza virus.",
+            "src": "REF-CROUP2014"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "急性上呼吸道感染",
+            "v": "共同病原"
+          },
+          {
+            "k": "病毒性肺炎",
+            "v": "共同病原"
+          },
+          {
+            "k": "急性喉炎",
+            "v": "共同病原"
+          },
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同病原"
+          }
+        ]
+      },
+      {
+        "id": "SC_COUGH",
+        "type": "SharedConcept",
+        "name": "咳嗽",
+        "summary": "儿童呼吸系统疾病最常见的症状之一，从普通感冒到慢性咳嗽都绕不开。",
+        "details": [
+          {
+            "k": "症状地位",
+            "v": "咳嗽是儿童呼吸系统疾病最常见的症状之一。",
+            "quote": "咳嗽是儿童呼吸系统疾病最常见的症状之一",
+            "src": "REF-CC2008",
+            "page": 1,
+            "verified": "page"
+          },
+          {
+            "k": "主要症状",
+            "v": "发热和咳嗽是肺炎的主要症状。",
+            "quote": "发热和咳嗽是肺炎的主要症状",
+            "src": "REF-CAP2024",
+            "page": 2
+          },
+          {
+            "k": "咳嗽病程",
+            "v": "急性咳嗽可持续 3–4 周。",
+            "quote": "the usual course of acute cough (lasts up to 3 or 4 weeks)",
+            "src": "REF-NICE-NG120",
+            "page": 6
+          }
+        ],
+        "attrs": [
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同表现"
+          },
+          {
+            "k": "急性上呼吸道感染",
+            "v": "共同表现"
+          },
+          {
+            "k": "急性支气管炎",
+            "v": "共同表现"
+          },
+          {
+            "k": "毛细支气管炎",
+            "v": "共同表现"
+          },
+          {
+            "k": "支气管哮喘",
+            "v": "共同表现"
+          },
+          {
+            "k": "慢性咳嗽",
+            "v": "共同表现"
+          }
+        ]
+      },
+      {
+        "id": "SC_WHEEZE",
+        "type": "SharedConcept",
+        "name": "喘息",
+        "summary": "婴幼儿首次喘息多为毛细支气管炎，需与哮喘鉴别；是横跨感染性与慢性病种的共同主诉。",
+        "details": [
+          {
+            "k": "典型表现",
+            "v": "反复发作的喘息、气促、胸闷、咳嗽，夜间或清晨加重。",
+            "quote": "出现反复发作的喘息、气促、胸闷、咳嗽等症状,常在夜间和(或)清晨发作或加剧",
+            "src": "REF-ASTHMA2004",
+            "page": 1
+          },
+          {
+            "k": "与哮喘鉴别",
+            "v": "12 月龄前首次喘息通常由毛细支气管炎引起，不是哮喘。",
+            "quote": "A first episode of wheezing before age 12 months is usually due to bronchiolitis, not asthma.",
+            "src": "REF-GINA2026",
+            "page": 199
+          },
+          {
+            "k": "伴喘息",
+            "v": "伴喘息的急性支气管炎/肺炎是雾化治疗讨论的情形之一。",
+            "quote": "伴喘息的急性支气管炎/肺炎",
+            "src": "REF-NEB2012",
+            "page": 3
+          }
+        ],
+        "attrs": [
+          {
+            "k": "急性支气管炎",
+            "v": "共同表现"
+          },
+          {
+            "k": "毛细支气管炎",
+            "v": "共同表现"
+          },
+          {
+            "k": "支气管哮喘",
+            "v": "共同表现"
+          },
+          {
+            "k": "闭塞性细支气管炎（BO）",
+            "v": "共同表现"
+          }
+        ]
+      },
+      {
+        "id": "SC_UPPER",
+        "type": "SharedConcept",
+        "name": "上气道梗阻",
+        "summary": "喉软化、睡眠呼吸障碍、喉炎与气道异物共享同一解剖通路：上气道阻塞。",
+        "details": [
+          {
+            "k": "定义",
+            "v": "吸气时声门上软组织向声门塌陷，造成间歇性气流受阻和吸气性喉鸣。",
+            "quote": "喉软化症是以吸气时声门上区软组织向声门塌陷导致间歇性气流受阻,进而产生以吸气性喉喘鸣和上气道梗阻为主要表现的临床病理现象。",
+            "src": "REF-LARYNGO2020"
+          },
+          {
+            "k": "病因框架",
+            "v": "打鼾和上气道阻塞是无合并症儿童 SDB 的核心。",
+            "quote": "Breathing abnormalities related to snoring and upper airway obstruction that are found in otherwise typically developing children",
+            "src": "REF-BTS-SDB2023",
+            "page": 13
+          },
+          {
+            "k": "定义",
+            "v": "喉炎是上气道梗阻的表现，由喉、气管和支气管肿胀引起，导致吸气性喉鸣和犬吠样咳嗽。",
+            "quote": "Croup is a manifestation of upper airway obstruction resulting from swelling of the larynx, trachea, and bronchi, leading to inspiratory stridor and a barking cough.",
+            "src": "REF-CROUP2018"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "喉软化",
+            "v": "共同机制"
+          },
+          {
+            "k": "儿童睡眠呼吸障碍（SDB）",
+            "v": "共同机制"
+          },
+          {
+            "k": "急性喉炎",
+            "v": "共同机制"
+          },
+          {
+            "k": "气道异物",
+            "v": "共同机制"
+          }
+        ]
+      },
+      {
+        "id": "SC_CHCOUGH",
+        "type": "SharedConcept",
+        "name": "慢性咳嗽（>4 周）",
+        "summary": "咳嗽超过 4 周即进入慢性咳嗽鉴别路径，牵出哮喘、感染后咳嗽、气道异物与肺结核。",
+        "details": [
+          {
+            "k": "定义",
+            "v": "咳嗽症状持续超过 4 周称为慢性咳嗽。",
+            "quote": "咳嗽症状持续>4周称为慢性咳嗽",
+            "src": "REF-CC2008",
+            "page": 1
+          },
+          {
+            "k": "定义",
+            "v": "PBB 是学龄前儿童慢性湿咳的常见原因，通常 2 周规范口服抗生素后缓解。",
+            "quote": "Protracted bacterial bronchitis (PBB) is a common cause of chronic wet cough in preschool children with no symptoms or signs of other specific causes, and resolution usually follows a 2-week course of an appropriate oral antibiotic.",
+            "src": "REF-PBB2020"
+          },
+          {
+            "k": "诊断线索",
+            "v": "持续咳嗽超过 4 周，夜间或清晨发作，运动、冷空气后加重。",
+            "quote": "持续咳嗽>4周，常在夜间和(或)清晨发作，运动、遇冷空气后咳嗽加重",
+            "src": "REF-CC2008",
+            "page": 2,
+            "verified": "page"
+          },
+          {
+            "k": "支气管异物",
+            "v": "支气管异物症状可很轻，常表现为单侧喘鸣和呼吸音减低。",
+            "quote": "Bronchial foreign bodies may produce minimal symptoms; unilateral whizzing and decreasing breath sound unilaterally are usually seen",
+            "src": "REF-FOREIGN-BODY2023"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "慢性咳嗽",
+            "v": "共同主诉"
+          },
+          {
+            "k": "迁延性细菌性支气管炎",
+            "v": "共同主诉"
+          },
+          {
+            "k": "支气管扩张",
+            "v": "共同主诉"
+          },
+          {
+            "k": "支气管哮喘",
+            "v": "需鉴别"
+          },
+          {
+            "k": "百日咳",
+            "v": "需鉴别"
+          },
+          {
+            "k": "气道异物",
+            "v": "需鉴别"
+          },
+          {
+            "k": "肺结核",
+            "v": "需鉴别"
+          }
+        ]
+      },
+      {
+        "id": "SC_PBBBR",
+        "type": "SharedConcept",
+        "name": "迁延性支气管炎 → 支气管扩张",
+        "summary": "反复迁延性细菌性支气管炎与流感嗜血杆菌下气道感染，是支气管扩张的已知危险因素。",
+        "details": [
+          {
+            "k": "支扩风险",
+            "v": "反复 PBB（>3 次/年）和下气道流感嗜血杆菌感染是支气管扩张的重要危险因素。",
+            "quote": "recurrent PBB (>3 episodes/years) and the presence of H. influenzae infection in the lower airways seem to be significant risk factors to develop bronchiectasis.",
+            "src": "REF-PBB2020"
+          },
+          {
+            "k": "常见病原",
+            "v": "流感嗜血杆菌是儿童支气管扩张下气道最常见的细菌病原。",
+            "quote": "H. influenzae is consistently the most common bacterial pathogen isolated from the lower airways of children with bronchiectasis",
+            "src": "REF-BRONCHIECTASIS2024"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "迁延性细菌性支气管炎",
+            "v": "病程演变"
+          },
+          {
+            "k": "支气管扩张",
+            "v": "病程演变"
+          }
+        ]
+      },
+      {
+        "id": "SC_EMPYEMA",
+        "type": "SharedConcept",
+        "name": "脓胸 / 脓气胸 / 肺脓肿",
+        "summary": "细菌性肺炎、肺脓肿与气胸共享同一组化脓性胸膜腔并发症。",
+        "details": [
+          {
+            "k": "呼吸系统并发症谱",
+            "v": "包括胸腔积液或脓胸、脓气胸、肺脓肿、坏死性肺炎、塑形性支气管炎、肺不张、肺栓塞及急性呼吸衰竭等。",
+            "quote": "呼吸系统并发症：胸腔积液或脓胸、脓气胸、肺脓肿、坏死性肺炎、塑形性支气管炎、肺不张、肺栓塞以及急性呼吸衰竭等",
+            "src": "REF-CAP2024",
+            "page": 3
+          },
+          {
+            "k": "呼吸系统并发症",
+            "v": "胸腔积液或脓胸、脓气胸、肺脓肿、坏死性肺炎、塑形性支气管炎、肺不张、肺栓塞及急性呼吸衰竭。",
+            "quote": "胸腔积液或脓胸、脓气胸、肺脓肿、坏死性肺炎、塑形性支气管炎、肺不张、肺栓塞以及急性呼吸衰竭等",
+            "src": "REF-CAP2024"
+          },
+          {
+            "k": "局部并发症",
+            "v": "未及时治疗可导致脓胸、脓气胸或气胸。",
+            "quote": "If not treated appropriately, a lung abscess can lead to empyema, pyothorax, or pneumothorax.",
+            "src": "REF-LUNG-ABSCESS2026"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同并发症"
+          },
+          {
+            "k": "细菌性肺炎",
+            "v": "共同并发症"
+          },
+          {
+            "k": "肺脓肿",
+            "v": "共同并发症"
+          },
+          {
+            "k": "气胸",
+            "v": "共同并发症"
+          }
+        ]
+      },
+      {
+        "id": "SC_O2",
+        "type": "SharedConcept",
+        "name": "氧疗与呼吸支持",
+        "summary": "几乎所有呼吸病种的共同护理主线：按指征给氧、监测血氧、家庭氧疗指导。",
+        "details": [
+          {
+            "k": "目标血氧",
+            "v": "使 SaO2 维持在 0.92 以上。",
+            "quote": "使SaO2维持在0.92以上",
+            "src": "REF-CAP2007B"
+          },
+          {
+            "k": "氧疗目标",
+            "v": "对持续低氧血症患儿应提供氧疗，使血氧饱和度达到 94% 以上。",
+            "quote": "对持续存在低氧血症的患儿应提供氧疗，使血氧饱和度达到94%以上。",
+            "src": "REF-BO2012",
+            "page": 3,
+            "verified": "page"
+          },
+          {
+            "k": "氧疗目标",
+            "v": "所有危重哮喘患儿均存在低氧血症，需湿化高浓度氧，维持氧饱和度 ≥0.95。",
+            "quote": "所有危重哮喘患儿均存在低氧血症,需用密闭面罩或双鼻导管提供高浓度湿化氧气,以维持氧饱和度≥0.95",
+            "src": "REF-ASTHMA-SEVERE2004",
+            "page": 2
+          },
+          {
+            "k": "氧疗",
+            "v": "低氧应及时氧疗，保证氧合。",
+            "quote": "In cases with hypoxia, oxygen therapy should be promptly administered to ensure adequate oxygenation.",
+            "src": "REF-PERTUSSIS2024"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同护理"
+          },
+          {
+            "k": "毛细支气管炎",
+            "v": "共同护理"
+          },
+          {
+            "k": "支气管哮喘",
+            "v": "共同护理"
+          },
+          {
+            "k": "闭塞性细支气管炎（BO）",
+            "v": "共同护理"
+          },
+          {
+            "k": "病毒性肺炎",
+            "v": "共同护理"
+          },
+          {
+            "k": "气胸",
+            "v": "共同护理"
+          },
+          {
+            "k": "百日咳",
+            "v": "共同护理"
+          }
+        ]
+      },
+      {
+        "id": "SC_NEB",
+        "type": "SharedConcept",
+        "name": "雾化吸入",
+        "summary": "祛痰、高渗盐水、支气管舒张剂与喉炎急救都靠雾化完成，是最常见的共同操作。",
+        "details": [
+          {
+            "k": "雾化目的",
+            "v": "雾化吸入袪痰药物有利于痰液排出。",
+            "quote": "雾化吸入袪痰药物有利于痰液排出",
+            "src": "REF-NEB2012",
+            "page": 2
+          },
+          {
+            "k": "证据与方案",
+            "v": "3% 高渗盐水可缩短住院时间并降低症状评分严重度。",
+            "quote": "3%高渗盐水能有效缩短急性毛细支气管炎患儿住院时间，有效降低毛细支气管炎患儿临床症状评分的严重度。",
+            "src": "REF-NEB2012",
+            "page": 2
+          },
+          {
+            "k": "雾化",
+            "v": "中重度喉炎加用雾化肾上腺素可改善症状、缩短住院。",
+            "quote": "In patients with moderate to severe croup, the addition of nebulized epinephrine improves symptoms and reduces length of hospitalization.",
+            "src": "REF-CROUP2018"
+          },
+          {
+            "k": "对症处理",
+            "v": "发热、咳嗽咯痰可酌情退热、祛痰；喘息时雾化沙丁胺醇或特布他林联合异丙托溴铵。",
+            "quote": "对于发热、咳嗽咯痰患儿，可酌情给予退热、祛痰治疗；喘息时推荐雾化吸入沙丁胺醇或特布他林联合异丙托溴铵（B）。",
+            "src": "REF-CAP2024",
+            "page": 6
+          }
+        ],
+        "attrs": [
+          {
+            "k": "急性支气管炎",
+            "v": "共同护理"
+          },
+          {
+            "k": "毛细支气管炎",
+            "v": "共同护理"
+          },
+          {
+            "k": "急性喉炎",
+            "v": "共同护理"
+          },
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同护理"
+          },
+          {
+            "k": "支气管哮喘",
+            "v": "共同护理"
+          }
+        ]
+      },
+      {
+        "id": "SC_FAMILY",
+        "type": "SharedConcept",
+        "name": "家庭照护与就医信号",
+        "summary": "多数病种以家庭管理为主：家长能否识别危险信号、能否正确用药，决定转归。",
+        "details": [
+          {
+            "k": "家庭治疗条件",
+            "v": "家长须有 CAP 护理、病情观察的知识。",
+            "quote": "家庭治疗的基本条件是家长须有CAP护理、病情观察的知识",
+            "src": "REF-CAP2007B"
+          },
+          {
+            "k": "安全信息",
+            "v": "家长需知道预期病程与需要立即求助的信号。",
+            "quote": "Parents and carers of children with bronchiolitis are given key safety information about what to expect and when to be concerned if caring for the child at home.",
+            "src": "REF-NICE-QS122",
+            "page": 9
+          },
+          {
+            "k": "行动计划",
+            "v": "提供书面哮喘行动计划，帮助患者/照护者识别并应对症状加重。",
+            "quote": "Provide a written asthma action plan (Box 9-2, p.174) so the patient/caregiver knows how to recognize and respond if symptoms worsen.",
+            "src": "REF-GINA2026",
+            "page": 37
+          }
+        ],
+        "attrs": [
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同护理"
+          },
+          {
+            "k": "毛细支气管炎",
+            "v": "共同护理"
+          },
+          {
+            "k": "急性上呼吸道感染",
+            "v": "共同护理"
+          },
+          {
+            "k": "支气管哮喘",
+            "v": "共同护理"
+          },
+          {
+            "k": "喉软化",
+            "v": "共同护理"
+          },
+          {
+            "k": "百日咳",
+            "v": "共同护理"
+          },
+          {
+            "k": "迁延性细菌性支气管炎",
+            "v": "共同护理"
+          }
+        ]
+      },
+      {
+        "id": "SC_ABX",
+        "type": "SharedConcept",
+        "name": "抗菌药物与耐药边界",
+        "summary": "经验用药的适应证、疗程与年龄限制，是感染类病种共同的处方边界。",
+        "details": [
+          {
+            "k": "抗菌指征",
+            "v": "抗菌药物只用于细菌、肺炎支原体和衣原体肺炎等，单纯病毒性肺炎无使用指征。",
+            "quote": "抗菌药物治疗应限于细菌、MP和衣原体肺炎等，单纯病毒性肺炎无使用抗菌药物指征。",
+            "src": "REF-CAP2024",
+            "page": 6
+          },
+          {
+            "k": "抗菌药物疗效",
+            "v": "抗菌药物不能改善急性支气管炎患者的整体临床状况。",
+            "quote": "antibiotics do not improve the overall clinical condition of people with acute bronchitis",
+            "src": "REF-NICE-NG120"
+          },
+          {
+            "k": "证据",
+            "v": "≤14 岁慢性湿咳儿童，规范抗生素可提高咳嗽缓解率。",
+            "quote": "high-quality evidence in children aged ≤ 14 years with chronic (> 4 weeks' duration) wet/productive cough that using appropriate antibiotics improves cough resolution",
+            "src": "REF-PBB2017"
+          },
+          {
+            "k": "常用药物",
+            "v": "常用药物为异烟肼、利福平、吡嗪酰胺、乙胺丁醇。",
+            "quote": "The most common antibiotics used are: rifampicin isoniazid pyrazinamide ethambutol.",
+            "src": "REF-TB-WHO2026"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同治疗"
+          },
+          {
+            "k": "细菌性肺炎",
+            "v": "共同治疗"
+          },
+          {
+            "k": "支原体/衣原体肺炎",
+            "v": "共同治疗"
+          },
+          {
+            "k": "百日咳",
+            "v": "共同治疗"
+          },
+          {
+            "k": "迁延性细菌性支气管炎",
+            "v": "共同治疗"
+          },
+          {
+            "k": "支气管扩张",
+            "v": "共同治疗"
+          },
+          {
+            "k": "肺脓肿",
+            "v": "共同治疗"
+          },
+          {
+            "k": "肺结核",
+            "v": "共同治疗"
+          },
+          {
+            "k": "急性支气管炎",
+            "v": "用药边界"
+          }
+        ]
+      },
+      {
+        "id": "SC_IMAGING",
+        "type": "SharedConcept",
+        "name": "影像与内镜",
+        "summary": "胸部 X 线、CT 与支气管镜是呼吸病种共同的确认手段，各自有明确的使用边界。",
+        "details": [
+          {
+            "k": "拍片指征",
+            "v": "轻度无合并症的急性下呼吸道感染患儿不必常规拍摄胸片。",
+            "quote": "对轻度无合并症的急性下呼吸道感染患儿不必常规拍摄胸片",
+            "src": "REF-CAP2007A"
+          },
+          {
+            "k": "胸片",
+            "v": "胸片是首选影像，可帮助确认但不能排除异物。",
+            "quote": "the first diagnostic procedure is chest radiography which can help confirm the diagnosis but not rule it out as a possibility.",
+            "src": "REF-FOREIGN-BODY2023"
+          },
+          {
+            "k": "影像征象",
+            "v": "HRCT 显示马赛克灌注征、支气管扩张、支气管壁增厚。",
+            "quote": "胸部HRCT显示马赛克灌注征、支气管扩张、支气管壁增厚",
+            "src": "REF-BO2012",
+            "page": 2,
+            "verified": "page"
+          },
+          {
+            "k": "Xpert Ultra",
+            "v": "Xpert Ultra 被推荐作为疑似儿童结核的初始诊断试验，也可用于粪便标本。",
+            "quote": "The Xpert Ultra assay is now recommended as the initial diagnostic test for TB in children with presumed TB and can also be used on stool samples.",
+            "src": "REF-TB-REVIEW2023"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "社区获得性肺炎",
+            "v": "共同检查"
+          },
+          {
+            "k": "肺脓肿",
+            "v": "共同检查"
+          },
+          {
+            "k": "气胸",
+            "v": "共同检查"
+          },
+          {
+            "k": "气道异物",
+            "v": "共同检查"
+          },
+          {
+            "k": "闭塞性细支气管炎（BO）",
+            "v": "共同检查"
+          },
+          {
+            "k": "支气管扩张",
+            "v": "共同检查"
+          },
+          {
+            "k": "肺结核",
+            "v": "共同检查"
+          },
+          {
+            "k": "慢性咳嗽",
+            "v": "共同检查"
+          }
+        ]
+      },
+      {
+        "id": "SC_IMMUNO",
+        "type": "SharedConcept",
+        "name": "免疫低下与基础病高危",
+        "summary": "免疫受损与结构性肺病儿童在多个病种中共属高危人群，是护理评估的固定入口。",
+        "details": [
+          {
+            "k": "高危宿主",
+            "v": "血液肿瘤、既往器官移植和其他原发/获得性免疫缺陷是儿童 IPA 的危险因素。",
+            "quote": "Haematological malignancies, previous organ transplant and other primary or acquired immunodeficiency were identified as risk factors for IPA in children.",
+            "src": "REF-FUNGAL2023"
+          },
+          {
+            "k": "年龄与基础病",
+            "v": "年龄<2 月龄、早产、先天性心脏病、支气管肺发育不良等是重症肺炎危险因素。",
+            "quote": "发生重症肺炎的危险因素（B）：（1）年龄<2月龄；（2）有基础疾病包括早产儿、先天性心脏病、支气管肺发育不良",
+            "src": "REF-CAP2024",
+            "page": 5
+          }
+        ],
+        "attrs": [
+          {
+            "k": "真菌性肺炎",
+            "v": "高危宿主"
+          },
+          {
+            "k": "社区获得性肺炎",
+            "v": "高危宿主"
+          },
+          {
+            "k": "肺脓肿",
+            "v": "高危宿主"
+          },
+          {
+            "k": "细菌性肺炎",
+            "v": "高危宿主"
+          }
+        ]
+      },
+      {
+        "id": "SC_NUTR",
+        "type": "SharedConcept",
+        "name": "营养与喂养",
+        "summary": "摄入不足与能量消耗增加同时出现时，喂养困难与脱水是最早的护理信号。",
+        "details": [
+          {
+            "k": "评估要点",
+            "v": "吃奶量、湿尿布与精神反应是家庭观察重点。",
+            "quote": "not taking in enough feeds (half to three quarters of normal, or no wet nappy for 12 hours) – these are signs they might be dehydrated",
+            "src": "REF-NICE-QS122",
+            "page": 11
+          },
+          {
+            "k": "营养风险",
+            "v": "BO 患儿能量消耗增加，需要足够热卡和能量支持，以保证正常生长发育及免疫功能。",
+            "quote": "BO患儿的能量消耗增加，需要给予足够热卡和能量支持，以保证机体正常的生长发育及免疫功能",
+            "src": "REF-BO2012",
+            "page": 3,
+            "verified": "page"
+          },
+          {
+            "k": "鼻饲",
+            "v": "婴儿可鼻饲以防止误吸和吸入性肺炎。",
+            "quote": "Nasal feeding may be employed to prevent aspiration and minimize the risk of aspiration pneumonia in infants.",
+            "src": "REF-PERTUSSIS2024"
+          }
+        ],
+        "attrs": [
+          {
+            "k": "毛细支气管炎",
+            "v": "共同护理"
+          },
+          {
+            "k": "闭塞性细支气管炎（BO）",
+            "v": "共同护理"
+          },
+          {
+            "k": "肺脓肿",
+            "v": "共同护理"
+          },
+          {
+            "k": "百日咳",
+            "v": "共同护理"
+          },
+          {
+            "k": "肺结核",
+            "v": "共同护理"
+          }
+        ]
+      },
+      {
+        "id": "SC_FOREIGN",
+        "type": "SharedConcept",
+        "name": "气道异物与单侧喘鸣",
+        "summary": "单侧喘鸣与呼吸音减弱既可能是异物，也可能被误当作支气管炎或哮喘。",
+        "details": [
+          {
+            "k": "支气管异物",
+            "v": "支气管异物症状可很轻，常表现为单侧喘鸣和呼吸音减低。",
+            "quote": "Bronchial foreign bodies may produce minimal symptoms; unilateral whizzing and decreasing breath sound unilaterally are usually seen",
+            "src": "REF-FOREIGN-BODY2023"
+          },
+          {
+            "k": "正常胸片",
+            "v": "约 50% 气管异物、25% 支气管异物胸片可正常。",
+            "quote": "scans are normal in about 50% of tracheal inhalation cases, and in 25% of bronchial inhalation",
+            "src": "REF-FOREIGN-BODY2023"
+          },
+          {
+            "k": "SABA 试验",
+            "v": "有反复喘息症状的患儿，可考虑 SABA 吸入治疗。",
+            "quote": "有反复喘息症状的患儿，可以考虑使用SABA 吸入治疗",
+            "src": "REF-NEB2012",
+            "page": 2
+          }
+        ],
+        "attrs": [
+          {
+            "k": "气道异物",
+            "v": "急症主线"
+          },
+          {
+            "k": "慢性咳嗽",
+            "v": "需鉴别"
+          },
+          {
+            "k": "急性支气管炎",
+            "v": "需鉴别"
+          }
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "source": "SC_RSV",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_RSV",
+        "target": "PAN_D_BCH",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_RSV",
+        "target": "PAN_D_VIRAL_PN",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_SP",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_SP",
+        "target": "PAN_D_BACTERIAL_PN",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_SP",
+        "target": "PAN_D_LUNG_ABSCESS",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_MP",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_MP",
+        "target": "PAN_D_ATYPICAL_PN",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_ADV",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_ADV",
+        "target": "PAN_D_BO",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_BP",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_BP",
+        "target": "PAN_D_PERTUSSIS",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_VIRUS",
+        "target": "PAN_D_URI",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_VIRUS",
+        "target": "PAN_D_VIRAL_PN",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_VIRUS",
+        "target": "PAN_D_LARYNGITIS",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_VIRUS",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同病原"
+      },
+      {
+        "source": "SC_COUGH",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同表现"
+      },
+      {
+        "source": "SC_COUGH",
+        "target": "PAN_D_URI",
+        "type": "COMMON",
+        "label": "共同表现"
+      },
+      {
+        "source": "SC_COUGH",
+        "target": "PAN_D_BRON",
+        "type": "COMMON",
+        "label": "共同表现"
+      },
+      {
+        "source": "SC_COUGH",
+        "target": "PAN_D_BCH",
+        "type": "COMMON",
+        "label": "共同表现"
+      },
+      {
+        "source": "SC_COUGH",
+        "target": "PAN_D_ASTHMA",
+        "type": "COMMON",
+        "label": "共同表现"
+      },
+      {
+        "source": "SC_COUGH",
+        "target": "PAN_D_CC",
+        "type": "COMMON",
+        "label": "共同表现"
+      },
+      {
+        "source": "SC_WHEEZE",
+        "target": "PAN_D_BRON",
+        "type": "COMMON",
+        "label": "共同表现"
+      },
+      {
+        "source": "SC_WHEEZE",
+        "target": "PAN_D_BCH",
+        "type": "COMMON",
+        "label": "共同表现"
+      },
+      {
+        "source": "SC_WHEEZE",
+        "target": "PAN_D_ASTHMA",
+        "type": "COMMON",
+        "label": "共同表现"
+      },
+      {
+        "source": "SC_WHEEZE",
+        "target": "PAN_D_BO",
+        "type": "COMMON",
+        "label": "共同表现"
+      },
+      {
+        "source": "SC_UPPER",
+        "target": "PAN_D_LARYNGOMALACIA",
+        "type": "COMMON",
+        "label": "共同机制"
+      },
+      {
+        "source": "SC_UPPER",
+        "target": "PAN_D_SDB",
+        "type": "COMMON",
+        "label": "共同机制"
+      },
+      {
+        "source": "SC_UPPER",
+        "target": "PAN_D_LARYNGITIS",
+        "type": "COMMON",
+        "label": "共同机制"
+      },
+      {
+        "source": "SC_UPPER",
+        "target": "PAN_D_FOREIGN_BODY",
+        "type": "COMMON",
+        "label": "共同机制"
+      },
+      {
+        "source": "SC_CHCOUGH",
+        "target": "PAN_D_CC",
+        "type": "COMMON",
+        "label": "共同主诉"
+      },
+      {
+        "source": "SC_CHCOUGH",
+        "target": "PAN_D_PBB",
+        "type": "COMMON",
+        "label": "共同主诉"
+      },
+      {
+        "source": "SC_CHCOUGH",
+        "target": "PAN_D_BRONCHIECTASIS",
+        "type": "COMMON",
+        "label": "共同主诉"
+      },
+      {
+        "source": "SC_CHCOUGH",
+        "target": "PAN_D_ASTHMA",
+        "type": "COMMON",
+        "label": "需鉴别"
+      },
+      {
+        "source": "SC_CHCOUGH",
+        "target": "PAN_D_PERTUSSIS",
+        "type": "COMMON",
+        "label": "需鉴别"
+      },
+      {
+        "source": "SC_CHCOUGH",
+        "target": "PAN_D_FOREIGN_BODY",
+        "type": "COMMON",
+        "label": "需鉴别"
+      },
+      {
+        "source": "SC_CHCOUGH",
+        "target": "PAN_D_TB",
+        "type": "COMMON",
+        "label": "需鉴别"
+      },
+      {
+        "source": "SC_PBBBR",
+        "target": "PAN_D_PBB",
+        "type": "COMMON",
+        "label": "病程演变"
+      },
+      {
+        "source": "SC_PBBBR",
+        "target": "PAN_D_BRONCHIECTASIS",
+        "type": "COMMON",
+        "label": "病程演变"
+      },
+      {
+        "source": "SC_EMPYEMA",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同并发症"
+      },
+      {
+        "source": "SC_EMPYEMA",
+        "target": "PAN_D_BACTERIAL_PN",
+        "type": "COMMON",
+        "label": "共同并发症"
+      },
+      {
+        "source": "SC_EMPYEMA",
+        "target": "PAN_D_LUNG_ABSCESS",
+        "type": "COMMON",
+        "label": "共同并发症"
+      },
+      {
+        "source": "SC_EMPYEMA",
+        "target": "PAN_D_PNEUMOTHORAX",
+        "type": "COMMON",
+        "label": "共同并发症"
+      },
+      {
+        "source": "SC_O2",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_O2",
+        "target": "PAN_D_BCH",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_O2",
+        "target": "PAN_D_ASTHMA",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_O2",
+        "target": "PAN_D_BO",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_O2",
+        "target": "PAN_D_VIRAL_PN",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_O2",
+        "target": "PAN_D_PNEUMOTHORAX",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_O2",
+        "target": "PAN_D_PERTUSSIS",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_NEB",
+        "target": "PAN_D_BRON",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_NEB",
+        "target": "PAN_D_BCH",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_NEB",
+        "target": "PAN_D_LARYNGITIS",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_NEB",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_NEB",
+        "target": "PAN_D_ASTHMA",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_FAMILY",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_FAMILY",
+        "target": "PAN_D_BCH",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_FAMILY",
+        "target": "PAN_D_URI",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_FAMILY",
+        "target": "PAN_D_ASTHMA",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_FAMILY",
+        "target": "PAN_D_LARYNGOMALACIA",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_FAMILY",
+        "target": "PAN_D_PERTUSSIS",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_FAMILY",
+        "target": "PAN_D_PBB",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_ABX",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同治疗"
+      },
+      {
+        "source": "SC_ABX",
+        "target": "PAN_D_BACTERIAL_PN",
+        "type": "COMMON",
+        "label": "共同治疗"
+      },
+      {
+        "source": "SC_ABX",
+        "target": "PAN_D_ATYPICAL_PN",
+        "type": "COMMON",
+        "label": "共同治疗"
+      },
+      {
+        "source": "SC_ABX",
+        "target": "PAN_D_PERTUSSIS",
+        "type": "COMMON",
+        "label": "共同治疗"
+      },
+      {
+        "source": "SC_ABX",
+        "target": "PAN_D_PBB",
+        "type": "COMMON",
+        "label": "共同治疗"
+      },
+      {
+        "source": "SC_ABX",
+        "target": "PAN_D_BRONCHIECTASIS",
+        "type": "COMMON",
+        "label": "共同治疗"
+      },
+      {
+        "source": "SC_ABX",
+        "target": "PAN_D_LUNG_ABSCESS",
+        "type": "COMMON",
+        "label": "共同治疗"
+      },
+      {
+        "source": "SC_ABX",
+        "target": "PAN_D_TB",
+        "type": "COMMON",
+        "label": "共同治疗"
+      },
+      {
+        "source": "SC_ABX",
+        "target": "PAN_D_BRON",
+        "type": "COMMON",
+        "label": "用药边界"
+      },
+      {
+        "source": "SC_IMAGING",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "共同检查"
+      },
+      {
+        "source": "SC_IMAGING",
+        "target": "PAN_D_LUNG_ABSCESS",
+        "type": "COMMON",
+        "label": "共同检查"
+      },
+      {
+        "source": "SC_IMAGING",
+        "target": "PAN_D_PNEUMOTHORAX",
+        "type": "COMMON",
+        "label": "共同检查"
+      },
+      {
+        "source": "SC_IMAGING",
+        "target": "PAN_D_FOREIGN_BODY",
+        "type": "COMMON",
+        "label": "共同检查"
+      },
+      {
+        "source": "SC_IMAGING",
+        "target": "PAN_D_BO",
+        "type": "COMMON",
+        "label": "共同检查"
+      },
+      {
+        "source": "SC_IMAGING",
+        "target": "PAN_D_BRONCHIECTASIS",
+        "type": "COMMON",
+        "label": "共同检查"
+      },
+      {
+        "source": "SC_IMAGING",
+        "target": "PAN_D_TB",
+        "type": "COMMON",
+        "label": "共同检查"
+      },
+      {
+        "source": "SC_IMAGING",
+        "target": "PAN_D_CC",
+        "type": "COMMON",
+        "label": "共同检查"
+      },
+      {
+        "source": "SC_IMMUNO",
+        "target": "PAN_D_FUNGAL_PN",
+        "type": "COMMON",
+        "label": "高危宿主"
+      },
+      {
+        "source": "SC_IMMUNO",
+        "target": "PAN_D_CAP",
+        "type": "COMMON",
+        "label": "高危宿主"
+      },
+      {
+        "source": "SC_IMMUNO",
+        "target": "PAN_D_LUNG_ABSCESS",
+        "type": "COMMON",
+        "label": "高危宿主"
+      },
+      {
+        "source": "SC_IMMUNO",
+        "target": "PAN_D_BACTERIAL_PN",
+        "type": "COMMON",
+        "label": "高危宿主"
+      },
+      {
+        "source": "SC_NUTR",
+        "target": "PAN_D_BCH",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_NUTR",
+        "target": "PAN_D_BO",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_NUTR",
+        "target": "PAN_D_LUNG_ABSCESS",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_NUTR",
+        "target": "PAN_D_PERTUSSIS",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_NUTR",
+        "target": "PAN_D_TB",
+        "type": "COMMON",
+        "label": "共同护理"
+      },
+      {
+        "source": "SC_FOREIGN",
+        "target": "PAN_D_FOREIGN_BODY",
+        "type": "COMMON",
+        "label": "急症主线"
+      },
+      {
+        "source": "SC_FOREIGN",
+        "target": "PAN_D_CC",
+        "type": "COMMON",
+        "label": "需鉴别"
+      },
+      {
+        "source": "SC_FOREIGN",
+        "target": "PAN_D_BRON",
+        "type": "COMMON",
+        "label": "需鉴别"
+      }
+    ]
+  },
   "diseases": [
     {
       "id": "D_CAP",
@@ -329,8 +2804,8 @@ window.KG_DATA = {
         "CAT_CAP_COMPLICATION",
         "CAT_CAP_PREVENTION",
         "CAP_DEFINITION",
-        "CAP_ANATOMY_UPPER",
-        "CAP_ANATOMY_LOWER",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
         "REF-ANTIPY",
         "REF-CAP2007A",
         "REF-CAP2007B",
@@ -372,6 +2847,7 @@ window.KG_DATA = {
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_URI",
+            "URI_DEF",
             "URI_P_VIRUS",
             "URI_E_LAB"
           ]
@@ -420,10 +2896,33 @@ window.KG_DATA = {
         "URI_NM_NUTRITION",
         "URI_NM_NASAL",
         "URI_PR_HYGIENE",
+        "URI_DEF",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_URI_DIAGNOSIS",
+        "CAT_URI_DEF",
+        "CAT_URI_PATHOGEN",
+        "CAT_URI_ANATOMY",
+        "CAT_URI_DRUG",
+        "CAT_URI_NURSING",
+        "CAT_URI_SEVERITY",
+        "CAT_URI_COMPLICATION",
+        "CAT_URI_PREVENTION",
         "REF-ANTIPY",
         "REF-NICE-NG120",
         "REF-RRTI2008",
         "REF-URI2013"
+      ],
+      "coreList": [
+        "CAT_URI_DIAGNOSIS",
+        "CAT_URI_DEF",
+        "CAT_URI_PATHOGEN",
+        "CAT_URI_ANATOMY",
+        "CAT_URI_DRUG",
+        "CAT_URI_NURSING",
+        "CAT_URI_SEVERITY",
+        "CAT_URI_COMPLICATION",
+        "CAT_URI_PREVENTION"
       ]
     },
     {
@@ -453,7 +2952,9 @@ window.KG_DATA = {
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_BRON",
-            "BRON_P_MICROBE"
+            "BRON_DEF",
+            "BRON_P_MICROBE",
+            "BRON_E"
           ]
         },
         {
@@ -469,12 +2970,15 @@ window.KG_DATA = {
         {
           "stage": "④ 治疗与用药",
           "note": "治疗、药物与对应护理措施一起看。",
-          "nodes": []
+          "nodes": [
+            "BRON_TX"
+          ]
         },
         {
           "stage": "⑤ 并发症、预防与随访",
           "note": "回到并发症、预防宣教与复诊节点。",
           "nodes": [
+            "BRON_C",
             "BRON_PR_HYGIENE"
           ]
         }
@@ -490,11 +2994,37 @@ window.KG_DATA = {
         "BRON_NM_NEB",
         "BRON_NM_SELFCARE",
         "BRON_PR_HYGIENE",
+        "BRON_DEF",
+        "BRON_E",
+        "BRON_TX",
+        "BRON_C",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_BRON_DIAGNOSIS",
+        "CAT_BRON_DEF",
+        "CAT_BRON_PATHOGEN",
+        "CAT_BRON_ANATOMY",
+        "CAT_BRON_DRUG",
+        "CAT_BRON_NURSING",
+        "CAT_BRON_SEVERITY",
+        "CAT_BRON_COMPLICATION",
+        "CAT_BRON_PREVENTION",
         "REF-ANTIPY",
         "REF-NEB-STEROID2014",
         "REF-NEB2012",
         "REF-NICE-NG120",
         "REF-RRTI2008"
+      ],
+      "coreList": [
+        "CAT_BRON_DIAGNOSIS",
+        "CAT_BRON_DEF",
+        "CAT_BRON_PATHOGEN",
+        "CAT_BRON_ANATOMY",
+        "CAT_BRON_DRUG",
+        "CAT_BRON_NURSING",
+        "CAT_BRON_SEVERITY",
+        "CAT_BRON_COMPLICATION",
+        "CAT_BRON_PREVENTION"
       ]
     },
     {
@@ -529,7 +3059,9 @@ window.KG_DATA = {
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_BCH",
-            "BCH_P_RSV"
+            "BCH_DEF",
+            "BCH_P_RSV",
+            "BCH_E"
           ]
         },
         {
@@ -579,9 +3111,33 @@ window.KG_DATA = {
         "BCH_T_HTS",
         "BCH_PR_SMOKE",
         "BCH_C_RESP_FAILURE",
+        "BCH_DEF",
+        "BCH_E",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_BCH_DIAGNOSIS",
+        "CAT_BCH_DEF",
+        "CAT_BCH_PATHOGEN",
+        "CAT_BCH_ANATOMY",
+        "CAT_BCH_DRUG",
+        "CAT_BCH_NURSING",
+        "CAT_BCH_SEVERITY",
+        "CAT_BCH_COMPLICATION",
+        "CAT_BCH_PREVENTION",
         "REF-GINA2026",
         "REF-NEB2012",
         "REF-NICE-QS122"
+      ],
+      "coreList": [
+        "CAT_BCH_DIAGNOSIS",
+        "CAT_BCH_DEF",
+        "CAT_BCH_PATHOGEN",
+        "CAT_BCH_ANATOMY",
+        "CAT_BCH_DRUG",
+        "CAT_BCH_NURSING",
+        "CAT_BCH_SEVERITY",
+        "CAT_BCH_COMPLICATION",
+        "CAT_BCH_PREVENTION"
       ]
     },
     {
@@ -615,6 +3171,7 @@ window.KG_DATA = {
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_ASTHMA",
+            "ASTHMA_DEF",
             "ASTH_C_TRIGGER",
             "ASTH_E_SPIRO",
             "ASTH_E_PEF",
@@ -687,6 +3244,18 @@ window.KG_DATA = {
         "ASTH_NM_SMOKE",
         "ASTH_C_RESP_FAILURE",
         "ASTH_PR_VACCINE",
+        "ASTHMA_DEF",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_ASTHMA_DIAGNOSIS",
+        "CAT_ASTHMA_DEF",
+        "CAT_ASTHMA_PATHOGEN",
+        "CAT_ASTHMA_ANATOMY",
+        "CAT_ASTHMA_DRUG",
+        "CAT_ASTHMA_NURSING",
+        "CAT_ASTHMA_SEVERITY",
+        "CAT_ASTHMA_COMPLICATION",
+        "CAT_ASTHMA_PREVENTION",
         "REF-ASTHMA-INTL2012",
         "REF-ASTHMA-SEVERE2004",
         "REF-ASTHMA2004",
@@ -695,6 +3264,17 @@ window.KG_DATA = {
         "REF-NEB-STEROID2014",
         "REF-NEB2012",
         "REF-PFT2014"
+      ],
+      "coreList": [
+        "CAT_ASTHMA_DIAGNOSIS",
+        "CAT_ASTHMA_DEF",
+        "CAT_ASTHMA_PATHOGEN",
+        "CAT_ASTHMA_ANATOMY",
+        "CAT_ASTHMA_DRUG",
+        "CAT_ASTHMA_NURSING",
+        "CAT_ASTHMA_SEVERITY",
+        "CAT_ASTHMA_COMPLICATION",
+        "CAT_ASTHMA_PREVENTION"
       ]
     },
     {
@@ -725,6 +3305,7 @@ window.KG_DATA = {
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_CC",
+            "CC_DEF",
             "CC_C_UACS",
             "CC_C_CVA",
             "CC_E_CXR",
@@ -756,6 +3337,7 @@ window.KG_DATA = {
           "stage": "⑤ 并发症、预防与随访",
           "note": "回到并发症、预防宣教与复诊节点。",
           "nodes": [
+            "CC_C",
             "CC_PR_FOLLOWUP"
           ]
         }
@@ -779,8 +3361,32 @@ window.KG_DATA = {
         "CC_NM_ENV",
         "CC_NM_ADHERENCE",
         "CC_PR_FOLLOWUP",
+        "CC_DEF",
+        "CC_C",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_CC_DIAGNOSIS",
+        "CAT_CC_DEF",
+        "CAT_CC_PATHOGEN",
+        "CAT_CC_ANATOMY",
+        "CAT_CC_DRUG",
+        "CAT_CC_NURSING",
+        "CAT_CC_SEVERITY",
+        "CAT_CC_COMPLICATION",
+        "CAT_CC_PREVENTION",
         "REF-CC2008",
         "REF-GINA2026"
+      ],
+      "coreList": [
+        "CAT_CC_DIAGNOSIS",
+        "CAT_CC_DEF",
+        "CAT_CC_PATHOGEN",
+        "CAT_CC_ANATOMY",
+        "CAT_CC_DRUG",
+        "CAT_CC_NURSING",
+        "CAT_CC_SEVERITY",
+        "CAT_CC_COMPLICATION",
+        "CAT_CC_PREVENTION"
       ]
     },
     {
@@ -813,6 +3419,7 @@ window.KG_DATA = {
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_BO",
+            "BO_DEF",
             "BO_P_ADENOVIRUS",
             "BO_E_HRCT",
             "BO_E_PFT"
@@ -843,6 +3450,7 @@ window.KG_DATA = {
           "stage": "⑤ 并发症、预防与随访",
           "note": "回到并发症、预防宣教与复诊节点。",
           "nodes": [
+            "BO_C",
             "BO_PR_FOLLOWUP"
           ]
         }
@@ -865,7 +3473,31 @@ window.KG_DATA = {
         "BO_T_MACROLIDE",
         "BO_NM_NUTRITION",
         "BO_PR_FOLLOWUP",
+        "BO_DEF",
+        "BO_C",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_BO_DIAGNOSIS",
+        "CAT_BO_DEF",
+        "CAT_BO_PATHOGEN",
+        "CAT_BO_ANATOMY",
+        "CAT_BO_DRUG",
+        "CAT_BO_NURSING",
+        "CAT_BO_SEVERITY",
+        "CAT_BO_COMPLICATION",
+        "CAT_BO_PREVENTION",
         "REF-BO2012"
+      ],
+      "coreList": [
+        "CAT_BO_DIAGNOSIS",
+        "CAT_BO_DEF",
+        "CAT_BO_PATHOGEN",
+        "CAT_BO_ANATOMY",
+        "CAT_BO_DRUG",
+        "CAT_BO_NURSING",
+        "CAT_BO_SEVERITY",
+        "CAT_BO_COMPLICATION",
+        "CAT_BO_PREVENTION"
       ]
     },
     {
@@ -901,6 +3533,7 @@ window.KG_DATA = {
           "note": "把症状收拢到疾病，再看定义、病因/诱因与关键检查。",
           "nodes": [
             "D_SDB",
+            "SDB_DEF",
             "SDB_C_UPPER_AIRWAY",
             "SDB_E_QUESTIONNAIRE",
             "SDB_E_OXIMETRY",
@@ -961,7 +3594,30 @@ window.KG_DATA = {
         "SDB_T_CPAP",
         "SDB_PR_MONITOR",
         "SDB_C_COGNITIVE",
+        "SDB_DEF",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_SDB_DIAGNOSIS",
+        "CAT_SDB_DEF",
+        "CAT_SDB_PATHOGEN",
+        "CAT_SDB_ANATOMY",
+        "CAT_SDB_DRUG",
+        "CAT_SDB_NURSING",
+        "CAT_SDB_SEVERITY",
+        "CAT_SDB_COMPLICATION",
+        "CAT_SDB_PREVENTION",
         "REF-BTS-SDB2023"
+      ],
+      "coreList": [
+        "CAT_SDB_DIAGNOSIS",
+        "CAT_SDB_DEF",
+        "CAT_SDB_PATHOGEN",
+        "CAT_SDB_ANATOMY",
+        "CAT_SDB_DRUG",
+        "CAT_SDB_NURSING",
+        "CAT_SDB_SEVERITY",
+        "CAT_SDB_COMPLICATION",
+        "CAT_SDB_PREVENTION"
       ]
     },
     {
@@ -1044,7 +3700,29 @@ window.KG_DATA = {
         "LARYNGOMALACIA_NA2",
         "LARYNGOMALACIA_NM2",
         "LARYNGOMALACIA_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_LARYNGOMALACIA_DIAGNOSIS",
+        "CAT_LARYNGOMALACIA_DEF",
+        "CAT_LARYNGOMALACIA_PATHOGEN",
+        "CAT_LARYNGOMALACIA_ANATOMY",
+        "CAT_LARYNGOMALACIA_DRUG",
+        "CAT_LARYNGOMALACIA_NURSING",
+        "CAT_LARYNGOMALACIA_SEVERITY",
+        "CAT_LARYNGOMALACIA_COMPLICATION",
+        "CAT_LARYNGOMALACIA_PREVENTION",
         "REF-LARYNGO2020"
+      ],
+      "coreList": [
+        "CAT_LARYNGOMALACIA_DIAGNOSIS",
+        "CAT_LARYNGOMALACIA_DEF",
+        "CAT_LARYNGOMALACIA_PATHOGEN",
+        "CAT_LARYNGOMALACIA_ANATOMY",
+        "CAT_LARYNGOMALACIA_DRUG",
+        "CAT_LARYNGOMALACIA_NURSING",
+        "CAT_LARYNGOMALACIA_SEVERITY",
+        "CAT_LARYNGOMALACIA_COMPLICATION",
+        "CAT_LARYNGOMALACIA_PREVENTION"
       ]
     },
     {
@@ -1127,7 +3805,29 @@ window.KG_DATA = {
         "VIRAL_PN_NA2",
         "VIRAL_PN_NM2",
         "VIRAL_PN_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_VIRAL_PN_DIAGNOSIS",
+        "CAT_VIRAL_PN_DEF",
+        "CAT_VIRAL_PN_PATHOGEN",
+        "CAT_VIRAL_PN_ANATOMY",
+        "CAT_VIRAL_PN_DRUG",
+        "CAT_VIRAL_PN_NURSING",
+        "CAT_VIRAL_PN_SEVERITY",
+        "CAT_VIRAL_PN_COMPLICATION",
+        "CAT_VIRAL_PN_PREVENTION",
         "REF-CAP2024"
+      ],
+      "coreList": [
+        "CAT_VIRAL_PN_DIAGNOSIS",
+        "CAT_VIRAL_PN_DEF",
+        "CAT_VIRAL_PN_PATHOGEN",
+        "CAT_VIRAL_PN_ANATOMY",
+        "CAT_VIRAL_PN_DRUG",
+        "CAT_VIRAL_PN_NURSING",
+        "CAT_VIRAL_PN_SEVERITY",
+        "CAT_VIRAL_PN_COMPLICATION",
+        "CAT_VIRAL_PN_PREVENTION"
       ]
     },
     {
@@ -1210,10 +3910,32 @@ window.KG_DATA = {
         "LARYNGITIS_NA2",
         "LARYNGITIS_NM2",
         "LARYNGITIS_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_LARYNGITIS_DIAGNOSIS",
+        "CAT_LARYNGITIS_DEF",
+        "CAT_LARYNGITIS_PATHOGEN",
+        "CAT_LARYNGITIS_ANATOMY",
+        "CAT_LARYNGITIS_DRUG",
+        "CAT_LARYNGITIS_NURSING",
+        "CAT_LARYNGITIS_SEVERITY",
+        "CAT_LARYNGITIS_COMPLICATION",
+        "CAT_LARYNGITIS_PREVENTION",
         "REF-CROUP-COCHRANE2023",
         "REF-CROUP2014",
         "REF-CROUP2018",
         "REF-CROUP2026"
+      ],
+      "coreList": [
+        "CAT_LARYNGITIS_DIAGNOSIS",
+        "CAT_LARYNGITIS_DEF",
+        "CAT_LARYNGITIS_PATHOGEN",
+        "CAT_LARYNGITIS_ANATOMY",
+        "CAT_LARYNGITIS_DRUG",
+        "CAT_LARYNGITIS_NURSING",
+        "CAT_LARYNGITIS_SEVERITY",
+        "CAT_LARYNGITIS_COMPLICATION",
+        "CAT_LARYNGITIS_PREVENTION"
       ]
     },
     {
@@ -1296,7 +4018,29 @@ window.KG_DATA = {
         "BACTERIAL_PN_NA2",
         "BACTERIAL_PN_NM2",
         "BACTERIAL_PN_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_BACTERIAL_PN_DIAGNOSIS",
+        "CAT_BACTERIAL_PN_DEF",
+        "CAT_BACTERIAL_PN_PATHOGEN",
+        "CAT_BACTERIAL_PN_ANATOMY",
+        "CAT_BACTERIAL_PN_DRUG",
+        "CAT_BACTERIAL_PN_NURSING",
+        "CAT_BACTERIAL_PN_SEVERITY",
+        "CAT_BACTERIAL_PN_COMPLICATION",
+        "CAT_BACTERIAL_PN_PREVENTION",
         "REF-CAP2024"
+      ],
+      "coreList": [
+        "CAT_BACTERIAL_PN_DIAGNOSIS",
+        "CAT_BACTERIAL_PN_DEF",
+        "CAT_BACTERIAL_PN_PATHOGEN",
+        "CAT_BACTERIAL_PN_ANATOMY",
+        "CAT_BACTERIAL_PN_DRUG",
+        "CAT_BACTERIAL_PN_NURSING",
+        "CAT_BACTERIAL_PN_SEVERITY",
+        "CAT_BACTERIAL_PN_COMPLICATION",
+        "CAT_BACTERIAL_PN_PREVENTION"
       ]
     },
     {
@@ -1379,7 +4123,29 @@ window.KG_DATA = {
         "ATYPICAL_PN_NA2",
         "ATYPICAL_PN_NM2",
         "ATYPICAL_PN_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_ATYPICAL_PN_DIAGNOSIS",
+        "CAT_ATYPICAL_PN_DEF",
+        "CAT_ATYPICAL_PN_PATHOGEN",
+        "CAT_ATYPICAL_PN_ANATOMY",
+        "CAT_ATYPICAL_PN_DRUG",
+        "CAT_ATYPICAL_PN_NURSING",
+        "CAT_ATYPICAL_PN_SEVERITY",
+        "CAT_ATYPICAL_PN_COMPLICATION",
+        "CAT_ATYPICAL_PN_PREVENTION",
         "REF-CAP2024"
+      ],
+      "coreList": [
+        "CAT_ATYPICAL_PN_DIAGNOSIS",
+        "CAT_ATYPICAL_PN_DEF",
+        "CAT_ATYPICAL_PN_PATHOGEN",
+        "CAT_ATYPICAL_PN_ANATOMY",
+        "CAT_ATYPICAL_PN_DRUG",
+        "CAT_ATYPICAL_PN_NURSING",
+        "CAT_ATYPICAL_PN_SEVERITY",
+        "CAT_ATYPICAL_PN_COMPLICATION",
+        "CAT_ATYPICAL_PN_PREVENTION"
       ]
     },
     {
@@ -1462,7 +4228,29 @@ window.KG_DATA = {
         "FUNGAL_PN_NA2",
         "FUNGAL_PN_NM2",
         "FUNGAL_PN_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_FUNGAL_PN_DIAGNOSIS",
+        "CAT_FUNGAL_PN_DEF",
+        "CAT_FUNGAL_PN_PATHOGEN",
+        "CAT_FUNGAL_PN_ANATOMY",
+        "CAT_FUNGAL_PN_DRUG",
+        "CAT_FUNGAL_PN_NURSING",
+        "CAT_FUNGAL_PN_SEVERITY",
+        "CAT_FUNGAL_PN_COMPLICATION",
+        "CAT_FUNGAL_PN_PREVENTION",
         "REF-FUNGAL2023"
+      ],
+      "coreList": [
+        "CAT_FUNGAL_PN_DIAGNOSIS",
+        "CAT_FUNGAL_PN_DEF",
+        "CAT_FUNGAL_PN_PATHOGEN",
+        "CAT_FUNGAL_PN_ANATOMY",
+        "CAT_FUNGAL_PN_DRUG",
+        "CAT_FUNGAL_PN_NURSING",
+        "CAT_FUNGAL_PN_SEVERITY",
+        "CAT_FUNGAL_PN_COMPLICATION",
+        "CAT_FUNGAL_PN_PREVENTION"
       ]
     },
     {
@@ -1545,8 +4333,30 @@ window.KG_DATA = {
         "TB_NA2",
         "TB_NM2",
         "TB_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_TB_DIAGNOSIS",
+        "CAT_TB_DEF",
+        "CAT_TB_PATHOGEN",
+        "CAT_TB_ANATOMY",
+        "CAT_TB_DRUG",
+        "CAT_TB_NURSING",
+        "CAT_TB_SEVERITY",
+        "CAT_TB_COMPLICATION",
+        "CAT_TB_PREVENTION",
         "REF-TB-REVIEW2023",
         "REF-TB-WHO2026"
+      ],
+      "coreList": [
+        "CAT_TB_DIAGNOSIS",
+        "CAT_TB_DEF",
+        "CAT_TB_PATHOGEN",
+        "CAT_TB_ANATOMY",
+        "CAT_TB_DRUG",
+        "CAT_TB_NURSING",
+        "CAT_TB_SEVERITY",
+        "CAT_TB_COMPLICATION",
+        "CAT_TB_PREVENTION"
       ]
     },
     {
@@ -1629,8 +4439,30 @@ window.KG_DATA = {
         "LUNG_ABSCESS_NA2",
         "LUNG_ABSCESS_NM2",
         "LUNG_ABSCESS_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_LUNG_ABSCESS_DIAGNOSIS",
+        "CAT_LUNG_ABSCESS_DEF",
+        "CAT_LUNG_ABSCESS_PATHOGEN",
+        "CAT_LUNG_ABSCESS_ANATOMY",
+        "CAT_LUNG_ABSCESS_DRUG",
+        "CAT_LUNG_ABSCESS_NURSING",
+        "CAT_LUNG_ABSCESS_SEVERITY",
+        "CAT_LUNG_ABSCESS_COMPLICATION",
+        "CAT_LUNG_ABSCESS_PREVENTION",
         "REF-LUNG-ABSCESS2024",
         "REF-LUNG-ABSCESS2026"
+      ],
+      "coreList": [
+        "CAT_LUNG_ABSCESS_DIAGNOSIS",
+        "CAT_LUNG_ABSCESS_DEF",
+        "CAT_LUNG_ABSCESS_PATHOGEN",
+        "CAT_LUNG_ABSCESS_ANATOMY",
+        "CAT_LUNG_ABSCESS_DRUG",
+        "CAT_LUNG_ABSCESS_NURSING",
+        "CAT_LUNG_ABSCESS_SEVERITY",
+        "CAT_LUNG_ABSCESS_COMPLICATION",
+        "CAT_LUNG_ABSCESS_PREVENTION"
       ]
     },
     {
@@ -1713,9 +4545,31 @@ window.KG_DATA = {
         "PNEUMOTHORAX_NA2",
         "PNEUMOTHORAX_NM2",
         "PNEUMOTHORAX_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_PNEUMOTHORAX_DIAGNOSIS",
+        "CAT_PNEUMOTHORAX_DEF",
+        "CAT_PNEUMOTHORAX_PATHOGEN",
+        "CAT_PNEUMOTHORAX_ANATOMY",
+        "CAT_PNEUMOTHORAX_DRUG",
+        "CAT_PNEUMOTHORAX_NURSING",
+        "CAT_PNEUMOTHORAX_SEVERITY",
+        "CAT_PNEUMOTHORAX_COMPLICATION",
+        "CAT_PNEUMOTHORAX_PREVENTION",
         "REF-PNEUMOTHORAX2012",
         "REF-PNEUMOTHORAX2020",
         "REF-PNEUMOTHORAX2023"
+      ],
+      "coreList": [
+        "CAT_PNEUMOTHORAX_DIAGNOSIS",
+        "CAT_PNEUMOTHORAX_DEF",
+        "CAT_PNEUMOTHORAX_PATHOGEN",
+        "CAT_PNEUMOTHORAX_ANATOMY",
+        "CAT_PNEUMOTHORAX_DRUG",
+        "CAT_PNEUMOTHORAX_NURSING",
+        "CAT_PNEUMOTHORAX_SEVERITY",
+        "CAT_PNEUMOTHORAX_COMPLICATION",
+        "CAT_PNEUMOTHORAX_PREVENTION"
       ]
     },
     {
@@ -1798,9 +4652,31 @@ window.KG_DATA = {
         "BRONCHIECTASIS_NA2",
         "BRONCHIECTASIS_NM2",
         "BRONCHIECTASIS_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_BRONCHIECTASIS_DIAGNOSIS",
+        "CAT_BRONCHIECTASIS_DEF",
+        "CAT_BRONCHIECTASIS_PATHOGEN",
+        "CAT_BRONCHIECTASIS_ANATOMY",
+        "CAT_BRONCHIECTASIS_DRUG",
+        "CAT_BRONCHIECTASIS_NURSING",
+        "CAT_BRONCHIECTASIS_SEVERITY",
+        "CAT_BRONCHIECTASIS_COMPLICATION",
+        "CAT_BRONCHIECTASIS_PREVENTION",
         "REF-BRONCHIECTASIS-LANCET2018",
         "REF-BRONCHIECTASIS2021",
         "REF-BRONCHIECTASIS2024"
+      ],
+      "coreList": [
+        "CAT_BRONCHIECTASIS_DIAGNOSIS",
+        "CAT_BRONCHIECTASIS_DEF",
+        "CAT_BRONCHIECTASIS_PATHOGEN",
+        "CAT_BRONCHIECTASIS_ANATOMY",
+        "CAT_BRONCHIECTASIS_DRUG",
+        "CAT_BRONCHIECTASIS_NURSING",
+        "CAT_BRONCHIECTASIS_SEVERITY",
+        "CAT_BRONCHIECTASIS_COMPLICATION",
+        "CAT_BRONCHIECTASIS_PREVENTION"
       ]
     },
     {
@@ -1883,8 +4759,30 @@ window.KG_DATA = {
         "PBB_NA2",
         "PBB_NM2",
         "PBB_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_PBB_DIAGNOSIS",
+        "CAT_PBB_DEF",
+        "CAT_PBB_PATHOGEN",
+        "CAT_PBB_ANATOMY",
+        "CAT_PBB_DRUG",
+        "CAT_PBB_NURSING",
+        "CAT_PBB_SEVERITY",
+        "CAT_PBB_COMPLICATION",
+        "CAT_PBB_PREVENTION",
         "REF-PBB2017",
         "REF-PBB2020"
+      ],
+      "coreList": [
+        "CAT_PBB_DIAGNOSIS",
+        "CAT_PBB_DEF",
+        "CAT_PBB_PATHOGEN",
+        "CAT_PBB_ANATOMY",
+        "CAT_PBB_DRUG",
+        "CAT_PBB_NURSING",
+        "CAT_PBB_SEVERITY",
+        "CAT_PBB_COMPLICATION",
+        "CAT_PBB_PREVENTION"
       ]
     },
     {
@@ -1967,7 +4865,29 @@ window.KG_DATA = {
         "FOREIGN_BODY_NA2",
         "FOREIGN_BODY_NM2",
         "FOREIGN_BODY_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_FOREIGN_BODY_DIAGNOSIS",
+        "CAT_FOREIGN_BODY_DEF",
+        "CAT_FOREIGN_BODY_PATHOGEN",
+        "CAT_FOREIGN_BODY_ANATOMY",
+        "CAT_FOREIGN_BODY_DRUG",
+        "CAT_FOREIGN_BODY_NURSING",
+        "CAT_FOREIGN_BODY_SEVERITY",
+        "CAT_FOREIGN_BODY_COMPLICATION",
+        "CAT_FOREIGN_BODY_PREVENTION",
         "REF-FOREIGN-BODY2023"
+      ],
+      "coreList": [
+        "CAT_FOREIGN_BODY_DIAGNOSIS",
+        "CAT_FOREIGN_BODY_DEF",
+        "CAT_FOREIGN_BODY_PATHOGEN",
+        "CAT_FOREIGN_BODY_ANATOMY",
+        "CAT_FOREIGN_BODY_DRUG",
+        "CAT_FOREIGN_BODY_NURSING",
+        "CAT_FOREIGN_BODY_SEVERITY",
+        "CAT_FOREIGN_BODY_COMPLICATION",
+        "CAT_FOREIGN_BODY_PREVENTION"
       ]
     },
     {
@@ -2050,8 +4970,30 @@ window.KG_DATA = {
         "PERTUSSIS_NA2",
         "PERTUSSIS_NM2",
         "PERTUSSIS_TX2",
+        "ANATOMY_UPPER",
+        "ANATOMY_LOWER",
+        "CAT_PERTUSSIS_DIAGNOSIS",
+        "CAT_PERTUSSIS_DEF",
+        "CAT_PERTUSSIS_PATHOGEN",
+        "CAT_PERTUSSIS_ANATOMY",
+        "CAT_PERTUSSIS_DRUG",
+        "CAT_PERTUSSIS_NURSING",
+        "CAT_PERTUSSIS_SEVERITY",
+        "CAT_PERTUSSIS_COMPLICATION",
+        "CAT_PERTUSSIS_PREVENTION",
         "REF-CAP2024",
         "REF-PERTUSSIS2024"
+      ],
+      "coreList": [
+        "CAT_PERTUSSIS_DIAGNOSIS",
+        "CAT_PERTUSSIS_DEF",
+        "CAT_PERTUSSIS_PATHOGEN",
+        "CAT_PERTUSSIS_ANATOMY",
+        "CAT_PERTUSSIS_DRUG",
+        "CAT_PERTUSSIS_NURSING",
+        "CAT_PERTUSSIS_SEVERITY",
+        "CAT_PERTUSSIS_COMPLICATION",
+        "CAT_PERTUSSIS_PREVENTION"
       ]
     }
   ],
@@ -3977,56 +6919,6 @@ window.KG_DATA = {
       "styleType": "Definition"
     },
     {
-      "id": "CAP_ANATOMY_UPPER",
-      "type": "Anatomy",
-      "name": "上呼吸道解剖特点",
-      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。",
-      "attrs": [
-        {
-          "k": "鼻咽与咽鼓管",
-          "v": "鼻咽管短、平、直；咽鼓管宽、短，感染易波及中耳。"
-        },
-        {
-          "k": "鼻腔",
-          "v": "鼻腔短、无鼻毛，黏膜柔嫩、血管丰富，易充血肿胀导致鼻塞。"
-        },
-        {
-          "k": "临床意义",
-          "v": "上气道阻塞时以张口呼吸为主，易发生喂养困难。"
-        },
-        {
-          "k": "来源",
-          "v": "客户提供的结构参考；待《儿科护理学》/诸福棠原文核对。"
-        }
-      ],
-      "styleType": "Anatomy"
-    },
-    {
-      "id": "CAP_ANATOMY_LOWER",
-      "type": "Anatomy",
-      "name": "下呼吸道解剖特点",
-      "summary": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
-      "attrs": [
-        {
-          "k": "气管支气管",
-          "v": "气管支气管相对狭窄，软骨柔软，黏膜血管丰富，炎症时易肿胀狭窄。"
-        },
-        {
-          "k": "纤毛与肺泡",
-          "v": "纤毛运动差、清除能力弱；肺泡数量少、弹力组织发育差。"
-        },
-        {
-          "k": "临床意义",
-          "v": "分泌物易潴留，易发生气道阻塞、肺不张；代偿能力弱，病情变化快。"
-        },
-        {
-          "k": "来源",
-          "v": "客户提供的结构参考；待《儿科护理学》/诸福棠原文核对。"
-        }
-      ],
-      "styleType": "Anatomy"
-    },
-    {
       "id": "REF-CAP2007A",
       "type": "Reference",
       "name": "儿童社区获得性肺炎管理指南（试行）（上）",
@@ -5662,6 +8554,32 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "URI_DEF",
+      "type": "Definition",
+      "name": "普通感冒的定义与病程",
+      "summary": "普通感冒即急性鼻咽炎，是上呼吸道感染最常见的类型；症状多于 7～10 天内减轻。",
+      "details": [
+        {
+          "k": "定义",
+          "v": "普通感冒即急性鼻咽炎，是上呼吸道感染最常见的类型。",
+          "quote": "普通感冒即急性鼻咽炎，是上呼吸道感染",
+          "src": "REF-URI2013"
+        },
+        {
+          "k": "自然病程",
+          "v": "症状始于感染后 10～12 小时，2～3 天达高峰，之后逐渐减轻，持续时间 7～10 天。",
+          "quote": "始于感染后的10～12 h，2～3 d 达到高峰，之后逐渐减轻，持续时间7～10 d",
+          "src": "REF-URI2013"
+        },
+        {
+          "k": "自限性与对症",
+          "v": "普通感冒具有一定自限性，症状较轻无需药物治疗，症状明显影响日常生活则需服药，以对症治疗为主。",
+          "quote": "普通感冒具有一定自限性，症状较轻无需药物治疗，症状明显影响日常生活则需服药，以对症治疗为主",
+          "src": "REF-URI2013"
+        }
+      ]
+    },
+    {
       "id": "D_BRON",
       "type": "Disease",
       "name": "急性支气管炎",
@@ -5948,6 +8866,98 @@ window.KG_DATA = {
           "quote": "养成良好的卫生习惯、预防交叉感染",
           "src": "REF-RRTI2008",
           "page": 1
+        }
+      ]
+    },
+    {
+      "id": "BRON_DEF",
+      "type": "Definition",
+      "name": "急性支气管炎的定义",
+      "summary": "下呼吸道感染，气道暂时性炎症导致咳嗽、咳痰，病程最长约 3 周。",
+      "details": [
+        {
+          "k": "定义",
+          "v": "急性支气管炎是下呼吸道感染，气道（气管和主支气管）出现暂时性炎症，引起咳嗽和咳痰，最长可持续 3 周。",
+          "quote": "Acute bronchitis is a lower respiratory tract infection with temporary inflammation of the airways (the trachea and major bronchi) that causes cough and mucus production lasting for up to 3 weeks.",
+          "src": "REF-NICE-NG120"
+        }
+      ]
+    },
+    {
+      "id": "BRON_E",
+      "type": "Exam",
+      "name": "诊断与再评估",
+      "summary": "以临床诊断为主；症状迅速加重或出现严重征象时须重新评估，并考虑肺炎等替代诊断。",
+      "details": [
+        {
+          "k": "再评估指征",
+          "v": "症状迅速或明显加重时须重新评估，并考虑肺炎等替代诊断。",
+          "quote": "Reassess people with an acute cough if their symptoms worsen rapidly or significantly, taking account of: alternative diagnoses, such as pneumonia",
+          "src": "REF-NICE-NG120"
+        },
+        {
+          "k": "严重征象",
+          "v": "出现提示更严重疾病的症状或体征，例如心肺衰竭或脓毒症。",
+          "quote": "any symptoms or signs suggesting a more serious illness or condition, such as cardiorespiratory failure or sepsis",
+          "src": "REF-NICE-NG120"
+        },
+        {
+          "k": "高危人群",
+          "v": "有基础疾病、免疫抑制、囊性纤维化或早产等人群，发生并发症的风险更高。",
+          "quote": "pre-existing comorbidity (significant heart, lung, renal, liver or neuromuscular disease, immunosuppression, cystic fibrosis, and young children who were born prematurely)",
+          "src": "REF-NICE-NG120"
+        }
+      ]
+    },
+    {
+      "id": "BRON_TX",
+      "type": "Treatment",
+      "name": "抗菌药物与对症用药边界",
+      "summary": "不常规使用抗菌药物；不推荐黏液溶解剂，也不常规使用支气管舒张剂或糖皮质激素。",
+      "details": [
+        {
+          "k": "抗菌药物",
+          "v": "对非全身状况差、无并发症高风险的急性咳嗽合并急性支气管炎者，不常规提供抗菌药物。",
+          "quote": "Do not routinely offer an antibiotic to treat an acute cough associated with acute bronchitis in people who are not systemically very unwell or at higher risk of complications",
+          "src": "REF-NICE-NG120"
+        },
+        {
+          "k": "抗菌药物疗效",
+          "v": "抗菌药物不能改善急性支气管炎患者的整体临床状况。",
+          "quote": "antibiotics do not improve the overall clinical condition of people with acute bronchitis",
+          "src": "REF-NICE-NG120"
+        },
+        {
+          "k": "黏液溶解剂",
+          "v": "对上呼吸道感染或急性支气管炎所致急性咳嗽，不提供黏液溶解剂（如乙酰半胱氨酸或羧甲司坦）。",
+          "quote": "Do not offer a mucolytic (for example acetylcysteine or carbocisteine)",
+          "src": "REF-NICE-NG120"
+        },
+        {
+          "k": "支气管舒张剂与激素",
+          "v": "除非存在哮喘等基础气道疾病，不提供支气管舒张剂或吸入/口服糖皮质激素。",
+          "quote": "Do not offer the following treatments to people for an acute cough associated with an upper respiratory tract infection or acute bronchitis unless the person has an underlying airways disease, such as asthma",
+          "src": "REF-NICE-NG120"
+        }
+      ]
+    },
+    {
+      "id": "BRON_C",
+      "type": "Complication",
+      "name": "重症转归与高危人群",
+      "summary": "需警惕心肺衰竭与脓毒症等严重转归；基础病、免疫抑制与早产儿风险更高。",
+      "details": [
+        {
+          "k": "严重转归",
+          "v": "出现提示更严重疾病的症状或体征，例如心肺衰竭或脓毒症。",
+          "quote": "any symptoms or signs suggesting a more serious illness or condition, such as cardiorespiratory failure or sepsis",
+          "src": "REF-NICE-NG120"
+        },
+        {
+          "k": "并发症高危",
+          "v": "有基础疾病（严重心、肺、肾、肝或神经肌肉疾病、免疫抑制、囊性纤维化）以及早产幼儿，发生并发症的风险更高。",
+          "quote": "pre-existing comorbidity (significant heart, lung, renal, liver or neuromuscular disease, immunosuppression, cystic fibrosis, and young children who were born prematurely)",
+          "src": "REF-NICE-NG120"
         }
       ]
     },
@@ -6334,6 +9344,52 @@ window.KG_DATA = {
           "quote": "skin inside the lips or under the tongue turning blue (cyanosis)",
           "src": "REF-NICE-QS122",
           "page": 11
+        }
+      ]
+    },
+    {
+      "id": "BCH_DEF",
+      "type": "Definition",
+      "name": "定义与疾病负担",
+      "summary": "婴幼儿病毒性下呼吸道感染；毛细支气管炎 80% 以上由呼吸道合胞病毒引起。",
+      "details": [
+        {
+          "k": "病原基础",
+          "v": "毛细支气管炎 80% 以上由呼吸道合胞病毒感染所致。",
+          "quote": "毛细支气管炎80%以上由呼吸道合胞病毒感染所致",
+          "src": "REF-NEB2012"
+        },
+        {
+          "k": "RSV 与下呼吸道",
+          "v": "呼吸道合胞病毒感染可导致婴幼儿下呼吸道疾病，包括毛细支气管炎。",
+          "quote": "Respiratory syncytial virus (RSV) infection causes lower respiratory tract disease in infants, including bronchiolitis",
+          "src": "REF-GINA2026"
+        },
+        {
+          "k": "抗生素边界",
+          "v": "毛细支气管炎由病毒感染引起，因此不应使用抗菌药物治疗。",
+          "quote": "Bronchiolitis is caused by a viral infection so antibiotics should not be used as treatment.",
+          "src": "REF-NICE-QS122"
+        }
+      ]
+    },
+    {
+      "id": "BCH_E",
+      "type": "Exam",
+      "name": "诊断与病原判断",
+      "summary": "以临床评估与病毒感染判断为主；合并细菌感染极少，抗菌药物不常规使用。",
+      "details": [
+        {
+          "k": "细菌感染少见",
+          "v": "毛细支气管炎患儿随后发生细菌感染的比例极低。",
+          "quote": "The number of children who have bronchiolitis and who then develop a bacterial infection is extremely low.",
+          "src": "REF-NICE-QS122"
+        },
+        {
+          "k": "病原判断",
+          "v": "毛细支气管炎由病毒感染引起，因此抗菌药物不作为治疗手段。",
+          "quote": "Bronchiolitis is caused by a viral infection so antibiotics should not be used as treatment.",
+          "src": "REF-NICE-QS122"
         }
       ]
     },
@@ -7110,6 +10166,32 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "ASTHMA_DEF",
+      "type": "Definition",
+      "name": "定义与疾病负担",
+      "summary": "以慢性气道炎症与气道高反应性为特征的异质性疾病，是儿童期最常见的慢性呼吸道疾病之一。",
+      "details": [
+        {
+          "k": "定义（中文常规）",
+          "v": "支气管哮喘是由多种细胞（如嗜酸性粒细胞、肥大细胞、T 淋巴细胞、中性粒细胞及气道上皮细胞等）和细胞组分共同参与的气道慢性炎症性疾患。",
+          "quote": "支气管哮喘是由多种细胞(如嗜酸性粒细胞、肥大细胞、T淋巴细胞、中性粒细胞及气道上皮细胞等)和细胞组分共同参与的气道慢性炎症性疾患。",
+          "src": "REF-ASTHMA2004"
+        },
+        {
+          "k": "2025 定义",
+          "v": "哮喘是以慢性气道炎症和气道高反应性为特征的异质性疾病，以反复发作的喘息、咳嗽、气促、胸闷为主要表现，常在夜间和（或）凌晨发作或加剧。",
+          "quote": "哮喘是以慢性气道炎症和气道高反应性（airway hyperresponsiveness，AHR）为特征的异质性疾病，以反复发作的喘息、咳嗽、气促、胸闷为主要临床表现，常在夜间和（或）凌晨发作或加剧。",
+          "src": "REF-ASTHMA2025"
+        },
+        {
+          "k": "疾病负担",
+          "v": "我国儿童哮喘总体控制水平尚不理想，20% 以上患儿未达到良好控制。",
+          "quote": "我国儿童哮喘的总体控制水平尚不理想，20%以上的哮喘患儿未达到良好控制",
+          "src": "REF-ASTHMA2025"
+        }
+      ]
+    },
+    {
       "id": "D_CC",
       "type": "Disease",
       "name": "慢性咳嗽",
@@ -7537,6 +10619,52 @@ window.KG_DATA = {
       ]
     },
     {
+      "id": "CC_DEF",
+      "type": "Definition",
+      "name": "定义与病因谱",
+      "summary": "咳嗽症状持续超过 4 周称为慢性咳嗽；儿童病因与成人不同，不同年龄病因也有差别。",
+      "details": [
+        {
+          "k": "定义",
+          "v": "咳嗽症状持续 >4 周称为慢性咳嗽。",
+          "quote": "咳嗽症状持续>4周称为慢性咳嗽。",
+          "src": "REF-CC2008"
+        },
+        {
+          "k": "年龄差异",
+          "v": "儿童慢性咳嗽的病因与成人不尽相同，而不同年龄儿童慢性咳嗽的原因也有差别。",
+          "quote": "儿童慢性咳嗽的病因与成人不尽相同，而不同年龄儿童慢性咳嗽的原因也有差别",
+          "src": "REF-CC2008"
+        },
+        {
+          "k": "常见病因",
+          "v": "慢性咳嗽伴或不伴咳痰，咳嗽以清晨或体位改变时为甚；上气道疾病、哮喘、感染后咳嗽与胃食管反流是主要病因。",
+          "quote": "各种鼻炎(过敏性及非过敏性)、鼻窦炎、慢性咽炎、慢性扁桃体炎、鼻息肉、腺样体肥大等上气道疾病可引起慢性咳嗽",
+          "src": "REF-CC2008"
+        }
+      ]
+    },
+    {
+      "id": "CC_C",
+      "type": "Complication",
+      "name": "需警惕的并发疾病",
+      "summary": "咯血或脓痰提示严重肺部感染、支气管扩张等需警惕的并发疾病。",
+      "details": [
+        {
+          "k": "脓痰提示",
+          "v": "伴随有脓痰者提示肺部炎症、支气管扩张等。",
+          "quote": "伴随有脓痰者提示肺部炎症、支气管扩张等",
+          "src": "REF-CC2008"
+        },
+        {
+          "k": "咯血提示",
+          "v": "伴随咯血者提示严重肺部感染、肺部血管性疾病、肺含铁血黄素沉着症或支气管扩张等。",
+          "quote": "伴随咯血者提示严重肺部感染、肺部血管性疾病、肺含铁血黄素沉着症或支气管扩张等",
+          "src": "REF-CC2008"
+        }
+      ]
+    },
+    {
       "id": "D_BO",
       "type": "Disease",
       "name": "闭塞性细支气管炎",
@@ -7921,6 +11049,58 @@ window.KG_DATA = {
           "src": "REF-BO2012",
           "page": 2,
           "verified": "page"
+        }
+      ]
+    },
+    {
+      "id": "BO_DEF",
+      "type": "Definition",
+      "name": "定义与病理基础",
+      "summary": "细支气管炎性损伤所致的慢性气流受限综合征；感染后 BO 最常见。",
+      "details": [
+        {
+          "k": "定义",
+          "v": "闭塞性细支气管炎（bronchiolitis obliterans，BO）是一种细支气管炎性损伤所致的慢性气流受限综合征。",
+          "quote": "闭塞性细支气管炎（bronchiolitis obliterans，BO）是一种细支气管炎性损伤所致的慢性气流受限综合征。",
+          "src": "REF-BO2012"
+        },
+        {
+          "k": "病理概念",
+          "v": "BO 是病理学概念：炎症和免疫反应损伤细支气管上皮以及上皮下组织。",
+          "quote": "BO是一个病理学的概念，由于炎症和免疫反应损伤细支气管上皮以及上皮下组织",
+          "src": "REF-BO2012"
+        },
+        {
+          "k": "预后",
+          "v": "BO 的预后不确定，可能与 BO 的病因和病情发展的速度相关。",
+          "quote": "BO的预后不确定，可能与BO的病因和病情发展的速度相关。",
+          "src": "REF-BO2012"
+        }
+      ]
+    },
+    {
+      "id": "BO_C",
+      "type": "Complication",
+      "name": "并发感染与肺功能恶化",
+      "summary": "反复呼吸道感染使症状加重；肺功能表现为不可逆的阻塞性通气功能障碍，低氧血症需氧疗。",
+      "details": [
+        {
+          "k": "并发感染",
+          "v": "BO 患儿易患呼吸道感染，使症状进一步加重。",
+          "quote": "易患呼吸道感染，使症状进一步加重",
+          "src": "REF-BO2012"
+        },
+        {
+          "k": "不可逆阻塞",
+          "v": "BO 患儿的肺功能特异性地表现为不可逆的阻塞性通气功能障碍。",
+          "quote": "BO患儿的肺功能特异性地表现为不可逆的阻塞性通气功能障碍",
+          "src": "REF-BO2012"
+        },
+        {
+          "k": "低氧血症",
+          "v": "动脉血气分析显示低氧血症和血氧饱和度的降低。",
+          "quote": "动脉血气分析显示低氧血症和血氧饱和度的降低。",
+          "src": "REF-BO2012"
         }
       ]
     },
@@ -8429,6 +11609,26 @@ window.KG_DATA = {
           "quote": "Impaired concentration during the day",
           "src": "REF-BTS-SDB2023",
           "page": 13
+        }
+      ]
+    },
+    {
+      "id": "SDB_DEF",
+      "type": "Definition",
+      "name": "定义与影响范围",
+      "summary": "睡眠中呼吸异常的一组疾病；无合并症儿童多与打鼾和上气道阻塞有关（OSA）。",
+      "details": [
+        {
+          "k": "定义",
+          "v": "无合并症儿童的睡眠呼吸障碍（SDB）与打鼾和上气道阻塞有关，通常称为阻塞性睡眠呼吸暂停（OSA）。",
+          "quote": "sleep-disordered breathing (SDB) in children without comorbidities is related to snoring and upper airway obstruction and commonly referred to as obstructive sleep apnoea (OSA).",
+          "src": "REF-BTS-SDB2023"
+        },
+        {
+          "k": "影响范围",
+          "v": "SDB 影响 2%～11% 的儿童，可造成睡眠破坏、教育与认知损害以及行为问题。",
+          "quote": "This guideline will focus on SDB, which affects between 2% and 11% of children, and causes a range of problems for children, including sleep disruption, educational and cognitive impairment, behavioural problems",
+          "src": "REF-BTS-SDB2023"
         }
       ]
     },
@@ -14239,6 +17439,3094 @@ window.KG_DATA = {
           "v": "有效抗菌 5 d 或痉咳 21 d。"
         }
       ]
+    },
+    {
+      "id": "ANATOMY_UPPER",
+      "type": "Anatomy",
+      "name": "上呼吸道解剖特点",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。",
+      "attrs": [
+        {
+          "k": "鼻咽与咽鼓管",
+          "v": "鼻咽管短、平、直；咽鼓管宽、短，感染易波及中耳。"
+        },
+        {
+          "k": "鼻腔",
+          "v": "鼻腔短、无鼻毛，黏膜柔嫩、血管丰富，易充血肿胀导致鼻塞。"
+        },
+        {
+          "k": "临床意义",
+          "v": "上气道阻塞时以张口呼吸为主，易发生喂养困难。"
+        },
+        {
+          "k": "来源",
+          "v": "客户提供的结构参考；待《儿科护理学》/诸福棠原文核对。"
+        }
+      ],
+      "styleType": "Anatomy",
+      "shared": true
+    },
+    {
+      "id": "ANATOMY_LOWER",
+      "type": "Anatomy",
+      "name": "下呼吸道解剖特点",
+      "summary": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "气管支气管",
+          "v": "气管支气管相对狭窄，软骨柔软，黏膜血管丰富，炎症时易肿胀狭窄。"
+        },
+        {
+          "k": "纤毛与肺泡",
+          "v": "纤毛运动差、清除能力弱；肺泡数量少、弹力组织发育差。"
+        },
+        {
+          "k": "临床意义",
+          "v": "分泌物易潴留，易发生气道阻塞、肺不张；代偿能力弱，病情变化快。"
+        },
+        {
+          "k": "来源",
+          "v": "客户提供的结构参考；待《儿科护理学》/诸福棠原文核对。"
+        }
+      ],
+      "styleType": "Anatomy",
+      "shared": true
+    },
+    {
+      "id": "CAT_URI_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "发热、鼻塞流涕与咳嗽是最常见的三组表现；血常规只在需要与细菌感染鉴别时使用。",
+      "attrs": [
+        {
+          "k": "发热",
+          "v": "上呼吸道感染常伴发热；退热以患儿舒适为目标，首选对乙酰氨基酚或布洛芬。"
+        },
+        {
+          "k": "鼻塞流涕",
+          "v": "普通感冒常见鼻塞、流涕、打喷嚏；可用含伪麻黄碱制剂缓解，婴儿慎用局部减充血剂。"
+        },
+        {
+          "k": "咳嗽",
+          "v": "上呼吸道感染可引起急性咳嗽；儿童应少用镇咳药，多痰或肺淤血时禁用。"
+        },
+        {
+          "k": "血常规",
+          "v": "病毒性上感白细胞总数多不高或偏低；细菌感染时白细胞和中性粒细胞可增高。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_URI_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "普通感冒即急性鼻咽炎，是上呼吸道感染中最常见的类型，病程多在 7～10 天内减轻。",
+      "attrs": [
+        {
+          "k": "普通感冒的定义与病程",
+          "v": "普通感冒即急性鼻咽炎，是上呼吸道感染最常见的类型；症状多于 7～10 天内减轻。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_URI_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "以病毒为主，不应常规使用抗菌药物；反复感染需评估营养、免疫与气道因素。",
+      "attrs": [
+        {
+          "k": "呼吸道病毒",
+          "v": "鼻病毒、呼吸道合胞病毒、流感/副流感病毒、腺病毒等是急性上呼吸道感染的常见病原。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_URI_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿鼻咽管短而平直、鼻腔无鼻毛，感染后易鼻塞、喂养困难，并可波及中耳。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_URI_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "以退热、缓解鼻塞流涕、补液和休息为主；诊断不明时慎用解热镇痛药，不可滥用糖皮质激素退热。",
+      "attrs": [
+        {
+          "k": "对症治疗",
+          "v": "以退热、缓解鼻塞流涕、补液和休息为主；不常规使用抗菌药物。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_URI_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "护理重点是症状观察、退热与补液、鼻部护理、手卫生与交叉感染预防。",
+      "attrs": [
+        {
+          "k": "症状与用药评估",
+          "v": "评估发热程度、精神状态、补水与既往用药，避免多种退热药叠加或掩盖病情。"
+        },
+        {
+          "k": "一般护理与补液边界",
+          "v": "适当卧床休息、多饮水、清淡饮食，保持鼻咽口腔卫生；能口服者首选口服，避免盲目静脉补液。"
+        },
+        {
+          "k": "手卫生与呼吸道隔离",
+          "v": "养成卫生习惯、注意手卫生与咳嗽礼仪，减少家庭和托幼机构交叉感染。"
+        },
+        {
+          "k": "营养与休息",
+          "v": "注意营养、饮食习惯与增强体质，保证休息与恢复。"
+        },
+        {
+          "k": "鼻塞用药护理",
+          "v": "鼻塞流涕可用减充血剂缓解，但连续使用不宜超过 7 天；长期鼻腔用药需警惕药物性鼻炎和反跳性充血。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_URI_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "普通感冒症状可与多种传染病前驱期相似，需结合流行病学史与体征动态判断病情演变并排除其他疾病。",
+      "attrs": [
+        {
+          "k": "病情演变与鉴别观察",
+          "v": "普通感冒症状可与多种传染病前驱期相似，护理观察要结合流行病学史、接触史与体征，动态判断病情演变。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_URI_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "普通感冒可并发鼻窦炎、中耳炎、气管-支气管炎乃至肺炎。",
+      "attrs": [
+        {
+          "k": "鼻窦炎、中耳炎与肺炎",
+          "v": "普通感冒可波及邻近器官或向下蔓延，引起鼻窦炎、中耳炎、气管-支气管炎乃至肺炎。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_URI_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "手卫生、咳嗽礼仪、通风与避开呼吸道感染者；普通感冒尚无疫苗，流感疫苗对普通感冒无效。",
+      "attrs": [
+        {
+          "k": "卫生习惯与交叉感染预防",
+          "v": "手卫生、咳嗽礼仪、通风与避免接触呼吸道感染者。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_BRON_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "以咳嗽、咳痰为主诉，喘息可伴发；症状迅速加重或出现严重征象时须重新评估并考虑肺炎等替代诊断。",
+      "attrs": [
+        {
+          "k": "咳嗽",
+          "v": "主要表现，可为干咳或伴痰；儿童镇咳药应少用。"
+        },
+        {
+          "k": "咳痰",
+          "v": "痰液黏稠不易咳出时，祛痰药与雾化吸入有助于排痰。"
+        },
+        {
+          "k": "喘息",
+          "v": "部分急性支气管炎患儿伴喘息，雾化方案需与哮喘/毛细支气管炎鉴别。"
+        },
+        {
+          "k": "诊断与再评估",
+          "v": "以临床诊断为主；症状迅速加重或出现严重征象时须重新评估，并考虑肺炎等替代诊断。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_BRON_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "急性支气管炎是下呼吸道感染，气道暂时性炎症导致咳嗽与咳痰，最长可持续 3 周。",
+      "attrs": [
+        {
+          "k": "急性支气管炎的定义",
+          "v": "下呼吸道感染，气道暂时性炎症导致咳嗽、咳痰，病程最长约 3 周。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_BRON_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "多为病毒感染，也可为细菌感染；反复气管支气管炎多与致病微生物持续存在有关。",
+      "attrs": [
+        {
+          "k": "呼吸道病原微生物",
+          "v": "病毒、细菌、支原体等均可参与，需结合临床与病原学判断。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_BRON_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "气管支气管相对狭窄、纤毛清除能力弱、肺泡少，分泌物易潴留并可能发生肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_BRON_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "不常规使用抗菌药物（对整体病情无改善）；不推荐黏液溶解剂，也不常规使用支气管舒张剂或激素。",
+      "attrs": [
+        {
+          "k": "抗菌药物与对症用药边界",
+          "v": "不常规使用抗菌药物；不推荐黏液溶解剂，也不常规使用支气管舒张剂或糖皮质激素。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_BRON_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "评估痰液性状与排痰能力，做好雾化吸入与拍背排痰，并交代家庭自我照护。",
+      "attrs": [
+        {
+          "k": "痰液性状与排痰能力",
+          "v": "黏稠分泌物和黏液脓栓可阻塞气道，护理评估要关注痰液性状、咳出能力与气道阻塞风险。"
+        },
+        {
+          "k": "雾化吸入",
+          "v": "雾化前评估、体位与装置选择，雾化后拍背排痰并观察反应。"
+        },
+        {
+          "k": "家庭自我照护指导",
+          "v": "向家长说明急性咳嗽的自然病程与就医信号；可尝试蜂蜜等证据有限的自我照护措施，1 岁以上才可食用蜂蜜。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_BRON_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "急性咳嗽通常持续 3～4 周；症状迅速加重、3～4 周不改善或全身状况恶化时应就医。",
+      "attrs": [
+        {
+          "k": "病程与就医信号",
+          "v": "急性咳嗽通常持续 3–4 周；护理评估要交代自然病程，并识别症状迅速加重、迁延不愈或全身状况恶化等就医信号。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_BRON_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "需警惕心肺衰竭与脓毒症等严重转归；基础病、免疫抑制与早产儿属于高危人群。",
+      "attrs": [
+        {
+          "k": "重症转归与高危人群",
+          "v": "需警惕心肺衰竭与脓毒症等严重转归；基础病、免疫抑制与早产儿风险更高。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_BRON_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "及时处理鼻咽部病灶，避免反复上呼吸道感染治疗不当致病情向下蔓延，并养成良好卫生习惯。",
+      "attrs": [
+        {
+          "k": "呼吸道感染预防",
+          "v": "减少反复上呼吸道感染、及时处理鼻咽部病灶，避免病情向下蔓延。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_BCH_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "以咳嗽、喘息为主要表现，喂养困难与呼吸暂停是关键警示；诊断以临床评估为主。",
+      "attrs": [
+        {
+          "k": "咳嗽",
+          "v": "咳嗽可能持续约 3 周或更久，是家长最常问的残留症状。"
+        },
+        {
+          "k": "喘息",
+          "v": "婴幼儿首次喘息发作常为毛细支气管炎，而非哮喘。"
+        },
+        {
+          "k": "诊断与病原判断",
+          "v": "以临床评估与病毒感染判断为主；合并细菌感染极少，抗菌药物不常规使用。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_BCH_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "婴幼儿病毒性下呼吸道感染，毛细支气管炎 80% 以上由呼吸道合胞病毒引起。",
+      "attrs": [
+        {
+          "k": "定义与疾病负担",
+          "v": "婴幼儿病毒性下呼吸道感染；毛细支气管炎 80% 以上由呼吸道合胞病毒引起。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_BCH_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "呼吸道合胞病毒（RSV）是最常见病原，可导致婴幼儿下呼吸道疾病，包括毛细支气管炎。",
+      "attrs": [
+        {
+          "k": "呼吸道合胞病毒",
+          "v": "毛细支气管炎最常见病原，80% 以上由 RSV 引起。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_BCH_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿气道径窄、纤毛清除能力弱，感染后小气道阻塞与气体潴留明显，易出现喘息与喂养困难。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_BCH_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "以支持治疗为主（补液、氧疗、喂养与退热）；不常规用抗菌药物与支气管舒张剂，3% 高渗盐水雾化可缩短住院时间。",
+      "attrs": [
+        {
+          "k": "支持治疗",
+          "v": "无特效药；以喂养、补液、鼻腔清理和退热等支持治疗为主。"
+        },
+        {
+          "k": "3% 高渗盐水雾化",
+          "v": "可缩短住院时间、降低症状评分；轻症每日 3–4 次，重症按方案连续雾化后改为每日 3–4 次。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_BCH_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "呼吸费力与喂养脱水的评估、雾化与氧疗配合、喂养支持，以及家长解释与家庭安全信息。",
+      "attrs": [
+        {
+          "k": "呼吸费力评估",
+          "v": "观察呼吸做功：呻吟、鼻翼扇动、肋间凹陷、用腹部呼吸。"
+        },
+        {
+          "k": "喂养与脱水评估",
+          "v": "记录吃奶量、尿布次数与精神状态，识别脱水与疲劳。"
+        },
+        {
+          "k": "家长解释与信心支持",
+          "v": "向家长解释毛细支气管炎多为自限性、呼吸和喂养通常在 5 天内改善，可提高家庭照护信心。"
+        },
+        {
+          "k": "喂养支持",
+          "v": "少量多次喂养，保持鼻腔通畅；喂养困难加重时及时就医。"
+        },
+        {
+          "k": "家庭观察与就医信号",
+          "v": "向家长说明居家观察呼吸、喂养和精神反应；出现呼吸费力、呼吸暂停、发绀或拒食等危险信号时立即就医。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_BCH_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "病情可能快速恶化；呼吸暂停、发绀、反应差与极度疲惫是必须立即就医的危险信号。",
+      "attrs": [
+        {
+          "k": "病情变化与就医信号",
+          "v": "毛细支气管炎病情可能快速恶化，护理观察要能识别需要立即就医的信号。"
+        },
+        {
+          "k": "呼吸暂停",
+          "v": "呼吸暂停超过 10 秒是需要立即就医的危险信号。"
+        },
+        {
+          "k": "发绀",
+          "v": "口唇内侧或舌下发蓝提示缺氧，需立即就医。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_BCH_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "呼吸衰竭与呼吸暂停是危重转归，需紧急处理。",
+      "attrs": [
+        {
+          "k": "呼吸衰竭与呼吸暂停",
+          "v": "呼吸暂停、发绀、极度疲惫提示病情危重，需紧急处理。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_BCH_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "避免烟草烟雾暴露，减少病毒暴露机会（手卫生、减少人群接触）。",
+      "attrs": [
+        {
+          "k": "避免烟草烟雾暴露",
+          "v": "家中及车内不吸烟，避免二手烟/三手烟；烟雾会刺激气道、加重咳嗽和喘息。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_ASTHMA_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "反复喘息、咳嗽、气促为主，肺功能与支气管舒张试验是核心证据；夜间症状与吸入技术同样关键。",
+      "attrs": [
+        {
+          "k": "喘息",
+          "v": "反复发作的喘息，常在夜间和（或）清晨发作或加剧。"
+        },
+        {
+          "k": "咳嗽",
+          "v": "可为典型哮喘表现，也可为咳嗽变异性哮喘的唯一表现。"
+        },
+        {
+          "k": "气促",
+          "v": "发作时气促，可伴呼气相延长和哮鸣音。"
+        },
+        {
+          "k": "肺功能",
+          "v": "所有哮喘患者（除学龄前或危及生命发作外）均强烈建议做肺功能检查。"
+        },
+        {
+          "k": "峰流速与支气管舒张试验",
+          "v": "5 岁以上可测 PEF/FEV1，支气管舒张后上升 ≥15% 支持诊断。"
+        },
+        {
+          "k": "过敏原检测",
+          "v": "过敏原检测阳性可作为咳嗽变异性哮喘的辅助诊断依据。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_ASTHMA_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "以慢性气道炎症与气道高反应性为特征的异质性疾病，表现为反复发作的喘息、咳嗽、气促、胸闷。",
+      "attrs": [
+        {
+          "k": "定义与疾病负担",
+          "v": "以慢性气道炎症与气道高反应性为特征的异质性疾病，是儿童期最常见的慢性呼吸道疾病之一。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_ASTHMA_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "本病无单一致病病原；本类汇总诱因与暴露因素：变应原、冷空气、理化刺激、病毒感染、运动与烟草烟雾。",
+      "attrs": [
+        {
+          "k": "诱因与过敏原",
+          "v": "变应原、冷空气、理化刺激、病毒性呼吸道感染和运动均可诱发哮喘症状。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_ASTHMA_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "慢性气道炎症使气道高反应，气道重塑与阻塞性通气功能障碍是气流受限的解剖基础。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_ASTHMA_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "以含 ICS 的药物为基石，配合 SABA 缓解与必要的全身激素；低剂量联合方案兼顾疗效与生长发育。",
+      "attrs": [
+        {
+          "k": "吸入糖皮质激素",
+          "v": "含 ICS 的药物是所有哮喘严重度患者的治疗基石。"
+        },
+        {
+          "k": "速效 β2 受体激动剂",
+          "v": "哮喘/喘息急性发作的首选药物，常用沙丁胺醇、特布他林。"
+        },
+        {
+          "k": "全身糖皮质激素",
+          "v": "儿童危重哮喘的一线药物，应尽早使用；好转后改口服并逐渐减量。"
+        },
+        {
+          "k": "氧疗",
+          "v": "危重哮喘均有低氧血症，需湿化高浓度氧，维持 SpO2 ≥0.95。"
+        },
+        {
+          "k": "白三烯受体拮抗剂",
+          "v": "用于过敏原/运动诱发哮喘；与 ICS 联合可减少激素用量。"
+        },
+        {
+          "k": "孟鲁司特",
+          "v": "白三烯受体拮抗剂，可用于过敏原/运动诱发哮喘，与 ICS 联合可减少激素用量。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_ASTHMA_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "吸入技术训练、书面哮喘行动计划、诱因回避与自我管理教育是护理三条主线。",
+      "attrs": [
+        {
+          "k": "吸入技术与依从性评估",
+          "v": "每次随访检查吸入技术、依从性和诱因暴露。"
+        },
+        {
+          "k": "触发因素暴露评估",
+          "v": "评估变应原、病毒感染、污染物、烟草烟雾和药物等触发因素，结合过敏检测与家长观察寻找个体诱因。"
+        },
+        {
+          "k": "依从性评估",
+          "v": "评估用药依从性、吸入技术与副作用，是长期管理的一部分。"
+        },
+        {
+          "k": "吸入技术训练",
+          "v": "吸入技术决定药物是否真正到达气道，需反复示教与回示。"
+        },
+        {
+          "k": "书面哮喘行动计划",
+          "v": "让患儿/家长知道症状加重时如何识别、加药和求助。"
+        },
+        {
+          "k": "诱因回避与教育",
+          "v": "识别并回避变应原，减少症状触发。"
+        },
+        {
+          "k": "哮喘教育与自我管理",
+          "v": "教育内容覆盖诱因回避、发作先兆、家庭自我处理和行动计划，帮助家长和患儿逐步实现自我管理。"
+        },
+        {
+          "k": "烟雾暴露回避",
+          "v": "家庭与工作环境中的烟草烟雾是持续刺激，应主动询问并帮助回避。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_ASTHMA_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "按急性发作期、慢性持续期与临床缓解期分期，结合日间/夜间症状、憋醒、活动受限与缓解药使用频率评估控制水平。",
+      "attrs": [
+        {
+          "k": "分期与控制评估",
+          "v": "按临床表现和肺功能分为急性发作期、慢性持续期和临床缓解期，据此调整护理与用药。"
+        },
+        {
+          "k": "夜间症状",
+          "v": "夜间憋醒或清晨症状加重是哮喘控制评估的重要维度。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_ASTHMA_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "哮喘危重状态与呼吸衰竭是主要急性并发症。",
+      "attrs": [
+        {
+          "k": "哮喘危重状态",
+          "v": "常规缓解药后仍有严重或进行性呼吸困难，称哮喘危重状态，可危及生命。"
+        },
+        {
+          "k": "呼吸衰竭",
+          "v": "重症哮喘可合并呼吸性酸中毒、呼吸肌疲劳，甚至死亡。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_ASTHMA_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "定期评估与随访、流感疫苗接种、避免烟草烟雾与诱因暴露。",
+      "attrs": [
+        {
+          "k": "定期评估与随访",
+          "v": "定期评估、监测并调整治疗，是哮喘长期管理的一部分。"
+        },
+        {
+          "k": "流感疫苗接种",
+          "v": "每年接种流感疫苗可降低流感感染风险。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_CC_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "咳嗽超过 4 周即慢性咳嗽；先做系统评估、病史与体格检查，再按年龄排查病因，胸片与肺功能按指征安排。",
+      "attrs": [
+        {
+          "k": "慢性咳嗽",
+          "v": "儿童呼吸系统最常见的症状之一，也是慢性咳嗽就诊的主诉。"
+        },
+        {
+          "k": "胸部 X 线",
+          "v": "慢性咳嗽患儿需做胸 X 线片，排除结构性/感染性病变。"
+        },
+        {
+          "k": "肺通气功能",
+          "v": "年龄适宜的慢性咳嗽患儿应做肺通气功能检查。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_CC_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "咳嗽症状持续超过 4 周称为慢性咳嗽；儿童病因与成人不同，不同年龄病因也有差别。",
+      "attrs": [
+        {
+          "k": "定义与病因谱",
+          "v": "咳嗽症状持续超过 4 周称为慢性咳嗽；儿童病因与成人不同，不同年龄病因也有差别。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_CC_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "本类汇总慢性咳嗽的主要病因：上气道咳嗽综合征、咳嗽变异性哮喘、感染后咳嗽与胃食管反流性咳嗽。",
+      "attrs": [
+        {
+          "k": "上气道咳嗽综合征",
+          "v": "鼻炎、鼻窦炎、慢性咽炎、扁桃体炎、鼻息肉、腺样体肥大等上气道疾病可引起慢性咳嗽。"
+        },
+        {
+          "k": "咳嗽变异性哮喘",
+          "v": "以持续咳嗽为主要表现，夜间/清晨或运动、冷空气后加重，支气管舒张剂诊断性治疗可缓解。"
+        },
+        {
+          "k": "感染后咳嗽",
+          "v": "急性呼吸道感染后咳嗽持续超过 4 周，胸片和肺功能多正常，常自限。"
+        },
+        {
+          "k": "胃食管反流性咳嗽",
+          "v": "阵发性咳嗽、夜间多发，可伴喂养困难、上腹不适或胸骨后烧灼感。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_CC_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "鼻后部滴流、鼻咽部慢性炎症与胃食管反流是慢性咳嗽的常见解剖与生理通路。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_CC_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "明确病因、针对病因治疗：上气道咳嗽综合征用抗组胺药、白三烯受体拮抗剂与鼻用激素；咳嗽变异性哮喘按哮喘常规推荐治疗。",
+      "attrs": [
+        {
+          "k": "病因导向治疗",
+          "v": "上气道咳嗽综合征可用抗组胺药、白三烯受体拮抗剂、鼻用糖皮质激素等针对性治疗。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_CC_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "病史采集、鼻腔与体位饮食护理、环境与诱因管理、心理支持、疫苗与随访依从性管理。",
+      "attrs": [
+        {
+          "k": "病史与体格检查",
+          "v": "系统评估咳嗽性质、时间、诱因、伴随症状和既往治疗反应。"
+        },
+        {
+          "k": "诱因与加重因素评估",
+          "v": "慢性咳嗽护理评估要寻找诱发和加重因素，包括过敏原、受凉、烟雾及共病。"
+        },
+        {
+          "k": "鼻腔与体位饮食护理",
+          "v": "鼻窦炎可做鼻腔灌洗、选用减充血药；胃食管反流相关咳嗽可调整体位、食物性状和进餐方式。"
+        },
+        {
+          "k": "心因性咳嗽心理支持",
+          "v": "对心因性咳嗽可在排除器质性疾病后给予心理疗法。"
+        },
+        {
+          "k": "疫苗接种与感染预防",
+          "v": "及时接种疫苗，预防呼吸道传染病和呼吸道感染，减少咳嗽复发诱因。"
+        },
+        {
+          "k": "环境与诱因管理",
+          "v": "避免接触过敏原、受凉和烟雾环境，减少咳嗽诱发与加重因素。"
+        },
+        {
+          "k": "随访与用药依从",
+          "v": "强调治疗后随访和再评估，帮助家长按计划复诊与用药。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_CC_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "治疗后症状未缓解须重新评估病因；咳嗽超过 8 周应考虑其他诊断，而不是反复加用镇咳药。",
+      "attrs": [
+        {
+          "k": "疗效与再评估",
+          "v": "治疗后症状未缓解时，护理随访要推动重新评估病因，而不是反复加用镇咳药。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_CC_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "咯血或脓痰提示严重肺部感染、支气管扩张等需要警惕的并发疾病。",
+      "attrs": [
+        {
+          "k": "需警惕的并发疾病",
+          "v": "咯血或脓痰提示严重肺部感染、支气管扩张等需警惕的并发疾病。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_CC_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "复诊与再评估是预防慢性咳嗽迁延的关键；同步管理环境、饮食与呼吸道感染。",
+      "attrs": [
+        {
+          "k": "复诊与再评估",
+          "v": "咳嗽超过 8 周仍未缓解，应重新考虑其他诊断。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_BO_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "持续咳嗽、喘息、运动不耐受且病程 6 周以上；HRCT 马赛克灌注征与肺功能不可逆阻塞是主要证据。",
+      "attrs": [
+        {
+          "k": "持续咳嗽",
+          "v": "持续或反复咳嗽、喘息，病程常达 6 周以上。"
+        },
+        {
+          "k": "喘息与湿啰音",
+          "v": "双肺广泛哮鸣音和湿啰音是最常见体征。"
+        },
+        {
+          "k": "运动不耐受",
+          "v": "运动耐受力差是 BO 的常见表现，反映慢性气流受限。"
+        },
+        {
+          "k": "胸部 HRCT",
+          "v": "HRCT 可见马赛克灌注征、支气管扩张、支气管壁增厚，是 BO 的主要影像征象。"
+        },
+        {
+          "k": "肺功能",
+          "v": "BO 肺功能特异性地表现为不可逆的阻塞性通气功能障碍。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_BO_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "细支气管炎性损伤所致的慢性气流受限综合征，是病理概念，感染后 BO 最常见。",
+      "attrs": [
+        {
+          "k": "定义与病理基础",
+          "v": "细支气管炎性损伤所致的慢性气流受限综合征；感染后 BO 最常见。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_BO_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "感染是儿童 BO 首位发病因素，腺病毒最常见；麻疹病毒与肺炎支原体感染后 BO 也较多见。",
+      "attrs": [
+        {
+          "k": "腺病毒等感染",
+          "v": "感染是儿童 BO 首位发病因素，感染后 BO 最常见病原为腺病毒；麻疹、肺炎支原体等也较多见。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_BO_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "细支气管上皮与上皮下组织受损后纤维化、管腔闭塞，形成不可逆阻塞性通气功能障碍。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_BO_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "糖皮质激素抑制炎症与纤维化（口服总疗程不超过 3 个月）；大环内酯类具抗炎特性，可改善部分患儿肺功能。",
+      "attrs": [
+        {
+          "k": "糖皮质激素",
+          "v": "可抑制炎症反应和纤维化形成；轻症可吸入，病情较重可全身应用并定期评估。"
+        },
+        {
+          "k": "大环内酯类",
+          "v": "阿奇霉素、红霉素具有抗炎特性，可改善部分 BO 患儿肺功能，需监测肝肾功能。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_BO_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "氧疗与家庭氧疗指导、肺部理疗、营养支持，以及呼吸形态与感染加重的评估。",
+      "attrs": [
+        {
+          "k": "呼吸形态评估",
+          "v": "观察呼吸频率、呼吸动度、鼻扇、三凹征与肺部啰音。"
+        },
+        {
+          "k": "营养与生长监测",
+          "v": "BO 能量消耗增加，护理评估要关注热卡摄入、体重与生长发育，保证免疫功能、减少反复感染。"
+        },
+        {
+          "k": "家庭氧疗指导",
+          "v": "持续低氧血症患儿需氧疗，目标 SpO2 94% 以上；家庭可通过氧气泵提供氧疗。"
+        },
+        {
+          "k": "氧疗护理",
+          "v": "持续低氧血症患儿应氧疗，目标 SpO2 94% 以上；家庭可用氧气泵。"
+        },
+        {
+          "k": "肺部理疗",
+          "v": "肺部理疗可改善分泌物潴留、减少痰量、辅助肺不张复张和呼吸肌康复。"
+        },
+        {
+          "k": "营养支持",
+          "v": "BO 患儿能量消耗增加，需保证足够热卡与能量支持，维持生长发育与免疫功能。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_BO_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "呼吸道感染易使症状加重，出现发热、喘息加重与痰量增多时应及时评估。",
+      "attrs": [
+        {
+          "k": "呼吸道感染加重评估",
+          "v": "BO 患儿易反复呼吸道感染，感染会使咳嗽、喘息加重；护理要评估发热、痰量和喘息变化。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_BO_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "并发呼吸道感染并使症状加重；肺功能表现为不可逆的阻塞性通气功能障碍，低氧血症需要氧疗。",
+      "attrs": [
+        {
+          "k": "并发感染与肺功能恶化",
+          "v": "反复呼吸道感染使症状加重；肺功能表现为不可逆的阻塞性通气功能障碍，低氧血症需氧疗。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_BO_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "每 3～6 个月随访一次，择期复查肺 HRCT 与肺功能；减少烟雾暴露与呼吸道感染。",
+      "attrs": [
+        {
+          "k": "定期随访与复查",
+          "v": "建议每 3–6 个月评估一次，复查肺 HRCT 与肺功能，按病情调整治疗。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_SDB_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "打鼾、呼吸暂停与日间嗜睡提示 SDB；问卷初筛、脉氧监测与多导睡眠监测逐级确认。",
+      "attrs": [
+        {
+          "k": "打鼾",
+          "v": "打鼾是 SDB 最常见的家庭观察线索。"
+        },
+        {
+          "k": "呼吸暂停与呼吸用力",
+          "v": "睡眠视频/音频可见打鼾、阻塞性呼吸、呼吸用力增加和呼吸暂停。"
+        },
+        {
+          "k": "日间嗜睡",
+          "v": "部分患儿表现为日间过度嗜睡；若 SDB 已排除或有效治疗仍嗜睡，需考虑其他诊断。"
+        },
+        {
+          "k": "行为与学习问题",
+          "v": "SDB 可导致教育/认知损害和行为问题。"
+        },
+        {
+          "k": "生长落后",
+          "v": "有基础疾病的 SDB 患儿可表现为生长落后。"
+        },
+        {
+          "k": "睡眠问卷",
+          "v": "SRBD-PSQ ≥0.33 或 OSA-18 ≥0.60 可用于 2 岁以上无合并症儿童中重度 SDB 的诊断。"
+        },
+        {
+          "k": "脉氧监测",
+          "v": "疑似 SDB 可首选脉氧；ODI4 >4/小时或 ODI3 >7/小时支持诊断，但正常不能排除轻中度 SDB。"
+        },
+        {
+          "k": "多导睡眠监测",
+          "v": "PSG 提供睡眠结构与微觉醒信息，是诊断 SDB 的重要方法。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_SDB_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "睡眠中呼吸异常的一组疾病；无合并症儿童多与打鼾和上气道阻塞有关（OSA），影响 2%～11% 儿童。",
+      "attrs": [
+        {
+          "k": "定义与影响范围",
+          "v": "睡眠中呼吸异常的一组疾病；无合并症儿童多与打鼾和上气道阻塞有关（OSA）。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_SDB_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "本病无病原；本类汇总病因：上气道阻塞（打鼾、呼吸用力、胸部凹陷）与基础疾病带来的复杂呼吸异常。",
+      "attrs": [
+        {
+          "k": "上气道阻塞",
+          "v": "无合并症儿童的 SDB 主要与打鼾和上气道阻塞有关。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_SDB_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "腺样体与扁桃体肥大等上气道结构问题造成阻塞，是儿童 SDB 最常见的解剖原因。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_SDB_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "以解除上气道阻塞为主：腺样体/扁桃体切除术为一线，CPAP/BiPAP 用于需要正压通气者。",
+      "attrs": [
+        {
+          "k": "腺样体/扁桃体切除术",
+          "v": "对典型发育儿童 OSA 有效；轻度 OSA 不一定需要手术。"
+        },
+        {
+          "k": "CPAP/BiPAP 正压通气",
+          "v": "用于需要正压通气的患儿，治疗期间需定期监测脉氧与 CO2。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_SDB_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "睡眠史与家庭监测条件评估、术前准备与沟通、CPAP 监测、家庭监测培训与支持。",
+      "attrs": [
+        {
+          "k": "睡眠史与问卷评估",
+          "v": "问卷结合结构化临床评估可识别中重度 SDB，但 2 岁以下或疑轻度 SDB 不宜仅凭问卷。"
+        },
+        {
+          "k": "家庭睡眠监测条件评估",
+          "v": "选择家庭 CRSS/脉氧前，要评估患儿与照护者是否具备在家完成监测的条件与配合能力。"
+        },
+        {
+          "k": "合并症与术前评估",
+          "v": "肥胖、唐氏综合征、脑瘫、神经肌肉病等合并症会影响 SDB 诊断与围手术期风险，术前需评估。"
+        },
+        {
+          "k": "腺样体扁桃体切除术前准备",
+          "v": "2 岁以下患儿行腺样体/扁桃体切除术前应考虑睡眠监测，以便术前规划。"
+        },
+        {
+          "k": "CPAP/BiPAP 监测",
+          "v": "使用 CPAP/BiPAP 的患儿需定期监测，至少包括脉氧和 CO2。"
+        },
+        {
+          "k": "家庭监测培训与支持",
+          "v": "选择家庭监测的家庭应接受培训，用图文、视频或远程指导提高数据质量。"
+        },
+        {
+          "k": "检查与治疗选择沟通",
+          "v": "选择睡眠检查或治疗方式时，应向患儿与照护者说明各自的风险与获益，共同决策。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_SDB_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "夜间与日间症状清单是严重度判断基础：夜间不安与微觉醒、晨起疲倦、日间嗜睡与注意力下降。",
+      "attrs": [
+        {
+          "k": "夜间与日间症状评估",
+          "v": "系统询问打鼾、呼吸暂停、夜间憋醒、晨起头痛、日间嗜睡、注意力与行为问题及异常睡姿。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_SDB_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "长期可造成认知损害、教育困难与行为问题。",
+      "attrs": [
+        {
+          "k": "认知与行为损害",
+          "v": "SDB 可导致教育/认知损害和行为问题，影响学习与生活质量。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_SDB_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "长期随访与监测；CPAP/BiPAP 治疗期间至少监测脉氧与 CO2。",
+      "attrs": [
+        {
+          "k": "长期随访与监测",
+          "v": "按治疗方式定期随访；CPAP/BiPAP 治疗期间至少监测脉氧与 CO2。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_LARYNGOMALACIA_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "清醒喉镜见吸气期声门上结构塌陷、Narcy 征阳性；必要时评估吞咽、睡眠、反流和合并气道畸形。；按轻/中/重度分级，结合喉镜、吞咽、睡眠、pH 和心脏/气道评估制定方案。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "清醒喉镜见吸气期声门上结构塌陷、Narcy 征阳性；必要时评估吞咽、睡眠、反流和合并气道畸形。"
+        },
+        {
+          "k": "分度与合并症评估",
+          "v": "按轻/中/重度分级，结合喉镜、吞咽、睡眠、pH 和心脏/气道评估制定方案。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "以吸气性喉鸣为主，哭闹、进食、仰卧或呼吸道感染时加重；重症出现呼吸困难、发绀、喂养困难和生长停滞。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_LARYNGOMALACIA_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "喉软化症是婴幼儿最常见的先天性喉部畸形，以吸气性喉鸣和上气道梗阻为主要表现。",
+      "attrs": [
+        {
+          "k": "定义与临床特征",
+          "v": "喉软化症是婴幼儿最常见的先天性喉部畸形，以吸气性喉鸣和上气道梗阻为主要表现。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_LARYNGOMALACIA_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "与喉软骨解剖形态异常、神经肌肉发育不成熟及胃食管/喉咽反流有关；反流又会加重声门上黏膜水肿。",
+      "attrs": [
+        {
+          "k": "病因与加重因素",
+          "v": "与喉软骨解剖形态异常、神经肌肉发育不成熟及胃食管/喉咽反流有关；反流又会加重声门上黏膜水肿。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_LARYNGOMALACIA_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_LARYNGOMALACIA_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "轻中度保守治疗；重度喉鸣、呼吸困难、生长受阻或反复肺部感染时考虑声门上成形术。；中重度梗阻或不适合手术可 CPAP；术后症状持续需评估声门上狭窄、多水平气道阻塞。",
+      "attrs": [
+        {
+          "k": "保守治疗与声门上成形术",
+          "v": "轻中度保守治疗；重度喉鸣、呼吸困难、生长受阻或反复肺部感染时考虑声门上成形术。"
+        },
+        {
+          "k": "CPAP 与手术失败处理",
+          "v": "中重度梗阻或不适合手术可 CPAP；术后症状持续需评估声门上狭窄、多水平气道阻塞。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_LARYNGOMALACIA_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "重点观察呼吸做功、喉鸣变化、喂养与体重增长，识别重度梗阻、反流和睡眠呼吸暂停。；轻中度以立位喂奶、侧卧睡眠、反流管理和感染预防为主；呛咳明显或生长受阻时按医嘱鼻饲。",
+      "attrs": [
+        {
+          "k": "呼吸、喂养与生长评估",
+          "v": "重点观察呼吸做功、喉鸣变化、喂养与体重增长，识别重度梗阻、反流和睡眠呼吸暂停。"
+        },
+        {
+          "k": "体位、喂养与反流护理",
+          "v": "轻中度以立位喂奶、侧卧睡眠、反流管理和感染预防为主；呛咳明显或生长受阻时按医嘱鼻饲。"
+        },
+        {
+          "k": "术后与鼻饲护理",
+          "v": "术后重点气道、出血/水肿、鼻饲和吞咽训练；拔管/拔鼻饲前逐步试饮。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_LARYNGOMALACIA_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "评估家长能否识别呼吸窘迫、执行体位喂养和反流管理，以及随访距离。；迟发型喉软化可在大龄儿童出现睡眠/运动后喉鸣；合并先心、神经疾病或气道畸形时症状更重。",
+      "attrs": [
+        {
+          "k": "家庭照护能力评估",
+          "v": "评估家长能否识别呼吸窘迫、执行体位喂养和反流管理，以及随访距离。"
+        },
+        {
+          "k": "迟发型与合并畸形",
+          "v": "迟发型喉软化可在大龄儿童出现睡眠/运动后喉鸣；合并先心、神经疾病或气道畸形时症状更重。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_LARYNGOMALACIA_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "重症可窒息、肺心病；术后可出血、水肿、感染、声门上狭窄或误吸。",
+      "attrs": [
+        {
+          "k": "并发症",
+          "v": "重症可窒息、肺心病；术后可出血、水肿、感染、声门上狭窄或误吸。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_LARYNGOMALACIA_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "按 1、3、6 个月随访呼吸、吞咽与生长；预防呼吸道感染和反流，重度术后继续评估。",
+      "attrs": [
+        {
+          "k": "随访与预防",
+          "v": "按 1、3、6 个月随访呼吸、吞咽与生长；预防呼吸道感染和反流，重度术后继续评估。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_VIRAL_PN_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "血常规/CRP、病原学核酸或抗原、胸部影像；单份血清 IgM 不能单独诊断病毒感染。；胸片按指征，CT 不常规；血气、血氧和呼吸频率用于分层。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "血常规/CRP、病原学核酸或抗原、胸部影像；单份血清 IgM 不能单独诊断病毒感染。"
+        },
+        {
+          "k": "影像与严重度评估",
+          "v": "胸片按指征，CT 不常规；血气、血氧和呼吸频率用于分层。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "发热、咳嗽、喘息、呼吸增快；重症出现呼吸困难、发绀、拒食和意识改变。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_VIRAL_PN_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "病毒侵犯肺实质/肺间质引起的肺炎，多见于婴幼儿，常有季节性、流行或聚集性发病。",
+      "attrs": [
+        {
+          "k": "定义与临床特征",
+          "v": "病毒侵犯肺实质/肺间质引起的肺炎，多见于婴幼儿，常有季节性、流行或聚集性发病。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_VIRAL_PN_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "RSV、流感病毒、腺病毒、副流感病毒、鼻病毒、偏肺病毒、博卡病毒和冠状病毒等均可引起。",
+      "attrs": [
+        {
+          "k": "常见病毒",
+          "v": "RSV、流感病毒、腺病毒、副流感病毒、鼻病毒、偏肺病毒、博卡病毒和冠状病毒等均可引起。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_VIRAL_PN_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_VIRAL_PN_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "以对症支持为主；单纯病毒性肺炎无抗菌药物指征。流感可抗病毒，RSV 以支持治疗为主。；流感肺炎尽早抗病毒；重症给予氧疗/呼吸支持，不因病毒诊断滥用抗菌药物。",
+      "attrs": [
+        {
+          "k": "治疗与用药",
+          "v": "以对症支持为主；单纯病毒性肺炎无抗菌药物指征。流感可抗病毒，RSV 以支持治疗为主。"
+        },
+        {
+          "k": "流感与重症支持",
+          "v": "流感肺炎尽早抗病毒；重症给予氧疗/呼吸支持，不因病毒诊断滥用抗菌药物。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_VIRAL_PN_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "所有肺炎患儿监测脉搏血氧饱和度；观察呼吸频率、三凹征、发绀、意识和喂养。；按指征氧疗；喘息时按医嘱雾化支气管舒张剂；保证液体/营养，做好隔离与手卫生。",
+      "attrs": [
+        {
+          "k": "呼吸与氧合评估",
+          "v": "所有肺炎患儿监测脉搏血氧饱和度；观察呼吸频率、三凹征、发绀、意识和喂养。"
+        },
+        {
+          "k": "氧疗、雾化与支持护理",
+          "v": "按指征氧疗；喘息时按医嘱雾化支气管舒张剂；保证液体/营养，做好隔离与手卫生。"
+        },
+        {
+          "k": "家庭氧疗与复诊宣教",
+          "v": "低氧患儿按医嘱家庭氧疗；指导复诊信号和避免烟雾/感染。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_VIRAL_PN_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "评估家庭能否隔离、观察呼吸和保证液体摄入，避免交叉感染。；≤6 月龄、早产、先心/免疫缺陷患儿更易重症；呼吸暂停、拒食、发绀是危险信号。",
+      "attrs": [
+        {
+          "k": "家庭隔离与照护评估",
+          "v": "评估家庭能否隔离、观察呼吸和保证液体摄入，避免交叉感染。"
+        },
+        {
+          "k": "特殊人群与重症信号",
+          "v": "≤6 月龄、早产、先心/免疫缺陷患儿更易重症；呼吸暂停、拒食、发绀是危险信号。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_VIRAL_PN_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "重症可出现呼吸衰竭、中毒性脑病、ARDS；腺病毒和流感重症风险更高。",
+      "attrs": [
+        {
+          "k": "并发症",
+          "v": "重症可出现呼吸衰竭、中毒性脑病、ARDS；腺病毒和流感重症风险更高。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_VIRAL_PN_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "口罩、手卫生、通风、避免接触呼吸道感染者；按免疫规划接种流感、肺炎链球菌等疫苗。",
+      "attrs": [
+        {
+          "k": "预防与随访",
+          "v": "口罩、手卫生、通风、避免接触呼吸道感染者；按免疫规划接种流感、肺炎链球菌等疫苗。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_LARYNGITIS_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "以临床表现诊断；实验室和影像非常规，怀疑其他诊断时才做；评估气道梗阻严重度。；按安静时喉鸣/三凹征/发绀分层；反复发作查解剖/基础病。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "以临床表现诊断；实验室和影像非常规，怀疑其他诊断时才做；评估气道梗阻严重度。"
+        },
+        {
+          "k": "严重度与复发评估",
+          "v": "按安静时喉鸣/三凹征/发绀分层；反复发作查解剖/基础病。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "犬吠样咳嗽、声嘶、吸气性喉鸣，常有低热；安静时喉鸣、三凹征、发绀提示重症。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_LARYNGITIS_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "喉、气管、支气管黏膜肿胀导致上气道梗阻，典型表现为犬吠样咳嗽、声嘶和吸气性喉鸣。",
+      "attrs": [
+        {
+          "k": "定义与临床特征",
+          "v": "喉、气管、支气管黏膜肿胀导致上气道梗阻，典型表现为犬吠样咳嗽、声嘶和吸气性喉鸣。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_LARYNGITIS_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "以病毒为主，副流感病毒最常见；也可由 RSV、流感、腺病毒等引起。",
+      "attrs": [
+        {
+          "k": "病原",
+          "v": "以病毒为主，副流感病毒最常见；也可由 RSV、流感、腺病毒等引起。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_LARYNGITIS_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_LARYNGITIS_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "所有严重度均可单次地塞米松 0.6 mg/kg（最大 12 mg）；中重度加雾化肾上腺素。；中重度雾化肾上腺素+激素；重症气道支持；反复查因。",
+      "attrs": [
+        {
+          "k": "激素与雾化治疗",
+          "v": "所有严重度均可单次地塞米松 0.6 mg/kg（最大 12 mg）；中重度加雾化肾上腺素。"
+        },
+        {
+          "k": "重症与复发处理",
+          "v": "中重度雾化肾上腺素+激素；重症气道支持；反复查因。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_LARYNGITIS_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "保持安静，评估喉鸣、三凹征、发绀、呼吸频率、血氧和喂养；避免哭闹加重梗阻。；保持安静和舒适体位；按医嘱雾化肾上腺素/激素；氧疗；避免压舌板刺激和哭闹。",
+      "attrs": [
+        {
+          "k": "呼吸与气道评估",
+          "v": "保持安静，评估喉鸣、三凹征、发绀、呼吸频率、血氧和喂养；避免哭闹加重梗阻。"
+        },
+        {
+          "k": "气道护理与雾化配合",
+          "v": "保持安静和舒适体位；按医嘱雾化肾上腺素/激素；氧疗；避免压舌板刺激和哭闹。"
+        },
+        {
+          "k": "雾化后观察",
+          "v": "雾化肾上腺素后 1–2 h 复评，警惕症状反弹和心率增快。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_LARYNGITIS_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "保持安静，评估家长安抚能力、转运距离和呼吸循环。；安静时喉鸣、三凹征、发绀、流涎/吞咽困难提示重症或会厌炎。",
+      "attrs": [
+        {
+          "k": "家庭与转运评估",
+          "v": "保持安静，评估家长安抚能力、转运距离和呼吸循环。"
+        },
+        {
+          "k": "重症与鉴别信号",
+          "v": "安静时喉鸣、三凹征、发绀、流涎/吞咽困难提示重症或会厌炎。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_LARYNGITIS_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "重症可呼吸衰竭/骤停；需警惕会厌炎、细菌性气管炎、咽后脓肿和气道异物。",
+      "attrs": [
+        {
+          "k": "并发症与鉴别",
+          "v": "重症可呼吸衰竭/骤停；需警惕会厌炎、细菌性气管炎、咽后脓肿和气道异物。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_LARYNGITIS_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "手卫生、避免呼吸道感染接触；反复发作需评估气道解剖或基础病。",
+      "attrs": [
+        {
+          "k": "预防与随访",
+          "v": "手卫生、避免呼吸道感染接触；反复发作需评估气道解剖或基础病。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_BACTERIAL_PN_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "血常规/CRP、血培养/病原学、胸部影像；CRP 明显升高支持细菌感染，但需结合临床。；血培养、胸腔积液/脓液培养和超声/CT 用于重症或并发症。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "血常规/CRP、血培养/病原学、胸部影像；CRP 明显升高支持细菌感染，但需结合临床。"
+        },
+        {
+          "k": "病原与并发症评估",
+          "v": "血培养、胸腔积液/脓液培养和超声/CT 用于重症或并发症。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "高热、咳嗽、呼吸增快、胸壁凹陷、局灶湿啰音；重症出现中毒症状、发绀和意识改变。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_BACTERIAL_PN_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "细菌感染引起的肺实质炎症，可伴胸腔积液、脓胸、坏死性肺炎等并发症。",
+      "attrs": [
+        {
+          "k": "定义与临床特征",
+          "v": "细菌感染引起的肺实质炎症，可伴胸腔积液、脓胸、坏死性肺炎等并发症。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_BACTERIAL_PN_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "肺炎链球菌是各年龄段最重要的细菌病原；金黄色葡萄球菌、流感嗜血杆菌、卡他莫拉菌等也常见。",
+      "attrs": [
+        {
+          "k": "常见细菌",
+          "v": "肺炎链球菌是各年龄段最重要的细菌病原；金黄色葡萄球菌、流感嗜血杆菌、卡他莫拉菌等也常见。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_BACTERIAL_PN_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_BACTERIAL_PN_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "轻症口服，4 月龄–5 岁无基础病首选阿莫西林；重症静脉给药，按病原和药敏调整。；重症/耐药风险按当地指南升级，覆盖 SP/SA/革兰阴性菌，必要时联合。",
+      "attrs": [
+        {
+          "k": "抗菌治疗",
+          "v": "轻症口服，4 月龄–5 岁无基础病首选阿莫西林；重症静脉给药，按病原和药敏调整。"
+        },
+        {
+          "k": "耐药与重症升级",
+          "v": "重症/耐药风险按当地指南升级，覆盖 SP/SA/革兰阴性菌，必要时联合。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_BACTERIAL_PN_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "监测血氧、呼吸频率、三凹征、意识、尿量和灌注；抗菌治疗 48–72 h 复评。；按指征氧疗；不能进食者按医嘱补液；静脉抗菌药物按时、按浓度输注，观察不良反应。",
+      "attrs": [
+        {
+          "k": "呼吸与循环评估",
+          "v": "监测血氧、呼吸频率、三凹征、意识、尿量和灌注；抗菌治疗 48–72 h 复评。"
+        },
+        {
+          "k": "氧疗、补液与用药护理",
+          "v": "按指征氧疗；不能进食者按医嘱补液；静脉抗菌药物按时、按浓度输注，观察不良反应。"
+        },
+        {
+          "k": "出院宣教与复诊",
+          "v": "出院前确认疗程、复诊时间和并发症警示；指导疫苗和营养。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_BACTERIAL_PN_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "评估服药、复诊、基础病和家庭观察能力，避免疗程不足。；<5 岁可无高热/局灶体征，表现为精神差、拒食、腹痛或呼吸增快。",
+      "attrs": [
+        {
+          "k": "家庭与依从性评估",
+          "v": "评估服药、复诊、基础病和家庭观察能力，避免疗程不足。"
+        },
+        {
+          "k": "婴幼儿不典型表现",
+          "v": "<5 岁可无高热/局灶体征，表现为精神差、拒食、腹痛或呼吸增快。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_BACTERIAL_PN_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "胸腔积液/脓胸、脓气胸、肺脓肿、坏死性肺炎、肺不张、呼吸衰竭；远期支气管扩张。",
+      "attrs": [
+        {
+          "k": "并发症",
+          "v": "胸腔积液/脓胸、脓气胸、肺脓肿、坏死性肺炎、肺不张、呼吸衰竭；远期支气管扩张。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_BACTERIAL_PN_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "按免疫规划接种肺炎链球菌、Hib、流感等疫苗；一般预防同呼吸道感染；出院后复评并发症。",
+      "attrs": [
+        {
+          "k": "预防与随访",
+          "v": "按免疫规划接种肺炎链球菌、Hib、流感等疫苗；一般预防同呼吸道感染；出院后复评并发症。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_ATYPICAL_PN_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "病原学核酸/抗体、血常规、胸部影像；颗粒凝集抗体 ≥1:160 提示近期或现症感染。；重症/耐药风险查核酸、耐药基因、影像和肺功能随访。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "病原学核酸/抗体、血常规、胸部影像；颗粒凝集抗体 ≥1:160 提示近期或现症感染。"
+        },
+        {
+          "k": "耐药与重症评估",
+          "v": "重症/耐药风险查核酸、耐药基因、影像和肺功能随访。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "发热、阵发性干咳、咽痛、头痛；肺部体征可不明显，重症出现呼吸困难和低氧。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_ATYPICAL_PN_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "由肺炎支原体或肺炎衣原体引起的非典型肺炎；MP 肺炎症状相对显著，而肺部体征不明显。",
+      "attrs": [
+        {
+          "k": "定义与临床特征",
+          "v": "由肺炎支原体或肺炎衣原体引起的非典型肺炎；MP 肺炎症状相对显著，而肺部体征不明显。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_ATYPICAL_PN_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "肺炎支原体是我国主要肺炎病原之一，对大环内酯类耐药率高；肺炎衣原体多见于 5 岁以上。",
+      "attrs": [
+        {
+          "k": "病原与耐药",
+          "v": "肺炎支原体是我国主要肺炎病原之一，对大环内酯类耐药率高；肺炎衣原体多见于 5 岁以上。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_ATYPICAL_PN_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_ATYPICAL_PN_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "5 岁以上首选大环内酯类口服；重症或合并 CP 可联合头孢曲松/头孢噻肟；阿奇霉素序贯一般不超过 10 d。；耐药/重症由专科评估替代或联合方案；不常规使用喹诺酮/四环素。",
+      "attrs": [
+        {
+          "k": "治疗与用药",
+          "v": "5 岁以上首选大环内酯类口服；重症或合并 CP 可联合头孢曲松/头孢噻肟；阿奇霉素序贯一般不超过 10 d。"
+        },
+        {
+          "k": "耐药与重症处理",
+          "v": "耐药/重症由专科评估替代或联合方案；不常规使用喹诺酮/四环素。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_ATYPICAL_PN_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "监测血氧、呼吸频率、咳嗽程度和肺外症状；观察大环内酯/替代药物的胃肠道和心脏不良反应。；氧疗、补液、退热、雾化按需；大环内酯按时给药，观察胃肠道反应和疗效。",
+      "attrs": [
+        {
+          "k": "呼吸与用药评估",
+          "v": "监测血氧、呼吸频率、咳嗽程度和肺外症状；观察大环内酯/替代药物的胃肠道和心脏不良反应。"
+        },
+        {
+          "k": "支持护理与用药配合",
+          "v": "氧疗、补液、退热、雾化按需；大环内酯按时给药，观察胃肠道反应和疗效。"
+        },
+        {
+          "k": "用药宣教与观察",
+          "v": "大环内酯按时给药，观察胃肠道和 QT 风险；不自行停药。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_ATYPICAL_PN_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "评估大环内酯疗程、胃肠道反应、复诊和肺外症状。；MP 感染可出现皮疹、心肌损伤、脑炎、溶血等肺外表现。",
+      "attrs": [
+        {
+          "k": "家庭用药与随访",
+          "v": "评估大环内酯疗程、胃肠道反应、复诊和肺外症状。"
+        },
+        {
+          "k": "肺外表现",
+          "v": "MP 感染可出现皮疹、心肌损伤、脑炎、溶血等肺外表现。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_ATYPICAL_PN_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "胸腔积液、肺不张、坏死性肺炎、肺栓塞；肺外可有皮疹、心肌损伤、脑炎等。",
+      "attrs": [
+        {
+          "k": "并发症",
+          "v": "胸腔积液、肺不张、坏死性肺炎、肺栓塞；肺外可有皮疹、心肌损伤、脑炎等。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_ATYPICAL_PN_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "无特异性疫苗；一般呼吸道预防、手卫生、通风；咳嗽持续或复发需复评。",
+      "attrs": [
+        {
+          "k": "预防与随访",
+          "v": "无特异性疫苗；一般呼吸道预防、手卫生、通风；咳嗽持续或复发需复评。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_FUNGAL_PN_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "胸部 CT、半乳甘露聚糖（GM）、真菌培养/病理；GM 连续检测在 BAL 中价值较高，β-D-葡聚糖儿童 cutoff 不清。；GM、真菌培养/病理和 CT 需重复评估；PCR 不常规。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "胸部 CT、半乳甘露聚糖（GM）、真菌培养/病理；GM 连续检测在 BAL 中价值较高，β-D-葡聚糖儿童 cutoff 不清。"
+        },
+        {
+          "k": "真菌学随访",
+          "v": "GM、真菌培养/病理和 CT 需重复评估；PCR 不常规。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "持续发热、咳嗽、咳痰、呼吸困难、胸痛、咯血；高危患儿发热对抗生素无反应需警惕。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_FUNGAL_PN_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "条件致病真菌引起的肺部感染，常见于免疫抑制宿主；侵袭性肺曲霉病是儿童最重要的类型之一。",
+      "attrs": [
+        {
+          "k": "定义与临床特征",
+          "v": "条件致病真菌引起的肺部感染，常见于免疫抑制宿主；侵袭性肺曲霉病是儿童最重要的类型之一。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_FUNGAL_PN_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "曲霉广泛存在于环境，免疫受损时侵入肺部；血液肿瘤、器官移植和其他免疫缺陷是主要危险因素。",
+      "attrs": [
+        {
+          "k": "病原与高危宿主",
+          "v": "曲霉广泛存在于环境，免疫受损时侵入肺部；血液肿瘤、器官移植和其他免疫缺陷是主要危险因素。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_FUNGAL_PN_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_FUNGAL_PN_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": ">2 岁首选伏立康唑；年幼或不耐受者用脂质体两性霉素 B；疗程个体化，需监测血药浓度。；难治/不耐受时换类、联合或手术；疗程个体化。",
+      "attrs": [
+        {
+          "k": "抗真菌治疗",
+          "v": ">2 岁首选伏立康唑；年幼或不耐受者用脂质体两性霉素 B；疗程个体化，需监测血药浓度。"
+        },
+        {
+          "k": "难治与补救方案",
+          "v": "难治/不耐受时换类、联合或手术；疗程个体化。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_FUNGAL_PN_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "识别长期中性粒细胞减少、移植、激素/免疫抑制治疗患儿；监测体温、呼吸、血氧、咯血和意识。；保护性隔离/环境控制；抗真菌药按时输注，监测肝肾功能、视觉/神经和电解质；咯血时保持气道。",
+      "attrs": [
+        {
+          "k": "高危识别与病情观察",
+          "v": "识别长期中性粒细胞减少、移植、激素/免疫抑制治疗患儿；监测体温、呼吸、血氧、咯血和意识。"
+        },
+        {
+          "k": "保护性护理与用药观察",
+          "v": "保护性隔离/环境控制；抗真菌药按时输注，监测肝肾功能、视觉/神经和电解质；咯血时保持气道。"
+        },
+        {
+          "k": "抗真菌药护理",
+          "v": "伏立康唑/两性霉素 B 按时输注，监测肝肾、电解质、视觉和神经症状。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_FUNGAL_PN_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "评估霉变/装修/园艺暴露，必要时保护性隔离和口罩。；咯血、胸痛提示血管侵犯；意识改变/抽搐提示 CNS 播散。",
+      "attrs": [
+        {
+          "k": "环境与保护性护理",
+          "v": "评估霉变/装修/园艺暴露，必要时保护性隔离和口罩。"
+        },
+        {
+          "k": "咯血与播散信号",
+          "v": "咯血、胸痛提示血管侵犯；意识改变/抽搐提示 CNS 播散。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_FUNGAL_PN_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "中枢神经系统播散可达 30%；重症可呼吸衰竭、咯血、脓毒症和高病死率。",
+      "attrs": [
+        {
+          "k": "并发症",
+          "v": "中枢神经系统播散可达 30%；重症可呼吸衰竭、咯血、脓毒症和高病死率。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_FUNGAL_PN_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "高危患者环境/药物预防；控制基础病、减少不必要广谱抗菌药物和免疫抑制；出院后继续随访。",
+      "attrs": [
+        {
+          "k": "预防与随访",
+          "v": "高危患者环境/药物预防；控制基础病、减少不必要广谱抗菌药物和免疫抑制；出院后继续随访。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_TB_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "快速分子检测是首选初筛；Xpert Ultra 可用于疑似儿童结核及粪便标本；IGRA/TST 用于感染判断。；药敏、Xpert Ultra、TST/IGRA 和家庭/学校接触者筛查。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "快速分子检测是首选初筛；Xpert Ultra 可用于疑似儿童结核及粪便标本；IGRA/TST 用于感染判断。"
+        },
+        {
+          "k": "耐药与接触者筛查",
+          "v": "药敏、Xpert Ultra、TST/IGRA 和家庭/学校接触者筛查。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "慢性咳嗽、低热、盗汗、乏力、体重下降；婴幼儿可表现不典型，甚至无症状。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_TB_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "结核分枝杆菌引起的慢性感染，最常累及肺部；通过咳嗽、打喷嚏或吐痰产生的飞沫传播。",
+      "attrs": [
+        {
+          "k": "定义与传播",
+          "v": "结核分枝杆菌引起的慢性感染，最常累及肺部；通过咳嗽、打喷嚏或吐痰产生的飞沫传播。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_TB_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "结核分枝杆菌；婴幼儿和儿童感染后更易发展为结核病，HIV、营养不良、免疫抑制是危险因素。",
+      "attrs": [
+        {
+          "k": "病原与易感人群",
+          "v": "结核分枝杆菌；婴幼儿和儿童感染后更易发展为结核病，HIV、营养不良、免疫抑制是危险因素。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_TB_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_TB_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "常用异烟肼、利福平、吡嗪酰胺、乙胺丁醇，每日服用 4–6 个月；耐药结核按 WHO 方案调整。；敏感结核 4–6 个月；耐药/短程方案按 WHO/专科，不能自行减药。",
+      "attrs": [
+        {
+          "k": "抗结核治疗",
+          "v": "常用异烟肼、利福平、吡嗪酰胺、乙胺丁醇，每日服用 4–6 个月；耐药结核按 WHO 方案调整。"
+        },
+        {
+          "k": "耐药与短程方案",
+          "v": "敏感结核 4–6 个月；耐药/短程方案按 WHO/专科，不能自行减药。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_TB_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "评估传染源、呼吸道隔离、营养状态、体重和服药依从性；观察药物性肝损伤和视神经毒性。；规范全程服药，不自行停药；咳嗽礼仪、口罩、通风；观察肝毒性、皮疹和视神经症状。",
+      "attrs": [
+        {
+          "k": "隔离、营养与服药评估",
+          "v": "评估传染源、呼吸道隔离、营养状态、体重和服药依从性；观察药物性肝损伤和视神经毒性。"
+        },
+        {
+          "k": "隔离、服药与家庭宣教",
+          "v": "规范全程服药，不自行停药；咳嗽礼仪、口罩、通风；观察肝毒性、皮疹和视神经症状。"
+        },
+        {
+          "k": "隔离、营养与宣教",
+          "v": "通风、口罩、咳嗽礼仪；营养支持；完成全疗程。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_TB_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "评估 DOT/提醒、漏服、药物不良反应和家庭传染源。；儿童结核可表现为淋巴结、胸膜、脑膜、骨关节或播散性；婴幼儿可仅喂养困难/生长迟缓。",
+      "attrs": [
+        {
+          "k": "家庭服药督导",
+          "v": "评估 DOT/提醒、漏服、药物不良反应和家庭传染源。"
+        },
+        {
+          "k": "肺外与婴幼儿不典型",
+          "v": "儿童结核可表现为淋巴结、胸膜、脑膜、骨关节或播散性；婴幼儿可仅喂养困难/生长迟缓。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_TB_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "胸腔积液、淋巴结炎、脑膜炎、播散性结核；不规范治疗可致耐药和死亡。",
+      "attrs": [
+        {
+          "k": "并发症",
+          "v": "胸腔积液、淋巴结炎、脑膜炎、播散性结核；不规范治疗可致耐药和死亡。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_TB_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "BCG 可预防儿童重症结核；高危接触者筛查和结核预防治疗；控制家庭传染源。",
+      "attrs": [
+        {
+          "k": "预防与随访",
+          "v": "BCG 可预防儿童重症结核；高危接触者筛查和结核预防治疗；控制家庭传染源。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_LUNG_ABSCESS_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "胸部 X 线、超声和增强 CT；CT 可区分坏死性肺炎、肺大疱、脓胸和先天畸形，并指导引流。；痰/BAL/脓液培养、超声/CT 评估脓腔和可引流性。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "胸部 X 线、超声和增强 CT；CT 可区分坏死性肺炎、肺大疱、脓胸和先天畸形，并指导引流。"
+        },
+        {
+          "k": "病原与引流评估",
+          "v": "痰/BAL/脓液培养、超声/CT 评估脓腔和可引流性。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "发热、咳嗽、咳脓痰、呼吸困难、胸痛；可有中毒症状和体重下降。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_LUNG_ABSCESS_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "肺脓肿是严重的肺部感染导致组织破坏和坏死，形成空洞；按原因分为原发性和继发性。",
+      "attrs": [
+        {
+          "k": "定义与分类",
+          "v": "肺脓肿是严重的肺部感染导致组织破坏和坏死，形成空洞；按原因分为原发性和继发性。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_LUNG_ABSCESS_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "原发性肺脓肿常见肺炎链球菌、金黄色葡萄球菌、革兰阴性杆菌、厌氧菌和真菌；继发性与基础病相关。",
+      "attrs": [
+        {
+          "k": "常见病原",
+          "v": "原发性肺脓肿常见肺炎链球菌、金黄色葡萄球菌、革兰阴性杆菌、厌氧菌和真菌；继发性与基础病相关。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_LUNG_ABSCESS_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_LUNG_ABSCESS_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "以抗生素为主，总疗程 4–6 周（先静脉 2–4 周，后口服）；约 90% 可吸收，失败时经皮引流或手术。；抗生素失败/大脓腔/并发症行经皮引流；失败再 VATS/手术。",
+      "attrs": [
+        {
+          "k": "抗生素与引流",
+          "v": "以抗生素为主，总疗程 4–6 周（先静脉 2–4 周，后口服）；约 90% 可吸收，失败时经皮引流或手术。"
+        },
+        {
+          "k": "引流与手术边界",
+          "v": "抗生素失败/大脓腔/并发症行经皮引流；失败再 VATS/手术。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_LUNG_ABSCESS_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "监测体温、呼吸、血氧、痰液性状和胸痛；评估营养、脱水和基础病。；指导有效咳嗽/体位引流；保证营养和液体；静脉抗生素按时输注，观察胃肠道和过敏反应。",
+      "attrs": [
+        {
+          "k": "发热、呼吸与营养评估",
+          "v": "监测体温、呼吸、血氧、痰液性状和胸痛；评估营养、脱水和基础病。"
+        },
+        {
+          "k": "气道、营养与用药护理",
+          "v": "指导有效咳嗽/体位引流；保证营养和液体；静脉抗生素按时输注，观察胃肠道和过敏反应。"
+        },
+        {
+          "k": "引流管与术后护理",
+          "v": "固定引流管、观察引流量/性状/漏气；术后气道、出血和感染监测。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_LUNG_ABSCESS_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "肺脓肿消耗大，评估体重、进食、免疫和基础病。；持续高热、咯血、胸痛、呼吸困难提示脓胸/脓气胸/大咯血。",
+      "attrs": [
+        {
+          "k": "营养与基础病评估",
+          "v": "肺脓肿消耗大，评估体重、进食、免疫和基础病。"
+        },
+        {
+          "k": "并发症危险信号",
+          "v": "持续高热、咯血、胸痛、呼吸困难提示脓胸/脓气胸/大咯血。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_LUNG_ABSCESS_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "脓胸、脓气胸、气胸、支气管胸膜瘘、败血症；延误治疗可增加死亡风险。",
+      "attrs": [
+        {
+          "k": "并发症",
+          "v": "脓胸、脓气胸、气胸、支气管胸膜瘘、败血症；延误治疗可增加死亡风险。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_LUNG_ABSCESS_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "及时治疗肺炎、处理吸入风险、控制基础病；出院后影像随访至空洞缩小/吸收。",
+      "attrs": [
+        {
+          "k": "预防与随访",
+          "v": "及时治疗肺炎、处理吸入风险、控制基础病；出院后影像随访至空洞缩小/吸收。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_PNEUMOTHORAX_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "胸部 X 线/床旁超声确认；CT 不常规；评估生命体征、血氧和张力性气胸。；复发/双侧/基础肺病需 CT 和专科评估；不常规横断面成像。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "胸部 X 线/床旁超声确认；CT 不常规；评估生命体征、血氧和张力性气胸。"
+        },
+        {
+          "k": "复发与基础病评估",
+          "v": "复发/双侧/基础肺病需 CT 和专科评估；不常规横断面成像。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "突发胸痛、呼吸困难、患侧呼吸音减弱；张力性气胸可有发绀、低血压和意识改变。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_PNEUMOTHORAX_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "气体进入胸膜腔使肺组织部分或完全萎陷；分为自发性、创伤性和医源性，张力性气胸危及生命。",
+      "attrs": [
+        {
+          "k": "定义与分类",
+          "v": "气体进入胸膜腔使肺组织部分或完全萎陷；分为自发性、创伤性和医源性，张力性气胸危及生命。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_PNEUMOTHORAX_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "儿童可继发于肺炎、哮喘、异物、先天性肺病变或机械通气；青少年原发性气胸常与肺尖肺大疱有关。",
+      "attrs": [
+        {
+          "k": "病因与诱因",
+          "v": "儿童可继发于肺炎、哮喘、异物、先天性肺病变或机械通气；青少年原发性气胸常与肺尖肺大疱有关。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_PNEUMOTHORAX_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_PNEUMOTHORAX_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "少量/稳定可观察吸氧；中大量或症状明显行抽吸/胸腔置管；持续漏气 24–48 h 考虑 VATS。；复发/持续漏气/双侧考虑 VATS 胸膜固定；不常规对侧预防。",
+      "attrs": [
+        {
+          "k": "观察、抽吸与手术",
+          "v": "少量/稳定可观察吸氧；中大量或症状明显行抽吸/胸腔置管；持续漏气 24–48 h 考虑 VATS。"
+        },
+        {
+          "k": "复发、双侧与手术",
+          "v": "复发/持续漏气/双侧考虑 VATS 胸膜固定；不常规对侧预防。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_PNEUMOTHORAX_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "监测呼吸频率、血氧、血压、意识、胸痛和患侧呼吸音；张力性气胸立即报告并准备减压。；按指征氧疗；保持安静、半卧位；胸腔闭式引流时固定管路、观察水柱波动和漏气。",
+      "attrs": [
+        {
+          "k": "呼吸循环评估",
+          "v": "监测呼吸频率、血氧、血压、意识、胸痛和患侧呼吸音；张力性气胸立即报告并准备减压。"
+        },
+        {
+          "k": "氧疗、体位与胸腔引流护理",
+          "v": "按指征氧疗；保持安静、半卧位；胸腔闭式引流时固定管路、观察水柱波动和漏气。"
+        },
+        {
+          "k": "胸腔引流护理",
+          "v": "固定管路、观察水柱/气泡/引流量，防感染和复张性肺水肿。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_PNEUMOTHORAX_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "院前保持气道/氧疗，评估呼吸循环，快速转运。；突发呼吸困难、低血压、颈静脉怒张、气管移位提示张力性气胸。",
+      "attrs": [
+        {
+          "k": "院前与急诊评估",
+          "v": "院前保持气道/氧疗，评估呼吸循环，快速转运。"
+        },
+        {
+          "k": "张力性气胸识别",
+          "v": "突发呼吸困难、低血压、颈静脉怒张、气管移位提示张力性气胸。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_PNEUMOTHORAX_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "复发、张力性气胸、血胸、脓胸、呼吸衰竭；儿童非手术治疗复发率约 32%，手术约 18%。",
+      "attrs": [
+        {
+          "k": "并发症",
+          "v": "复发、张力性气胸、血胸、脓胸、呼吸衰竭；儿童非手术治疗复发率约 32%，手术约 18%。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_PNEUMOTHORAX_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "治疗基础肺病、避免诱发；复发者评估手术；不推荐常规对侧预防性处理。",
+      "attrs": [
+        {
+          "k": "预防与随访",
+          "v": "治疗基础肺病、避免诱发；复发者评估手术；不推荐常规对侧预防性处理。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_BRONCHIECTASIS_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "HRCT 是确诊依据；肺功能、痰培养、免疫学/纤毛功能评估寻找基础病。；痰培养、肺功能、免疫/纤毛功能评估；HRCT 确诊。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "HRCT 是确诊依据；肺功能、痰培养、免疫学/纤毛功能评估寻找基础病。"
+        },
+        {
+          "k": "病因与随访检查",
+          "v": "痰培养、肺功能、免疫/纤毛功能评估；HRCT 确诊。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "慢性湿咳、大量脓痰、反复感染、运动不耐受；可有杵状指和生长发育落后。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_BRONCHIECTASIS_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "支气管壁慢性炎症和破坏导致不可逆扩张；儿童非囊性纤维化支气管扩张仍常被低估。",
+      "attrs": [
+        {
+          "k": "定义与临床特征",
+          "v": "支气管壁慢性炎症和破坏导致不可逆扩张；儿童非囊性纤维化支气管扩张仍常被低估。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_BRONCHIECTASIS_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "感染后损伤、先天性气道/免疫缺陷、吸入等；流感嗜血杆菌是最常见的下气道细菌。",
+      "attrs": [
+        {
+          "k": "病因与常见病原",
+          "v": "感染后损伤、先天性气道/免疫缺陷、吸入等；流感嗜血杆菌是最常见的下气道细菌。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_BRONCHIECTASIS_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_BRONCHIECTASIS_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "急性加重按痰培养选择抗生素；长期大环内酯可减少加重但需关注耐药；疫苗、营养和手术按指征。；长期大环内酯/吸入抗生素按指征；手术仅局限病变/难治。",
+      "attrs": [
+        {
+          "k": "抗感染与长期管理",
+          "v": "急性加重按痰培养选择抗生素；长期大环内酯可减少加重但需关注耐药；疫苗、营养和手术按指征。"
+        },
+        {
+          "k": "长期与手术边界",
+          "v": "长期大环内酯/吸入抗生素按指征；手术仅局限病变/难治。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_BRONCHIECTASIS_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "记录咳嗽/痰量/痰色、活动耐量、体重和急性加重信号；评估气道廓清执行情况。；个体化气道廓清技术（ACBT、自主引流、体位引流/器械），按年龄选择并每半年复评；雾化/祛痰按医嘱。",
+      "attrs": [
+        {
+          "k": "咳嗽、痰液与营养评估",
+          "v": "记录咳嗽/痰量/痰色、活动耐量、体重和急性加重信号；评估气道廓清执行情况。"
+        },
+        {
+          "k": "气道廓清与家庭管理",
+          "v": "个体化气道廓清技术（ACBT、自主引流、体位引流/器械），按年龄选择并每半年复评；雾化/祛痰按医嘱。"
+        },
+        {
+          "k": "急性加重家庭计划",
+          "v": "加重时增加 ACT、按医嘱抗生素、复诊；记录痰和呼吸。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_BRONCHIECTASIS_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "评估 ACT 技术、频次、设备、家长执行和学校配合。；痰量/脓性增加、发热、气促、咯血提示急性加重。",
+      "attrs": [
+        {
+          "k": "家庭气道廓清依从性",
+          "v": "评估 ACT 技术、频次、设备、家长执行和学校配合。"
+        },
+        {
+          "k": "急性加重识别",
+          "v": "痰量/脓性增加、发热、气促、咯血提示急性加重。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_BRONCHIECTASIS_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "反复加重、肺功能下降、咯血、气胸、呼吸衰竭；儿童生长发育受影响。",
+      "attrs": [
+        {
+          "k": "并发症",
+          "v": "反复加重、肺功能下降、咯血、气胸、呼吸衰竭；儿童生长发育受影响。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_BRONCHIECTASIS_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "肺炎链球菌/流感疫苗、气道廓清、营养和运动；定期肺功能/痰培养，早期处理加重。",
+      "attrs": [
+        {
+          "k": "预防与随访",
+          "v": "肺炎链球菌/流感疫苗、气道廓清、营养和运动；定期肺功能/痰培养，早期处理加重。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_PBB_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "以临床诊断为主，通常不需常规仪器检查；咳嗽持续/有特异性指针时做支气管镜、CT、免疫评估。；特异性指针做 CT、支气管镜、免疫/纤毛评估；不常规全套。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "以临床诊断为主，通常不需常规仪器检查；咳嗽持续/有特异性指针时做支气管镜、CT、免疫评估。"
+        },
+        {
+          "k": "鉴别检查",
+          "v": "特异性指针做 CT、支气管镜、免疫/纤毛评估；不常规全套。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "持续湿咳、咳痰，通常无高热；反复发作影响睡眠和活动；出现杵状指、咯血、生长落后需排查其他病。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_PBB_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "持续 >4 周的慢性湿咳，常见于学龄前儿童，无其他特异性病因，规范抗生素治疗后可缓解。",
+      "attrs": [
+        {
+          "k": "定义与临床特征",
+          "v": "持续 >4 周的慢性湿咳，常见于学龄前儿童，无其他特异性病因，规范抗生素治疗后可缓解。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_PBB_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "流感嗜血杆菌、肺炎链球菌、卡他莫拉菌是最常见下气道细菌；病毒作用尚不明确。",
+      "attrs": [
+        {
+          "k": "常见病原",
+          "v": "流感嗜血杆菌、肺炎链球菌、卡他莫拉菌是最常见下气道细菌；病毒作用尚不明确。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_PBB_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_PBB_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "规范口服抗生素（常用阿莫西林克拉维酸）2 周，必要时延长；4 周无改善需进一步查因。；复发/无效延长抗生素并查因；反复 PBB 评估支扩风险。",
+      "attrs": [
+        {
+          "k": "抗菌治疗与复评",
+          "v": "规范口服抗生素（常用阿莫西林克拉维酸）2 周，必要时延长；4 周无改善需进一步查因。"
+        },
+        {
+          "k": "复发与延长疗程",
+          "v": "复发/无效延长抗生素并查因；反复 PBB 评估支扩风险。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_PBB_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "记录咳嗽频率/湿干、痰量/颜色、夜间影响、抗生素疗程和依从性；评估吸入技术和环境暴露。；指导有效咳嗽、拍背/体位引流；按医嘱足疗程抗生素，不因咳嗽好转自行停药；避免误诊为哮喘。",
+      "attrs": [
+        {
+          "k": "咳嗽、痰液与依从性评估",
+          "v": "记录咳嗽频率/湿干、痰量/颜色、夜间影响、抗生素疗程和依从性；评估吸入技术和环境暴露。"
+        },
+        {
+          "k": "气道廓清与用药护理",
+          "v": "指导有效咳嗽、拍背/体位引流；按医嘱足疗程抗生素，不因咳嗽好转自行停药；避免误诊为哮喘。"
+        },
+        {
+          "k": "家庭排痰与复诊",
+          "v": "拍背/体位引流、有效咳嗽；2–4 周复诊评估咳嗽。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_PBB_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "评估烟雾、过敏原、托幼交叉感染和吸入技术。；>3 次/年、杵状指、咯血、生长落后提示需排查支气管扩张。",
+      "attrs": [
+        {
+          "k": "吸入与环境评估",
+          "v": "评估烟雾、过敏原、托幼交叉感染和吸入技术。"
+        },
+        {
+          "k": "反复与支扩警示",
+          "v": ">3 次/年、杵状指、咯血、生长落后提示需排查支气管扩张。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_PBB_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "反复 PBB 和流感嗜血杆菌感染是支气管扩张的危险因素；长期咳嗽影响睡眠、学习和生长。",
+      "attrs": [
+        {
+          "k": "并发症与远期风险",
+          "v": "反复 PBB 和流感嗜血杆菌感染是支气管扩张的危险因素；长期咳嗽影响睡眠、学习和生长。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_PBB_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "避免烟雾/感染、按免疫规划接种；规范治疗首次发作，反复发作需查基础病并随访肺功能/影像。",
+      "attrs": [
+        {
+          "k": "预防与随访",
+          "v": "避免烟雾/感染、按免疫规划接种；规范治疗首次发作，反复发作需查基础病并随访肺功能/影像。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_FOREIGN_BODY_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "详细询问呛咳史、体格检查、胸片/透视；胸片可正常，不能排除异物；必要时支气管镜。；胸片正常不能排除；CT/透视按需；高度怀疑直接硬镜。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "详细询问呛咳史、体格检查、胸片/透视；胸片可正常，不能排除异物；必要时支气管镜。"
+        },
+        {
+          "k": "影像与镜检选择",
+          "v": "胸片正常不能排除；CT/透视按需；高度怀疑直接硬镜。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "突发呛咳、喘息、呼吸困难、单侧呼吸音减弱；完全阻塞可迅速窒息。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_FOREIGN_BODY_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "异物进入喉、气管或支气管造成部分或完全阻塞；3 岁以下最常见，属危及生命的急症。",
+      "attrs": [
+        {
+          "k": "定义与高危年龄",
+          "v": "异物进入喉、气管或支气管造成部分或完全阻塞；3 岁以下最常见，属危及生命的急症。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_FOREIGN_BODY_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "幼儿用口探索、咀嚼不充分、进食时哭闹/跑跳；成人喂食坚果/瓜子等高风险食物。",
+      "attrs": [
+        {
+          "k": "高危因素",
+          "v": "幼儿用口探索、咀嚼不充分、进食时哭闹/跑跳；成人喂食坚果/瓜子等高风险食物。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_FOREIGN_BODY_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_FOREIGN_BODY_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "疑似或确诊气道异物均应支气管镜；高度怀疑用硬质支气管镜；无法取出时手术。；硬镜为主；失败/穿孔/大出血手术；ECMO 仅极端病例。",
+      "attrs": [
+        {
+          "k": "支气管镜取出",
+          "v": "疑似或确诊气道异物均应支气管镜；高度怀疑用硬质支气管镜；无法取出时手术。"
+        },
+        {
+          "k": "复杂异物与手术",
+          "v": "硬镜为主；失败/穿孔/大出血手术；ECMO 仅极端病例。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_FOREIGN_BODY_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "立即评估气道是否完全阻塞、呼吸做功、血氧和意识；详细记录呛咳史和异物信息。；完全阻塞按儿科基础生命支持流程；不完全阻塞保持安静、氧疗、禁食，准备支气管镜。",
+      "attrs": [
+        {
+          "k": "气道与呼吸评估",
+          "v": "立即评估气道是否完全阻塞、呼吸做功、血氧和意识；详细记录呛咳史和异物信息。"
+        },
+        {
+          "k": "急救配合与术前护理",
+          "v": "完全阻塞按儿科基础生命支持流程；不完全阻塞保持安静、氧疗、禁食，准备支气管镜。"
+        },
+        {
+          "k": "术后观察与宣教",
+          "v": "术后观察喉水肿、感染、气胸；宣教高风险食物/物品。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_FOREIGN_BODY_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "评估气道完全/不完全阻塞、呼吸循环，准备转运和禁食。；反复肺炎、同一部位感染、持续喘鸣/肺不张提示陈旧异物。",
+      "attrs": [
+        {
+          "k": "院前与转运评估",
+          "v": "评估气道完全/不完全阻塞、呼吸循环，准备转运和禁食。"
+        },
+        {
+          "k": "延迟诊断表现",
+          "v": "反复肺炎、同一部位感染、持续喘鸣/肺不张提示陈旧异物。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_FOREIGN_BODY_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "肺炎、肺不张、肺脓肿、气胸、窒息；延迟诊断增加并发症风险。",
+      "attrs": [
+        {
+          "k": "并发症",
+          "v": "肺炎、肺不张、肺脓肿、气胸、窒息；延迟诊断增加并发症风险。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_FOREIGN_BODY_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "3 岁以下避免坚果/瓜子/果冻、小零件、磁力珠和纽扣电池；进食时不跑跳/哭闹；家长学习急救。",
+      "attrs": [
+        {
+          "k": "预防与宣教",
+          "v": "3 岁以下避免坚果/瓜子/果冻、小零件、磁力珠和纽扣电池；进食时不跑跳/哭闹；家长学习急救。"
+        }
+      ],
+      "styleType": "Prevention"
+    },
+    {
+      "id": "CAT_PERTUSSIS_DIAGNOSIS",
+      "type": "Category",
+      "name": "诊断",
+      "summary": "鼻咽拭子 qPCR/培养、PT-IgG 抗体、血常规；白细胞和淋巴细胞明显升高支持诊断。；白细胞/淋巴细胞、血气、胸片和耐药基因用于重症/耐药判断。",
+      "attrs": [
+        {
+          "k": "诊断与评估",
+          "v": "鼻咽拭子 qPCR/培养、PT-IgG 抗体、血常规；白细胞和淋巴细胞明显升高支持诊断。"
+        },
+        {
+          "k": "重症与耐药评估",
+          "v": "白细胞/淋巴细胞、血气、胸片和耐药基因用于重症/耐药判断。"
+        },
+        {
+          "k": "症状与危险信号",
+          "v": "阵发性痉挛性咳嗽、鸡鸣样回声、咳后呕吐；婴儿可仅表现为呼吸暂停、发绀、心动过缓。"
+        }
+      ],
+      "styleType": "Exam"
+    },
+    {
+      "id": "CAT_PERTUSSIS_DEF",
+      "type": "Category",
+      "name": "定义",
+      "summary": "百日咳鲍特菌引起的高传染性呼吸道感染，典型病程分卡他期、痉咳期和恢复期，持续约 6–12 周。",
+      "attrs": [
+        {
+          "k": "定义与病程",
+          "v": "百日咳鲍特菌引起的高传染性呼吸道感染，典型病程分卡他期、痉咳期和恢复期，持续约 6–12 周。"
+        }
+      ],
+      "styleType": "Definition"
+    },
+    {
+      "id": "CAT_PERTUSSIS_PATHOGEN",
+      "type": "Category",
+      "name": "病原体",
+      "summary": "百日咳鲍特菌；近年国内外报告增加，学龄儿童/成人成为婴儿感染的重要传染源，国内大环内酯耐药常见。",
+      "attrs": [
+        {
+          "k": "病原与流行病学",
+          "v": "百日咳鲍特菌；近年国内外报告增加，学龄儿童/成人成为婴儿感染的重要传染源，国内大环内酯耐药常见。"
+        }
+      ],
+      "styleType": "Pathogen"
+    },
+    {
+      "id": "CAT_PERTUSSIS_ANATOMY",
+      "type": "Category",
+      "name": "呼吸系统解剖",
+      "summary": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。；气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。",
+      "attrs": [
+        {
+          "k": "上呼吸道解剖特点",
+          "v": "婴幼儿上呼吸道短、窄、柔嫩，感染后容易鼻塞、喂养困难，并波及中耳。"
+        },
+        {
+          "k": "下呼吸道解剖特点",
+          "v": "气管支气管相对狭窄、纤毛清除弱、肺泡少，感染后易发生分泌物潴留和肺不张。"
+        }
+      ],
+      "styleType": "Anatomy"
+    },
+    {
+      "id": "CAT_PERTUSSIS_DRUG",
+      "type": "Category",
+      "name": "用药指导",
+      "summary": "敏感株可用大环内酯；>2 月龄国内首选口服 TMP-SMX；<2 月龄/重症/磺胺过敏用哌拉西林或头孢哌酮舒巴坦。；耐药/重症按共识选 TMP-SMX/哌拉西林等；高危接触者药物预防。",
+      "attrs": [
+        {
+          "k": "抗菌治疗与重症支持",
+          "v": "敏感株可用大环内酯；>2 月龄国内首选口服 TMP-SMX；<2 月龄/重症/磺胺过敏用哌拉西林或头孢哌酮舒巴坦。"
+        },
+        {
+          "k": "耐药、重症与暴露后",
+          "v": "耐药/重症按共识选 TMP-SMX/哌拉西林等；高危接触者药物预防。"
+        }
+      ],
+      "styleType": "Drug"
+    },
+    {
+      "id": "CAT_PERTUSSIS_NURSING",
+      "type": "Category",
+      "name": "护理",
+      "summary": "监测痉咳频率/发绀/呼吸暂停、血氧、喂养和体重；识别≤3 月龄、未接种、早产等重症高危。；呼吸道隔离至有效抗菌 5 天或痉咳 21 天；低氧及时氧疗；婴儿可鼻饲防误吸，痉咳时侧卧/头偏。",
+      "attrs": [
+        {
+          "k": "痉咳、氧合与高危评估",
+          "v": "监测痉咳频率/发绀/呼吸暂停、血氧、喂养和体重；识别≤3 月龄、未接种、早产等重症高危。"
+        },
+        {
+          "k": "隔离、氧疗与喂养护理",
+          "v": "呼吸道隔离至有效抗菌 5 天或痉咳 21 天；低氧及时氧疗；婴儿可鼻饲防误吸，痉咳时侧卧/头偏。"
+        },
+        {
+          "k": "痉咳急救与家庭宣教",
+          "v": "痉咳时侧卧/头偏、吸痰、氧疗；家庭识别呼吸暂停和就医信号。"
+        }
+      ],
+      "styleType": "NursingMeasure"
+    },
+    {
+      "id": "CAT_PERTUSSIS_SEVERITY",
+      "type": "Category",
+      "name": "病情评估",
+      "summary": "评估免疫史、家庭接触者、隔离条件和照护能力。；学龄儿童/成人可仅慢性咳嗽；婴儿可仅呼吸暂停/发绀。",
+      "attrs": [
+        {
+          "k": "家庭与隔离评估",
+          "v": "评估免疫史、家庭接触者、隔离条件和照护能力。"
+        },
+        {
+          "k": "不典型与婴儿表现",
+          "v": "学龄儿童/成人可仅慢性咳嗽；婴儿可仅呼吸暂停/发绀。"
+        }
+      ],
+      "styleType": "NursingAssessment"
+    },
+    {
+      "id": "CAT_PERTUSSIS_COMPLICATION",
+      "type": "Category",
+      "name": "并发症",
+      "summary": "肺炎最常见；婴儿可呼吸暂停、窒息、肺不张、气胸、肺动脉高压、脑病甚至死亡。",
+      "attrs": [
+        {
+          "k": "并发症",
+          "v": "肺炎最常见；婴儿可呼吸暂停、窒息、肺不张、气胸、肺动脉高压、脑病甚至死亡。"
+        }
+      ],
+      "styleType": "Complication"
+    },
+    {
+      "id": "CAT_PERTUSSIS_PREVENTION",
+      "type": "Category",
+      "name": "预防",
+      "summary": "按免疫规划接种 DTaP（3、4、5、18 月龄）；高危接触者药物预防；孕妇/家庭成员加强接种。",
+      "attrs": [
+        {
+          "k": "预防与随访",
+          "v": "按免疫规划接种 DTaP（3、4、5、18 月龄）；高危接触者药物预防；孕妇/家庭成员加强接种。"
+        }
+      ],
+      "styleType": "Prevention"
     }
   ],
   "edges": [
@@ -14759,6 +21047,24 @@ window.KG_DATA = {
       "label": "包含"
     },
     {
+      "source": "CAT_CAP_DIAGNOSIS",
+      "target": "S_FEVER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DIAGNOSIS",
+      "target": "S_COUGH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_DIAGNOSIS",
+      "target": "S_CRACKLES",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
       "source": "D_CAP",
       "target": "CAT_CAP_DEF",
       "type": "HAS_CATEGORY",
@@ -14847,6 +21153,18 @@ window.KG_DATA = {
       "target": "CAT_CAP_ANATOMY",
       "type": "HAS_CATEGORY",
       "label": "大类"
+    },
+    {
+      "source": "CAT_CAP_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CAP_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
     },
     {
       "source": "D_CAP",
@@ -15059,18 +21377,6 @@ window.KG_DATA = {
       "label": "包含"
     },
     {
-      "source": "CAT_CAP_ANATOMY",
-      "target": "CAP_ANATOMY_UPPER",
-      "type": "CATEGORY_ITEM",
-      "label": "包含"
-    },
-    {
-      "source": "CAT_CAP_ANATOMY",
-      "target": "CAP_ANATOMY_LOWER",
-      "type": "CATEGORY_ITEM",
-      "label": "包含"
-    },
-    {
       "source": "D_URI",
       "target": "URI_P_VIRUS",
       "type": "CAUSED_BY",
@@ -15155,6 +21461,12 @@ window.KG_DATA = {
       "label": "预防"
     },
     {
+      "source": "D_URI",
+      "target": "URI_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
       "source": "D_BRON",
       "target": "BRON_P_MICROBE",
       "type": "CAUSED_BY",
@@ -15204,9 +21516,33 @@ window.KG_DATA = {
     },
     {
       "source": "D_BRON",
+      "target": "BRON_TX",
+      "type": "TREATED_BY",
+      "label": "治疗"
+    },
+    {
+      "source": "D_BRON",
       "target": "BRON_PR_HYGIENE",
       "type": "PREVENTED_BY",
       "label": "预防"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_E",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
+    },
+    {
+      "source": "D_BRON",
+      "target": "BRON_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
     },
     {
       "source": "D_BCH",
@@ -15303,6 +21639,18 @@ window.KG_DATA = {
       "target": "BCH_C_RESP_FAILURE",
       "type": "COMPLICATES",
       "label": "并发症"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_BCH",
+      "target": "BCH_E",
+      "type": "DIAGNOSED_BY",
+      "label": "诊断依据"
     },
     {
       "source": "D_ASTHMA",
@@ -15461,6 +21809,12 @@ window.KG_DATA = {
       "label": "预防"
     },
     {
+      "source": "D_ASTHMA",
+      "target": "ASTHMA_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
       "source": "ASTH_T_LTRA",
       "target": "ASTH_M_MONTELUKAST",
       "type": "USES",
@@ -15569,6 +21923,18 @@ window.KG_DATA = {
       "label": "预防"
     },
     {
+      "source": "D_CC",
+      "target": "CC_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_CC",
+      "target": "CC_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
+    },
+    {
       "source": "D_BO",
       "target": "BO_P_ADENOVIRUS",
       "type": "CAUSED_BY",
@@ -15663,6 +22029,18 @@ window.KG_DATA = {
       "target": "BO_PR_FOLLOWUP",
       "type": "PREVENTED_BY",
       "label": "预防"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
+    },
+    {
+      "source": "D_BO",
+      "target": "BO_C",
+      "type": "COMPLICATES",
+      "label": "并发症"
     },
     {
       "source": "D_SDB",
@@ -15789,6 +22167,12 @@ window.KG_DATA = {
       "target": "SDB_PR_MONITOR",
       "type": "PREVENTED_BY",
       "label": "预防"
+    },
+    {
+      "source": "D_SDB",
+      "target": "SDB_DEF",
+      "type": "DEFINED_BY",
+      "label": "定义"
     },
     {
       "source": "D_LARYNGOMALACIA",
@@ -16883,6 +23267,3210 @@ window.KG_DATA = {
       "label": "预防"
     },
     {
+      "source": "D_URI",
+      "target": "CAT_URI_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_URI_DIAGNOSIS",
+      "target": "URI_S_FEVER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_URI_DIAGNOSIS",
+      "target": "URI_S_NASAL",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_URI_DIAGNOSIS",
+      "target": "URI_S_COUGH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_URI_DIAGNOSIS",
+      "target": "URI_E_LAB",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_URI",
+      "target": "CAT_URI_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_URI_DEF",
+      "target": "URI_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_URI",
+      "target": "CAT_URI_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_URI_PATHOGEN",
+      "target": "URI_P_VIRUS",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_URI",
+      "target": "CAT_URI_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_URI_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_URI_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_URI",
+      "target": "CAT_URI_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_URI_DRUG",
+      "target": "URI_T_SYMPTOM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_URI",
+      "target": "CAT_URI_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_URI_NURSING",
+      "target": "URI_NA_SYMPTOM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_URI_NURSING",
+      "target": "URI_NM_GENERAL",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_URI_NURSING",
+      "target": "URI_NM_HYGIENE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_URI_NURSING",
+      "target": "URI_NM_NUTRITION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_URI_NURSING",
+      "target": "URI_NM_NASAL",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_URI",
+      "target": "CAT_URI_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_URI_SEVERITY",
+      "target": "URI_NA_COURSE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_URI",
+      "target": "CAT_URI_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_URI_COMPLICATION",
+      "target": "URI_C_COMPLICATIONS",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_URI",
+      "target": "CAT_URI_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_URI_PREVENTION",
+      "target": "URI_PR_HYGIENE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRON",
+      "target": "CAT_BRON_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRON_DIAGNOSIS",
+      "target": "BRON_S_COUGH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRON_DIAGNOSIS",
+      "target": "BRON_S_SPUTUM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRON_DIAGNOSIS",
+      "target": "BRON_S_WHEEZE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRON_DIAGNOSIS",
+      "target": "BRON_E",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRON",
+      "target": "CAT_BRON_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRON_DEF",
+      "target": "BRON_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRON",
+      "target": "CAT_BRON_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRON_PATHOGEN",
+      "target": "BRON_P_MICROBE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRON",
+      "target": "CAT_BRON_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRON_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRON_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRON",
+      "target": "CAT_BRON_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRON_DRUG",
+      "target": "BRON_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRON",
+      "target": "CAT_BRON_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRON_NURSING",
+      "target": "BRON_NA_SPUTUM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRON_NURSING",
+      "target": "BRON_NM_NEB",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRON_NURSING",
+      "target": "BRON_NM_SELFCARE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRON",
+      "target": "CAT_BRON_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRON_SEVERITY",
+      "target": "BRON_NA_COURSE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRON",
+      "target": "CAT_BRON_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRON_COMPLICATION",
+      "target": "BRON_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRON",
+      "target": "CAT_BRON_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRON_PREVENTION",
+      "target": "BRON_PR_HYGIENE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BCH",
+      "target": "CAT_BCH_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BCH_DIAGNOSIS",
+      "target": "BCH_S_COUGH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BCH_DIAGNOSIS",
+      "target": "BCH_S_WHEEZE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BCH_DIAGNOSIS",
+      "target": "BCH_E",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BCH",
+      "target": "CAT_BCH_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BCH_DEF",
+      "target": "BCH_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BCH",
+      "target": "CAT_BCH_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BCH_PATHOGEN",
+      "target": "BCH_P_RSV",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BCH",
+      "target": "CAT_BCH_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BCH_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BCH_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BCH",
+      "target": "CAT_BCH_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BCH_DRUG",
+      "target": "BCH_T_SUPPORTIVE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BCH_DRUG",
+      "target": "BCH_T_HTS",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BCH",
+      "target": "CAT_BCH_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BCH_NURSING",
+      "target": "BCH_NA_RESP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BCH_NURSING",
+      "target": "BCH_NA_FEEDING",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BCH_NURSING",
+      "target": "BCH_NM_EDUCATION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BCH_NURSING",
+      "target": "BCH_NM_FEEDING",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BCH_NURSING",
+      "target": "BCH_NM_SAFETY",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BCH",
+      "target": "CAT_BCH_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BCH_SEVERITY",
+      "target": "BCH_NA_TREND",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BCH_SEVERITY",
+      "target": "BCH_S_APNEA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BCH_SEVERITY",
+      "target": "BCH_S_CYANOSIS",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BCH",
+      "target": "CAT_BCH_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BCH_COMPLICATION",
+      "target": "BCH_C_RESP_FAILURE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BCH",
+      "target": "CAT_BCH_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BCH_PREVENTION",
+      "target": "BCH_PR_SMOKE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "CAT_ASTHMA_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ASTHMA_DIAGNOSIS",
+      "target": "ASTH_S_WHEEZE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_DIAGNOSIS",
+      "target": "ASTH_S_COUGH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_DIAGNOSIS",
+      "target": "ASTH_S_DYSPNEA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_DIAGNOSIS",
+      "target": "ASTH_E_SPIRO",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_DIAGNOSIS",
+      "target": "ASTH_E_PEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_DIAGNOSIS",
+      "target": "ASTH_E_ALLERGY",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "CAT_ASTHMA_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ASTHMA_DEF",
+      "target": "ASTHMA_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "CAT_ASTHMA_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ASTHMA_PATHOGEN",
+      "target": "ASTH_C_TRIGGER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "CAT_ASTHMA_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ASTHMA_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "CAT_ASTHMA_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ASTHMA_DRUG",
+      "target": "ASTH_T_ICS",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_DRUG",
+      "target": "ASTH_T_SABA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_DRUG",
+      "target": "ASTH_T_OCS",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_DRUG",
+      "target": "ASTH_T_O2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_DRUG",
+      "target": "ASTH_T_LTRA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_DRUG",
+      "target": "ASTH_M_MONTELUKAST",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "CAT_ASTHMA_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ASTHMA_NURSING",
+      "target": "ASTH_NA_INHALER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_NURSING",
+      "target": "ASTH_NA_TRIGGER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_NURSING",
+      "target": "ASTH_NA_ADHERENCE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_NURSING",
+      "target": "ASTH_NM_INHALER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_NURSING",
+      "target": "ASTH_NM_ACTION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_NURSING",
+      "target": "ASTH_NM_TRIGGER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_NURSING",
+      "target": "ASTH_NM_EDUCATION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_NURSING",
+      "target": "ASTH_NM_SMOKE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "CAT_ASTHMA_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ASTHMA_SEVERITY",
+      "target": "ASTH_NA_CONTROL",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_SEVERITY",
+      "target": "ASTH_S_NIGHT",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "CAT_ASTHMA_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ASTHMA_COMPLICATION",
+      "target": "ASTH_C_EXACERBATION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_COMPLICATION",
+      "target": "ASTH_C_RESP_FAILURE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ASTHMA",
+      "target": "CAT_ASTHMA_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ASTHMA_PREVENTION",
+      "target": "ASTH_PR_FOLLOWUP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ASTHMA_PREVENTION",
+      "target": "ASTH_PR_VACCINE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CC",
+      "target": "CAT_CC_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CC_DIAGNOSIS",
+      "target": "CC_S_COUGH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CC_DIAGNOSIS",
+      "target": "CC_E_CXR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CC_DIAGNOSIS",
+      "target": "CC_E_PFT",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CC",
+      "target": "CAT_CC_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CC_DEF",
+      "target": "CC_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CC",
+      "target": "CAT_CC_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CC_PATHOGEN",
+      "target": "CC_C_UACS",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CC_PATHOGEN",
+      "target": "CC_C_CVA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CC_PATHOGEN",
+      "target": "CC_C_PIC",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CC_PATHOGEN",
+      "target": "CC_C_GERC",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CC",
+      "target": "CAT_CC_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CC_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CC_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CC",
+      "target": "CAT_CC_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CC_DRUG",
+      "target": "CC_T_CAUSE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CC",
+      "target": "CAT_CC_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CC_NURSING",
+      "target": "CC_NA_HISTORY",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CC_NURSING",
+      "target": "CC_NA_TRIGGER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CC_NURSING",
+      "target": "CC_NM_AIRWAY",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CC_NURSING",
+      "target": "CC_NM_PSYCH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CC_NURSING",
+      "target": "CC_NM_VACCINE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CC_NURSING",
+      "target": "CC_NM_ENV",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_CC_NURSING",
+      "target": "CC_NM_ADHERENCE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CC",
+      "target": "CAT_CC_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CC_SEVERITY",
+      "target": "CC_NA_REASSESS",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CC",
+      "target": "CAT_CC_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CC_COMPLICATION",
+      "target": "CC_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_CC",
+      "target": "CAT_CC_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_CC_PREVENTION",
+      "target": "CC_PR_FOLLOWUP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BO",
+      "target": "CAT_BO_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BO_DIAGNOSIS",
+      "target": "BO_S_COUGH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BO_DIAGNOSIS",
+      "target": "BO_S_WHEEZE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BO_DIAGNOSIS",
+      "target": "BO_S_EXERCISE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BO_DIAGNOSIS",
+      "target": "BO_E_HRCT",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BO_DIAGNOSIS",
+      "target": "BO_E_PFT",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BO",
+      "target": "CAT_BO_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BO_DEF",
+      "target": "BO_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BO",
+      "target": "CAT_BO_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BO_PATHOGEN",
+      "target": "BO_P_ADENOVIRUS",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BO",
+      "target": "CAT_BO_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BO_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BO_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BO",
+      "target": "CAT_BO_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BO_DRUG",
+      "target": "BO_T_STEROID",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BO_DRUG",
+      "target": "BO_T_MACROLIDE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BO",
+      "target": "CAT_BO_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BO_NURSING",
+      "target": "BO_NA_RESP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BO_NURSING",
+      "target": "BO_NA_NUTRITION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BO_NURSING",
+      "target": "BO_NM_HOME_O2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BO_NURSING",
+      "target": "BO_NM_O2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BO_NURSING",
+      "target": "BO_NM_CHESTPT",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BO_NURSING",
+      "target": "BO_NM_NUTRITION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BO",
+      "target": "CAT_BO_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BO_SEVERITY",
+      "target": "BO_NA_INFECTION",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BO",
+      "target": "CAT_BO_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BO_COMPLICATION",
+      "target": "BO_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BO",
+      "target": "CAT_BO_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BO_PREVENTION",
+      "target": "BO_PR_FOLLOWUP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_SDB",
+      "target": "CAT_SDB_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_SDB_DIAGNOSIS",
+      "target": "SDB_S_SNORING",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_DIAGNOSIS",
+      "target": "SDB_S_APNEA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_DIAGNOSIS",
+      "target": "SDB_S_DAYTIME",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_DIAGNOSIS",
+      "target": "SDB_S_BEHAVIOR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_DIAGNOSIS",
+      "target": "SDB_S_GROWTH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_DIAGNOSIS",
+      "target": "SDB_E_QUESTIONNAIRE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_DIAGNOSIS",
+      "target": "SDB_E_OXIMETRY",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_DIAGNOSIS",
+      "target": "SDB_E_PSG",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_SDB",
+      "target": "CAT_SDB_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_SDB_DEF",
+      "target": "SDB_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_SDB",
+      "target": "CAT_SDB_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_SDB_PATHOGEN",
+      "target": "SDB_C_UPPER_AIRWAY",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_SDB",
+      "target": "CAT_SDB_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_SDB_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_SDB",
+      "target": "CAT_SDB_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_SDB_DRUG",
+      "target": "SDB_T_ADENOTONSILLECTOMY",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_DRUG",
+      "target": "SDB_T_CPAP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_SDB",
+      "target": "CAT_SDB_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_SDB_NURSING",
+      "target": "SDB_NA_SLEEP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_NURSING",
+      "target": "SDB_NA_HOME",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_NURSING",
+      "target": "SDB_NA_COMORBID",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_NURSING",
+      "target": "SDB_NM_PERIOP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_NURSING",
+      "target": "SDB_NM_CPAP",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_NURSING",
+      "target": "SDB_NM_TRAINING",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_SDB_NURSING",
+      "target": "SDB_NM_SHARED",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_SDB",
+      "target": "CAT_SDB_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_SDB_SEVERITY",
+      "target": "SDB_NA_SYMPTOMS",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_SDB",
+      "target": "CAT_SDB_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_SDB_COMPLICATION",
+      "target": "SDB_C_COGNITIVE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_SDB",
+      "target": "CAT_SDB_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_SDB_PREVENTION",
+      "target": "SDB_PR_MONITOR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "CAT_LARYNGOMALACIA_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_DIAGNOSIS",
+      "target": "LARYNGOMALACIA_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_DIAGNOSIS",
+      "target": "LARYNGOMALACIA_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_DIAGNOSIS",
+      "target": "LARYNGOMALACIA_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "CAT_LARYNGOMALACIA_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_DEF",
+      "target": "LARYNGOMALACIA_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "CAT_LARYNGOMALACIA_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_PATHOGEN",
+      "target": "LARYNGOMALACIA_CAUSE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "CAT_LARYNGOMALACIA_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "CAT_LARYNGOMALACIA_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_DRUG",
+      "target": "LARYNGOMALACIA_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_DRUG",
+      "target": "LARYNGOMALACIA_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "CAT_LARYNGOMALACIA_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_NURSING",
+      "target": "LARYNGOMALACIA_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_NURSING",
+      "target": "LARYNGOMALACIA_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_NURSING",
+      "target": "LARYNGOMALACIA_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "CAT_LARYNGOMALACIA_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_SEVERITY",
+      "target": "LARYNGOMALACIA_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_SEVERITY",
+      "target": "LARYNGOMALACIA_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "CAT_LARYNGOMALACIA_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_COMPLICATION",
+      "target": "LARYNGOMALACIA_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGOMALACIA",
+      "target": "CAT_LARYNGOMALACIA_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGOMALACIA_PREVENTION",
+      "target": "LARYNGOMALACIA_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "CAT_VIRAL_PN_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_VIRAL_PN_DIAGNOSIS",
+      "target": "VIRAL_PN_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_VIRAL_PN_DIAGNOSIS",
+      "target": "VIRAL_PN_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_VIRAL_PN_DIAGNOSIS",
+      "target": "VIRAL_PN_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "CAT_VIRAL_PN_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_VIRAL_PN_DEF",
+      "target": "VIRAL_PN_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "CAT_VIRAL_PN_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_VIRAL_PN_PATHOGEN",
+      "target": "VIRAL_PN_PATH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "CAT_VIRAL_PN_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_VIRAL_PN_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_VIRAL_PN_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "CAT_VIRAL_PN_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_VIRAL_PN_DRUG",
+      "target": "VIRAL_PN_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_VIRAL_PN_DRUG",
+      "target": "VIRAL_PN_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "CAT_VIRAL_PN_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_VIRAL_PN_NURSING",
+      "target": "VIRAL_PN_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_VIRAL_PN_NURSING",
+      "target": "VIRAL_PN_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_VIRAL_PN_NURSING",
+      "target": "VIRAL_PN_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "CAT_VIRAL_PN_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_VIRAL_PN_SEVERITY",
+      "target": "VIRAL_PN_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_VIRAL_PN_SEVERITY",
+      "target": "VIRAL_PN_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "CAT_VIRAL_PN_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_VIRAL_PN_COMPLICATION",
+      "target": "VIRAL_PN_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_VIRAL_PN",
+      "target": "CAT_VIRAL_PN_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_VIRAL_PN_PREVENTION",
+      "target": "VIRAL_PN_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "CAT_LARYNGITIS_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGITIS_DIAGNOSIS",
+      "target": "LARYNGITIS_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGITIS_DIAGNOSIS",
+      "target": "LARYNGITIS_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGITIS_DIAGNOSIS",
+      "target": "LARYNGITIS_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "CAT_LARYNGITIS_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGITIS_DEF",
+      "target": "LARYNGITIS_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "CAT_LARYNGITIS_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGITIS_PATHOGEN",
+      "target": "LARYNGITIS_PATH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "CAT_LARYNGITIS_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGITIS_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGITIS_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "CAT_LARYNGITIS_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGITIS_DRUG",
+      "target": "LARYNGITIS_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGITIS_DRUG",
+      "target": "LARYNGITIS_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "CAT_LARYNGITIS_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGITIS_NURSING",
+      "target": "LARYNGITIS_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGITIS_NURSING",
+      "target": "LARYNGITIS_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGITIS_NURSING",
+      "target": "LARYNGITIS_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "CAT_LARYNGITIS_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGITIS_SEVERITY",
+      "target": "LARYNGITIS_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LARYNGITIS_SEVERITY",
+      "target": "LARYNGITIS_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "CAT_LARYNGITIS_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGITIS_COMPLICATION",
+      "target": "LARYNGITIS_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LARYNGITIS",
+      "target": "CAT_LARYNGITIS_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LARYNGITIS_PREVENTION",
+      "target": "LARYNGITIS_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "CAT_BACTERIAL_PN_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_DIAGNOSIS",
+      "target": "BACTERIAL_PN_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_DIAGNOSIS",
+      "target": "BACTERIAL_PN_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_DIAGNOSIS",
+      "target": "BACTERIAL_PN_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "CAT_BACTERIAL_PN_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_DEF",
+      "target": "BACTERIAL_PN_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "CAT_BACTERIAL_PN_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_PATHOGEN",
+      "target": "BACTERIAL_PN_PATH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "CAT_BACTERIAL_PN_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "CAT_BACTERIAL_PN_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_DRUG",
+      "target": "BACTERIAL_PN_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_DRUG",
+      "target": "BACTERIAL_PN_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "CAT_BACTERIAL_PN_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_NURSING",
+      "target": "BACTERIAL_PN_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_NURSING",
+      "target": "BACTERIAL_PN_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_NURSING",
+      "target": "BACTERIAL_PN_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "CAT_BACTERIAL_PN_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_SEVERITY",
+      "target": "BACTERIAL_PN_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_SEVERITY",
+      "target": "BACTERIAL_PN_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "CAT_BACTERIAL_PN_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_COMPLICATION",
+      "target": "BACTERIAL_PN_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BACTERIAL_PN",
+      "target": "CAT_BACTERIAL_PN_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BACTERIAL_PN_PREVENTION",
+      "target": "BACTERIAL_PN_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "CAT_ATYPICAL_PN_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_DIAGNOSIS",
+      "target": "ATYPICAL_PN_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_DIAGNOSIS",
+      "target": "ATYPICAL_PN_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_DIAGNOSIS",
+      "target": "ATYPICAL_PN_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "CAT_ATYPICAL_PN_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_DEF",
+      "target": "ATYPICAL_PN_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "CAT_ATYPICAL_PN_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_PATHOGEN",
+      "target": "ATYPICAL_PN_PATH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "CAT_ATYPICAL_PN_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "CAT_ATYPICAL_PN_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_DRUG",
+      "target": "ATYPICAL_PN_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_DRUG",
+      "target": "ATYPICAL_PN_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "CAT_ATYPICAL_PN_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_NURSING",
+      "target": "ATYPICAL_PN_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_NURSING",
+      "target": "ATYPICAL_PN_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_NURSING",
+      "target": "ATYPICAL_PN_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "CAT_ATYPICAL_PN_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_SEVERITY",
+      "target": "ATYPICAL_PN_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_SEVERITY",
+      "target": "ATYPICAL_PN_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "CAT_ATYPICAL_PN_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_COMPLICATION",
+      "target": "ATYPICAL_PN_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_ATYPICAL_PN",
+      "target": "CAT_ATYPICAL_PN_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_ATYPICAL_PN_PREVENTION",
+      "target": "ATYPICAL_PN_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "CAT_FUNGAL_PN_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_DIAGNOSIS",
+      "target": "FUNGAL_PN_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_DIAGNOSIS",
+      "target": "FUNGAL_PN_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_DIAGNOSIS",
+      "target": "FUNGAL_PN_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "CAT_FUNGAL_PN_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_DEF",
+      "target": "FUNGAL_PN_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "CAT_FUNGAL_PN_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_PATHOGEN",
+      "target": "FUNGAL_PN_PATH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "CAT_FUNGAL_PN_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "CAT_FUNGAL_PN_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_DRUG",
+      "target": "FUNGAL_PN_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_DRUG",
+      "target": "FUNGAL_PN_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "CAT_FUNGAL_PN_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_NURSING",
+      "target": "FUNGAL_PN_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_NURSING",
+      "target": "FUNGAL_PN_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_NURSING",
+      "target": "FUNGAL_PN_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "CAT_FUNGAL_PN_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_SEVERITY",
+      "target": "FUNGAL_PN_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_SEVERITY",
+      "target": "FUNGAL_PN_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "CAT_FUNGAL_PN_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_COMPLICATION",
+      "target": "FUNGAL_PN_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FUNGAL_PN",
+      "target": "CAT_FUNGAL_PN_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FUNGAL_PN_PREVENTION",
+      "target": "FUNGAL_PN_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_TB",
+      "target": "CAT_TB_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_TB_DIAGNOSIS",
+      "target": "TB_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_TB_DIAGNOSIS",
+      "target": "TB_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_TB_DIAGNOSIS",
+      "target": "TB_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_TB",
+      "target": "CAT_TB_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_TB_DEF",
+      "target": "TB_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_TB",
+      "target": "CAT_TB_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_TB_PATHOGEN",
+      "target": "TB_PATH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_TB",
+      "target": "CAT_TB_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_TB_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_TB_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_TB",
+      "target": "CAT_TB_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_TB_DRUG",
+      "target": "TB_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_TB_DRUG",
+      "target": "TB_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_TB",
+      "target": "CAT_TB_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_TB_NURSING",
+      "target": "TB_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_TB_NURSING",
+      "target": "TB_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_TB_NURSING",
+      "target": "TB_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_TB",
+      "target": "CAT_TB_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_TB_SEVERITY",
+      "target": "TB_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_TB_SEVERITY",
+      "target": "TB_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_TB",
+      "target": "CAT_TB_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_TB_COMPLICATION",
+      "target": "TB_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_TB",
+      "target": "CAT_TB_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_TB_PREVENTION",
+      "target": "TB_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "CAT_LUNG_ABSCESS_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_DIAGNOSIS",
+      "target": "LUNG_ABSCESS_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_DIAGNOSIS",
+      "target": "LUNG_ABSCESS_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_DIAGNOSIS",
+      "target": "LUNG_ABSCESS_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "CAT_LUNG_ABSCESS_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_DEF",
+      "target": "LUNG_ABSCESS_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "CAT_LUNG_ABSCESS_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_PATHOGEN",
+      "target": "LUNG_ABSCESS_PATH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "CAT_LUNG_ABSCESS_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "CAT_LUNG_ABSCESS_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_DRUG",
+      "target": "LUNG_ABSCESS_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_DRUG",
+      "target": "LUNG_ABSCESS_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "CAT_LUNG_ABSCESS_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_NURSING",
+      "target": "LUNG_ABSCESS_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_NURSING",
+      "target": "LUNG_ABSCESS_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_NURSING",
+      "target": "LUNG_ABSCESS_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "CAT_LUNG_ABSCESS_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_SEVERITY",
+      "target": "LUNG_ABSCESS_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_SEVERITY",
+      "target": "LUNG_ABSCESS_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "CAT_LUNG_ABSCESS_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_COMPLICATION",
+      "target": "LUNG_ABSCESS_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_LUNG_ABSCESS",
+      "target": "CAT_LUNG_ABSCESS_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_LUNG_ABSCESS_PREVENTION",
+      "target": "LUNG_ABSCESS_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "CAT_PNEUMOTHORAX_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_DIAGNOSIS",
+      "target": "PNEUMOTHORAX_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_DIAGNOSIS",
+      "target": "PNEUMOTHORAX_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_DIAGNOSIS",
+      "target": "PNEUMOTHORAX_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "CAT_PNEUMOTHORAX_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_DEF",
+      "target": "PNEUMOTHORAX_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "CAT_PNEUMOTHORAX_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_PATHOGEN",
+      "target": "PNEUMOTHORAX_CAUSE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "CAT_PNEUMOTHORAX_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "CAT_PNEUMOTHORAX_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_DRUG",
+      "target": "PNEUMOTHORAX_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_DRUG",
+      "target": "PNEUMOTHORAX_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "CAT_PNEUMOTHORAX_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_NURSING",
+      "target": "PNEUMOTHORAX_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_NURSING",
+      "target": "PNEUMOTHORAX_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_NURSING",
+      "target": "PNEUMOTHORAX_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "CAT_PNEUMOTHORAX_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_SEVERITY",
+      "target": "PNEUMOTHORAX_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_SEVERITY",
+      "target": "PNEUMOTHORAX_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "CAT_PNEUMOTHORAX_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_COMPLICATION",
+      "target": "PNEUMOTHORAX_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PNEUMOTHORAX",
+      "target": "CAT_PNEUMOTHORAX_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PNEUMOTHORAX_PREVENTION",
+      "target": "PNEUMOTHORAX_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "CAT_BRONCHIECTASIS_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_DIAGNOSIS",
+      "target": "BRONCHIECTASIS_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_DIAGNOSIS",
+      "target": "BRONCHIECTASIS_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_DIAGNOSIS",
+      "target": "BRONCHIECTASIS_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "CAT_BRONCHIECTASIS_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_DEF",
+      "target": "BRONCHIECTASIS_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "CAT_BRONCHIECTASIS_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_PATHOGEN",
+      "target": "BRONCHIECTASIS_CAUSE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "CAT_BRONCHIECTASIS_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "CAT_BRONCHIECTASIS_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_DRUG",
+      "target": "BRONCHIECTASIS_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_DRUG",
+      "target": "BRONCHIECTASIS_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "CAT_BRONCHIECTASIS_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_NURSING",
+      "target": "BRONCHIECTASIS_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_NURSING",
+      "target": "BRONCHIECTASIS_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_NURSING",
+      "target": "BRONCHIECTASIS_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "CAT_BRONCHIECTASIS_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_SEVERITY",
+      "target": "BRONCHIECTASIS_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_SEVERITY",
+      "target": "BRONCHIECTASIS_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "CAT_BRONCHIECTASIS_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_COMPLICATION",
+      "target": "BRONCHIECTASIS_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_BRONCHIECTASIS",
+      "target": "CAT_BRONCHIECTASIS_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_BRONCHIECTASIS_PREVENTION",
+      "target": "BRONCHIECTASIS_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PBB",
+      "target": "CAT_PBB_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PBB_DIAGNOSIS",
+      "target": "PBB_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PBB_DIAGNOSIS",
+      "target": "PBB_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PBB_DIAGNOSIS",
+      "target": "PBB_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PBB",
+      "target": "CAT_PBB_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PBB_DEF",
+      "target": "PBB_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PBB",
+      "target": "CAT_PBB_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PBB_PATHOGEN",
+      "target": "PBB_PATH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PBB",
+      "target": "CAT_PBB_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PBB_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PBB_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PBB",
+      "target": "CAT_PBB_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PBB_DRUG",
+      "target": "PBB_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PBB_DRUG",
+      "target": "PBB_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PBB",
+      "target": "CAT_PBB_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PBB_NURSING",
+      "target": "PBB_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PBB_NURSING",
+      "target": "PBB_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PBB_NURSING",
+      "target": "PBB_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PBB",
+      "target": "CAT_PBB_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PBB_SEVERITY",
+      "target": "PBB_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PBB_SEVERITY",
+      "target": "PBB_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PBB",
+      "target": "CAT_PBB_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PBB_COMPLICATION",
+      "target": "PBB_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PBB",
+      "target": "CAT_PBB_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PBB_PREVENTION",
+      "target": "PBB_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "CAT_FOREIGN_BODY_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_DIAGNOSIS",
+      "target": "FOREIGN_BODY_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_DIAGNOSIS",
+      "target": "FOREIGN_BODY_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_DIAGNOSIS",
+      "target": "FOREIGN_BODY_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "CAT_FOREIGN_BODY_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_DEF",
+      "target": "FOREIGN_BODY_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "CAT_FOREIGN_BODY_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_PATHOGEN",
+      "target": "FOREIGN_BODY_CAUSE",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "CAT_FOREIGN_BODY_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "CAT_FOREIGN_BODY_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_DRUG",
+      "target": "FOREIGN_BODY_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_DRUG",
+      "target": "FOREIGN_BODY_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "CAT_FOREIGN_BODY_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_NURSING",
+      "target": "FOREIGN_BODY_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_NURSING",
+      "target": "FOREIGN_BODY_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_NURSING",
+      "target": "FOREIGN_BODY_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "CAT_FOREIGN_BODY_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_SEVERITY",
+      "target": "FOREIGN_BODY_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_SEVERITY",
+      "target": "FOREIGN_BODY_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "CAT_FOREIGN_BODY_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_COMPLICATION",
+      "target": "FOREIGN_BODY_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_FOREIGN_BODY",
+      "target": "CAT_FOREIGN_BODY_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_FOREIGN_BODY_PREVENTION",
+      "target": "FOREIGN_BODY_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "CAT_PERTUSSIS_DIAGNOSIS",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PERTUSSIS_DIAGNOSIS",
+      "target": "PERTUSSIS_EXAM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PERTUSSIS_DIAGNOSIS",
+      "target": "PERTUSSIS_EXAM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PERTUSSIS_DIAGNOSIS",
+      "target": "PERTUSSIS_S",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "CAT_PERTUSSIS_DEF",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PERTUSSIS_DEF",
+      "target": "PERTUSSIS_DEF",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "CAT_PERTUSSIS_PATHOGEN",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PERTUSSIS_PATHOGEN",
+      "target": "PERTUSSIS_PATH",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "CAT_PERTUSSIS_ANATOMY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PERTUSSIS_ANATOMY",
+      "target": "ANATOMY_UPPER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PERTUSSIS_ANATOMY",
+      "target": "ANATOMY_LOWER",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "CAT_PERTUSSIS_DRUG",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PERTUSSIS_DRUG",
+      "target": "PERTUSSIS_TX",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PERTUSSIS_DRUG",
+      "target": "PERTUSSIS_TX2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "CAT_PERTUSSIS_NURSING",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PERTUSSIS_NURSING",
+      "target": "PERTUSSIS_NA",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PERTUSSIS_NURSING",
+      "target": "PERTUSSIS_NM",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PERTUSSIS_NURSING",
+      "target": "PERTUSSIS_NM2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "CAT_PERTUSSIS_SEVERITY",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PERTUSSIS_SEVERITY",
+      "target": "PERTUSSIS_NA2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "CAT_PERTUSSIS_SEVERITY",
+      "target": "PERTUSSIS_S2",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "CAT_PERTUSSIS_COMPLICATION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PERTUSSIS_COMPLICATION",
+      "target": "PERTUSSIS_C",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
+      "source": "D_PERTUSSIS",
+      "target": "CAT_PERTUSSIS_PREVENTION",
+      "type": "HAS_CATEGORY",
+      "label": "大类"
+    },
+    {
+      "source": "CAT_PERTUSSIS_PREVENTION",
+      "target": "PERTUSSIS_PR",
+      "type": "CATEGORY_ITEM",
+      "label": "包含"
+    },
+    {
       "source": "D_CAP",
       "target": "REF-CAP2024",
       "type": "SUPPORTED_BY",
@@ -17297,6 +26885,12 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "URI_DEF",
+      "target": "REF-URI2013",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "D_BRON",
       "target": "REF-RRTI2008",
       "type": "SUPPORTED_BY",
@@ -17383,6 +26977,30 @@ window.KG_DATA = {
     {
       "source": "BRON_PR_HYGIENE",
       "target": "REF-RRTI2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_DEF",
+      "target": "REF-NICE-NG120",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_E",
+      "target": "REF-NICE-NG120",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_TX",
+      "target": "REF-NICE-NG120",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BRON_C",
+      "target": "REF-NICE-NG120",
       "type": "SUPPORTED_BY",
       "label": "依据"
     },
@@ -17496,6 +27114,30 @@ window.KG_DATA = {
     },
     {
       "source": "BCH_C_RESP_FAILURE",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_DEF",
+      "target": "REF-NEB2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_DEF",
+      "target": "REF-GINA2026",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_DEF",
+      "target": "REF-NICE-QS122",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BCH_E",
       "target": "REF-NICE-QS122",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -17855,6 +27497,18 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "ASTHMA_DEF",
+      "target": "REF-ASTHMA2004",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "ASTHMA_DEF",
+      "target": "REF-ASTHMA2025",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "D_CC",
       "target": "REF-CC2008",
       "type": "SUPPORTED_BY",
@@ -17969,6 +27623,18 @@ window.KG_DATA = {
       "label": "依据"
     },
     {
+      "source": "CC_DEF",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "CC_C",
+      "target": "REF-CC2008",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
       "source": "D_BO",
       "target": "REF-BO2012",
       "type": "SUPPORTED_BY",
@@ -18066,6 +27732,18 @@ window.KG_DATA = {
     },
     {
       "source": "BO_PR_FOLLOWUP",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_DEF",
+      "target": "REF-BO2012",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "BO_C",
       "target": "REF-BO2012",
       "type": "SUPPORTED_BY",
       "label": "依据"
@@ -18198,6 +27876,12 @@ window.KG_DATA = {
     },
     {
       "source": "SDB_C_COGNITIVE",
+      "target": "REF-BTS-SDB2023",
+      "type": "SUPPORTED_BY",
+      "label": "依据"
+    },
+    {
+      "source": "SDB_DEF",
       "target": "REF-BTS-SDB2023",
       "type": "SUPPORTED_BY",
       "label": "依据"
