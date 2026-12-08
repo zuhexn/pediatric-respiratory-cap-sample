@@ -874,3 +874,98 @@ body.pano .graph-legend{left:16px;bottom:auto;top:14px}
 .edge.tree{stroke:#9db8ad;stroke-width:1.6;stroke-dasharray:none}
 .edge.tree.hot{stroke:#145c52;stroke-width:2;stroke-dasharray:none;opacity:.9}
 .edge.common{stroke:#c3d3e6;stroke-width:1.1;stroke-dasharray:4 4}
+
+/* ── 全病谱图谱（ECharts 力导向） ─────────────────────────
+   与钱学森知识图谱、CT 辐射防护知识图谱同一套做法：图占满画布，
+   左下角图例兼筛选器，右上角一排视图按钮。 */
+.pano-canvas{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(120% 90% at 50% 42%, #ffffff 0%, #f6faf8 58%, #eef4f1 100%);
+}
+.pano-legend{
+  position:absolute;left:14px;bottom:14px;z-index:5;
+  width:196px;padding:10px 11px 9px;
+  border:1px solid #dfe9e3;border-radius:11px;
+  background:rgba(255,255,255,.93);backdrop-filter:blur(7px);
+  box-shadow:0 6px 20px rgba(28,67,55,.08);
+}
+.pano-legend-title{
+  display:flex;align-items:baseline;justify-content:space-between;
+  font-size:9.5px;font-weight:600;color:#5f8f84;letter-spacing:.06em;
+  margin:2px 0 6px;
+}
+.pano-legend-title + .pano-legend-items{margin-bottom:10px}
+.pano-legend-title span{font-weight:400;color:#a3b2ab;font-size:8.6px;letter-spacing:0}
+.pano-legend-items{display:flex;flex-direction:column;gap:4px}
+.pano-legend-item{
+  display:flex;align-items:center;gap:6px;
+  padding:4px 6px;border:1px solid transparent;border-radius:7px;
+  background:transparent;color:#40584e;font-size:10.4px;font-family:inherit;
+  text-align:left;cursor:pointer;transition:.14s;
+}
+.pano-legend-item:hover{background:#f1f7f4;border-color:#dfe9e3}
+.pano-legend-item b{margin-left:auto;color:#87978f;font-weight:600;font-size:9.6px}
+.pano-legend-item.off{opacity:.38}
+.pano-legend-item.on{background:#e9f4ef;border-color:#bcd9cd;color:var(--teal)}
+.pano-dot{width:9px;height:9px;border-radius:3px;display:inline-block;flex:none}
+.pano-tools{
+  position:absolute;right:14px;top:13px;z-index:5;
+  display:flex;gap:5px;
+}
+.pano-tools button{
+  min-width:58px;height:27px;padding:0 9px;
+  border:1px solid #dfe9e3;border-radius:8px;background:rgba(255,255,255,.93);
+  backdrop-filter:blur(6px);
+  font-size:10.4px;font-family:inherit;color:#5f7a6d;cursor:pointer;transition:.14s;
+}
+.pano-tools button:hover{border-color:#9fc8b7;color:var(--teal);background:#fff}
+.pano-tools button.on{background:#e9f4ef;border-color:#bcd9cd;color:var(--teal);font-weight:600}
+
+/* 全景图例：知识类型两列排，整体限高可滚动，别把图盖住 */
+.pano-legend{max-height:calc(100% - 28px);overflow-y:auto;width:214px}
+.pano-legend-items.two{display:grid;grid-template-columns:1fr 1fr;gap:3px 6px}
+.pano-legend-items.two .pano-legend-item{padding:3px 4px;font-size:9.6px}
+.pano-legend-items.two .pano-legend-item b{font-size:9px}
+.pano-legend-items.two .pano-dot{width:7px;height:7px}
+
+/* ── 单病种视图：图例开关（点一下隐藏该类型，不是翻页） ─────────── */
+.legend-bar{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;
+  padding:2px 2px 4px;
+}
+.legend-hint{font-size:9.4px;color:#a3b2ab;letter-spacing:.04em;white-space:nowrap}
+.legend-group{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.legend-group em{
+  font-style:normal;font-size:9px;color:#8fa39a;letter-spacing:.08em;
+  margin-right:2px;
+}
+.legend-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  height:23px;padding:0 8px;border:1px solid #e0e9e3;border-radius:12px;
+  background:#fff;color:#40584e;font-size:10.2px;font-family:inherit;
+  cursor:pointer;transition:.14s;white-space:nowrap;
+}
+.legend-chip i{width:7px;height:7px;border-radius:2px;display:inline-block;flex:none}
+.legend-chip b{color:#9aaba2;font-weight:600;font-size:9.4px}
+.legend-chip:hover{border-color:#9fc8b7;background:#f6fbf8}
+.legend-chip.off{opacity:.4;background:#f6f8f7;text-decoration:line-through}
+.side-item.legend-toggle{transition:.14s}
+.side-item.legend-toggle.off{opacity:.42}
+.side-item.legend-toggle.off .dot{filter:grayscale(1)}
+
+/* 侧栏：疾病谱与图例都不许被挤扁，超出就整栏滚动 */
+#diseaseItems{flex:none}
+#sideItems{flex:none;display:flex;flex-direction:column}
+#sideItems .side-label{margin:10px 8px 5px}
+#sideItems .side-label:first-child{margin-top:0}
+/* 侧栏里的图例开关比筛选按钮矮一档：16 条要放得下 */
+.side-item.legend-toggle{min-height:26px;padding:0 9px;font-size:11.2px;margin-bottom:1px}
+.side-item.legend-toggle .dot{width:6px;height:6px}
+
+/* hidden 属性必须压过 display:flex/absolute，否则全景的按钮会漏到单病种视图里 */
+.pano-canvas[hidden],.pano-legend[hidden],.pano-tools[hidden]{display:none !important}
+/* 手机端：顶部图例栏收起，改用底部「分类」弹层 */
+@media (max-width:800px){
+  .legend-bar{display:none}
+}

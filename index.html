@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>儿科呼吸循证图谱 · 21 病种教学版</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261207-19">
-<link rel="stylesheet" href="style.css?v=20261207-19">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261208-29">
+<link rel="stylesheet" href="style.css?v=20261208-29">
 </head>
 <body data-mview="graph">
 <div class="app">
@@ -64,7 +64,7 @@
       <div class="side-label">使用提示</div>
       <div class="tips">
         <p id="tip1">点节点看要点；点大类展开子节点</p>
-        <p id="tip2">筛选只保留中心与所选类目</p>
+        <p id="tip2">图例点一下隐藏该类型；「全部节点」看全图</p>
         <p>滚轮缩放 · 拖拽移动</p>
       </div>
 
@@ -121,18 +121,14 @@
             <g id="gLabels"></g>
           </svg>
 
-          <div class="graph-legend" aria-hidden="true">
-            <span><i style="background:#145c52;border:1.5px solid #145c52"></i>疾病</span>
-            <span><i style="background:#f2eef7;border:1.5px solid #b9a3d0"></i>病原/病因</span>
-            <span><i style="background:#fdf1e8;border:1.5px solid #e0b98e"></i>症状</span>
-            <span><i style="background:#edf4f8;border:1.5px solid #a9c4d5"></i>检查</span>
-            <span><i style="background:#e8f4ee;border:1.5px solid #86baa7"></i>护理</span>
-            <span><i style="background:#fbf4e4;border:1.5px solid #d3b478"></i>治疗药物</span>
-            <span><b></b>当前节点关系</span>
-            <span class="only-pano"><i style="background:#145c52;border:1.5px solid #145c52"></i>病种</span>
-            <span class="only-pano"><i style="background:#eef3fa;border:1.5px solid #3a6ea5"></i>共同点</span>
-            <span class="only-pano"><b style="background:#3a6ea5"></b>跨病种关联</span>
+          <div id="panoCanvas" class="pano-canvas" hidden></div>
+          <div id="panoLegend" class="pano-legend" hidden></div>
+          <div id="panoTools" class="pano-tools" hidden>
+            <button id="panoFit" title="把整张图放进画布">适应画布</button>
+            <button id="panoLabels" title="显示全部标签">全部标签</button>
+            <button id="panoReset" title="恢复默认视图">重置视图</button>
           </div>
+
         </div>
 
         <div class="graph-foot">
@@ -178,7 +174,9 @@
   <div class="modal" id="modalBody"></div>
 </div>
 
-<script src="data.js?v=20261207-19"></script>
-<script src="app.js?v=20261207-19"></script>
+<script src="lib/echarts.min.js?v=20261208-29"></script>
+<script src="data.js?v=20261208-29"></script>
+<script src="panorama.js?v=20261208-29"></script>
+<script src="app.js?v=20261208-29"></script>
 </body>
 </html>
