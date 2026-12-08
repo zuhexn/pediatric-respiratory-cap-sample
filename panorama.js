@@ -7,7 +7,8 @@
  * 做法跟仓里另外两个图谱交付一致（钱学森知识图谱、CT 辐射防护知识图谱）：
  *   · ECharts graph + force，跑完「定型」（坐标写回、切 layout:'none'），图不再抖；
  *   · 节点按类型给形状与配色，大小按连接度算；
- *   · 标签只给关键节点，排完布局再算避让 —— ECharts 的 labelLayout 对 graph 不生效；
+ *   · **每个节点都出标签**，字号随节点大小走；排完布局再算避让 ——
+ *     ECharts 的 labelLayout 对 graph 不生效，标签位置是自己排的（先大后小、四向找位）；
  *   · 左侧图例既是说明也是开关：点一下隐藏该类型（不是翻页，是隐藏）；
  *   · 选中节点时邻域高亮、其余淡出。
  */
@@ -61,12 +62,14 @@
   var maxDeg = 1;
   var state = {
     frozen: false,
-    labelsAll: false,
+    labelsAll: true,          // 默认每个节点都出标签（工具条可切「精简标签」）
     hidden: {},
     groupFilter: "ALL",
     selected: null,
     labelOff: {},
     labelSide: {},
+    labelFont: {},
+    fitX: 1,                // 画布比例拉伸系数（x 方向）
     pos: {}
   };
   var onSelect = null;
@@ -124,6 +127,8 @@
     return true;
   }
 
+  /* 客户要求：画布里每个节点都要有字，不管节点大小。
+   * labelsAll = true 是默认（全部出字）；false 是「精简标签」，只留主要节点。 */
   function shouldShowLabel(n) {
     if (state.labelsAll) return true;
     if (n.panoType === "mainline") return true;
@@ -132,8 +137,23 @@
     return (degree[n.id] || 0) >= 20;
   }
 
-  function shortLabel(s) {
-    return s && s.length > 14 ? s.slice(0, 13) + "…" : s;
+  /* 字号跟节点大小走：小节点用小字，避免满屏糊成一片 */
+  function labelFont(n) {
+    if (n.panoType === "mainline") return 13;
+    if (n.panoType === "disease") return 11.5;
+    if (n.panoType === "concept") return 10.5;
+    if (n.panoType === "reference") return 8.5;
+    return 9.5;
+  }
+
+  function shortLabel(s, n) {
+    var max = 14;
+    if (n) {
+      if (n.panoType === "reference") max = 12;
+      else if (n.panoType === "knowledge") max = 12;
+      else if (n.panoType === "concept") max = 12;
+    }
+    return s && s.length > max ? s.slice(0, max - 1) + "…" : s;
   }
 
   function buildNodes() {
@@ -154,19 +174,19 @@
         },
         label: {
           show: state.frozen && shouldShowLabel(n) && !state.labelOff[n.id],
-          fontSize: n.panoType === "mainline" ? 13 : 11.5,
+          fontSize: labelFont(n),
           fontWeight: n.panoType === "mainline" ? "bold" : "normal",
           color: st.text,
           position: state.labelSide[n.id] || "right",
-          distance: 5,
-          formatter: shortLabel(n.name),
+          distance: 4,
+          formatter: shortLabel(n.name, n),
           textBorderColor: "#ffffff",
           textBorderWidth: 3
         },
         _panoType: n.panoType
       };
       var p = state.pos[n.id];
-      if (p) { it.x = p[0]; it.y = p[1]; }
+      if (p) { it.x = p[0] * state.fitX; it.y = p[1]; }
       return it;
     });
   }
@@ -227,10 +247,11 @@
         edgeSymbol: ["none", "arrow"],
         edgeSymbolSize: 4,
         force: {
-          repulsion: 260,
-          edgeLength: [60, 150],
-          gravity: 0.08,
-          friction: 0.14,
+          /* 455 个节点全出标签，布局必须散得开，否则中心挤成一团、字叠字 */
+          repulsion: 1100,
+          edgeLength: [100, 280],
+          gravity: 0.045,
+          friction: 0.16,
           layoutAnimation: true,
           initLayout: "circular"
         },
@@ -297,7 +318,7 @@
 
   function applyLabelAvoid() {
     if (!chart || !state.frozen) return;
-    var off = {}, side = {};
+    var side = {}, font = {};
     try {
       var data = chart.getModel().getSeriesByIndex(0).getData();
       var idxOf = {};
@@ -305,9 +326,9 @@
         var raw = data.getRawDataItem(i);
         if (raw && raw.id != null) idxOf[raw.id] = i;
       }
-      var fs = 11.5;
-      var W = chart.getWidth();
+      var W = chart.getWidth(), H = chart.getHeight();
       var cands = PAN.nodes.filter(function (n) { return visibleNode(n) && shouldShowLabel(n); });
+      /* 先排连接度高的（字大、优先占好位置），后排小节点 */
       cands.sort(function (a, b) { return (degree[b.id] || 0) - (degree[a.id] || 0); });
       var boxes = [];
       cands.forEach(function (n) {
@@ -317,29 +338,43 @@
         if (!layout || isNaN(layout[0]) || isNaN(layout[1])) return;
         var px = chart.convertToPixel({ seriesIndex: 0 }, layout);
         if (!px || isNaN(px[0]) || isNaN(px[1])) return;
-        var txt = shortLabel(n.name);
-        var tw = textWidth(txt, fs) + 6;
-        var th = fs + 8;
-        var s = state.labelSide[n.id] || "right";
-        var x0 = px[0] + 7, x1 = x0 + tw;
-        if (x1 > W - 6) { s = "left"; x0 = px[0] - 7 - tw; x1 = px[0] - 7; }
-        if (x0 < 2) { s = "right"; x0 = px[0] + 7; x1 = x0 + tw; }
-        var y0 = px[1] - th / 2, y1 = px[1] + th / 2;
-        var hit = false;
-        for (var b = 0; b < boxes.length; b++) {
-          var o = boxes[b];
-          if (x0 < o.x1 + 2 && x1 > o.x0 - 2 && y0 < o.y1 + 2 && y1 > o.y0 - 2) { hit = true; break; }
+        var fs = labelFont(n);
+        var txt = shortLabel(n.name, n);
+        var tw = textWidth(txt, fs) + 5;
+        var th = fs + 6;
+        /* 四个候选位：右 / 左 / 上 / 下 */
+        var opts = [
+          { pos: "right",  x0: px[0] + 5,     x1: px[0] + 5 + tw, y0: px[1] - th / 2, y1: px[1] + th / 2 },
+          { pos: "left",   x0: px[0] - 5 - tw, x1: px[0] - 5,      y0: px[1] - th / 2, y1: px[1] + th / 2 },
+          { pos: "top",    x0: px[0] - tw / 2, x1: px[0] + tw / 2, y0: px[1] - 5 - th, y1: px[1] - 5 },
+          { pos: "bottom", x0: px[0] - tw / 2, x1: px[0] + tw / 2, y0: px[1] + 5,      y1: px[1] + 5 + th }
+        ];
+        var pool = opts.filter(function (o) {
+          return o.x0 >= 2 && o.x1 <= W - 2 && o.y0 >= 2 && o.y1 <= H - 2;
+        });
+        if (!pool.length) pool = opts;
+        /* 找一个不压到已排标签的位置；实在没有也照出（客户要求每个节点都有字） */
+        var best = pool[0], hit = true;
+        for (var i2 = 0; i2 < pool.length; i2++) {
+          var q = pool[i2], overlap = false;
+          for (var b = 0; b < boxes.length; b++) {
+            var ob = boxes[b];
+            if (q.x0 < ob.x1 + 1 && q.x1 > ob.x0 - 1 && q.y0 < ob.y1 + 1 && q.y1 > ob.y0 - 1) { overlap = true; break; }
+          }
+          if (!overlap) { best = q; hit = false; break; }
         }
-        if (hit) { off[n.id] = true; return; }
-        boxes.push({ x0: x0, x1: x1, y0: y0, y1: y1 });
-        side[n.id] = s;
+        side[n.id] = best.pos;
+        font[n.id] = hit ? Math.max(7, fs - 1) : fs;
+        boxes.push({ x0: best.x0, x1: best.x1, y0: best.y0, y1: best.y1 });
       });
-      state.labelOff = off;
+      state.labelOff = {};                 /* 一个标签都不藏 */
       state.labelSide = side;
+      state.labelFont = font;
       var items = buildNodes().map(function (d) {
         var n = byId[d.id];
-        d.label.show = shouldShowLabel(n) && !off[d.id];
+        d.label.show = shouldShowLabel(n);
         if (side[d.id]) d.label.position = side[d.id];
+        if (font[d.id]) d.label.fontSize = font[d.id];
         return d;
       });
       chart.setOption({ series: [{ id: "pano", data: items }] });
@@ -350,10 +385,33 @@
    * 定型（layout:'none'）之后 convertToPixel 读到的是旧比例尺，自己算 zoom/center
    * 会算歪（实测把图放大了 4 倍）。ECharts 在 zoom=1、不给 center 时会按画布自动适配，
    * 结果正好落在图例右侧、按钮下方 —— 直接用它，不再自己算。 */
+  /* 画布是宽扁的，力导向布局接近方的；把 x 按画布比例拉开，
+     节点之间的像素距离变宽，标签才排得开、读得清（只往外拉，不压扁）。 */
+  function fitScale() {
+    var W = chart.getWidth(), H = chart.getHeight();
+    if (!W || !H) return 1;
+    var minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9, any = false;
+    Object.keys(state.pos).forEach(function (id) {
+      var p = state.pos[id];
+      if (!p) return;
+      any = true;
+      if (p[0] < minx) minx = p[0];
+      if (p[0] > maxx) maxx = p[0];
+      if (p[1] < miny) miny = p[1];
+      if (p[1] > maxy) maxy = p[1];
+    });
+    if (!any) return 1;
+    var dw = Math.max(1, maxx - minx), dh = Math.max(1, maxy - miny);
+    var want = W / H, have = dw / dh;
+    var k = have < want ? want / have : 1;
+    return Math.min(k, 1.75);
+  }
+
   function fitView() {
     if (!chart) return;
     chart.resize();
-    chart.setOption({ series: [{ id: "pano", zoom: 1, center: null }] });
+    state.fitX = fitScale();
+    chart.setOption({ series: [{ id: "pano", layout: "none", data: buildNodes(), zoom: 1, center: null }] });
   }
 
   function relayout() {
@@ -361,10 +419,12 @@
     state.frozen = false;
     state.labelOff = {};
     state.labelSide = {};
+    state.labelFont = {};
+    state.fitX = 1;
     state.pos = {};
     chart.clear();
     chart.setOption(buildOption());
-    setTimeout(function () { freezeLayout(); }, 1400);
+    setTimeout(function () { freezeLayout(); }, 2600);
   }
 
   /* ---------- 图例：说明 + 开关（点一下隐藏该类型） ---------- */
@@ -449,7 +509,15 @@
         var n = byId[id];
         if (n && n.panoType === "disease" && onSelect) onSelect(id, true);
       });
-      setTimeout(function () { freezeLayout(); }, 1400);
+      setTimeout(function () { freezeLayout(); }, 2600);
+      if (!window.__panoResizeBound) {
+        window.__panoResizeBound = true;
+        window.addEventListener("resize", function () {
+          if (!chart) return;
+          fitView();
+          setTimeout(applyLabelAvoid, 120);
+        });
+      }
       renderLegend(legendBox);
     },
     unmount: function () {
@@ -471,12 +539,19 @@
     toggleLabels: function () {
       state.labelsAll = !state.labelsAll;
       state.labelOff = {};
-      relayout();
+      state.labelSide = {};
+      state.labelFont = {};
+      if (chart && state.frozen) {
+        chart.setOption({ series: [{ id: "pano", data: buildNodes() }] });
+        setTimeout(applyLabelAvoid, 60);
+      } else {
+        relayout();
+      }
       return state.labelsAll;
     },
     fit: function () { freezeLayout(); fitView(); setTimeout(applyLabelAvoid, 200); },
     reset: function () {
-      state.labelsAll = false;
+      state.labelsAll = true;
       state.hidden = {};
       state.groupFilter = "ALL";
       relayout();

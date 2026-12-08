@@ -1853,11 +1853,17 @@
     document.getElementById("panoTools").dataset.bound = "1";
     document.getElementById("panoFit").addEventListener("click", function () { PV.fit(); });
     document.getElementById("panoLabels").addEventListener("click", function () {
-      this.classList.toggle("on", PV.toggleLabels());
+      var all = PV.toggleLabels();          // true = 每个节点都出字
+      this.textContent = all ? "精简标签" : "全部标签";
+      this.classList.toggle("on", !all);
+      this.title = all ? "只保留主要节点的标签" : "每个节点都显示标签";
     });
     document.getElementById("panoReset").addEventListener("click", function () {
-      document.getElementById("panoCore").classList.remove("on");
-      document.getElementById("panoLabels").classList.remove("on");
+      document.getElementById("panoCore") && document.getElementById("panoCore").classList.remove("on");
+      var lb = document.getElementById("panoLabels");
+      lb.classList.remove("on");
+      lb.textContent = "精简标签";
+      lb.title = "只保留主要节点的标签";
       PV.reset();
       PV.renderLegend(document.getElementById("panoLegend"));
     });
