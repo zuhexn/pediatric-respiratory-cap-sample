@@ -638,7 +638,8 @@
       Object.keys(map || {}).forEach(function (k) { if (map[k]) state.hidden[k] = true; });
       if (!chart) return;
       state.labelOff = {};
-      chart.setOption({ series: [{ id: "pano", data: buildNodes() }] });
+      /* 边也要一起重建：否则隐藏某类后，指向被隐藏节点的边还留在图上 */
+      chart.setOption({ series: [{ id: "pano", data: buildNodes(), links: buildLinks() }] });
       setTimeout(applyLabelAvoid, 80);
     },
     setGroupFilter: function (key) {
