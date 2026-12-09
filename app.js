@@ -87,7 +87,12 @@
 
   function noRelax(type) { return type === "Reference" || type === "Category"; }
 
-  function computeLayout() {
+  /* mode:
+   *   "core" —— 核心视图：疾病中心 + 九大类环，内容节点在外圈（客户已确认的样子）
+   *   "full" —— 全部节点视图：九大类移到最外沿椭圆，内容节点收在内圈，
+   *              两层互不压；内容节点之间做强分离，保证卡片不互相遮住 */
+  function computeLayout(mode) {
+    var full = mode === "full";
     var pos = {};
     var groups = {};
     DATA.nodes.forEach(function (n) {
@@ -96,13 +101,14 @@
       (groups[n.type] = groups[n.type] || []).push(n);
     });
 
-    // 客户指定的大类节点：围绕疾病中心独立成环，仅核心视图显示；
-    // 不参与内容节点的碰撞松弛，避免展开全部时挤乱外围类目。
+    // 客户指定的大类节点：核心视图围成圆环；全部节点视图挪到最外沿椭圆，
+    // 与内容节点分层，避免两类卡片互相遮挡。
     var cats = DATA.nodes.filter(function (n) { return n.type === "Category"; });
+    var catRX = full ? 520 : 340, catRY = full ? 388 : 340;
     cats.forEach(function (node, i) {
       var ang = (-90 + i * (360 / Math.max(1, cats.length))) * Math.PI / 180;
-      var x = CENTER.x + Math.cos(ang) * 340;
-      var y = CENTER.y + Math.sin(ang) * 340;
+      var x = CENTER.x + Math.cos(ang) * catRX;
+      var y = CENTER.y + Math.sin(ang) * catRY;
       pos[node.id] = { x: x, y: y, fixed: true, ax: x, ay: y };
     });
 
@@ -117,6 +123,8 @@
         var ringCount = type === "Pathogen" ? 3 : 2;
         var ringStep = type === "Pathogen" ? 62 : 70;
         var r = cfg.radius + (i % ringCount) * ringStep;
+        /* 全部节点视图：内容层收进内圈，给外沿的大类环让出位置 */
+        if (full) r *= 0.82;
         var x = CENTER.x + Math.cos(ang) * r;
         var y = CENTER.y + Math.sin(ang) * r;
         pos[node.id] = { x: x, y: y, fixed: false, ax: x, ay: y };
@@ -137,12 +145,17 @@
       var st = styleOf(nodeById[id]);
       return { w: st.w / 2 + 30, h: st.h / 2 + 24 };
     }
+    /* 全部节点视图允许长出原画布（后面用取景把它框进来），
+     * 否则节点被夹回边界会重新叠在一起 */
+    var bound = full
+      ? { x0: -320, y0: -320, x1: VIEW.w + 320, y1: VIEW.h + 320 }
+      : { x0: 0, y0: 0, x1: VIEW.w, y1: VIEW.h };
     function clampNode(id) {
       var p = pos[id];
       if (p.fixed) return;
       var h = half(id);
-      p.x = Math.max(h.w + 14, Math.min(VIEW.w - h.w - 14, p.x));
-      p.y = Math.max(h.h + 42, Math.min(VIEW.h - h.h - 22, p.y));
+      p.x = Math.max(bound.x0 + h.w + 14, Math.min(bound.x1 - h.w - 14, p.x));
+      p.y = Math.max(bound.y0 + h.h + 42, Math.min(bound.y1 - h.h - 22, p.y));
     }
     ids.forEach(clampNode);
     for (var iter = 0; iter < 900; iter++) {
@@ -203,6 +216,35 @@
       }
       ids.forEach(function (id) { clampNode(id); });
     }
+    // 第三轮：硬分离 —— 把还压在一起的卡片完全推开（不回拉锚点），
+    // 解决「很多遮住的」：前两轮的锚点回拉会把节点拉回重叠位置。
+    for (var iter3 = 0; iter3 < 1200; iter3++) {
+      var moved = false;
+      for (var i3 = 0; i3 < ids.length; i3++) {
+        for (var j3 = i3 + 1; j3 < ids.length; j3++) {
+          var ida = ids[i3], idb = ids[j3];
+          if (noRelax(nodeById[ida].type) || noRelax(nodeById[idb].type)) continue;
+          var pa = pos[ida], pb = pos[idb];
+          var hha = half(ida), hhb = half(idb);
+          var ddx = pb.x - pa.x, ddy = pb.y - pa.y;
+          var oox = hha.w + hhb.w - Math.abs(ddx);
+          var ooy = hha.h + hhb.h - Math.abs(ddy);
+          if (oox <= 0 || ooy <= 0) continue;
+          moved = true;
+          if (oox < ooy) {
+            var ppx = oox * (ddx === 0 ? 1 : Math.sign(ddx));
+            if (!pa.fixed) pa.x -= ppx; else pb.x += ppx;
+            if (!pb.fixed) pb.x += ppx;
+          } else {
+            var ppy = ooy * (ddy === 0 ? 1 : Math.sign(ddy));
+            if (!pa.fixed) pa.y -= ppy; else pb.y += ppy;
+            if (!pb.fixed) pb.y += ppy;
+          }
+        }
+      }
+      if (!moved) break;
+    }
+    ids.forEach(function (id) { clampNode(id); });
     return pos;
   }
 
@@ -369,6 +411,7 @@
   }
 
   var POS_WIDE = null;
+  var POS_FULL = null;
   var POS_TALL = null;
   var layoutMobile = window.innerWidth <= 800;
   var POS = null;
@@ -378,11 +421,27 @@
     Object.keys(POS).forEach(function (id) { HOME[id] = { x: POS[id].x, y: POS[id].y }; });
   }
   function rebuildLayout() {
-    POS_WIDE = computeLayout();
+    POS_WIDE = computeLayout("core");
+    POS_FULL = computeLayout("full");
     POS_TALL = computeRadialTall();
     layoutMobile = window.innerWidth <= 800;
     POS = layoutMobile ? POS_TALL : POS_WIDE;
     snapshotHome();
+  }
+  /* 把 src 的坐标拷进 dst（保持对象身份，避免改到另一套布局） */
+  function copyPosInto(dst, src) {
+    Object.keys(src).forEach(function (id) {
+      if (!dst[id]) return;
+      dst[id].x = src[id].x; dst[id].y = src[id].y;
+      dst[id].ax = src[id].ax; dst[id].ay = src[id].ay;
+    });
+  }
+  function pushPosToDom() {
+    Array.prototype.forEach.call(gNodes.children, function (g) {
+      var id = g.getAttribute("data-id");
+      var p = POS[id];
+      if (p) g.setAttribute("transform", "translate(" + p.x + "," + p.y + ")");
+    });
   }
 
   // 类目节点较多时，桌面端改用网格排布，保证标签不互相遮挡；
@@ -403,6 +462,7 @@
     });
   }
 
+  var lastFullLayout = false;
   function applyFilterLayout() {
     if (!HOME || panoramaMode) return;
     var gridIds = null;
@@ -413,24 +473,33 @@
     }
     if (gridIds && gridIds.length > 6) {
       layoutCategoryGrid(gridIds);
-      Array.prototype.forEach.call(gNodes.children, function (g) {
-        var id = g.getAttribute("data-id");
-        var p = POS[id];
-        if (p) g.setAttribute("transform", "translate(" + p.x + "," + p.y + ")");
-      });
+      pushPosToDom();
       refreshEdges();
       fitNodes(gridIds, 420);
+      lastFullLayout = false;
+      return;
+    }
+    /* 全部节点视图：用「全量布局」——九大类在最外沿椭圆，内容节点收在内圈，
+     * 两层分开；再把可见节点全部取景进画布，避免挤在中间看不清。 */
+    var useFull = !layoutMobile && expandedAll;
+    if (useFull && POS_FULL) {
+      copyPosInto(POS, POS_FULL);
+      pushPosToDom();
+      refreshEdges();
+      var ids = DATA.nodes.filter(function (n) {
+        return n.type !== "Reference" && !typeHidden(n.type);
+      }).map(function (n) { return n.id; });
+      fitNodes(ids, 520);
+      lastFullLayout = true;
       return;
     }
     Object.keys(POS).forEach(function (id) {
       if (HOME[id]) { POS[id].x = HOME[id].x; POS[id].y = HOME[id].y; }
     });
-    Array.prototype.forEach.call(gNodes.children, function (g) {
-      var id = g.getAttribute("data-id");
-      var p = POS[id];
-      if (p) g.setAttribute("transform", "translate(" + p.x + "," + p.y + ")");
-    });
+    pushPosToDom();
     refreshEdges();
+    if (lastFullLayout) { view = { x: baseView.x, y: baseView.y, w: baseView.w, h: baseView.h }; applyView(); }
+    lastFullLayout = false;
   }
 
   /* ---------- SVG 渲染 ---------- */
@@ -561,6 +630,8 @@
     var showRefs = activeFilter === "REF";
     var visible = {};
     var egoMode = !!egoSet && activeFilter === "ALL";
+    /* 聚焦模式＝只看九大类的核心视图；全部节点视图不压暗 */
+    var focusMode = activeFilter === "ALL" && !expandedAll && !egoSet;
     DATA.nodes.forEach(function (n) {
       var isCenter = n.type === "Disease";
       if (egoMode) {
@@ -585,8 +656,9 @@
       var id = g.getAttribute("data-id");
       g.classList.toggle("selected", id === selectedId);
       g.classList.toggle("hidden", !visible[id]);
-      // 全部态：非邻居变暗（保留可读性）；筛选态不压暗
-      g.classList.toggle("dim", activeFilter === "ALL" && !egoSet && id !== selectedId && !neigh[id]);
+      // 只在核心视图（九大类）做聚焦压暗；全部节点视图要看清所有关系，
+      // 否则边淡到 12% 不透明度，节点看着像孤儿。
+      g.classList.toggle("dim", focusMode && id !== selectedId && !neigh[id]);
       // 选中文献时，把引用它的节点描边标示
       g.classList.toggle("linklit", !!selectedIsRef && id !== selectedId && !!(edgesByNode[selectedId] || []).some(function (e) {
         return e.type === "SUPPORTED_BY" && (e.source === id || e.target === id);
@@ -601,7 +673,7 @@
       var hideByFilter = !visible[s] || !visible[t];
       p.classList.toggle("hidden", hideSupport || hideByFilter);
       p.classList.toggle("hot", related && !hideSupport && !hideByFilter && type !== "SUPPORTED_BY");
-      p.classList.toggle("dim", activeFilter === "ALL" && !egoSet && !related);
+      p.classList.toggle("dim", focusMode && !related);
     });
     // 选中节点关系标签（疾病中枢选中时不显示，避免星芒标签堆叠）
     gLabels.innerHTML = "";
@@ -1456,6 +1528,7 @@
         renderFilters();
         renderSidebar();
         updateGraphSelection();
+        if (diseaseGraphOn && window.PanoramaView) window.PanoramaView.setHiddenTypes(hiddenTypes);
       });
     });
     updateCatLabel();
@@ -1488,6 +1561,7 @@
     if (activeFilter === "ALL") selectedId = currentDiseaseId;
     updateGraphSelection();
     applyFilterLayout();
+    syncAllNodesView();
     if (window.innerWidth <= 800) focusMobileFilter();
     updateCatLabel();
     renderCatPop();
@@ -1705,6 +1779,7 @@
     updateGraphSelection();
     renderInspector();
     applyFilterLayout();
+    syncAllNodesView();
     highlightSidebar();
     if (layoutMobile) setMobileView();
     else { baseView = { x: VIEW.x, y: VIEW.y, w: VIEW.w, h: VIEW.h }; resetView(); }
@@ -1816,17 +1891,50 @@
   }
 
   /* ---------- 全病谱：ECharts 力导向图（与仓里另两个图谱交付同一套做法） ---------- */
-  function showPanoCanvas(on) {
+  function showPanoCanvas(on, withLegend) {
     var canvas = document.getElementById("panoCanvas");
     var legend = document.getElementById("panoLegend");
     var tools = document.getElementById("panoTools");
     var svg = document.getElementById("graphSvg");
     var graphLegend = document.querySelector(".graph-legend");
+    if (withLegend === undefined) withLegend = on;
     if (canvas) canvas.hidden = !on;
-    if (legend) legend.hidden = !on;
+    if (legend) legend.hidden = !(on && withLegend);
     if (tools) tools.hidden = !on;
     if (svg) svg.style.display = on ? "none" : "";
     if (graphLegend) graphLegend.style.display = on ? "none" : "";
+  }
+
+  /* ---------- 单病种「全部节点」：改用 ECharts 力导向图 ----------
+   * SVG 放射布局在 60 个节点时会挤成一团、卡片互相压住；
+   * 这里复用全病谱那套力导向图（不重叠、每个节点出字、关系全可见）。 */
+  var diseaseGraphOn = false;
+  function mountDiseaseGraph() {
+    var PV = window.PanoramaView;
+    if (!PV || !currentDiseaseId) return;
+    PV.setSelectHandler(function (id) { selectNode(id); });
+    PV.mount(document.getElementById("panoCanvas"), null, {
+      data: { nodes: DATA.nodes, edges: DATA.edges }
+    });
+    PV.setHiddenTypes(hiddenTypes);
+    diseaseGraphOn = true;
+    bindPanoTools();
+  }
+  function unmountDiseaseGraph() {
+    if (!diseaseGraphOn) return;
+    diseaseGraphOn = false;
+    if (window.PanoramaView) window.PanoramaView.unmount();
+  }
+  function syncAllNodesView() {
+    if (panoramaMode || layoutMobile) { unmountDiseaseGraph(); return; }
+    if (expandedAll) {
+      showPanoCanvas(true, false);
+      mountDiseaseGraph();
+    } else {
+      unmountDiseaseGraph();
+      showPanoCanvas(false);
+      applyFilterLayout();      // SVG 位置复位
+    }
   }
 
   function mountPanorama() {
@@ -2119,7 +2227,7 @@
     activeFilter = "ALL";
     updateViewAllButton();
     updateMobileAllButton();
-    renderFilters(); updateGraphSelection(); applyFilterLayout(); highlightSidebar();
+    renderFilters(); updateGraphSelection(); applyFilterLayout(); syncAllNodesView(); highlightSidebar();
     if (layoutMobile) setMobileView();
   });
   var diseaseSwitchBtn = document.getElementById("diseaseSwitch");

@@ -56,7 +56,28 @@
   var EDGE_EVID = "#d6dfe8";
   var EDGE_COMMON = "#9db6d6";
 
+  /* 单病种「全部节点」视图用的样式：沿用单病种页那套卡片配色，
+   * 让两个视图看起来是同一套东西（浅色临床风）。 */
+  var DISEASE_STYLE = {
+    Disease:           { label: "疾病",     shape: "roundRect", color: "#145c52", base: 22, text: "#0f3f38" },
+    Category:          { label: "大类",     shape: "roundRect", color: "#c6ded3", base: 16, text: "#145c52" },
+    Pathogen:          { label: "病原",     shape: "circle",    color: "#b9a3d0", base: 10, text: "#6d5286" },
+    Cause:             { label: "病因",     shape: "circle",    color: "#b9a3d0", base: 10, text: "#6d5286" },
+    SymptomSign:       { label: "症状体征", shape: "circle",    color: "#e0b98e", base: 10, text: "#8a5a2b" },
+    Exam:              { label: "检查",     shape: "circle",    color: "#a9c4d5", base: 10, text: "#54758a" },
+    NursingAssessment: { label: "护理评估", shape: "circle",    color: "#a8ccbc", base: 10, text: "#2e6859" },
+    NursingMeasure:    { label: "护理措施", shape: "circle",    color: "#86baa7", base: 10, text: "#2e6859" },
+    Treatment:         { label: "治疗",     shape: "circle",    color: "#dcc38d", base: 10, text: "#8a6a2b" },
+    Drug:              { label: "药物",     shape: "circle",    color: "#d3b478", base: 9,  text: "#8a6a2b" },
+    Complication:      { label: "并发症",   shape: "circle",    color: "#e2a893", base: 10, text: "#a84d3c" },
+    Prevention:        { label: "预防",     shape: "circle",    color: "#a9c79e", base: 10, text: "#4c7044" },
+    Definition:        { label: "定义",     shape: "circle",    color: "#a9c4d5", base: 10, text: "#54758a" },
+    Anatomy:           { label: "解剖",     shape: "circle",    color: "#e0b98e", base: 10, text: "#8a5a2b" },
+    Reference:         { label: "文献",     shape: "square",    color: "#c4d6e1", base: 7,  text: "#5d7c90" }
+  };
+
   var chart = null;
+  var SCOPE = "all";          // "all" = 全病谱；"disease" = 单病种全部节点
   var byId = {};
   var degree = {};
   var maxDeg = 1;
@@ -75,6 +96,10 @@
   var onSelect = null;
 
   function styleOf(n) {
+    if (SCOPE === "disease") {
+      var ds = DISEASE_STYLE[n.type] || DISEASE_STYLE.Exam;
+      return { label: ds.label, shape: ds.shape, color: ds.color, base: ds.base, text: ds.text, key: n.type };
+    }
     if (n.panoType === "knowledge") {
       var t = TYPE_STYLE[n.type] || TYPE_STYLE.Exam;
       return { label: t.label, shape: t.shape, color: t.color, base: t.base, text: "#3d4f5a", key: n.type };
@@ -83,6 +108,61 @@
     return { label: s.label, shape: s.shape, color: n.color || s.color, base: s.base, text: s.text, key: n.panoType };
   }
   function legendKey(n) { return styleOf(n).key; }
+
+  function withPanoType(n) {
+    return {
+      id: n.id, name: n.name, type: n.type,
+      panoType: n.type === "Disease" ? "disease"
+        : (n.type === "Category" ? "category"
+          : (n.type === "Reference" ? "reference" : "knowledge"))
+    };
+  }
+
+  /* ---------- 单病种「全部节点」：从总数据里取出这个病种的子图 ---------- */
+  function buildDiseaseScope(diseaseId) {
+    var D = window.KG_DATA || {};
+    var out = { nodes: [], edges: [] };
+    var byIdLocal = {};
+    (D.nodes || []).forEach(function (n) { byIdLocal[n.id] = n; });
+    var disease = byIdLocal[diseaseId];
+    if (!disease) return out;
+    var catOf = {}, kidsOf = {};
+    (D.edges || []).forEach(function (e) {
+      if (e.type === "HAS_CATEGORY") catOf[e.target] = e.source;
+      else if (e.type === "CATEGORY_ITEM") (kidsOf[e.source] = kidsOf[e.source] || []).push(e.target);
+    });
+    var keep = {};
+    keep[diseaseId] = true;
+    Object.keys(catOf).forEach(function (cid) {
+      if (catOf[cid] !== diseaseId) return;
+      keep[cid] = true;
+      (kidsOf[cid] || []).forEach(function (kid) { keep[kid] = true; });
+    });
+    (D.edges || []).forEach(function (e) {
+      if (e.type === "SUPPORTED_BY" && keep[e.source]) keep[e.target] = true;
+    });
+    var ALLOWED = {
+      CAUSED_BY: 1, PRESENTS: 1, DIAGNOSED_BY: 1, TREATED_BY: 1, USES: 1,
+      ASSESSED_BY: 1, NURSED_BY: 1, COMPLICATES: 1, PREVENTED_BY: 1,
+      SUPPORTED_BY: 1, HIGH_RISK: 1, DEFINED_BY: 1, HAS_ANATOMY: 1,
+      HAS_CATEGORY: 1, CATEGORY_ITEM: 1
+    };
+    (D.edges || []).forEach(function (e) {
+      if (!ALLOWED[e.type]) return;
+      if (!keep[e.source] || !keep[e.target]) return;
+      out.edges.push(e);
+    });
+    (D.nodes || []).forEach(function (n) {
+      if (!keep[n.id]) return;
+      out.nodes.push({
+        id: n.id, name: n.name, type: n.type,
+        panoType: n.type === "Disease" ? "disease"
+          : (n.type === "Category" ? "category"
+            : (n.type === "Reference" ? "reference" : "knowledge"))
+      });
+    });
+    return out;
+  }
 
   function computeDegrees() {
     degree = {};
@@ -140,7 +220,7 @@
   /* 字号跟节点大小走：小节点用小字，避免满屏糊成一片 */
   function labelFont(n) {
     if (n.panoType === "mainline") return 13;
-    if (n.panoType === "disease") return 11.5;
+    if (n.panoType === "disease") return (SCOPE === "disease" ? 12.5 : 11.5);
     if (n.panoType === "concept") return 10.5;
     if (n.panoType === "reference") return 8.5;
     return 9.5;
@@ -175,7 +255,7 @@
         label: {
           show: state.frozen && shouldShowLabel(n) && !state.labelOff[n.id],
           fontSize: labelFont(n),
-          fontWeight: n.panoType === "mainline" ? "bold" : "normal",
+          fontWeight: (n.panoType === "mainline" || (SCOPE === "disease" && n.panoType === "disease")) ? "bold" : "normal",
           color: st.text,
           position: state.labelSide[n.id] || "right",
           distance: 4,
@@ -465,6 +545,7 @@
   }
 
   function renderLegend(box) {
+    if (SCOPE === "disease") return;
     if (!box) return;
     box.innerHTML = legendHtml();
     Array.prototype.forEach.call(box.querySelectorAll("[data-kind]"), function (b) {
@@ -487,8 +568,27 @@
 
   /* ---------- 对外 ---------- */
   window.PanoramaView = {
-    mount: function (el, legendBox) {
-      if (!PAN) return;
+    /* opts.diseaseId —— 只画这个病种的子图（单病种「全部节点」视图） */
+    mount: function (el, legendBox, opts) {
+      opts = opts || {};
+      if (opts.data) {
+        /* 单病种「全部节点」：直接用该病种当前的数据（节点 + 关系） */
+        PAN = {
+          nodes: (opts.data.nodes || []).map(withPanoType),
+          edges: opts.data.edges || []
+        };
+        SCOPE = "disease";
+        if (!PAN.nodes.length) return;
+      } else if (opts.diseaseId) {
+        PAN = buildDiseaseScope(opts.diseaseId);
+        SCOPE = "disease";
+        if (!PAN.nodes.length) return;
+      } else {
+        /* 回到全病谱：数据要换回总图（之前可能挂的是单病种子图） */
+        PAN = DATA.panorama || PAN;
+        SCOPE = "all";
+        if (!PAN || !PAN.nodes || !PAN.nodes.length) return;
+      }
       this.unmount();
       byId = {};
       PAN.nodes.forEach(function (n) { byId[n.id] = n; });
@@ -510,6 +610,7 @@
         if (n && n.panoType === "disease" && onSelect) onSelect(id, true);
       });
       setTimeout(function () { freezeLayout(); }, 2600);
+      if (SCOPE === "all") renderLegend(legendBox);
       if (!window.__panoResizeBound) {
         window.__panoResizeBound = true;
         window.addEventListener("resize", function () {
@@ -518,7 +619,6 @@
           setTimeout(applyLabelAvoid, 120);
         });
       }
-      renderLegend(legendBox);
     },
     unmount: function () {
       if (chart) { chart.dispose(); chart = null; }
@@ -531,6 +631,15 @@
         var n = byId[id];
         if (n) chart.dispatchAction({ type: "select", seriesId: "pano", name: n.name });
       } catch (e) { /* 忽略 */ }
+    },
+    /* 单病种视图：页面类型条按类型隐藏节点 */
+    setHiddenTypes: function (map) {
+      state.hidden = {};
+      Object.keys(map || {}).forEach(function (k) { if (map[k]) state.hidden[k] = true; });
+      if (!chart) return;
+      state.labelOff = {};
+      chart.setOption({ series: [{ id: "pano", data: buildNodes() }] });
+      setTimeout(applyLabelAvoid, 80);
     },
     setGroupFilter: function (key) {
       state.groupFilter = key || "ALL";
@@ -552,7 +661,7 @@
     fit: function () { freezeLayout(); fitView(); setTimeout(applyLabelAvoid, 200); },
     reset: function () {
       state.labelsAll = true;
-      state.hidden = {};
+      if (SCOPE === "all") state.hidden = {};
       state.groupFilter = "ALL";
       relayout();
     },
